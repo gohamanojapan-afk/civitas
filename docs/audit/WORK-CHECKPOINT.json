@@ -34,7 +34,12 @@
     "approvalTraceExactItems": 3752,
     "plannedTestAreasLinked": 8,
     "formalSpecificationSourceIndexSections": 20,
-    "additionalSourceIndexSections": 3
+    "additionalSourceIndexSections": 3,
+    "commonRuleExactApprovalMatches": {
+      "principles": 13,
+      "IR": 9,
+      "MD": 18
+    }
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -46,7 +51,7 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Verify explicitly adopted SPEC/IR/MD items and outstanding scope boundaries against the new source index; continue field ownership and embedded parameter review before the IM-10 foundation gate.",
+    "action": "Verify individual SPEC 01–20 adoption boundaries, starting with the integrated sections 05, 09, 12, 14, 15 and 17. Continue foundation ownership and embedded parameter review and recheck the IM-10 gate.",
     "startRegistry": "docs/SPECIFICATION_REGISTRY.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
@@ -58,7 +63,7 @@
     "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
     "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
   },
-  "previousRemoteCheckpoint": "7b9abbd26c21a0738e92466361ae335a483752c0",
+  "previousRemoteCheckpoint": "ed353530b00a39baee075c41d68a75ae7af7ea34",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,

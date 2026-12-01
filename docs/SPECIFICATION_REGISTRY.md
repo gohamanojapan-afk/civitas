@@ -75,3 +75,5 @@ Recover full approved source texts, resolve conflicts explicitly, register and v
 | 統合基本原則 | [0518](approved_sources/transcript/0518-assistant.txt) | [0519](approved_sources/transcript/0519-user.txt) | |
 | IR-01〜09 | [0522](approved_sources/transcript/0522-assistant.txt) | [0523](approved_sources/transcript/0523-user.txt) | |
 | MD-01〜18 | [0526](approved_sources/transcript/0526-assistant.txt) | [0527](approved_sources/transcript/0527-user.txt) | |
+
+共通規則は同じ検証スクリプトで、統合基本原則13件、IR 9件、MD 18件の計40件について、設計原文に定義された文言・順序と、ユーザー原文の採用宣言を照合した。補助コピー PRINCIPLES.txt、IR.txt、MD.txt も対応するユーザー原文と一致した。正式仕様01–20は上記の原文索引までを確認済みで、個別項目の照合は継続する。
