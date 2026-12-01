@@ -1,5 +1,5 @@
 {
-  "status": "PAUSED_FOR_WORK",
+  "status": "RESUMED",
   "phase": "5-00C",
   "workBaseline": "6ca3749ed64bea5873aac2a5427eadadd70f204b",
   "mainBaseline": "534d5fe0919ea25c854e64ad8f42a44dd50916d0",
@@ -15,27 +15,31 @@
     "triageRows": 936,
     "domainOwnerEvidenceRows": 7,
     "formalWriteOwners": 0,
-    "lastBoundaryEvidenceSources": 4
+    "lastBoundaryEvidenceSources": 4,
+    "manifestSha256AtInputCommit": 154,
+    "approvalCopyByteMatches": 42,
+    "supplementaryCopyByteMatches": 6,
+    "trackedFilesAtInputCommit": 266
   },
   "unregisteredKnownWork": [],
   "unverified": [
     "complete historical conversation coverage",
-    "approval copies 42 and supplemental integrity",
     "semantic owner and duplicate resolution",
     "coefficient validation",
     "runtime tests",
-    "full repository tree"
+    "external or untracked supplementary material"
   ],
   "next": {
-    "action": "Compare complete SM04/SM05/SM16/IM03/IM04 responsibility sections for OWNER-001 and soil/resource boundaries",
-    "sources": [
-      "0562",
-      "0564",
-      "0586",
-      "0596",
-      "0598"
-    ],
-    "startRegistry": "docs/audit/registry/owner-boundary-evidence-002.json"
+    "action": "Resolve shipment writer and religious membership count writer from approved sources; continue population/finance boundaries and semantic duplicate review; check IM-10 traceability and coefficient requirements before implementation",
+    "startRegistry": "docs/audit/registry/state-ownership.json"
   },
-  "resumeOnlyOnExplicitWorkInstruction": true
+  "resumeOnlyOnExplicitWorkInstruction": true,
+  "lastAuditedInputCommit": "9b151e9cd7213bbead242a39fa9a18d191888d38",
+  "boundaryAudit": {
+    "record": "docs/audit/phase-5-00c-state-boundaries.md",
+    "soil": "C-008 confirmed",
+    "undergroundActualReserve": "SM-16 source-supported",
+    "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
+    "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
+  }
 }

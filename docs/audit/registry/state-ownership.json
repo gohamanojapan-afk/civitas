@@ -112,7 +112,8 @@
         "SM-04"
       ],
       "status": "approved",
-      "source": "C-008"
+      "source": "C-008",
+      "schemaField": "EcosystemState.soilFertility"
     },
     {
       "id": "population",
@@ -134,7 +135,9 @@
         "SM-06"
       ],
       "status": "source_supported",
-      "source": "IM-03"
+      "source": "IM-03",
+      "candidateSchemaScope": "DS-08 Inventory.quantity for stationary food records",
+      "scopeNote": "SM-04 domain is explicit in IM-03. Cross-model processing and field scope are an integration interpretation. See OWNER-001 in phase-5-00c-state-boundaries.md."
     },
     {
       "id": "shipmentQuantity",
@@ -156,6 +159,16 @@
       ],
       "status": "unresolved",
       "source": "A-002"
+    },
+    {
+      "id": "ResourceDeposit.actualReserve",
+      "owner": "SM-16",
+      "dependencies": [
+        "SM-02",
+        "SM-05"
+      ],
+      "status": "source_supported",
+      "source": "0530-assistant lines 204–222; 0586-assistant lines 287–301 and 639–643"
     }
   ]
 }

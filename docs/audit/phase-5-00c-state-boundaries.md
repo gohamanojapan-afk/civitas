@@ -12,3 +12,23 @@ SM04 section 8: dF/dt=r(1-F)+I_soil-D_cultivation-D_erosion; provisional r=0.02/
 SM16 section 8: dF/dt=r(1-F)+I-D; provisional r=0.01/year. Both describe soil fertility natural recovery. Recommend SM16 sole update owner, SM04 reads and proposes effects, one shared coefficient initially 0.01/year subject to user approval and calibration. No source changed.
 ## Parameter classification
 SM01 defines FIXED, PROVISIONAL, CALIBRATED, VALIDATED, EXPERIMENTAL. No calibration or validation run performed. Extracted explicit initial-candidate tables SM02–18; not exhaustive of embedded weights or IM parameters. Examples: fixed secularization 0, six original lineages, three failed liberation wars; provisional population 5m, revolution support 66.7% reference only, road alpha .15 beta 4, capital/labor exponents .35/.65, policy coefficients .5/.5, forest recovery .03/year. C-001 approved initial checkpoint 250 years adaptive. C-008 unresolved. Full registry, remote hashes, CSV upload, semantic audit pending. No implementation or main changes.
+
+## Work再開時の全文比較（2026-12-01）
+
+基準 develop `9b151e9cd7213bbead242a39fa9a18d191888d38`。指定SHAと取得HEAD、引き継ぎ文書のBlobとチェックポイント、mainの保全基準が一致。監査対象は下記の領域責任と特定状態。実装・実行時検証は未実施。
+
+| 対象 | 根拠（approved_sources/transcript） | 判定と境界 |
+|---|---|---|
+| OWNER-001 地域の食糧現物在庫 | 0562-assistant 352–409, 851–866 / 0563-user。0564-assistant 684–688 / 0565-user。0596-assistant 68–92 / 0597-user。0542-assistant 425–442 / 0543-user | IM-03がSM-04に食糧在庫の正本責任を明示。SM-04 §51およびSM-05 §66は実体経済の在庫・加工・消費処理を規定。現時点の統合解釈は、食糧の現地保有量（DS-08 Inventory.quantity の食糧レコード）の正本をSM-04側に一元化し、SM-05は加工・消費の物資変更要求を提出すること。産業側の集計は同じ在庫から派生させる。明文間の用語差は残るため、この適用範囲と加工の境界を実装設計候補として登録する。 |
+| OWNER-001 輸送中在庫 | 0542-assistant 544–565。0562-assistant 373, 405–409, 860。0598-assistant 98–118, 211以降 / 0599-user | 物流が輸送中在庫と到着を扱う。Shipment.quantity、lossQuantity、status の具体的な書き込み責任IDは未確定。積出・着荷は在庫間移転として原子的に確定し、契約締結だけでは物量を変更しない。100トン積出・5トン損失・95トン着荷を将来の試験例とする。出荷数量と残量の定義を決めてから二重控除を検証する。 |
+| 土壌肥沃度 | 0548-assistant 617–636 / 0549-user。0562-assistant 193–204, 847, 858。0586-assistant 137–157, 639–643 / 0587-user。[承認記録 C-008](decisions/C-008.md) | EcosystemState.soilFertility の確定更新はSM-16に一元化。SM-04は読取りと耕作・改良の変更要求。SM-02は地理の基盤を提供。自然回復は初期候補0.01/年を一度だけ適用。単位・値域・係数の校正試験は未実施。 |
+| 地下資源の実残量 | 0530-assistant 204–222 / 0531-user。0558-assistant 288–296 / 0559-user。0586-assistant 287–301, 639–643 / 0587-user。0598-assistant 13 / 0599-user | ResourceDeposit.actualReserve はSM-16の明示された動的残量責任に対応。SM-02の地理・鉱床情報および保存式、SM-05の採掘・産出処理と接続する。抽出要求を取引で確定し、地下の減少量と採掘量を一致させる。発見に伴うestimatedReserve・discoveryLevelの更新責任は別途審査。再生資源・回収材・市場在庫も別勘定。 |
+
+将来の試験では、加工時の原料・製品・副産物・水分移動、積出・着荷の部分失敗と重複再試行、土壌回復の二重適用、過剰採掘、探査による実残量の不変を確認する。次は思想支持・宗教所属と人口の境界を原文で照合し、物流の担当IDの審査と並行して属性の意味審査を継続する。
+
+## 思想支持人口と宗教所属人口
+
+| 対象 | 根拠（approved_sources/transcript） | 判定と境界 |
+|---|---|---|
+| IdeaAdherence.supporterCount | 0538-assistant 56, 151–168, 613–615 / 0539-user。0570-assistant 238–255, 791–804 / 0571-user。0596-assistant 72–89 | DS-06が人数の正本を人口システムに明示。SM-08の「思想支持」責任は支持率・選好遷移の計算として接続し、SM-03が人数変更を確定する解釈。思想全体の支持人口はコホート側の集計。主要支持には無所属を含め、複数思想への共感を主要支持の人数に加算しない。率から整数人数への配分・同時更新順序は未設計。 |
+| ReligiousAffiliation.primaryAffiliationCount | 0540-assistant 227–245 / 0541-user。0572-assistant 158–176, 768–783 / 0573-user。0596-assistant 72–89 | SM-09は信仰状態・改宗、SM-03は人口・出生・死亡・移住の担当。無所属を含む主要所属内訳は人口に一致させ、副次的信仰を加算しない。特定フィールドの唯一の書き込み担当は原文から確定できず、未解決。改宗と人口異動の同時確定を設計・検証する必要がある。 |
