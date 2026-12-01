@@ -39,7 +39,17 @@
       "principles": 13,
       "IR": 9,
       "MD": 18
-    }
+    },
+    "integratedFormalSectionsReviewed": [
+      5,
+      9,
+      12,
+      14,
+      15,
+      17
+    ],
+    "integratedFormalExactSelections": 96,
+    "integratedFormalExactAdditions": 11
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -51,11 +61,11 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Verify individual SPEC 01–20 adoption boundaries, starting with the integrated sections 05, 09, 12, 14, 15 and 17. Continue foundation ownership and embedded parameter review and recheck the IM-10 gate.",
+    "action": "Expand SPEC individual-choice verification to the remaining 14 sections, then revisit variable ownership, embedded parameter conflicts, and IM-10 foundation readiness.",
     "startRegistry": "docs/SPECIFICATION_REGISTRY.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "06e998dac26d192330e2af27e2dd0023acd2d417",
+  "lastAuditedInputCommit": "c6a226b21d67b0c78a412aff65b56d9b902fe7c7",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -63,7 +73,7 @@
     "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
     "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
   },
-  "previousRemoteCheckpoint": "ed353530b00a39baee075c41d68a75ae7af7ea34",
+  "previousRemoteCheckpoint": "c6a226b21d67b0c78a412aff65b56d9b902fe7c7",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -73,5 +83,44 @@
       "parameter conflicts and validation status",
       "complete specification traceability"
     ]
-  }
+  },
+  "progressAsOf": "2026-12-01",
+  "progressMeasures": [
+    {
+      "measure": "Approved phases",
+      "done": 4,
+      "total": 7,
+      "basis": "IM-10 roadmap and WORK-HANDOVER. Phase count, not effort."
+    },
+    {
+      "measure": "Manifest original hashes",
+      "done": 154,
+      "total": 154,
+      "basis": "fixed commit 9b151e9"
+    },
+    {
+      "measure": "DS/SM/IM source alignment",
+      "done": 3752,
+      "total": 3752,
+      "basis": "verify_approval_trace.py"
+    },
+    {
+      "measure": "Formal sections checked for adoption scope",
+      "done": 6,
+      "total": 20,
+      "basis": "05, 09, 12, 14, 15, 17; semantic completeness still under audit"
+    },
+    {
+      "measure": "CIVITAS 4.0 models recorded as implemented",
+      "done": 0,
+      "total": 18,
+      "basis": "IM-10, implementation has not begun"
+    },
+    {
+      "measure": "CIVITAS 4.0 required test categories recorded as executed",
+      "done": 0,
+      "total": 8,
+      "basis": "IM-10; audit checks and legacy syntax checks are tracked separately"
+    }
+  ]
 }

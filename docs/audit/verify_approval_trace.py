@@ -89,6 +89,65 @@ def verify_common_rules():
         counts[family] = count
     return counts
 
+
+def transcript(number, role):
+    return (SOURCES / "transcript" / f"{number:04d}-{role}.txt").read_text(encoding="utf-8")
+
+
+def choice_list(number, variable):
+    design = transcript(number, "assistant")
+    match = re.search(rf"const {variable}=(\[.*\])\}}", design)
+    require(match is not None, f"{number}: missing {variable}")
+    # The transcript arrays use JSON values with bare keys in legacy UI objects.
+    return json.loads(re.sub(r'([{,])(n|o|q):', r'\1"\2":', match.group(1)))
+
+
+def verify_integrated_specs():
+    pairs = (
+        (465, 466, "questions"), (467, 468, "qs"),
+        (477, 478, "qs"), (479, 480, "qs"),
+        (489, 490, "qs"), (497, 498, "qs"),
+        (503, 504, "qs"), (509, 510, "qs"),
+    )
+    selections = 0
+    for design, user, variable in pairs:
+        choices = choice_list(design, variable)
+        adoption = transcript(user, "user").split("：", 1)[1].split("。", 1)[0]
+        items = [item.split("=", 1) for item in adoption.split("、")]
+        require(len(items) == len(choices), f"{user}: selection count mismatch")
+        for choice, (name, value) in zip(choices, items):
+            label, options = (choice["n"], choice["o"]) if isinstance(choice, dict) else (choice[0], choice[1:])
+            require(label == name and value in options, f"{user}: invalid selection for {name}")
+        selections += len(items)
+
+    groups = choice_list(491, "groups")
+    extra_12 = choice_list(491, "extra")
+    expected = "、".join(f"{group['n']}=全{len(group['q'])}項目採用" for group in groups)
+    approval_12 = transcript(492, "user")
+    require(approval_12.split("：", 1)[1].split("。", 1)[0] == expected, "12: group count mismatch")
+
+    groups_14 = choice_list(499, "groups")
+    extra_14 = choice_list(499, "extra")
+    approval_14 = transcript(500, "user")
+    require(approval_14.split("：", 1)[1].split("。", 1)[0] ==
+            "、".join(f"{group}=全項目採用" for group in groups_14), "14: group adoption mismatch")
+    for approval, additions in ((approval_12, extra_12), (approval_14, extra_14)):
+        approved = approval.split("統合追加仕様：", 1)[1].split("。", 1)[0]
+        require(approved == "、".join(f"{item}=採用" for item in additions), "Integrated additions mismatch")
+
+    for number, approval, first, second in ((14, 500, 495, 497), (15, 504, 501, 503), (17, 510, 507, 509)):
+        wording = transcript(approval, "user")
+        for letter, design in (("A", first), ("B", second)):
+            count = len(choice_list(design, "qs"))
+            pattern = rf"{number}-{letter}[^。]{{0,80}}全{count}項目"
+            require(re.search(pattern, wording), f"{number}-{letter}: adoption count mismatch")
+    return {
+        "sections": [5, 9, 12, 14, 15, 17],
+        "explicitSelectionsMatched": selections,
+        "integrationAdditionsMatched": len(extra_12) + len(extra_14),
+        "groupCountsVerifiedSections": [12, 14, 15, 17],
+    }
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--locations", action="store_true", help="include per-item source locations")
@@ -109,6 +168,7 @@ def main():
         "itemsByFamily": dict(Counter(record["auditId"].split("-")[0] for record in records)),
         "matches": dict(Counter(record["match"] for record in records)),
         "commonRules": verify_common_rules(),
+        "integratedSpecifications": verify_integrated_specs(),
     }
     if args.locations:
         summary["locations"] = records
