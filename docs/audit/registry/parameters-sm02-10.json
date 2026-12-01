@@ -1,0 +1,725 @@
+{
+  "scope": "explicit initial candidate tables SM02–10; classification review required",
+  "rows": [
+    {
+      "model": "SM-02",
+      "name": "地球半径",
+      "value": "6,371 km",
+      "source": "transcript/0558-assistant.txt",
+      "line": 739,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-02",
+      "name": "陸地タイル数",
+      "value": "約3,000",
+      "source": "transcript/0558-assistant.txt",
+      "line": 740,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-02",
+      "name": "地形制約軽減係数",
+      "value": "0.04",
+      "source": "transcript/0558-assistant.txt",
+      "line": 741,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-02",
+      "name": "土地転換速度",
+      "value": "年0.5～5%",
+      "source": "transcript/0558-assistant.txt",
+      "line": 742,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-02",
+      "name": "インフラ自然劣化率",
+      "value": "年0.5～3%",
+      "source": "transcript/0558-assistant.txt",
+      "line": 743,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-02",
+      "name": "道路混雑係数 α",
+      "value": "0.15",
+      "source": "transcript/0558-assistant.txt",
+      "line": 744,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-02",
+      "name": "道路混雑指数 β",
+      "value": "4",
+      "source": "transcript/0558-assistant.txt",
+      "line": 745,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-02",
+      "name": "資源自然回復率",
+      "value": "資源種別に設定",
+      "source": "transcript/0558-assistant.txt",
+      "line": 746,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-02",
+      "name": "資源探査基礎発生率",
+      "value": "地質・資源種別に設定",
+      "source": "transcript/0558-assistant.txt",
+      "line": 747,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "前近代の粗出生率",
+      "value": "年30～45‰",
+      "source": "transcript/0560-assistant.txt",
+      "line": 914,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "前近代の粗死亡率",
+      "value": "年25～40‰",
+      "source": "transcript/0560-assistant.txt",
+      "line": 915,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "低死亡社会の粗死亡率",
+      "value": "年5～15‰",
+      "source": "transcript/0560-assistant.txt",
+      "line": 916,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "人口圧力調整係数",
+      "value": "年0.015",
+      "source": "transcript/0560-assistant.txt",
+      "line": 917,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "社会統合基礎速度",
+      "value": "年0.04",
+      "source": "transcript/0560-assistant.txt",
+      "line": 918,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "家庭による帰属継承重み",
+      "value": "0.40",
+      "source": "transcript/0560-assistant.txt",
+      "line": 919,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "新民族形成評価値",
+      "value": "70 / 100",
+      "source": "transcript/0560-assistant.txt",
+      "line": 920,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "新民族形成持続期間",
+      "value": "20年",
+      "source": "transcript/0560-assistant.txt",
+      "line": 921,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-03",
+      "name": "民族・文化の世俗化係数",
+      "value": "自動変化なし",
+      "source": "transcript/0560-assistant.txt",
+      "line": 922,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-04",
+      "name": "成人の基準エネルギー需要",
+      "value": "2,200 kcal/日",
+      "source": "transcript/0562-assistant.txt",
+      "line": 873,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-04",
+      "name": "戦略備蓄政策目標",
+      "value": "24か月",
+      "source": "transcript/0562-assistant.txt",
+      "line": 874,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-04",
+      "name": "穀物需要の価格弾力性",
+      "value": "0.2",
+      "source": "transcript/0562-assistant.txt",
+      "line": 875,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-04",
+      "name": "農業収益期待の評価期間",
+      "value": "3年",
+      "source": "transcript/0562-assistant.txt",
+      "line": 876,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-04",
+      "name": "土壌自然回復係数",
+      "value": "年0.02",
+      "source": "transcript/0562-assistant.txt",
+      "line": 877,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-04",
+      "name": "農業革命の生産性上昇基準",
+      "value": "50%",
+      "source": "transcript/0562-assistant.txt",
+      "line": 878,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-04",
+      "name": "農業革命の評価期間",
+      "value": "30年",
+      "source": "transcript/0562-assistant.txt",
+      "line": 879,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-04",
+      "name": "生産性改善の持続確認",
+      "value": "10年",
+      "source": "transcript/0562-assistant.txt",
+      "line": 880,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "集積効果係数",
+      "value": "0.15",
+      "source": "transcript/0564-assistant.txt",
+      "line": 694,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "過密損失係数",
+      "value": "0.25",
+      "source": "transcript/0564-assistant.txt",
+      "line": 695,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "生産関数の資本指数",
+      "value": "0.35",
+      "source": "transcript/0564-assistant.txt",
+      "line": 696,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "生産関数の労働指数",
+      "value": "0.65",
+      "source": "transcript/0564-assistant.txt",
+      "line": 697,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "設備年間減価率",
+      "value": "4%",
+      "source": "transcript/0564-assistant.txt",
+      "line": 698,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "企業の投資期待期間",
+      "value": "5年",
+      "source": "transcript/0564-assistant.txt",
+      "line": 699,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "都市階層の持続確認",
+      "value": "5年",
+      "source": "transcript/0564-assistant.txt",
+      "line": 700,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "都市圏形成の持続確認",
+      "value": "10年",
+      "source": "transcript/0564-assistant.txt",
+      "line": 701,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "産業革命の評価期間",
+      "value": "30年",
+      "source": "transcript/0564-assistant.txt",
+      "line": 702,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-05",
+      "name": "生産性改善の持続確認",
+      "value": "10年",
+      "source": "transcript/0564-assistant.txt",
+      "line": 703,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "通貨信用の調整半減期",
+      "value": "5年",
+      "source": "transcript/0566-assistant.txt",
+      "line": 769,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "国際通貨普及の調整半減期",
+      "value": "15年",
+      "source": "transcript/0566-assistant.txt",
+      "line": 770,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "近代的中央銀行の物価目標",
+      "value": "年2%",
+      "source": "transcript/0566-assistant.txt",
+      "line": 771,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "政策金利の物価乖離係数",
+      "value": "0.5",
+      "source": "transcript/0566-assistant.txt",
+      "line": 772,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "政策金利の需給乖離係数",
+      "value": "0.5",
+      "source": "transcript/0566-assistant.txt",
+      "line": 773,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "近代的銀行の最低自己資本比率候補",
+      "value": "8%",
+      "source": "transcript/0566-assistant.txt",
+      "line": 774,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "企業価値の基本予測期間",
+      "value": "10年",
+      "source": "transcript/0566-assistant.txt",
+      "line": 775,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "金融政策波及の基本遅延",
+      "value": "2～6四半期",
+      "source": "transcript/0566-assistant.txt",
+      "line": 776,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-06",
+      "name": "金融覇権の持続確認期間",
+      "value": "20年",
+      "source": "transcript/0566-assistant.txt",
+      "line": 777,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "国家形成能力の基準値",
+      "value": "0.70",
+      "source": "transcript/0568-assistant.txt",
+      "line": 695,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "通常の国家形成蓄積期間",
+      "value": "5～20年",
+      "source": "transcript/0568-assistant.txt",
+      "line": 696,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "行政伝達遅延の基準",
+      "value": "60日",
+      "source": "transcript/0568-assistant.txt",
+      "line": 697,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "人口に対する行政需要指数",
+      "value": "0.9",
+      "source": "transcript/0568-assistant.txt",
+      "line": 698,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "面積に対する行政需要指数",
+      "value": "0.8",
+      "source": "transcript/0568-assistant.txt",
+      "line": 699,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "政府支持の調整半減期",
+      "value": "2年",
+      "source": "transcript/0568-assistant.txt",
+      "line": 700,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "実績的正統性の調整半減期",
+      "value": "5年",
+      "source": "transcript/0568-assistant.txt",
+      "line": 701,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "制度的信頼の調整半減期",
+      "value": "15年",
+      "source": "transcript/0568-assistant.txt",
+      "line": 702,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "歴史的正統性の自然減衰半減期",
+      "value": "150年",
+      "source": "transcript/0568-assistant.txt",
+      "line": 703,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-07",
+      "name": "通常の地方自治調整半減期",
+      "value": "10年",
+      "source": "transcript/0568-assistant.txt",
+      "line": 704,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "思想親和性距離係数",
+      "value": "2.0",
+      "source": "transcript/0570-assistant.txt",
+      "line": 776,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "思想支持調整半減期",
+      "value": "5年",
+      "source": "transcript/0570-assistant.txt",
+      "line": 777,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "階級意識調整半減期",
+      "value": "10年",
+      "source": "transcript/0570-assistant.txt",
+      "line": 778,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "政党支持調整半減期",
+      "value": "2年",
+      "source": "transcript/0570-assistant.txt",
+      "line": 779,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "思想の世代的慣性半減期",
+      "value": "25年",
+      "source": "transcript/0570-assistant.txt",
+      "line": 780,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "思想的記憶の自然減衰半減期",
+      "value": "100年",
+      "source": "transcript/0570-assistant.txt",
+      "line": 781,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "政党合併後の派閥統合半減期",
+      "value": "15年",
+      "source": "transcript/0570-assistant.txt",
+      "line": 782,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "革命支持率の旧仕様参考値",
+      "value": "66.7%",
+      "source": "transcript/0570-assistant.txt",
+      "line": 783,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "思想形成基本ハザード倍率",
+      "value": "1.0",
+      "source": "transcript/0570-assistant.txt",
+      "line": 784,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-08",
+      "name": "原初文明の思想形成倍率",
+      "value": "3.0",
+      "source": "transcript/0570-assistant.txt",
+      "line": 785,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "自動世俗化係数",
+      "value": "**0**",
+      "source": "transcript/0572-assistant.txt",
+      "line": 710,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-09",
+      "name": "宗教成立基本倍率",
+      "value": "1.5",
+      "source": "transcript/0572-assistant.txt",
+      "line": 711,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "原初文明の宗教形成倍率",
+      "value": "3.0",
+      "source": "transcript/0572-assistant.txt",
+      "line": 712,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "信仰帰属調整半減期",
+      "value": "20年",
+      "source": "transcript/0572-assistant.txt",
+      "line": 713,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "信仰強度調整半減期",
+      "value": "8年",
+      "source": "transcript/0572-assistant.txt",
+      "line": 714,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "宗教組織信頼調整半減期",
+      "value": "5年",
+      "source": "transcript/0572-assistant.txt",
+      "line": 715,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "宗派間関係調整半減期",
+      "value": "30年",
+      "source": "transcript/0572-assistant.txt",
+      "line": 716,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "宗教的記憶の自然減衰半減期",
+      "value": "150年",
+      "source": "transcript/0572-assistant.txt",
+      "line": 717,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "宗派分裂基本ハザード倍率",
+      "value": "1.0",
+      "source": "transcript/0572-assistant.txt",
+      "line": 718,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "宗教融合基本倍率",
+      "value": "1.0",
+      "source": "transcript/0572-assistant.txt",
+      "line": 719,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-09",
+      "name": "原初文明の宗教多様性選好",
+      "value": "0.15",
+      "source": "transcript/0572-assistant.txt",
+      "line": 720,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "人物能力の年間教育成長係数",
+      "value": "0.04",
+      "source": "transcript/0574-assistant.txt",
+      "line": 908,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "人物能力の年間経験成長係数",
+      "value": "0.025",
+      "source": "transcript/0574-assistant.txt",
+      "line": 909,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "王朝的記憶の減衰半減期",
+      "value": "150年",
+      "source": "transcript/0574-assistant.txt",
+      "line": 910,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "政治的権威の調整半減期",
+      "value": "15年",
+      "source": "transcript/0574-assistant.txt",
+      "line": 911,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "宗教的権威の調整半減期",
+      "value": "30年",
+      "source": "transcript/0574-assistant.txt",
+      "line": 912,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "学術的権威の調整半減期",
+      "value": "20年",
+      "source": "transcript/0574-assistant.txt",
+      "line": 913,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "経済的権威の調整半減期",
+      "value": "10年",
+      "source": "transcript/0574-assistant.txt",
+      "line": 914,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "歴史的権威の調整半減期",
+      "value": "100年",
+      "source": "transcript/0574-assistant.txt",
+      "line": 915,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "官位濫用感応度",
+      "value": "1.0",
+      "source": "transcript/0574-assistant.txt",
+      "line": 916,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "王朝復古基本倍率",
+      "value": "1.0",
+      "source": "transcript/0574-assistant.txt",
+      "line": 917,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "継承危機基本倍率",
+      "value": "1.0",
+      "source": "transcript/0574-assistant.txt",
+      "line": 918,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "権威移転後の復興基本倍率",
+      "value": "1.0",
+      "source": "transcript/0574-assistant.txt",
+      "line": 919,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-10",
+      "name": "原初文明の歴史的系譜数",
+      "value": "**6（固定）**",
+      "source": "transcript/0574-assistant.txt",
+      "line": 920,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-10",
+      "name": "解放戦争失敗による方針転換",
+      "value": "**3回（固定）**",
+      "source": "transcript/0574-assistant.txt",
+      "line": 921,
+      "status": "REVIEW_FIXED"
+    }
+  ]
+}
