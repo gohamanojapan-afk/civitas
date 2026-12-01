@@ -41,6 +41,7 @@ function normalize(operation) {
     case 'dispatchFood':
     case 'deliverFood':
       return [kind, identifier(operation.from), identifier(operation.to), count(operation.amount, 'amount')]
+    case 'recordHarvest':
     case 'loseFoodInTransit':
     case 'extractResource':
       return [kind, identifier(operation.source), count(operation.amount, 'amount')]
@@ -63,6 +64,7 @@ function storedOperation(operation) {
     case 'dispatchFood':
     case 'deliverFood':
       return normalize({ kind, from, to, amount })
+    case 'recordHarvest':
     case 'loseFoodInTransit':
     case 'extractResource':
       return normalize({ kind, source: from, amount: to })
@@ -97,6 +99,12 @@ function apply(draft, [kind, from, to, amount, equity]) {
       break
     case 'deliverFood':
       transfer(draft.inTransit, draft.food, from, to, amount, foodChange)
+      break
+    case 'recordHarvest':
+      draft.food.set(from, foodAfterFlows({
+        stock: recorded(draft.food, from), produced: to,
+        imported: 0, exported: 0, consumed: 0, discarded: 0,
+      }))
       break
     case 'loseFoodInTransit':
       draft.inTransit.set(from, foodChange(recorded(draft.inTransit, from), 0, to))

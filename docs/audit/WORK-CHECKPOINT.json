@@ -104,11 +104,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Connect harvest output and authorized trade to inventories; preserve commodity units and check transport, demand and funding before dispatch. Continue model implementation and full coefficient review.",
+    "action": "Connect crop output to authorized harvest posting with commodity-specific quantization. Validate demand, transport capacity and funds before food dispatch. Continue SM coverage and embedded coefficient review.",
     "startRegistry": "docs/audit/registry/model-implementation-evidence.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "01e3d6206c962ce17833151c87893f949344f1fe",
+  "lastAuditedInputCommit": "62ab57de3c3f5ca8725761d638d6d16d9f9058f8",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -281,14 +281,15 @@
     "started": 18,
     "fullyImplemented": 0,
     "record": "docs/audit/model-entrypoints.md",
-    "testsPassed": 38,
+    "testsPassed": 39,
     "worldIntegrationComplete": false,
     "coverageRecord": "docs/audit/registry/model-implementation-evidence.json"
   },
   "scopedConservation": {
     "record": "docs/audit/conservation-implementation.md",
-    "testsPassed": 6,
+    "testsPassed": 7,
     "worldControllerConnected": false,
-    "nodeFileCheckpoint": true
+    "nodeFileCheckpoint": true,
+    "harvestPosting": true
   }
 }

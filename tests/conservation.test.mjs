@@ -82,3 +82,26 @@ test('checkpoint restores committed state and duplicate-request protection indep
   assert.throws(() => ConservationLedger.restore(checkpoint), /duplicate request/)
   assert.throws(() => ConservationLedger.restore({ version: 2, journal: [] }), /unsupported/)
 })
+
+test('harvest credits on-hand stock once and can fund dispatch in one transaction', () => {
+  const ledger = newLedger()
+  const operations = [
+    { kind: 'recordHarvest', source: 'a', amount: 30 },
+    { kind: 'dispatchFood', from: 'a', to: 'shipment', amount: 120 },
+  ]
+  ledger.commit('harvest', operations)
+  assert.equal(ledger.snapshot().food.get('a'), 10)
+  assert.equal(ledger.snapshot().inTransit.get('shipment'), 120)
+  const restored = ConservationLedger.restore(ledger.checkpoint())
+  assert.deepEqual(restored.commit('harvest', operations), { duplicate: true })
+  assert.equal(restored.snapshot().food.get('a'), 10)
+  const before = restored.snapshot()
+  assert.throws(() => restored.commit('failed', [
+    { kind: 'recordHarvest', source: 'a', amount: 15 },
+    { kind: 'dispatchFood', from: 'a', to: 'shipment', amount: 26 },
+  ]), RangeError)
+  assert.deepEqual(restored.snapshot(), before)
+  assert.throws(() => restored.commit('fractional', [
+    { kind: 'recordHarvest', source: 'a', amount: 0.5 },
+  ]), RangeError)
+})
