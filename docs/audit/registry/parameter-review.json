@@ -1994,5 +1994,310 @@
         "reason": "Initial source value or range; unit and application may depend on the model"
       }
     ]
+  },
+  "embeddedFoundationAndGenesisReview": {
+    "scope": "25 contextual decisions; values stored in decimal text to preserve precision. PROVISIONAL denotes an initial choice, not calibration or runtime validation. Illustrations are excluded from runtime defaults.",
+    "rows": [
+      {
+        "id": "clock.internalUnit",
+        "value": "1",
+        "unit": "simulation_day",
+        "disposition": "INITIAL_DESIGN",
+        "scope": "内部時計は整数日。日未満の近似はモデル内に閉じる。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          20
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "calendar.week",
+        "value": "7",
+        "unit": "simulation_day",
+        "disposition": "INITIAL_DESIGN",
+        "scope": "週は独立した更新周期。360日暦が52週ちょうどとは扱わない。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          21
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "calendar.month",
+        "value": "30",
+        "unit": "simulation_day",
+        "disposition": "INITIAL_DESIGN",
+        "scope": "世界暦上の月。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          22
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "calendar.quarter",
+        "value": "90",
+        "unit": "simulation_day",
+        "disposition": "INITIAL_DESIGN",
+        "scope": "3か月。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          23
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "calendar.year",
+        "value": "360",
+        "unit": "simulation_day",
+        "disposition": "INITIAL_DESIGN",
+        "scope": "12か月。壁時計とは分離。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          24
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "schedule.economy",
+        "value": "30",
+        "unit": "simulation_day",
+        "disposition": "PROVISIONAL",
+        "scope": "通常周期。例外イベントは別途処理。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          351
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "schedule.population",
+        "value": "90",
+        "unit": "simulation_day",
+        "disposition": "PROVISIONAL",
+        "scope": "標準周期。死亡など即時処理を妨げない。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          352
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "schedule.infection",
+        "value": "1",
+        "unit": "simulation_day",
+        "disposition": "PROVISIONAL",
+        "scope": "通常更新周期。感染・発生率の値ではない。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          353
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "schedule.personInstitution",
+        "value": "360",
+        "unit": "simulation_day",
+        "disposition": "PROVISIONAL",
+        "scope": "長期評価周期。継承発火をこの周期に遅延させない。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          354
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "storage.worldStatistics",
+        "value": "1",
+        "unit": "simulation_year",
+        "disposition": "PROVISIONAL",
+        "scope": "集計のみ。事件保存と独立。",
+        "source": "docs/approved_sources/transcript/0604-assistant.txt",
+        "lines": [
+          110
+        ],
+        "approval": "docs/approved_sources/transcript/0605-user.txt"
+      },
+      {
+        "id": "storage.stateStatistics",
+        "value": "10",
+        "unit": "simulation_year",
+        "disposition": "PROVISIONAL",
+        "scope": "集計のみ。世界統計とは独立。",
+        "source": "docs/approved_sources/transcript/0604-assistant.txt",
+        "lines": [
+          111
+        ],
+        "approval": "docs/approved_sources/transcript/0605-user.txt"
+      },
+      {
+        "id": "storage.regionStatistics",
+        "value": "25",
+        "unit": "simulation_year",
+        "disposition": "PROVISIONAL",
+        "scope": "IM-02の10〜50年と整合。",
+        "source": "docs/approved_sources/transcript/0604-assistant.txt",
+        "lines": [
+          112
+        ],
+        "approval": "docs/approved_sources/transcript/0605-user.txt"
+      },
+      {
+        "id": "storage.checkpoint",
+        "value": "250",
+        "unit": "simulation_year",
+        "disposition": "APPROVED_PROVISIONAL",
+        "scope": "C-001。適応可能な初期値。IM-02の旧初期案100年を上書き。",
+        "source": "docs/approved_sources/transcript/0604-assistant.txt",
+        "lines": [
+          113
+        ],
+        "approval": "docs/approved_sources/transcript/0605-user.txt"
+      },
+      {
+        "id": "storage.autosave",
+        "value": "5",
+        "unit": "wall_clock_minute",
+        "disposition": "PROVISIONAL",
+        "scope": "自動保存の目安。世界時間に使わない。",
+        "source": "docs/approved_sources/transcript/0604-assistant.txt",
+        "lines": [
+          114
+        ],
+        "approval": "docs/approved_sources/transcript/0605-user.txt"
+      },
+      {
+        "id": "storage.priorRetainedGenerations",
+        "value": "2",
+        "unit": "save_generation",
+        "disposition": "PROVISIONAL",
+        "scope": "最新の正常保存とは別に保持する自動保存世代。",
+        "source": "docs/approved_sources/transcript/0604-assistant.txt",
+        "lines": [
+          334
+        ],
+        "approval": "docs/approved_sources/transcript/0605-user.txt"
+      },
+      {
+        "id": "solver.relaxation",
+        "value": "0.5",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "同時反復が必要な処理のみ。全モデルの減衰係数ではない。",
+        "source": "docs/approved_sources/transcript/0596-assistant.txt",
+        "lines": [
+          205
+        ],
+        "approval": "docs/approved_sources/transcript/0597-user.txt"
+      },
+      {
+        "id": "solver.previewCarryingScale",
+        "value": "200",
+        "unit": "preview_only",
+        "disposition": "ILLUSTRATION",
+        "scope": "世界の文明能力上限として設定しない。",
+        "source": "docs/approved_sources/transcript/0596-assistant.txt",
+        "lines": [
+          242
+        ],
+        "approval": "docs/approved_sources/transcript/0597-user.txt"
+      },
+      {
+        "id": "hazard.annualExample",
+        "value": "0.1",
+        "unit": "annual_probability",
+        "disposition": "ILLUSTRATION",
+        "scope": "時間刻み換算の説明用。イベントの既定率にしない。",
+        "source": "docs/approved_sources/transcript/0594-assistant.txt",
+        "lines": [
+          133
+        ],
+        "approval": "docs/approved_sources/transcript/0595-user.txt"
+      },
+      {
+        "id": "genesis.population",
+        "value": "5000000",
+        "unit": "person",
+        "disposition": "PROVISIONAL",
+        "scope": "世界初期人口。保存・モデル試験の条件として指定可能。",
+        "source": "docs/approved_sources/transcript/0600-assistant.txt",
+        "lines": [
+          156
+        ],
+        "approval": "docs/approved_sources/transcript/0601-user.txt"
+      },
+      {
+        "id": "genesis.foodWeight",
+        "value": "0.25",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "原初都市配置の重みのみ。",
+        "source": "docs/approved_sources/transcript/0600-assistant.txt",
+        "lines": [
+          202
+        ],
+        "approval": "docs/approved_sources/transcript/0601-user.txt"
+      },
+      {
+        "id": "genesis.waterWeight",
+        "value": "0.25",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "原初都市配置の重みのみ。",
+        "source": "docs/approved_sources/transcript/0600-assistant.txt",
+        "lines": [
+          203
+        ],
+        "approval": "docs/approved_sources/transcript/0601-user.txt"
+      },
+      {
+        "id": "genesis.tradeWeight",
+        "value": "0.20",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "原初都市配置の重みのみ。",
+        "source": "docs/approved_sources/transcript/0600-assistant.txt",
+        "lines": [
+          204
+        ],
+        "approval": "docs/approved_sources/transcript/0601-user.txt"
+      },
+      {
+        "id": "genesis.habitationWeight",
+        "value": "0.15",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "原初都市配置の重みのみ。",
+        "source": "docs/approved_sources/transcript/0600-assistant.txt",
+        "lines": [
+          205
+        ],
+        "approval": "docs/approved_sources/transcript/0601-user.txt"
+      },
+      {
+        "id": "genesis.defenseWeight",
+        "value": "0.10",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "原初都市配置の重みのみ。",
+        "source": "docs/approved_sources/transcript/0600-assistant.txt",
+        "lines": [
+          206
+        ],
+        "approval": "docs/approved_sources/transcript/0601-user.txt"
+      },
+      {
+        "id": "genesis.resourceWeight",
+        "value": "0.05",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "原初都市配置の重みのみ。",
+        "source": "docs/approved_sources/transcript/0600-assistant.txt",
+        "lines": [
+          207
+        ],
+        "approval": "docs/approved_sources/transcript/0601-user.txt"
+      }
+    ]
   }
 }

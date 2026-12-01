@@ -53,3 +53,29 @@
 根拠: 0540-assistant 472–496、0542-assistant 277–294,425–442,544–599、0544-assistant 122–142,1018–1033、0560-assistant 884–891、0562-assistant 851–866、0564-assistant 684–688、0572-assistant 158–176,768–783、0596-assistant 68–93、0598-assistant 98–118。個別の承認が原文にある事項と区別して、台帳の状態を design_selected_boundary とする。
 
 設計決定分の受け入れ試験には、食糧と工業品を同時に出荷し部分着荷するケース、改宗と出生・死亡が同一時刻に起きるケース、共有・係争中の設備、宗教権威承認と外交承認が一致しないケースを含める。
+
+## 共通フィールドと保存管理の書き込み担当
+
+DS-01の共通20属性はレコードの所有領域で解決する。ID・型・作成時刻は作成確定時、終了時刻はライフサイクル終了確定時、改訂番号はEngineによる確定時に更新する。出自・状態・名称・関係の属性は当該主体または関係の担当モデルが更新案を作り、Engineが確定する。関係の起点・終点の型や有効期間を検証する。根拠は0528-assistant 37–49,154–172および0554-assistant 1174–1188。
+
+DS-14の保存基盤では、ControllerがWorldとWorldBranchの実行情報を管理する。World.archiveRefsとWorldBranch.historyRefsはStorageが検証済み出力に対応付ける。乱数サービスがWorldBranch.randomStateRefsを管理し、Engineが確定済み介入履歴にWorldBranch.interventionLogIdを対応付ける。RandomState.rootSeedは生成済み世界のシード参照であり、系列から変更しない。保存目録と差分はStorageが書き込み、実行中の状態を上書きする命令として扱わない。
+
+## 人口・労働・金融の追加フィールド契約
+
+PopulationCohort.populationCount、MigrationFlow.populationCount、PopulationCohort.religiousProfile、PopulationCohort.ideologyProfileはSM-03の確定計上経路とする。SM-17のTravelCohort.populationは旅行参加者数であり、居住人口を増やさない。SM-05のEmploymentRelation.workerCountは雇用の人数であり、労働供給の人口正本を変更しない。両方とも移動・死亡・就業変更の確定通知を参照して再評価する。
+
+FinancialAccount.balance、LedgerTransaction.postingEntries、LedgerTransaction.settlementStatus、LoanContract.outstandingPrincipalはSM-06の確定計上経路とする。仕訳対象の資産と負債を同じ取引内で検証し、元本返済と貸倒を異なる原因として記録する。残高が永続化される実装では、仕訳との一致を検証する。再構築方式を選ぶ場合は、確定仕訳から同じ残高が再現できることを試験する。
+
+## 土地・資源・交通・移住の書き込み担当
+
+DS-02のTile、LandUse、ResourceDeposit、TransportLinkとDS-05のMigrationFlowは、次の範囲を実装契約に追加する。
+
+| 対象 | 識別子・参照・状態の更新 |
+|---|---|
+| Tile | SM-02が地理タイルを管理。永久ID、緯度・経度、地表面積は生成時に決める。地理境界・標高・傾斜・隣接は地理変更時に整合更新し、陸地面積は環境変化の要求を受けて変更する。気候、流域、鉱床の参照を更新しても参照先の正本を上書きしない。気候状態の更新はSM-16。 |
+| LandUse | SM-02がタイル参照、用途分類、使用面積、収容能力、稼働率、状態、地価と開発・維持費の土地利用側の値を管理する。施設の物理状態や実際に支払われた費用と区別し、SM-05の設備情報・SM-06の確定仕訳を参照する。排他的用途面積の合計は陸地面積を超えない。 |
+| ResourceDeposit | SM-02が鉱床の識別・所在、発見・推定、地質・採掘条件を管理する。実残量と再生パラメータはSM-16。鉱床の環境負荷は発生源側の情報とし、生態系の累積汚染はSM-16が更新する。採掘要求では産出物と地下減少量を同じ確定取引で検証する。 |
+| TransportLink | SM-02が経路の識別・端点・手段と距離、所要時、各容量、状態、費用、治安、交通量、通行権参照を管理する。実際の利用量は確定旅客・貨物から受け取り、貨物・旅客の容量区分や共有設備の競合条件に従って集計する。費用の記帳、通行権の根拠、貨物の内容はそれぞれの担当領域に保持する。 |
+| MigrationFlow | SM-03が識別・元集団、出発地・目的地・経路、移動時刻・人数、動機・自発性を管理する。財産移転・法的身分変更・関連事件は他領域の取引や出来事への参照とする。出発地域・移動中・到着地域間の移動は世界人口を変えず、移動中の出生・死亡だけを直接の人口増減に反映する。 |
+
+根拠: 0530-assistant 52–69,149–165,204–222,287–309、0536-assistant 446–467、0558-assistant 288–299、0560-assistant 39–53,409–423、0586-assistant 287–301、0596-assistant 74–89、0598-assistant 38–45。

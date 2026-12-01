@@ -55,10 +55,47 @@ DETAIL = {
     ("ProductionFacility", "ownerId"): ("SM-06", "design_selected_boundary", "foundation-contracts.md; 0542:277–294; 0544:122–142,1018–1033"),
     ("Asset", "ownerRelations"): ("SM-06", "source_supported_boundary", "0544:122–142,1018–1033; 0596:78"),
     ("ReligiousAffiliation", "primaryAffiliationCount"): ("SM-03", "design_selected_boundary", "foundation-contracts.md; 0560:884–891; 0572:158–176,768–783"),
-    ("RandomState", "rootSeed"): ("DS-14 Controller", "reference_or_snapshot_candidate", "0554:65–79,364–376"),
+    ("RandomState", "rootSeed"): ("DS-14 Controller", "engine_contract_design", "0554:65–79,364–376"),
     ("WorldBranch", "currentTime"): ("DS-14 Controller", "source_supported_boundary", "0554:461–478,1174–1188"),
     ("ChangeRequest", "status"): ("DS-14 Engine", "source_supported_boundary", "0554:247–260,1174–1188"),
-    ("Intervention", "newValues"): ("DS-14 Engine", "commit_record_candidate", "0554:542–558,1174–1188"),
+    ("Intervention", "newValues"): ("DS-14 Engine", "engine_contract_design", "0554:542–558,1174–1188"),
+}
+# Writer contracts for common fields are resolved against an owning record at runtime.
+COMMON_WRITERS = {
+    "id": "DS-14 Engine identity allocator",
+    "type": "DS-14 Engine identity allocator",
+    "createdAt": "DS-14 Engine creation commit",
+    "endedAt": "DS-14 Engine lifecycle commit",
+    "revision": "DS-14 Engine commit revision",
+    "relationId": "DS-14 Engine identity allocator",
+}
+ENGINE_OVERRIDES = {
+    ("World", "archiveRefs"): "DS-14 Storage",
+    ("WorldBranch", "historyRefs"): "DS-14 Storage",
+    ("WorldBranch", "randomStateRefs"): "Random stream service",
+    ("WorldBranch", "interventionLogId"): "DS-14 Engine",
+}
+FIELD_CONTRACTS = {
+    ("PopulationCohort", "populationCount"): ("SM-03", "0560:39–53,884–891"),
+    ("MigrationFlow", "populationCount"): ("SM-03", "0536:446–465; 0560:39–53,409–423"),
+    ("PopulationCohort", "religiousProfile"): ("SM-03", "foundation-contracts.md; 0536:42–65; 0572:158–176"),
+    ("PopulationCohort", "ideologyProfile"): ("SM-03", "0536:42–65; 0538:613–615"),
+    ("FinancialAccount", "balance"): ("SM-06", "0544:163–198; 0566:757–763"),
+    ("LedgerTransaction", "postingEntries"): ("SM-06", "0544:163–198; 0566:757–763"),
+    ("LedgerTransaction", "settlementStatus"): ("SM-06", "0544:186–198; 0566:757–763"),
+    ("LoanContract", "outstandingPrincipal"): ("SM-06", "0544:287–300; 0566:219–221"),
+    ("TravelCohort", "population"): ("SM-17", "0550:503–520,597–613; 0588:675–684"),
+    ("EmploymentRelation", "workerCount"): ("SM-05", "0542:344–366; 0564:684–688"),
+}
+LAND_AND_MOVEMENT = {
+    "Tile": ("SM-02", "0530:52–69; 0596:75"),
+    "LandUse": ("SM-02", "0530:149–165; 0596:75; 0598:38–45"),
+    "ResourceDeposit": ("SM-02", "0530:204–222; 0558:288–299; 0586:287–301"),
+    "TransportLink": ("SM-02", "0530:287–309; 0598:38–45"),
+    "MigrationFlow": ("SM-03", "0536:446–467; 0560:39–53,409–423"),
+}
+LAND_AND_MOVEMENT_OVERRIDES = {
+    ("ResourceDeposit", "renewalRate"): ("SM-16", "0586:287–301,619–643"),
 }
 CONTRACT_STRUCTURES = {
     "Shipment": "SM-05",
@@ -86,10 +123,18 @@ def writer_queue():
         key = (struct, field)
         if key in DETAIL:
             writer, status, evidence = DETAIL[key]
+        elif key in FIELD_CONTRACTS:
+            writer, evidence = FIELD_CONTRACTS[key]
+            status = "design_selected_field_contract"
         elif row["schema"] == "DS-01":
-            writer, status, evidence = None, "entity_context_required", "0528:37–49,154–172; 0554:1174–1188"
+            writer = COMMON_WRITERS.get(field, "Owning domain of the entity or relation")
+            status, evidence = "contextual_writer_contract", "0528:37–49,154–172; 0554:1174–1188"
         elif struct in ENGINE_STRUCTURES:
-            writer, status, evidence = ENGINE_STRUCTURES[struct], "engine_contract_candidate", ENGINE_EVIDENCE[struct]
+            writer = ENGINE_OVERRIDES.get(key, ENGINE_STRUCTURES[struct])
+            status, evidence = "engine_contract_design", ENGINE_EVIDENCE[struct]
+        elif struct in LAND_AND_MOVEMENT:
+            writer, evidence = LAND_AND_MOVEMENT_OVERRIDES.get(key, LAND_AND_MOVEMENT[struct])
+            status = "design_selected_land_movement_contract"
         elif struct in CONTRACT_STRUCTURES or struct == "Inventory":
             writer = (INVENTORY_CONTRACT.get(field, "SM-05") if struct == "Inventory"
                       else "SM-06" if struct == "Shipment" and field == "ownerId"
