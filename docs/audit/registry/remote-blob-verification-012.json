@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "path": "docs/approved_sources/transcript/0602-assistant.txt",
+      "local": "cb0908345245f216f03c39059b94b48406359139",
+      "remote": "cb0908345245f216f03c39059b94b48406359139",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0603-user.txt",
+      "local": "75e273cee3e80864cc40adf68360fa62580e2cd4",
+      "remote": "75e273cee3e80864cc40adf68360fa62580e2cd4",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0604-assistant.txt",
+      "local": "1a90fd63040b65b65c8d1524b4ddcdf69f11cc93",
+      "remote": "1a90fd63040b65b65c8d1524b4ddcdf69f11cc93",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0605-user.txt",
+      "local": "564dd3d8fff2f2c6c8ba84982bd2f1eec1d58a83",
+      "remote": "564dd3d8fff2f2c6c8ba84982bd2f1eec1d58a83",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0606-assistant.txt",
+      "local": "27fa8af8161c978108492b5ee281a6a83fe30205",
+      "remote": "27fa8af8161c978108492b5ee281a6a83fe30205",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0607-user.txt",
+      "local": "42c538a60a74a2bee5e535817ca225786a93b68e",
+      "remote": "42c538a60a74a2bee5e535817ca225786a93b68e",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0608-assistant.txt",
+      "local": "14943992cc70fd47661dd5c15a6dad39fb6caa36",
+      "remote": "14943992cc70fd47661dd5c15a6dad39fb6caa36",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0609-user.txt",
+      "local": "9b3ffffecf3dbd1991d0313f173affd215d3376e",
+      "remote": "9b3ffffecf3dbd1991d0313f173affd215d3376e",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0610-assistant.txt",
+      "local": "677daba39cb78fec1acf22ca0cc3724d1278b5f9",
+      "remote": "677daba39cb78fec1acf22ca0cc3724d1278b5f9",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0611-user.txt",
+      "local": "71758ec3f57a9fdc0ea2b17415b4697009ecb1d0",
+      "remote": "71758ec3f57a9fdc0ea2b17415b4697009ecb1d0",
+      "match": true
+    }
+  ]
+}
