@@ -1,0 +1,365 @@
+{@body const groups=["14-A：都市国家陥落・亡命・解放戦争（全20項目）","14-B：文化的アーティファクト・歴史的記憶・神話（全13項目）"]}
+{@body const extra=["歴史的事実・史料・伝承・解釈・政治的主張を独立IDで関連付ける","アーティファクトの所有権・文化的帰属・政治的利用を独立管理する","ゲーム内での史料喪失とシステム上の歴史記録の保存を区別する","歴史的領有権の主張と現在の住民の意思・法的権利を独立評価する","文化作品による権威の形成・衰退・復興を許容する","歴史的事件から文化作品を経て新たな歴史的事件に至る因果関係を保存する"]}
+{@body const [a,setA]=DIL.useState([true,true])}
+{@body const [b,setB]=DIL.useState(extra.map(()=>true))}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <caption>正式仕様14 統合最終確認</caption>
+  <spacer/>
+  <caption>13 / 20項目確定</caption>
+</row>
+<box height={7} background="surface-tertiary" radius="full" clip={true}>
+  <box height="100%" width="65%" background="#648bbd"/>
+</box>
+
+正式仕様14-Bの全13項目を採用します。
+
+今回は14-Aの都市国家・権威・亡命・解放戦争と、14-Bの文化的アーティファクト・歴史的記憶を統合します。
+
+この二つは非常に相性が良いと思います。都市国家や王朝が滅亡しても、その文明が残した文学や聖典、英雄伝が生き続け、数百年後の国家の復興や戦争、新しい宗教の誕生につながるからです。
+
+# 正式仕様14 統合版
+## 権威・亡命・文明の記憶
+
+## 1. 仕様14-Aの最終確認
+
+| 管理項目 | 正式採用案 |
+|---|---|
+| 原初六都市 | 六つの歴史的系譜を永久保存 |
+| 都市国家への開戦 | 同一思想・宗教内の権威争いも許容 |
+| 都市国家の陥落 | 領土・政府・権威・文明機能を分離 |
+| 占領政策 | 自治尊重から直接併合まで |
+| 権威の分裂 | 複数の正統権威の並立 |
+| 亡命政府 | 人物・資産・知識・組織の継承 |
+| 亡命先 | 外交・安全性・支援能力から選択 |
+| 傀儡権威 | 依存度・独立性・正統性を分離 |
+| 任命権の濫用 | 短期的利益と長期的権威低下 |
+| 解放運動 | 国内外の多様な主体が参加 |
+| 解放戦争の失敗 | 同一運動の3回失敗で収束 |
+| 権威都市の移転 | 支援国内の都市を選定 |
+| 移転後の権威 | 大幅に機能を失った状態から再建 |
+| 新権威都市の独立 | 従属・自治・独立を可逆的に管理 |
+| 旧都市との関係 | 競合・和解・統合・帰還 |
+| 辺境の抵抗勢力 | 独自の経済・組織・住民支持 |
+| 権威の再建 | 6分野の権威を個別に再建 |
+| 権威の承認 | 国家・階級・組織・人物別 |
+| 解放後の都市国家 | 独立・保護国・傀儡化・改革 |
+| 権威史 | LEGACYとして保存 |
+
+## 2. 仕様14-Bの最終確認
+
+| 管理項目 | 正式採用案 |
+|---|---|
+| アーティファクト | 12分野の有形・無形文化資産 |
+| 文化作品の誕生 | 人物の経験・事件・文化交流 |
+| 歴史認識 | 史実・伝承・政治的歴史の分離 |
+| アーティファクトの価値 | 8分野の独立評価 |
+| 神話化 | 英雄伝・民族神話・聖典への発展 |
+| 作品の解釈 | 作者の意図と後世の解釈を分離 |
+| 歴史の政治利用 | 領有権・王権・開戦理由への利用 |
+| 歴史的領有権 | 8種類の主張根拠 |
+| 文化の保存 | 口承・写本・翻訳・印刷など |
+| 史料の信頼性 | 偽書・誤訳・加筆・史料批判 |
+| 文化的影響力 | 国家滅亡後も変化 |
+| 文化遺産 | 民族から全人類までの共有財産 |
+| 歴史記録 | 文化史をLEGACYとして保存 |
+
+両仕様を合わせて33項目となります。
+
+---
+
+## 3. 統合によって生まれる文明の循環
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 350" width="100%">
+    <defs>
+      <marker id="arr14final" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#929ca5"/></marker>
+    </defs>
+    {#each Array.from({length:8},(_,i)=>i) as i}
+      <path d={`M${170+Math.sin((i+.28)*Math.PI/4)*132} ${175-Math.cos((i+.28)*Math.PI/4)*132} Q${170+Math.sin((i+.5)*Math.PI/4)*145} ${175-Math.cos((i+.5)*Math.PI/4)*145} ${170+Math.sin((i+.72)*Math.PI/4)*132} ${175-Math.cos((i+.72)*Math.PI/4)*132}`} stroke="#929ca5" strokeWidth="1.5" fill="none" markerEnd="url(#arr14final)"/>
+    {/each}
+    {#each ["国家・王朝の成立","戦争・陥落","亡命・強制移民","文学・芸術の誕生","伝承・神話化","民族意識の形成","政治・宗教運動","復興・新国家成立"] as n,i}
+      <rect x={170+Math.sin(i*Math.PI/4)*116-53} y={175-Math.cos(i*Math.PI/4)*132-19} width="106" height="38" rx="6" fill={i<3?"#bc7973":i<6?"#a18ac4":"#6fa68e"} fillOpacity=".15" stroke={i<3?"#bc7973":i<6?"#a18ac4":"#6fa68e"}/>
+      <text x={170+Math.sin(i*Math.PI/4)*116} y={179-Math.cos(i*Math.PI/4)*132} fontSize="10.5" textAnchor="middle" fill="currentColor">{n}</text>
+    {/each}
+    <circle cx="170" cy="175" r="48" fill="#729bc9" fillOpacity=".08" stroke="#729bc9"/>
+    <text x="170" y="171" fontSize="15" fontWeight="bold" textAnchor="middle" fill="currentColor">文明の記憶</text>
+    <text x="170" y="190" fontSize="10" textAnchor="middle" fill="currentColor">CIVITAS</text>
+  </svg>
+  <caption>国家の消滅が文化の消滅を意味せず、文化が再び国家を生み出す循環。</caption>
+</box>
+
+従来の国家シミュレーションでは、国家が滅亡すると、その国家の歴史はほぼ終了します。
+
+CIVITASでは、むしろ国家の滅亡が新しい文学、宗教、民族意識の出発点になる可能性があります。
+
+## 4. 歴史を構成する独立した管理主体
+
+統合にあたり、以下のデータ構造を追加します。
+
+| 管理主体 | 保存する情報 |
+|---|---|
+| HistoricalEvent | 実際に発生した歴史的事件 |
+| Artifact | 文化作品・遺物・聖典 |
+| ArtifactVersion | 写本・翻訳・改訂版・派生作品 |
+| Tradition | 口承・伝説・民族的記憶 |
+| Interpretation | 作品や史料に対する解釈 |
+| HistoricalClaim | 歴史的・政治的・領土的主張 |
+| Custodian | 作品の所有者・保管機関 |
+| Authority | 作品を認定・解釈する権威 |
+| Legacy | 文明史上の重要な成果・事件 |
+
+それぞれに独立したIDを付与し、相互に関連付けます。
+
+例えば、ある聖典の原本が失われても、その写本、翻訳、宗教的解釈、政治的主張は別々に存続できます。
+
+## 5. アーティファクトの所有と帰属
+
+文化作品の物理的な所有者と、その作品に文化的な帰属意識を持つ人々は必ずしも一致しません。
+
+<card gap={2}>
+  <caption>アーティファクト詳細・架空例</caption>
+  <title size="xl">『エレナ王女の最後の詩篇』</title>
+  <divider/>
+  {#each [{n:"作者",v:"エレナ・アストリア王女"},{n:"成立年代",v:"世界暦428年"},{n:"発祥地",v:"亡命先のリベルタ王国"},{n:"原本の所有者",v:"アウレリア帝国王立博物館"},{n:"文化的帰属",v:"アストリア民族"},{n:"宗教的帰属",v:"慈愛教団"},{n:"政治的利用",v:"アストリア復興党"},{n:"国際的評価",v:"世界文化遺産"}] as x}
+    <row align="start">
+      <caption>{x.n}</caption>
+      <spacer/>
+      <box width="58%"><text size="sm" textAlign="end">{x.v}</text></box>
+    </row>
+  {/each}
+</card>
+
+こうした構造があれば、文化財の返還要求、聖典の所有権争い、博物館への寄贈、国際的な文化財保護協定なども自然に発生させられます。
+
+文化財の返還が、長年対立してきた国家間の歴史的和解につながることもあるでしょう。
+
+## 6. 文明の記憶を支える施設
+
+<grid columns={2} gap={2}>
+  <grid-item>
+    <AsyncImage query="ancient medieval monastery manuscript library wooden shelves" aspectRatio="16:9"/>
+    **図書館・修道院**
+    <caption>写本・聖典・学術書の保存</caption>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="grand classical national museum ancient sculptures exhibition hall" aspectRatio="16:9"/>
+    **博物館**
+    <caption>文化財・王朝遺物の保存</caption>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="ancient stone temple archaeological ruins historic sanctuary" aspectRatio="16:9"/>
+    **聖地・遺跡**
+    <caption>宗教・民族・歴史的記憶の維持</caption>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="historical university lecture hall classical architecture interior" aspectRatio="16:9"/>
+    **大学・研究機関**
+    <caption>翻訳・史料批判・歴史研究</caption>
+  </grid-item>
+</grid>
+
+これらの施設には、単なる文化ポイントの生産以上の意味を持たせます。
+
+戦争で大学や図書館が失われると、その文明が自らの歴史を理解する能力まで低下します。
+
+逆に、古代の文献が発見されたことをきっかけに、学術復興や宗教改革、新しい政治思想が生まれることもあります。
+
+## 7. 歴史的事実と歴史認識の乖離
+
+<card gap={2}>
+  <title>ある民族の建国神話</title>
+  <caption>世界暦200年の事件に対する後世の認識</caption>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"a","label":"史実に関する知識"},{"dataKey":"b","label":"神話の社会的影響力"},{"dataKey":"c","label":"政治的利用の強度"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"200年","a":95,"b":5,"c":10},{"year":"300年","a":80,"b":30,"c":20},{"year":"500年","a":45,"b":70,"c":35},{"year":"700年","a":25,"b":90,"c":55},{"year":"900年","a":20,"b":95,"c":95},{"year":"1100年","a":75,"b":85,"c":40},{"year":"1300年","a":90,"b":80,"c":20}]}}/>
+  <caption>架空の推移。1100年頃に古文書が再発見され、歴史研究が進展した例。</caption>
+</card>
+
+重要なのは、神話の史実性が否定されたからといって、その文化的価値や民族的象徴性まで失われるとは限らないことです。
+
+人々は神話を史実として信じなくなっても、民族の文学や伝統として大切にし続けることができます。
+
+## 8. アーティファクトによる権威の再建
+
+亡命政府が旧都市から持ち出したものが、王冠と数冊の聖典だけだったとしても、それが権威再建の出発点になる可能性があります。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"旧都市国家の陥落",d:"政府・大学・金融機能を喪失"},{n:"聖典・王冠・公文書の亡命",d:"歴史的な正統性の一部を維持"},{n:"新権威都市への移転",d:"支援国の援助によって施設を再建"},{n:"聖典の研究・翻訳・普及",d:"学術的・宗教的権威が回復"},{n:"新しい思想・宗派の誕生",d:"旧権威とは異なる独自性を獲得"},{n:"世界的権威への成長",d:"原初都市を凌駕する影響力を獲得"}] as x,i}
+    <box border radius="md" padding={2}>
+      **{x.n}**
+      <caption>{x.d}</caption>
+    </box>
+    {#if i<5}<row justify="center"><icon name="arrow-down" color="secondary" size="sm"/></row>{/if}
+  {/each}
+</box>
+
+軍事力や経済力だけでは説明できない権威の復興を表現できます。
+
+---
+
+## 9. 統合シミュレーション例：ある民族の千年史
+
+<card gap={3}>
+  <title size="xl">失われた王国と解放の歌</title>
+  <caption>正式仕様07〜14を組み合わせた架空の歴史</caption>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>世界暦212年</caption>
+      **アストリア王国滅亡**
+
+      帝国による征服で王族が亡命し、多数の住民が奴隷として他大陸へ強制移住させられる。
+    </list-item>
+    <list-item>
+      <caption>世界暦245年</caption>
+      **『帰らざる海の歌』誕生**
+
+      強制移住させられた人々の間で、故郷を思う歌が生まれる。作者は不明。
+    </list-item>
+    <list-item>
+      <caption>世界暦310年</caption>
+      **新しい音楽文化の成立**
+
+      現地住民の音楽と亡命者の歌が融合し、独自の音楽様式が誕生する。
+    </list-item>
+    <list-item>
+      <caption>世界暦420年</caption>
+      **万民解放思想の誕生**
+
+      聖職者が古い歌を人間の自由と尊厳の象徴として解釈する。
+    </list-item>
+    <list-item>
+      <caption>世界暦510年</caption>
+      **奴隷制廃止**
+
+      宗教改革と政治運動によって奴隷制が廃止される。ただし、社会的差別は残存する。
+    </list-item>
+    <list-item>
+      <caption>世界暦630年</caption>
+      **新アストリア民族の形成**
+
+      解放民の子孫と現地住民の間で、新しい文化と帰属意識が成立する。
+    </list-item>
+    <list-item>
+      <caption>世界暦780年</caption>
+      **新アストリア共和国独立**
+
+      『帰らざる海の歌』が国歌として採用される。
+    </list-item>
+    <list-item>
+      <caption>世界暦910年</caption>
+      **祖国回復運動の台頭**
+
+      民族主義政党が歌の伝承を根拠として、遠い大陸にある旧王国領の返還を要求する。
+    </list-item>
+    <list-item>
+      <caption>世界暦940年</caption>
+      **歴史的領土をめぐる外交危機**
+
+      旧王国領には既に異なる国民意識を持つ住民が暮らしており、返還要求を拒否する。
+    </list-item>
+    <list-item>
+      <caption>世界暦1020年</caption>
+      **二つのアストリアの和解**
+
+      領土問題を棚上げし、文化交流と歴史研究の共同機関を設立する。
+    </list-item>
+    <list-item>
+      <caption>世界暦1200年</caption>
+      **世界文化遺産への登録**
+
+      『帰らざる海の歌』は、特定民族だけでなく、全人類の自由と尊厳を象徴する作品となる。
+    </list-item>
+  </list>
+</card>
+
+同じ初期条件でも、外交危機から戦争へ発展する世界もあれば、文化交流を通じて和解する世界もあるようにします。
+
+## 10. CIVITAS百科事典の拡張
+
+従来の国家・人物・宗教・思想・王朝の百科事典に、文化史を追加します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <row align="center">
+    <icon name="library-big" size="xl"/>
+    <title size="lg">CIVITAS ENCYCLOPEDIA</title>
+  </row>
+  <divider/>
+  <grid columns={3} gap={2}>
+    {#each [{n:"国家",ic:"flag"},{n:"都市",ic:"building-2"},{n:"人物",ic:"users"},{n:"王朝",ic:"crown"},{n:"宗教",ic:"landmark"},{n:"思想",ic:"lightbulb"},{n:"民族",ic:"globe"},{n:"政党",ic:"vote"},{n:"戦争",ic:"swords"},{n:"文化作品",ic:"book-open"},{n:"神話・伝承",ic:"scroll-text"},{n:"歴史的主張",ic:"scale"},{n:"文化遺産",ic:"museum"},{n:"歴史学派",ic:"graduation-cap"},{n:"LEGACY",ic:"trophy"}] as x,i}
+      <grid-item>
+        <box border radius="md" padding={2} align="center" gap={1}>
+          <icon name={x.ic} size="xl" color={i>=9?"#a18ac4":"secondary"}/>
+          <text size="sm">{x.n}</text>
+        </box>
+      </grid-item>
+    {/each}
+  </grid>
+  <caption>将来の百科事典画面の構成案。</caption>
+</box>
+
+戦争の詳細画面から、その開戦理由となった文化作品を選択し、さらに作者の生涯、作者が経験した戦争、滅亡した王朝へと遡れるようにします。
+
+逆に、ある詩人の人物ページから、その死後数百年間に作品が与えた政治的・宗教的影響を確認できるようにします。
+
+## 11. 歴史保存に関する重要な区別
+
+| ゲーム世界内 | システム内部 |
+|---|---|
+| 原本が焼失する | 作品IDは保存 |
+| 作者の名前が忘れられる | 実際の作者IDは保存 |
+| 歴史が改竄される | 元の歴史的事件は保存 |
+| 民族が消滅する | 民族の系譜は保存 |
+| 宗教が忘れられる | 教義・創始者の記録は保存 |
+| 古代国家が忘れられる | 国家ID・領土史は保存 |
+
+ゲーム内の住民にとって失われた歴史であっても、プレイヤーは神の視点から確認できます。
+
+これによって、2000年、5000年とシミュレーションを進めても、文明の起源を調査できるようにします。
+
+---
+
+## 12. 正式仕様14統合版の最終確認
+
+<card gap={3}>
+  <title size="lg">基本仕様</title>
+  {#each groups as g,i}
+    <checkbox checked={a[i]} onChange={v=>setA(old=>old.map((x,j)=>j===i?v:x))}>{g}</checkbox>
+  {/each}
+  <divider/>
+  <title size="lg">統合追加仕様</title>
+  <caption>14-Aと14-Bを相互に連動させるための追加6項目です。</caption>
+  {#each extra as e,i}
+    <checkbox checked={b[i]} onChange={v=>setB(old=>old.map((x,j)=>j===i?v:x))}>{e}</checkbox>
+  {/each}
+  <divider/>
+  <row>
+    <caption>採用予定項目</caption>
+    <spacer/>
+    <title size="lg">{(a[0]?20:0)+(a[1]?13:0)+b.filter(Boolean).length} / 39</title>
+  </row>
+  <button block variant="outline" onClick={()=>{setA([true,true]);setB(extra.map(()=>true))}}>すべて採用</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様14統合版の最終確認："+groups.map((g,i)=>g+"="+(a[i]?"全項目採用":"再検討")).join("、")+"。統合追加仕様："+extra.map((e,i)=>e+"="+(b[i]?"採用":"再検討")).join("、")+"。"+(a.every(Boolean)&&b.every(Boolean)?"正式仕様14を確定し、15に進みましょう。":"未採用項目を再検討しましょう。"))}>正式仕様14統合版を確定する</button>
+</card>
+
+## 現在の仕様策定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・解放戦争・文明の記憶","人口・民族・文化・大移動","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<13?"check-circle-filled":i===13?"circle-dot":"circle"} color={i<13?"success":i===13?"#648bbd":"tertiary"} size="sm"/>
+      <text size="sm" color="secondary">{String(i+1).padStart(2,"0")}</text>
+      <box flex={1}><text size="sm" color={i>13?"secondary":"default"} weight={i===13?"medium":"normal"}>{s}</text></box>
+      {#if i===13}<caption>最終確認</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回新たに提案したのは、文化作品の所有と帰属の分離、写本や解釈の独立管理、史料保存施設、歴史的因果関係の追跡です。
+
+なお、数千年分の文化作品をすべて長文で生成すると処理負荷や保存容量が大きくなるため、通常は構造化データと短い作品概要を保存し、重要作品の詳細を必要に応じて生成する方式を検討します。実装方法は未確定で、GitHubへの変更も行っていません。
+
+次は **正式仕様15：人口・民族・文化・大移動** です。
+
+ここでは、亡命者、難民、奴隷、移民の子孫が、文化的アーティファクトを携えながら新天地で生活し、何世代もかけて新しい民族を形成する仕組みを設計します。
+
+土地を失った民族が、土地を持たないまま数百年間存続することも、CIVITASでは可能にしたいですね。

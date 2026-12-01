@@ -1,0 +1,328 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様04 確定</text>
+  <spacer/>
+  <caption>4 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="20%" height="100%"/>
+</box>
+
+## 04. 都市・州・辺境の関係（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 都市 | 自然発展・衰退 |
+| 州 | 旧国家・文化圏・行政上の必要性 |
+| 大都市圏 | 自然形成・国境横断可能 |
+| 自治権 | 徴税・立法・軍事・外交・文化政策を個別管理 |
+| 辺境 | 自然・開拓・荒廃・政治的辺境の重複を許容 |
+| 地方権力 | 法的自治権と実効支配を独立管理 |
+| 首都 | 状況に応じた遷都を許容 |
+
+地理的領土、行政区画、経済圏、実効支配圏は、それぞれ独立した構造として管理します。
+
+---
+
+# 05. 政治思想の種類と発生条件
+
+CIVITASの中でも、特に仕様変更が重なってきた部分です。
+
+以前のバージョンでは全体主義が世界を独占してしまう問題があり、遺伝的アルゴリズムによるパラメータ調整も行いました。その後、政治思想を最初から与えるのではなく、文明の発展に伴って思想家が発明する方向に変更しています。
+
+今回は、政治思想の発生・普及・衰退・再興までを統一的に設計します。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v0.1〜0.9 | 6種類の政治思想、思想間の非対称な親和性、支持率による革命 |
+| v1.0 | 治安悪化による全体主義・帝政の台頭 |
+| v1.0.2 | 全体主義への偏りを抑えるパラメータ調整 |
+| v1.2 | 政党の合併・分裂 |
+| v1.11 | 技術発展と世俗化 |
+| v1.12〜1.13 | 政治体制の循環 |
+| v1.15〜1.16 | 社会階級・政党・派閥・議会による政治 |
+| v2.2 | 思想の合法化・非合法化・迫害 |
+| v2.3 | 政党ごとの性格・倫理観・政治手法 |
+| v2.6 | 思想家による思想の発明・学派の形成 |
+| v2.7 | 都市国家による思想的権威の形成 |
+| v2.8 | 政治思想ごとの宗教政策 |
+| v2.9 | 都市国家による思想の多様化、国際的思想対立 |
+| v3.0 | 思想的権威の分裂・傀儡化・抵抗運動・大陸の思想的統一 |
+
+## 2. 政治思想と政治体制を分離する
+
+従来は王政・立憲・民主・共産・全体主義・帝政の6種類を、政治思想と政治体制の両方として扱ってきました。
+
+しかし、これには構造上の問題があります。
+
+例えば、立憲君主制は王政と民主主義の要素を併せ持ちます。また、帝国でありながら民主的な議会を持つことも、共産主義を掲げながら全体主義的な統治を行うことも可能です。
+
+そこで、従来の6思想を廃止するのではなく、以下の3層に分けることを提案します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3} align="center">
+    **政治思想**
+    <caption>社会がどのようにあるべきか</caption>
+    王権主義・立憲主義・民主主義・共産主義・全体主義・帝国主義
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **政治制度**
+    <caption>誰が、どのような制度で統治するか</caption>
+    君主制・共和制・議会制・一党制・軍政など
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **実際の統治**
+    <caption>現実に誰が権力を行使しているか</caption>
+    王族・貴族・軍部・議会・政党・地方領主など
+  </box>
+</box>
+
+これによって、建国時の理念と実際の政治が徐々に乖離していく現象も表現できます。
+
+## 3. 基本となる6つの政治思想
+
+従来の6分類は、ゲームの歴史的な連続性を保つために維持する案です。
+
+<box gap={3}>
+  {#each [{n:"王権主義",s:"旧分類：王政",c:"#b99a54",i:"crown",d:"血統・伝統・宗教的権威による統治の正統化。",f:"王朝の安定、伝統的秩序、宗教権威の発達"},{n:"立憲主義",s:"旧分類：立憲",c:"#648fb8",i:"scroll-text",d:"統治者の権力を法や憲法によって制限する。",f:"商業の発達、貴族や市民による権利要求"},{n:"民主主義",s:"旧分類：民主",c:"#6fa68e",i:"vote",d:"人民の意思を政治的正統性の基盤とする。",f:"教育の普及、市民階級の成長、政治参加"},{n:"共産主義",s:"旧分類：共産",c:"#c47878",i:"users",d:"階級格差の解消と生産手段の共同所有を重視する。",f:"経済格差、労働者階級の成長、社会的不満"},{n:"全体主義",s:"旧分類：全体主義",c:"#92959e",i:"shield",d:"国家や単一の政治理念の下に社会全体を統合する。",f:"治安悪化、戦争、社会的混乱、強い統制への要求"},{n:"帝国主義",s:"旧分類：帝政",c:"#a18ac4",i:"globe",d:"広域的な政治秩序と複数の民族・国家の統合を志向する。",f:"広域交易、軍事的優位、文明的使命、覇権競争"}] as a}
+    <row align="start" gap={3}>
+      <box size="46px" radius="md" background={a.c+"25"} align="center" justify="center">
+        <icon name={a.i} color={a.c} size="2xl"/>
+      </box>
+      <box flex={1} gap={1}>
+        **{a.n}**
+        <caption>{a.s}</caption>
+        {a.d}
+        <text size="sm" color="secondary">発生を促す条件：{a.f}</text>
+      </box>
+    </row>
+  {/each}
+</box>
+
+これらはCIVITAS内での基本思想の定義です。現実世界の政治思想を完全に分類するものではありません。
+
+## 4. 政治思想の発明
+
+ゲーム開始時には、6種類の思想がすべて存在するわけではないものとします。
+
+初期社会には血縁、慣習、長老による統治、信仰などが存在し、社会の発展とともに、それらを体系化する思想家が現れます。
+
+<svg viewBox="0 0 340 305" width="100%">
+  <g stroke="#929ca5" fill="none" strokeWidth="1.5">
+    <path d="M170 50 V68"/>
+    <path d="M170 108 V122 H64 V140 M170 122 H276 V140"/>
+    <path d="M64 180 V194 H60 V210 M64 194 H166 V210"/>
+    <path d="M276 180 V210"/>
+    <path d="M60 250 V265 H166 V280 M276 250 V265 H166" strokeDasharray="4 3"/>
+    <path d="M170 108 Q110 125 166 210" strokeDasharray="4 3"/>
+  </g>
+  {#each [{x:105,y:10,w:130,t:"原始的な共同体",c:"#829b6b"},{x:105,y:68,w:130,t:"王権主義",c:"#b99a54"},{x:9,y:140,w:110,t:"立憲主義",c:"#648fb8"},{x:221,y:140,w:110,t:"帝国主義",c:"#a18ac4"},{x:9,y:210,w:102,t:"民主主義",c:"#6fa68e"},{x:115,y:210,w:102,t:"共産主義",c:"#c47878"},{x:225,y:210,w:102,t:"全体主義",c:"#92959e"}] as n}
+    <rect x={n.x} y={n.y} width={n.w} height="40" rx="5" fill={n.c} fillOpacity=".22" stroke={n.c}/>
+    <text x={n.x+n.w/2} y={n.y+24} fontSize="12" textAnchor="middle" fill="currentColor">{n.t}</text>
+  {/each}
+  <text x="166" y="295" textAnchor="middle" fontSize="11" fill="currentColor">思想の融合・分派・再解釈</text>
+</svg>
+<caption>思想発生経路の一例。固定された技術ツリーではありません。</caption>
+
+例えば、商業都市の発展が早ければ立憲主義が早期に発明されるかもしれません。強い共同体意識を持つ社会では、産業革命以前に共同所有を重視する思想が発明される可能性もあります。
+
+現実の歴史と同じ順番で思想が発生する必要はありません。
+
+## 5. 思想家と学派
+
+v2.6の思想家・学派システムを継承します。
+
+思想家は、その時代の社会問題に対する解決策として思想を体系化します。同じ民主主義でも、個人の自由を重視する学派と、社会的平等を重視する学派が誕生できます。
+
+思想家の死後も著作・学派・支持者は存続し、数百年後に再評価されることを認めます。
+
+また、思想家の誕生を原初六都市だけに限定するか、一般の領土国家にも認めるかについては、今回決定したいところです。
+
+## 6. 思想の内部パラメータ
+
+6分類だけでは政治的な多様性を十分に表現できないため、各学派に独自の思想パラメータを持たせます。
+
+{@body const axes=["個人の自由","社会的平等","伝統・血統","法による統治","中央集権","国家統合","私有財産","宗教的権威"]}
+{@body const profiles=[{n:"王権主義",c:"#b99a54",v:[30,25,95,45,70,60,75,85]},{n:"立憲主義",c:"#648fb8",v:[75,55,65,95,45,45,85,50]},{n:"民主主義",c:"#6fa68e",v:[95,80,25,90,35,40,75,25]},{n:"共産主義",c:"#c47878",v:[55,95,15,60,65,50,10,15]},{n:"全体主義",c:"#92959e",v:[10,40,50,25,98,95,50,35]},{n:"帝国主義",c:"#a18ac4",v:[35,35,75,50,85,98,80,70]}]}
+{@body const [p,setP]=DIL.useState("立憲主義")}
+{@body const pr=profiles.find(x=>x.n===p)}
+<card gap={3}>
+  <title>政治思想の属性比較</title>
+  <radio-group direction="row" value={p} onChange={setP}>
+    {#each profiles as a}<radio value={a.n}>{a.n}</radio>{/each}
+  </radio-group>
+  <svg viewBox="0 0 340 290" width="100%">
+    {#each [.25,.5,.75,1] as r}
+      <polygon points={axes.map((_,i)=>`${170+94*r*Math.sin(i*Math.PI/4)},${145-94*r*Math.cos(i*Math.PI/4)}`).join(" ")} fill="none" stroke="currentColor" opacity=".18"/>
+    {/each}
+    {#each axes as a,i}
+      <line x1="170" y1="145" x2={170+94*Math.sin(i*Math.PI/4)} y2={145-94*Math.cos(i*Math.PI/4)} stroke="currentColor" opacity=".2"/>
+      <text x={170+120*Math.sin(i*Math.PI/4)} y={149-120*Math.cos(i*Math.PI/4)} fontSize="11" textAnchor="middle" fill="currentColor">{a}</text>
+    {/each}
+    <polygon points={pr.v.map((v,i)=>`${170+.94*v*Math.sin(i*Math.PI/4)},${145-.94*v*Math.cos(i*Math.PI/4)}`).join(" ")} fill={pr.c} fillOpacity=".25" stroke={pr.c} strokeWidth="2"/>
+    {#each pr.v as v,i}
+      <circle cx={170+.94*v*Math.sin(i*Math.PI/4)} cy={145-.94*v*Math.cos(i*Math.PI/4)} r="3" fill={pr.c}/>
+    {/each}
+  </svg>
+  {#each axes as a,i}
+    <row align="center">
+      <text size="sm" width="90px">{a}</text>
+      <box flex={1} height={8} background="surface-tertiary" radius="full" clip={true}>
+        <box height="100%" width={`${pr.v[i]}%`} background={pr.c}/>
+      </box>
+      <text tabularNums={true} width="28px" textAlign="end">{pr.v[i]}</text>
+    </row>
+  {/each}
+  <caption>数値は思想モデルの検討例です。学派ごとに異なる値を持つことを想定しています。</caption>
+</card>
+
+このモデルであれば、同じ思想に属する学派同士が激しく対立することも、異なる思想の学派が協力することも表現できます。
+
+なお、政治思想の属性と、v2.3で導入した政党の清廉性・妥協性・秘密主義などの組織的性格は別々に管理します。
+
+## 7. 政治思想が支持される条件
+
+どの思想も恒久的に優れているわけではなく、社会環境によって支持される思想が変化します。
+
+{@body const [situation,setSituation]=DIL.useState("peace")}
+{@body const situations=[{id:"peace",n:"平和と繁栄",v:[60,85,85,35,15,35]},{id:"gap",n:"格差拡大",v:[35,55,70,95,45,25]},{id:"war",n:"戦争・治安悪化",v:[65,30,35,50,95,85]},{id:"empire",n:"帝国の繁栄",v:[80,55,45,25,60,95]},{id:"oppression",n:"長期的な抑圧",v:[25,90,95,80,20,30]}]}
+<card gap={3}>
+  <title>社会情勢と思想の魅力度</title>
+  <radio-group direction="col" value={situation} onChange={setSituation}>
+    {#each situations as s}<radio value={s.id}>{s.n}</radio>{/each}
+  </radio-group>
+  {#each profiles as a,i}
+    <row align="center">
+      <text size="sm" width="72px">{a.n}</text>
+      <box flex={1} height={18} background="surface-tertiary" radius="sm" clip={true}>
+        <box height="100%" width={`${situations.find(s=>s.id===situation).v[i]}%`} background={a.c}/>
+      </box>
+      <text tabularNums={true} width="25px" textAlign="end">{situations.find(s=>s.id===situation).v[i]}</text>
+    </row>
+  {/each}
+  <caption>社会情勢による魅力度の変化を示す仮想モデル。支持率の予測値ではありません。</caption>
+</card>
+
+実際には、社会階級、宗教、文化、教育、過去の政治体制の成功や失敗なども影響させます。
+
+全体主義政権が社会を安定させた結果、強い統制を求める必要性が薄れ、立憲主義や民主主義が台頭することも考えられます。
+
+逆に、民主主義国家で深刻な政治的混乱が続けば、秩序を重視する思想が支持を集めることもあります。
+
+こうした自己修正的な循環によって、以前の全体主義独占問題を構造的に解消することを目指します。
+
+## 8. 思想の普及・衰退・再興
+
+思想は国家の国境を越えて伝播します。
+
+| 普及経路 | 影響 |
+|---|---|
+| 学術交流 | 思想の理解・発展 |
+| 交易 | 異なる社会制度との接触 |
+| 移民・亡命者 | 新天地への思想の伝播 |
+| 宗教 | 教義と政治思想の融合 |
+| 他国の繁栄 | 成功した政治制度の模倣 |
+| 他国の失敗 | 思想への信頼低下 |
+| 外国からの支援 | 政党・学派の影響力拡大 |
+| 迫害 | 地下組織化・亡命・殉教による支持拡大 |
+
+思想が非合法化されても、その思想自体が消滅するわけではありません。
+
+支持者がほとんどいなくなっても、著作や歴史的記憶が残っていれば、後世の思想家によって復興される可能性があります。
+
+## 9. 政治思想と都市国家の関係
+
+仕様02で確定した都市国家の独立志向を活用します。
+
+例えば、世界の大部分がある都市国家の民主主義学派を支持している場合、別の都市国家は次のような選択を取り得ます。
+
+- 民主主義とは異なる思想を発展させる。
+- 同じ民主主義でも独自の学派を形成する。
+- 既存の思想を融合して新しい政治理念を提唱する。
+- 主流学派から迫害された思想家を受け入れる。
+
+ただし、独自性を求めるあまり、合理的な政治判断ができなくなるような強制的な多様化は避けます。
+
+---
+
+## 10. 正式仕様05の選択
+
+{@body const [structure,setStructure]=DIL.useState("separate")}
+{@body const [types,setTypes]=DIL.useState("schools")}
+{@body const [origin,setOrigin]=DIL.useState("emerge")}
+{@body const [thinkers,setThinkers]=DIL.useState("weighted")}
+{@body const [cycle,setCycle]=DIL.useState("adaptive")}
+{@body const [memory,setMemory]=DIL.useState("persistent")}
+{@body const [diversity,setDiversity]=DIL.useState("preference")}
+{@body const [transition,setTransition]=DIL.useState("institutional")}
+<card gap={3}>
+  <caption>仕様策定 05 / 20</caption>
+  <title size="lg">政治思想の種類と発生条件</title>
+  **A. 政治思想と政治体制**
+  <radio-group direction="col" value={structure} onChange={setStructure}>
+    <radio value="same">従来の6分類で一体管理</radio>
+    <radio value="separate">思想・政治制度・実際の統治を独立管理（推奨）</radio>
+  </radio-group>
+  <divider/>
+  **B. 政治思想の種類**
+  <radio-group direction="col" value={types} onChange={setTypes}>
+    <radio value="fixed">基本6思想のみ</radio>
+    <radio value="schools">基本6思想＋属性の異なる学派・融合思想（推奨）</radio>
+    <radio value="free">基本分類に属さない新思想の発明も許容</radio>
+  </radio-group>
+  <divider/>
+  **C. 思想の発生順序**
+  <radio-group direction="col" value={origin} onChange={setOrigin}>
+    <radio value="initial">開始時から全思想が存在</radio>
+    <radio value="tree">一定の順序で思想が発明される</radio>
+    <radio value="emerge">社会環境に応じて自然発生。順序は固定しない（推奨）</radio>
+  </radio-group>
+  <divider/>
+  **D. 思想家の誕生場所**
+  <radio-group direction="col" value={thinkers} onChange={setThinkers}>
+    <radio value="cities">原初六都市の権威機関のみ</radio>
+    <radio value="weighted">世界各地で誕生可能。ただし都市国家の学術的優位を反映（推奨）</radio>
+    <radio value="equal">人口・教育水準などで決定し、都市国家への特別な優遇なし</radio>
+  </radio-group>
+  <divider/>
+  **E. 思想の支持率変化**
+  <radio-group direction="col" value={cycle} onChange={setCycle}>
+    <radio value="adaptive">社会環境・政治的成果・階級・歴史による動的変化（推奨）</radio>
+    <radio value="cycle">一定の政治思想循環を組み込む</radio>
+    <radio value="balance">特定思想の独占を防ぐ補正を強制的に導入</radio>
+  </radio-group>
+  <divider/>
+  **F. 衰退した思想**
+  <radio-group direction="col" value={memory} onChange={setMemory}>
+    <radio value="persistent">著作・学派・歴史を保存し、後世の復興を許容（推奨）</radio>
+    <radio value="extinct">支持者が消滅した時点で思想も消滅</radio>
+  </radio-group>
+  <divider/>
+  **G. 都市国家の思想的多様性**
+  <radio-group direction="col" value={diversity} onChange={setDiversity}>
+    <radio value="preference">独立志向に応じて独自思想・学派を選好（推奨）</radio>
+    <radio value="force">各都市国家が必ず異なる思想・学派を採用</radio>
+    <radio value="none">多様性への特別な選好なし</radio>
+  </radio-group>
+  <divider/>
+  **H. 政治体制の転換**
+  <radio-group direction="col" value={transition} onChange={setTransition}>
+    <radio value="threshold">従来の支持率3分の2で体制転換</radio>
+    <radio value="institutional">支持率・議会・軍事力・権威・憲法制度などを総合評価（推奨）</radio>
+    <radio value="mixed">合法的転換は制度に従い、革命は別の支持率・権力条件で判定</radio>
+  </radio-group>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様05の選択：構造="+({same:"思想と体制を一体管理",separate:"思想・制度・実際の統治を独立管理"}[structure])+"、思想分類="+({fixed:"基本6思想のみ",schools:"基本6思想と学派・融合思想",free:"新規基本思想も許容"}[types])+"、発生="+({initial:"開始時から存在",tree:"固定順序",emerge:"社会環境による自然発生"}[origin])+"、思想家="+({cities:"原初都市限定",weighted:"世界各地・都市国家の学術的優位あり",equal:"特別優遇なし"}[thinkers])+"、支持率="+({adaptive:"社会環境・成果・階級・歴史による動的変化",cycle:"政治思想循環",balance:"独占防止補正"}[cycle])+"、衰退思想="+({persistent:"歴史保存・復興可",extinct:"消滅"}[memory])+"、多様性="+({preference:"独立志向による選好",force:"異なる思想を強制",none:"特別な選好なし"}[diversity])+"、体制転換="+({threshold:"支持率3分の2",institutional:"制度と権力の総合評価",mixed:"合法的転換と革命を別判定"}[transition])+"。仕様05を確定し、06に進みましょう。")}>正式仕様05の選択を確定する</button>
+</card>
+
+今回、最も重要な変更提案は、**政治思想・政治制度・実際の権力構造の分離**です。
+
+例えば、民主主義を支持する国民が多数派であっても、軍部と王族が実権を握っていれば、直ちに民主化するとは限りません。この矛盾自体が、改革・革命・内戦・亡命・外国介入を引き起こすことになります。
+
+なお、今回提示した思想属性の数値や支持率の計算モデルは新たな設計案であり、過去の確定仕様ではありません。具体的な係数は実装後の検証で決定します。GitHubへの変更もまだ行っていません。
+
+次は **正式仕様06：社会階級・政党・派閥・議会** です。<MemoryCite />

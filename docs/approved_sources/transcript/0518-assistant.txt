@@ -1,0 +1,421 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle" inline={true}/> 正式仕様20 全30項目確定</text>
+  <spacer/>
+  <title size="lg">20 / 20</title>
+</row>
+<box height={8} background="surface-tertiary" radius="full" clip={true}><box height="100%" width="100%" background="#559b78"/></box>
+
+**全20分野の正式仕様の策定が完了しました。**
+
+当初の小さなマス目上で国家の興亡を観察するゲームから、政治、経済、宗教、民族、学術、文化、そして歴史認識そのものが相互に作用する文明シミュレーターへと発展しました。
+
+ここからは新しい機能を増やす段階ではなく、全仕様を一つの世界として矛盾なく動かすための統合設計に入ります。
+
+# MASTER INTEGRATION — 統合・整合性検証
+
+## 1. 全20正式仕様の確定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・文明の記憶","人口・民族・文化・大移動・旅行","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力・国際介入","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name="check-circle" color="success" size="sm"/>
+      <caption>{String(i+1).padStart(2,"0")}</caption>
+      <box flex={1}><text size="sm">{s}</text></box>
+    </row>
+  {/each}
+</box>
+
+ただし、仕様の確定とプログラムの実装完了は別です。現段階では設計上の合意が成立した状態であり、GitHub上のゲームにはまだ反映していません。
+
+## 2. CIVITASの統合システム構造
+
+20の仕様をそのまま20個の独立したプログラムにするのではなく、相互に接続された八つの基幹システムとして再編成することを推奨します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 405" width="100%">
+    {#each [[170,177,170,49],[170,177,275,91],[170,177,275,177],[170,177,275,263],[170,177,170,305],[170,177,65,263],[170,177,65,177],[170,177,65,91]] as l}
+      <line x1={l[0]} y1={l[1]} x2={l[2]} y2={l[3]} stroke="currentColor" strokeOpacity=".3" strokeWidth="2"/>
+    {/each}
+    {#each [{x:170,y:49,n:"地理・環境",d:"01・18",c:"#739b87"},{x:275,y:91,n:"人口・社会",d:"06・12・15",c:"#729bc9"},{x:275,y:177,n:"経済・金融",d:"16・17",c:"#b99a54"},{x:275,y:263,n:"政治・統治",d:"03〜07",c:"#ad7972"},{x:170,y:305,n:"外交・軍事",d:"10〜13・17",c:"#ad7972"},{x:65,y:263,n:"宗教・権威",d:"02・08・09・14",c:"#8e7cae"},{x:65,y:177,n:"学術・技術",d:"18",c:"#729bc9"},{x:65,y:91,n:"文化・歴史",d:"14・15・20",c:"#b99a54"}] as p}
+      <rect x={p.x-47} y={p.y-23} width="94" height="46" rx="7" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y-2} fontSize="12" fontWeight="bold" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <text x={p.x} y={p.y+14} fontSize="10" textAnchor="middle" fill="currentColor">{p.d}</text>
+    {/each}
+    <circle cx="170" cy="177" r="45" fill="#729bc9" fillOpacity=".15" stroke="#729bc9" strokeWidth="2"/>
+    <text x="170" y="169" textAnchor="middle" fontSize="12" fontWeight="bold" fill="currentColor">WORLD</text>
+    <text x="170" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="currentColor">ENGINE</text>
+    <text x="170" y="200" textAnchor="middle" fontSize="9" fill="currentColor">共通世界状態</text>
+    <path d="M170 328 V349" stroke="currentColor" strokeOpacity=".4" strokeWidth="2"/>
+    <rect x="35" y="349" width="270" height="43" rx="7" fill="currentColor" fillOpacity=".05" stroke="currentColor" strokeOpacity=".3"/>
+    <text x="170" y="366" textAnchor="middle" fontSize="12" fontWeight="bold" fill="currentColor">OBSERVER / HISTORIA / GOD</text>
+    <text x="170" y="382" textAnchor="middle" fontSize="10" fill="currentColor">観察・百科事典・歴史・介入・保存</text>
+  </svg>
+  <caption>統合アーキテクチャ案。各システムは共通の世界状態とイベントを介して相互作用します。</caption>
+</card>
+
+重要なのは、各システムが独自の世界を持たないことです。
+
+例えば、経済システムで計算した人口と、疫病システムで計算した人口が異なってしまうような構造は避けます。
+
+---
+
+## 3. 第一次整合性検証
+
+確定した仕様の要点を横断的に比較すると、実装前に整理すべき重要な論点が見えてきます。
+
+### ① 原初六都市は固定だが、国家数は固定しない
+
+仕様02・03・08・14の統合です。
+
+| 管理対象 | 統合ルール |
+|---|---|
+| 原初文明の系譜 | 永久に6 |
+| 原初都市の所在地 | 固定 |
+| 権威機関の所在地 | 移転可能 |
+| 独立都市国家数 | 増減可能 |
+| 領土国家数 | 固定上限なし |
+| 宗教・学術・金融の中心地 | 自然に増減 |
+
+原初六都市という歴史的な出自と、現在の世界における都市の地位を分離します。
+
+これにより、原初都市が滅亡しても、別の土地でその権威が復興することができます。
+
+### ② 国家・領土・民族・文明を分離する
+
+仕様03・04・12・13・15の統合です。
+
+一つのタイルには複数の帰属関係が存在します。
+
+<card gap={2}>
+  <title>銀嶺地方</title>
+  <caption>架空のタイル情報</caption>
+  {#each [["法的領有国","アウレリア帝国"],["実効支配勢力","銀嶺自治政府"],["文明的系譜","サクラ文明"],["主要民族","アストリア民族"],["宗教的権威","新リベルタ聖庁"],["主要通貨","ポルト金貨"],["経済圏","東方共同市場"],["外国軍駐留","ポルト共和国"]] as x}
+    <row><caption>{x[0]}</caption><spacer/><text size="sm">{x[1]}</text></row>
+    <divider/>
+  {/each}
+</card>
+
+この地域は政治的には帝国領ですが、経済的には東方共同市場に属し、宗教的には別の都市の影響を受けています。
+
+地図モードによって、全く異なる世界の姿が見えるようになります。
+
+### ③ 思想と政治体制を混同しない
+
+仕様05・06・07・09・12の統合です。
+
+| 独立した評価対象 | 例 |
+|---|---|
+| 人々が支持する思想 | 民主思想 |
+| 国家の法的制度 | 立憲君主制 |
+| 実際の権力者 | 軍部 |
+| 経済制度 | 民間所有中心 |
+| 宗教制度 | 国教制度 |
+| 地方統治 | 高度な自治 |
+
+民主思想が広く普及している国でも、実際には軍部が権力を握っている場合があります。
+
+また、帝国という国家構造を持ちながら、民主的な議会や選挙制度を備えることも可能です。
+
+政治思想を一つのラベルに押し込めないことが重要です。
+
+### ④ 国家統合と経済統合を分離する
+
+仕様12・13・16の統合です。
+
+政治的に独立していても、共通通貨や自由貿易圏を維持できます。
+
+反対に、同じ帝国の内部であっても、地方ごとに通貨や関税制度が異なる場合があります。
+
+<box border radius="lg" padding={3} gap={3}>
+  <title>国家統合の多次元評価</title>
+  {#each [{n:"外交統合",v:90},{n:"軍事統合",v:85},{n:"行政統合",v:45},{n:"経済統合",v:95},{n:"通貨統合",v:20},{n:"文化的統合",v:35},{n:"国民意識の統合",v:25}] as x}
+    <box gap={1}>
+      <row><text size="sm">{x.n}</text><spacer/>{x.v}%</row>
+      <box height={9} background="surface-tertiary" radius="sm"><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>架空の連邦国家の評価例。</caption>
+</box>
+
+国家分裂時にも、これらすべてが同時に断絶するとは限りません。
+
+### ⑤ 人口の二重計上を防止する
+
+仕様06・12・15・17・18の統合です。
+
+人口集団には年齢、民族、宗教、階級、法的身分などの属性がありますが、それぞれを別々の人口として加算してはいけません。
+
+旅行者も同様です。
+
+例えば、人口100万人の国家から1万人が外国へ旅行しても、世界人口は増減しません。
+
+居住人口、現在地人口、国籍別人口、旅行者、難民、亡命者を区別しながら、同一人物・人口集団の重複計上を防ぎます。
+
+### ⑥ 知識と実際の文明能力を分離する
+
+仕様14・16・18の統合です。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"知識の保有",d:"書物・研究者・学説"},{n:"技術の実用化",d:"技能・設計・製造方法"},{n:"生産能力",d:"設備・資源・資本・労働力"},{n:"社会への普及",d:"所得・交通・制度・需要"}] as x,i}
+    <box border radius="md" padding={2}>**{x.n}**<caption>{x.d}</caption></box>
+    {#if i<3}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+知識を持っているだけでは生産力は増えません。
+
+逆に、外国製品を輸入している国が、その製品を製造する知識を持っているとも限りません。
+
+### ⑦ 歴史的事実と歴史認識を分離する
+
+仕様10・14・19・20の統合です。
+
+歴史上の事件は、後世の政治的解釈によって上書きしません。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2}>
+    **実際の歴史的事件**
+    <caption>システム上の事実・変更不可</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each ["当時の公式記録","個人の日記・文学","宗教的伝承","後世の歴史研究"] as x}
+      <grid-item><box border radius="md" padding={2} align="center"><text size="sm">{x}</text></box></grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2}>
+    **集合的記憶・政治的主張**
+    <caption>民族意識・外交・独立運動・宗教改革に影響</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2}>**新しい歴史的事件の発生**</box>
+</box>
+
+歴史が文化を生み、文化が歴史認識を変え、その歴史認識が新しい歴史を生み出す循環です。
+
+### ⑧ 世界の発展に固定された終着点を設けない
+
+仕様05・09・12・18・20の統合です。
+
+- 民主化が必ず起こるとは限らない。
+- 科学の発展が自動的に宗教の衰退を引き起こさない。
+- 世界統一後も分裂や革命が起こり得る。
+- 技術の発展に固定上限を設けない。
+- 文明が衰退しても、再発見や復興が可能。
+- 国家や宗教が消滅しても、その歴史は残る。
+
+CIVITASにはあらかじめ決められた歴史の正解を設けません。
+
+---
+
+## 4. 旧バージョンとの仕様競合
+
+これまでのバージョンから変更された重要な仕様を整理します。
+
+| 旧仕様 | 最新の統合仕様 |
+|---|---|
+| 9×9、20×20マス | 約3000陸地タイル |
+| 都市国家は常に6 | 原初文明の系譜のみ6に固定 |
+| 初期の衛星国家 | 原則として自然発生 |
+| 宗教は最大3種類 | 固定上限なし |
+| 宗派は最大3種類 | 固定上限なし |
+| 政治思想は固定6種類 | 多次元思想・新思想生成 |
+| 国家連合は2〜3国家 | 固定上限なし |
+| 単一の技術レベル | 16学問分野と四層の技術管理 |
+| 単純な食糧・工業経済 | 実物・貨幣・金融経済 |
+| 人口移動は移住中心 | 旅行・難民・亡命・強制移動を区別 |
+| 単純なイベントログ | EVENTからHISTORIAまでの五層構造 |
+| 単一HTML中心 | モジュール分離型エンジン |
+
+今後は、旧バージョンと正式仕様が競合する場合、確定した最新の正式仕様を優先します。
+
+ただし、旧バージョンに存在した有用な機能が、最新仕様で言及されていないという理由だけで削除されることは避けます。
+
+## 5. 最も重要な統合検証 — 歴史の連鎖
+
+すべてのシステムが正しく接続されれば、次のような歴史が自然発生する可能性があります。
+
+<card gap={3}>
+  <caption>統合シナリオ No.001 ／ 架空の歴史</caption>
+  <title size="xl">『一冊の詩集から始まった千年の歴史』</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>412年｜政治・王朝</caption>
+      **アストリア王朝の滅亡**
+
+      後継者争いと財政危機によって国家が分裂する。
+    </list-item>
+    <list-item>
+      <caption>428年｜文化</caption>
+      **『失われし春の王国』の成立**
+
+      亡命した王女が祖国を思う詩集を残す。
+    </list-item>
+    <list-item>
+      <caption>600年｜民族・帰属意識</caption>
+      **民族文学としての普及**
+
+      各地に分散したアストリア民族が共通の文化的記憶を持つ。
+    </list-item>
+    <list-item>
+      <caption>810年｜政治思想</caption>
+      **民族復興運動の成立**
+
+      詩集を象徴とする政治運動が誕生する。
+    </list-item>
+    <list-item>
+      <caption>950年｜国家統合</caption>
+      **西方連邦の成立**
+
+      国境を越える移動が自由化される。
+    </list-item>
+    <list-item>
+      <caption>1050年｜旅行・経済</caption>
+      **旧王都への旅行が流行**
+
+      詩集の舞台となった土地を訪れる外国人が増加する。
+    </list-item>
+    <list-item>
+      <caption>1120年｜辺境・外交</caption>
+      **外国人旅団事件**
+
+      治安の悪化した地域で事件が発生し、外国政府が補償を要求する。
+    </list-item>
+    <list-item>
+      <caption>1180年｜技術・資源</caption>
+      **新工業技術の発明**
+
+      旧王国の山岳地帯に存在する鉱物の価値が急上昇する。
+    </list-item>
+    <list-item>
+      <caption>1250年｜国際政治</caption>
+      **旧王国を巡る国際的な権益競争**
+
+      複数の大国と民族自治勢力が対立する。
+    </list-item>
+    <list-item>
+      <caption>1380年｜歴史認識・和解</caption>
+      **失われていた王女の日記が発見される**
+
+      従来の民族主義的な詩集の解釈が見直される。
+    </list-item>
+    <list-item>
+      <caption>1450年｜LEGACY</caption>
+      **アストリア国際文化自治領の成立**
+
+      現在の住民の意思と歴史的文化遺産の保護を両立する新しい政治制度が成立する。
+    </list-item>
+  </list>
+  <caption>これは統合仕様から考えられるテストシナリオであり、実際のシミュレーション結果ではありません。</caption>
+</card>
+
+この歴史をあらかじめイベントとしてプログラムするのではありません。
+
+それぞれのシステムの相互作用から、こうした予測できない歴史が生まれることを目標とします。
+
+---
+
+## 6. 計算順序の統合
+
+全システムを毎年無秩序に計算すると、同じ原因が二重に作用したり、計算順序によって不自然な結果が生じたりします。
+
+そこで、共通の時間管理エンジンを設けます。
+
+<box border radius="lg" padding={3} gap={1}>
+  {#each [{n:"01",t:"自然環境",d:"気候・災害・資源・土地"},{n:"02",t:"生産・経済",d:"食糧・工業・物流・金融"},{n:"03",t:"人口・医療",d:"出生・死亡・疫病・移動"},{n:"04",t:"社会・文化",d:"階級・民族・宗教・思想・旅行"},{n:"05",t:"政治・統治",d:"政党・王朝・議会・自治・辺境化"},{n:"06",t:"外交・軍事",d:"条約・戦争・統合・分裂"},{n:"07",t:"学術・技術",d:"研究・発明・普及・喪失"},{n:"08",t:"歴史確定",d:"事件記録・LEGACY・統計・保存"}] as x,i}
+    <row align="center" gap={3}>
+      <box background="surface-tertiary" size="32px" radius="md" align="center" justify="center"><text weight="medium">{x.n}</text></box>
+      <box flex={1} gap={1}>**{x.t}**<caption>{x.d}</caption></box>
+    </row>
+    {#if i<7}<row><box width="32px" align="center"><icon name="arrow-down" color="secondary" size="sm"/></box></row>{/if}
+  {/each}
+</box>
+
+これは基本的な処理順序案です。実際には疫病や金融危機など、年単位では粗すぎる現象について短い内部計算間隔を設けます。
+
+また、同じ期間内に相互作用する処理については、共通の期首状態と変化量を用い、必要に応じて反復計算する方式を検討します。
+
+## 7. 実装前の検証項目
+
+{@body const tests=[["人口保存則","出生・死亡以外で世界人口が不自然に増減しない"],["物資保存則","生産・消費・輸送・廃棄・備蓄の収支が一致する"],["金融会計","資産・負債・取引・信用創造の整合性を維持する"],["領土管理","領有・占領・実効支配の矛盾を防ぐ"],["独立ID","滅亡した国家や死亡した人物のIDを再利用しない"],["国家統合","連邦の循環参照や主権の矛盾を防ぐ"],["原初六系譜","何万年経過しても六つの歴史的系譜を保持する"],["歴史保存","ニュースの削除や表示制限で元の歴史を失わない"],["再現性","同一シード・設定・介入で同じ結果を再現する"],["保存復元","保存前と復元後の世界状態が一致する"],["長期安定性","10000年進行でも数値の発散や異常値を防ぐ"],["処理性能","スマートフォンでも操作不能にならない"]]}
+<card gap={2}>
+  <row><title>ENGINE VALIDATION</title><spacer/><caption>実装後に検証</caption></row>
+  {#each tests as t}
+    <row align="start" gap={2}>
+      <icon name="circle" color="secondary" size="sm"/>
+      <box flex={1} gap={1}>**{t[0]}**<caption>{t[1]}</caption></box>
+      <caption>未検証</caption>
+    </row>
+    <divider/>
+  {/each}
+</card>
+
+特に、従来の遺伝的アルゴリズムによる係数調整は、この基本的な整合性検証が済んだ後に行うべきです。
+
+正常に動いていないモデルの係数を最適化しても、異常な挙動を別の係数で相殺するだけになる可能性があるためです。
+
+---
+
+## 8. 今後の開発工程
+
+<box gap={3}>
+  {#each [{n:"Phase 0",t:"正式仕様策定",d:"全20分野の仕様確定",s:"完了"},{n:"Phase 1",t:"仕様統合・整合性検証",d:"重複・矛盾・優先順位の整理",s:"進行中"},{n:"Phase 2",t:"データ構造の設計",d:"独立ID・属性・関連・保存形式",s:"未着手"},{n:"Phase 3",t:"数理モデルの設計",d:"計算式・確率・係数・時間管理",s:"未着手"},{n:"Phase 4",t:"基幹エンジン実装",d:"地理・人口・経済・政治から構築",s:"未着手"},{n:"Phase 5",t:"全システム接続",d:"宗教・文化・金融・外交・歴史",s:"未着手"},{n:"Phase 6",t:"長期シミュレーション検証",d:"複数シード・100年〜10000年試験",s:"未着手"},{n:"Phase 7",t:"係数最適化",d:"文明の多様性・安定性・歴史的自然さ",s:"未着手"},{n:"Phase 8",t:"正式版公開",d:"GitHub Pages・保存互換性・UI完成",s:"未着手"}] as p}
+    <row align="start" gap={3}>
+      <icon name={p.s==="完了"?"check-circle":p.s==="進行中"?"circle-dot":"circle"} color={p.s==="完了"?"success":p.s==="進行中"?"#729bc9":"secondary"} size="lg"/>
+      <box flex={1} gap={1}>
+        <caption>{p.n}</caption>
+        **{p.t}**
+        <caption>{p.d}</caption>
+      </box>
+      <text size="xs" color={p.s==="完了"?"success":"secondary"}>{p.s}</text>
+    </row>
+  {/each}
+</box>
+
+## 9. 正式仕様の管理ファイル
+
+今後はGitHub上で、ゲーム本体とは別に以下の設計資料を管理することを推奨します。
+
+| ファイル | 内容 |
+|---|---|
+| `MASTER_SPECIFICATION.md` | 全20正式仕様 |
+| `INTEGRATION_RULES.md` | 仕様間の整合性・優先順位 |
+| `DATA_SCHEMA.md` | 世界のデータ構造 |
+| `SIMULATION_MODEL.md` | 数式・計算順序・発生条件 |
+| `PARAMETERS.json` | 調整可能な係数 |
+| `VALIDATION.md` | 検証項目と実測結果 |
+| `CHANGELOG.md` | バージョン変更履歴 |
+
+こうしておけば、今後ゲームを更新する際にも、過去に決めた仕様が意図せず失われる問題を防ぎやすくなります。
+
+---
+
+## 10. 統合基本原則の選択
+
+{@body const principles=["最新の正式仕様を旧仕様より優先する","旧仕様の有用な機能は明示的な理由なく削除しない","原初六文明の系譜以外に恣意的な固定上限を設けない","国家・民族・宗教・思想・経済圏・権威を独立管理する","人口・物資・資産の保存則と会計整合性を維持する","すべてのシステムが共通の世界状態を参照する","歴史的事実と当事者の認識・後世の解釈を分離する","歴史的事件とその因果関係を永久保存する","歴史の発展方向や最終到達点を固定しない","乱数シードと介入履歴による再現性を確保する","仕様・データ構造・数理モデル・UIを分離する","実装検証後に係数の最適化を行う","正式仕様をGitHub上でゲーム本体とは別に管理する"]}
+{@body const [selected,setSelected]=DIL.useState(principles.map(()=>true))}
+<card gap={3}>
+  <title size="lg">CIVITAS 統合基本原則</title>
+  {#each principles as p,i}
+    <checkbox checked={selected[i]} onChange={v=>setSelected(old=>old.map((x,j)=>i===j?v:x))}><text size="sm">{i+1}. {p}</text></checkbox>
+    {#if i<principles.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{selected.filter(Boolean).length} / 13</title></row>
+  <button block variant="outline" onClick={()=>setSelected(principles.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS統合基本原則："+principles.map((p,i)=>p+"="+(selected[i]?"採用":"再検討")).join("、")+"。"+(selected.every(Boolean)?"全13原則を採用し、全20正式仕様の詳細な整合性検証と統合仕様書の作成に進みましょう。":"未採用項目を再検討しましょう。"))}>統合基本原則を確定する</button>
+</card>
+
+今回の検証は、確定済み仕様の要点に基づく第一次の設計レビューです。全仕様の原文を条項単位で照合する詳細検証、数理モデルの検証、プログラムの実行試験はまだ行っていません。GitHubへの変更も行っていません。
+
+---
+
+ここまでの設計を通して、CIVITASの本質が明確になってきたと思います。
+
+**CIVITASは文明を発展させるゲームではなく、文明がなぜ発展し、なぜ衰退し、何を後世に残すのかを観察するゲームです。**
+
+国家が滅亡しても、一冊の詩集が残る。その詩集が数百年後の民族意識を形成し、旅行を促し、経済を動かし、新たな国家の成立に影響する。
+
+そうした長期的な因果関係を自然に生成できることを、完成版の重要な評価基準にしたいと思います。

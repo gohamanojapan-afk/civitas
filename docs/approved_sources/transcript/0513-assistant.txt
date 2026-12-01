@@ -1,0 +1,507 @@
+{@body const qs=[["基本画面","世界地図を中心とし、操作・統計・詳細情報・ニュースの領域を固定"],["世界地図","北極中心の正距方位図法・約3000陸地タイル・拡大縮小・移動に対応"],["時間操作","停止・自動進行・速度変更・1年・10年・100年・1000年・10000年進行"],["地図モード","分野別に整理された多数の地図モードを切り替え可能"],["重ね合わせ表示","国境・都市・交通網・交易・人口移動・戦争などを独立表示"],["凡例","地図モードに応じた固定領域の凡例と数値スケール"],["地域選択","タイル・都市・州・国家・文明圏を階層的に選択"],["世界統計","人口・経済・政治・宗教・文化・技術などの世界統計を表示"],["比較分析","複数国家・都市・文明・人物・組織を比較可能"],["歴史グラフ","各指標の長期推移・歴史的事件・勢力交代を表示"],["百科事典","全管理主体を独立IDで検索・閲覧・相互参照"],["系譜表示","王朝・人物・国家・宗教・思想・文化・技術の系譜を表示"],["歴史地図","過去の国境・人口・宗教・経済などを時点指定で閲覧"],["情報の正確性","神の視点・当事者の認識・後世の歴史認識を切り替え"],["追跡機能","任意の国家・人物・王朝・宗教・作品・地域などを継続追跡"],["通知設定","事件の重大性・種類・追跡対象による通知と自動停止を設定"],["神の介入","自然環境・人口・経済・政治・宗教・技術などへの任意介入"],["介入方法","環境条件の変更・間接的誘導・直接的な状態変更を区別"],["介入記録","神の介入と自然発生した歴史を区別して保存"],["シミュレーション設定","各システムの発生率・影響度・計算精度を調整可能"],["再現性","乱数シード・設定・介入記録・エンジンバージョンを保存"],["分岐世界","保存時点から異なる歴史を生成し元の世界と比較可能"],["保存と復元","完全な世界状態のファイル保存・復元・自動保存"],["処理性能","描画とシミュレーション計算を分離し長期進行を最適化"],["端末対応","スマートフォン・タブレット・PCで操作可能なレスポンシブ設計"],["データ出力","世界統計・個別歴史・地図・百科事典データを出力可能"],["拡張性","シミュレーションエンジン・UI・データ・保存形式を分離管理"]]}
+{@body const [a,setA]=DIL.useState(qs.map(()=>true))}
+{@body const modes=[{n:"政治・統治",m:["国家","文明圏","連邦・帝国","政治思想","政党支持","政府実効支配","地方自治","辺境化","人権保障","法的身分"]},{n:"人口・社会・文化",m:["人口","人口密度","民族","言語","宗教","宗派","帰属意識","社会階級","人口移動","難民","文化分布","文化遺産","旅行者"]},{n:"経済・金融",m:["経済規模","一人当たり所得","農業","工業","商業","食糧充足","資源分布","戦略的資源","資源残存量","交易","交通網","通貨圏","金融覇権","経済依存","観光","外国権益"]},{n:"外交・軍事・権威",m:["外交関係","歴史的怨恨","歴史的恩義","同盟","戦争","占領","軍事力","外国軍駐留","抵抗勢力","権威圏","宗教的権威","国際管理地域","旅行安全性"]},{n:"学術・医療・自然",m:["学術水準","技術普及","研究機関","学術交流","疫病","集団免疫","医療水準","公衆衛生","気温","降水量","標高","土壌肥沃度","環境荒廃","災害被害"]}]}
+{@body const [group,setGroup]=DIL.useState("政治・統治")}
+{@body const [mode,setMode]=DIL.useState("国家")}
+{@body const [device,setDevice]=DIL.useState("PC")}
+{@body const [perspective,setPerspective]=DIL.useState("神の視点")}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle" inline={true}/> 正式仕様18 全29項目確定</text>
+  <spacer/>
+  <caption>18 / 20</caption>
+</row>
+<box height={7} background="surface-tertiary" radius="full" clip={true}><box height="100%" width="90%" background="#648bbd"/></box>
+
+いよいよ残り二つになりました。
+
+これまでに設計した政治、宗教、王朝、経済、文化、学術、自然環境を、どのように観察し、操作し、歴史として探索するかを決定します。
+
+# 19. 画面構成・地図モード・神の介入
+
+CIVITASの基本的な立場は、特定の国家を操作して勝利を目指すゲームではなく、**一つの世界の誕生から数千年にわたる文明の歴史を観察するゲーム**です。
+
+そのため、操作画面には五つの役割を持たせます。
+
+| 役割 | 機能 |
+|---|---|
+| OBSERVER | 世界の観察 |
+| ANALYST | 統計・比較分析 |
+| ENCYCLOPEDIA | 人物・国家・文化の百科事典 |
+| HISTORIAN | 過去の世界と歴史の探索 |
+| GOD | 世界への介入 |
+
+これらは別々のゲームモードではなく、同じ世界に対する異なる視点です。
+
+## 1. 基本画面の構成
+
+以前のバージョンで問題になった、ニュースの更新によって地図や操作ボタンの位置が上下する現象は、正式仕様として防止します。
+
+<card gap={2}>
+  <row align="center">
+    <title>CIVITAS — 画面設計案</title>
+    <spacer/>
+    <caption>モックアップ</caption>
+  </row>
+  <segmented-control options={[{"label":"PC","value":"PC"},{"label":"スマートフォン","value":"スマートフォン"}]} value={device} onChange={setDevice}/>
+  <box background="#101a24" radius="md" padding={2} theme="dark" gap={2}>
+    <row align="center">
+      <title color="#d6bd86" size="md">C I V I T A S</title>
+      <spacer/>
+      <text size="xs">世界暦 1284年</text>
+    </row>
+    <row gap={1} wrap="wrap">
+      {#each ["▶","Ⅱ","+1","+10","+100","+1000","+10000"] as b}
+        <box background="#263746" radius="sm" padding={1}><text size="xs">{b}</text></box>
+      {/each}
+    </row>
+    <grid columns={3} gap={1}>
+      {#each [["世界人口","2.84億"],["国家数","42"],["戦争","7"]] as x}
+        <grid-item><box background="#1c2b38" padding={1} radius="sm"><caption>{x[0]}</caption><title size="sm">{x[1]}</title></box></grid-item>
+      {/each}
+    </grid>
+    <row gap={2} direction={device==="PC"?"row":"col"} align="start">
+      <box flex={2} width="100%" gap={1}>
+        <box background="#263746" radius="sm" padding={1}><text size="xs">地図：{mode}　⌄　　＋　−　⊙</text></box>
+        <svg viewBox="0 0 300 300" width="100%">
+          <circle cx="150" cy="150" r="145" fill="#182f44" stroke="#526477"/>
+          {#each [36,72,108,144] as r}<circle cx="150" cy="150" r={r} fill="none" stroke="#8da0b5" strokeOpacity=".13"/>{/each}
+          {#each Array.from({length:12},(_,i)=>i) as i}<line x1="150" y1="150" x2={150+145*Math.sin(i*Math.PI/6)} y2={150+145*Math.cos(i*Math.PI/6)} stroke="#8da0b5" strokeOpacity=".13"/>{/each}
+          {#each [{p:"M126 129 L108 111 80 109 57 126 45 150 69 169 89 161 102 143Z",c:"#bda36e"},{p:"M69 170 L49 190 47 224 73 248 88 214 86 190Z",c:"#8e7cae"},{p:"M157 124 L178 103 200 110 215 85 245 92 258 121 233 146 208 141 187 151 170 142Z",c:"#739b87"},{p:"M158 145 L181 149 193 177 180 208 160 227 143 195 145 169Z",c:"#ad7972"},{p:"M216 65 L245 44 270 66 266 92 237 96Z",c:"#bda36e"},{p:"M263 159 L281 172 270 191 249 181Z",c:"#8e7cae"},{p:"M103 65 L120 43 139 53 135 82 115 92Z",c:"#739b87"}] as p}
+            <path d={p.p} fill={p.c} stroke="#182330" strokeWidth="1.5"/>
+          {/each}
+          {#each [[78,134],[65,205],[180,124],[171,178],[237,112],[242,69]] as p}
+            <circle cx={p[0]} cy={p[1]} r="3.5" fill="#f1dfb0" stroke="#111a22"/>
+          {/each}
+          <path d="M78 134 Q150 60 180 124 T237 112 M180 124 L171 178 M78 134 L65 205" fill="none" stroke="#e6ce91" strokeDasharray="3 3" strokeWidth="1.5"/>
+          <circle cx="150" cy="150" r="2" fill="#d9e1e7"/>
+        </svg>
+        <row wrap="wrap" gap={2}>
+          {#each [["#bda36e","ポルト"],["#739b87","北方連邦"],["#ad7972","帝国"],["#8e7cae","西方諸国"]] as x}
+            <row gap={1}><box size="8px" background={x[0]}/><text size="xs">{x[1]}</text></row>
+          {/each}
+        </row>
+      </box>
+      <box flex={1} width="100%" background="#1c2b38" radius="sm" padding={2} gap={2}>
+        <caption>選択国家</caption>
+        <title size="md">アウレリア帝国</title>
+        <caption>建国 412年</caption>
+        <divider/>
+        {#each [["人口","4820万"],["首都","アウレリア"],["政治体制","帝政"],["地方州","18"],["実効支配","78%"],["主要宗教","光明教"]] as x}
+          <row><text size="xs" color="secondary">{x[0]}</text><spacer/><text size="xs">{x[1]}</text></row>
+        {/each}
+        <divider/>
+        <text size="xs">文明発展プロファイル</text>
+        {#each [["経済",85],["軍事",92],["学術",67],["文化",89],["人権",42]] as x}
+          <box gap={1}><caption>{x[0]}</caption><box height={5} background="#344553" radius="sm"><box height="100%" width={`${x[1]}%`} background="#bda36e"/></box></box>
+        {/each}
+      </box>
+    </row>
+    <box background="#1c2b38" radius="sm" height="80px" padding={2} gap={1}>
+      <caption>世界暦1284年　重大ニュース</caption>
+      <text size="sm" weight="medium" maxLines={2}>東方連邦とアウレリア帝国、和平条約を締結</text>
+      <row><caption>◀　1 / 8　▶</caption><spacer/><caption>ニュース履歴</caption></row>
+    </box>
+    <row justify="between">
+      {#each [["globe","世界"],["chart-no-axes-combined","統計"],["book-open","百科"],["history","歴史"],["sparkles","神"]] as x}
+        <col align="center" gap={1}><icon name={x[0]} size="sm"/><text size="xs">{x[1]}</text></col>
+      {/each}
+    </row>
+  </box>
+  <caption>画面配置を示す概念図です。実際の地理データやゲームエンジンは接続していません。</caption>
+</card>
+
+PCでは地図と詳細情報を並べ、スマートフォンでは地図を中心に詳細パネルを切り替えます。
+
+地図の拡大縮小や移動は、シミュレーションの進行とは独立させます。
+
+## 2. 時間操作
+
+| 操作 | 動作 |
+|---|---|
+| 一時停止 | 世界の時間を停止 |
+| 自動進行 | 指定速度で継続 |
+| +1年 | 詳細な変化を観察 |
+| +10年 | 政治・経済の変化を観察 |
+| +100年 | 世代交代・文明の変化を観察 |
+| +1000年 | 文明史を観察 |
+| +10000年 | 超長期の世界史を生成 |
+
+長期進行では、毎年の画面描画を省略します。ただし、内部で必要な歴史的事件や人口・経済・政治の計算は継続します。
+
+重要事件が発生した場合に自動停止する機能も設けます。初期設定はOFFとします。
+
+## 3. 地図モード
+
+これまでの正式仕様で決定した地図表示を整理すると、相当な数になります。
+
+そこで、地図モードを五つの分野に分類します。
+
+<card gap={3}>
+  <row align="center">
+    <title>地図モード選択</title>
+    <spacer/>
+    <caption>{modes.reduce((n,g)=>n+g.m.length,0)}種類</caption>
+  </row>
+  <select value={group} options={modes.map(g=>({label:g.n,value:g.n}))} onChange={v=>{setGroup(v);setMode(modes.find(g=>g.n===v).m[0])}} block={true}/>
+  <grid columns={2} gap={1}>
+    {#each modes.find(g=>g.n===group).m as m}
+      <grid-item>
+        <pressable onClick={()=>setMode(m)} background={mode===m?"surface-tertiary":"surface"} border={{size:1,color:mode===m?"#729bc9":"subtle"}} radius="md" padding={2}>
+          <row align="center"><text size="sm">{m}</text><spacer/>{#if mode===m}<icon name="check" color="success" size="xs"/>{/if}</row>
+        </pressable>
+      </grid-item>
+    {/each}
+  </grid>
+  <divider/>
+  <caption>現在選択中の地図モード</caption>
+  <title size="lg">{mode}</title>
+</card>
+
+さらに、地図モードと独立した重ね合わせ表示を設けます。
+
+例えば、宗教分布を表示しながら国境、交易路、巡礼路、戦争地域を重ねることで、宗教の伝播と交通網との関係を観察できます。
+
+色覚への配慮として、色だけでなく模様・境界線・記号による区別も可能にします。
+
+## 4. 世界統計と文明の比較
+
+世界全体の推移だけでなく、任意の国家や文明を選択して比較できるようにします。
+
+<card gap={2}>
+  <title>世界の政治思想の変遷</title>
+  <caption>架空の世界史・人口支持率</caption>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"mon","label":"王権思想","valueSuffix":"%"},{"dataKey":"con","label":"立憲思想","valueSuffix":"%"},{"dataKey":"dem","label":"民主思想","valueSuffix":"%"},{"dataKey":"com","label":"共産思想","valueSuffix":"%"},{"dataKey":"imp","label":"帝国思想","valueSuffix":"%"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"0","mon":90,"con":0,"dem":0,"com":0,"imp":0},{"year":"200","mon":75,"con":5,"dem":0,"com":0,"imp":10},{"year":"400","mon":55,"con":15,"dem":5,"com":0,"imp":20},{"year":"600","mon":35,"con":25,"dem":15,"com":5,"imp":15},{"year":"800","mon":20,"con":35,"dem":20,"com":10,"imp":10},{"year":"1000","mon":15,"con":25,"dem":35,"com":15,"imp":5},{"year":"1200","mon":10,"con":20,"dem":25,"com":10,"imp":30},{"year":"1400","mon":15,"con":25,"dem":20,"com":10,"imp":25}]}}/>
+  <caption>主要思想のみの表示例。残りはその他の思想・無所属です。</caption>
+</card>
+
+<card gap={2}>
+  <title>原初六都市の権威の変遷</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"a","label":"サクラ"},{"dataKey":"b","label":"リベルタ"},{"dataKey":"c","label":"アカデミア"},{"dataKey":"d","label":"ポルト"},{"dataKey":"e","label":"フォルム"},{"dataKey":"f","label":"コンコルディア"}],"yAxisMin":0,"data":[{"year":"0","a":18,"b":17,"c":17,"d":16,"e":16,"f":16},{"year":"200","a":25,"b":10,"c":20,"d":15,"e":20,"f":10},{"year":"400","a":35,"b":5,"c":15,"d":20,"e":15,"f":10},{"year":"600","a":45,"b":5,"c":10,"d":25,"e":10,"f":5},{"year":"800","a":15,"b":20,"c":20,"d":30,"e":10,"f":5},{"year":"1000","a":5,"b":35,"c":25,"d":20,"e":10,"f":5},{"year":"1200","a":10,"b":25,"c":35,"d":15,"e":10,"f":5}]}}/>
+  <caption>六つの歴史的系譜間の相対的影響力の例。絶対的な権威の強さは別に表示します。</caption>
+</card>
+
+統計には、実数・割合・人口当たり・面積当たり・成長率・指数化・対数表示などの切り替えを設けます。
+
+数千年にわたる経済成長を観察する場合には、対数グラフも有用でしょう。
+
+## 5. CIVITAS ENCYCLOPEDIA
+
+百科事典は、今回の正式仕様の中でも特に重要な機能になります。
+
+すべての情報を相互に参照できるようにします。
+
+<grid columns={3} gap={2}>
+  {#each [["landmark","国家"],["network","連邦・帝国"],["map-pin","都市・地域"],["crown","王朝"],["users","人物"],["flag","政党・派閥"],["book-open","思想"],["church","宗教・宗派"],["languages","民族・言語"],["palette","文化"],["scroll-text","作品・史料"],["swords","戦争"],["coins","通貨"],["building-2","企業"],["graduation-cap","研究機関"],["lightbulb","発明・技術"],["activity","感染症"],["history","歴史的事件"]] as x}
+    <grid-item><box border radius="md" padding={3} align="center" gap={2}><icon name={x[0]} color="secondary" size="xl"/><text size="sm">{x[1]}</text></box></grid-item>
+  {/each}
+</grid>
+
+例えば、ある王女の詩集を発見した場合、その作品から作者、王朝、滅亡した国家、舞台となった都市、後世の独立運動へと情報をたどれるようにします。
+
+### 百科事典の表示例
+
+<card gap={2}>
+  <caption>CIVITAS ENCYCLOPEDIA ／ 文学作品</caption>
+  <title size="xl">失われし春の王国</title>
+  <text color="secondary" italic={true}>王女エレナ・アストリア 著</text>
+  <divider/>
+  <row><caption>作品ID</caption><spacer/>ART-000284</row>
+  <row><caption>成立</caption><spacer/>世界暦428年</row>
+  <row><caption>文化的帰属</caption><spacer/>アストリア民族</row>
+  <row><caption>原本</caption><spacer/>所在不明</row>
+  <row><caption>現存する写本</caption><spacer/>28点</row>
+  <divider/>
+  *父祖の鐘はもう鳴らず、*
+
+  *城の庭には名もなき花が咲く。*
+
+  *私の帰るべき国はなくとも、*
+
+  *我が国は私の心に眠る。*
+  <divider/>
+  {#each [["芸術的価値",88],["民族的象徴性",98],["政治的影響力",85],["国際的知名度",72],["保存状態",65]] as x}
+    <box gap={1}>
+      <row><caption>{x[0]}</caption><spacer/>{x[1]}</row>
+      <box height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#b99a54"/></box>
+    </box>
+  {/each}
+  <divider/>
+  **関連する歴史**
+  {#each [["412年","アストリア王朝の崩壊"],["428年","詩集の成立"],["600年","民族文学として普及"],["810年","王朝復興党による政治利用"],["1050年","世界各地で翻訳・出版"],["1180年","旧王都が国際的な観光地となる"]] as x}
+    <row align="center"><caption>{x[0]}</caption><box flex={1}><text size="sm">{x[1]}</text></box><icon name="chevron-right" color="secondary" size="xs"/></row>
+  {/each}
+  <caption>正式仕様14-B・15-Bを組み合わせた架空の百科事典項目。</caption>
+</card>
+
+国家が滅亡しても、その国家の百科事典ページは消滅しません。
+
+人物が死亡しても、王朝が断絶しても、宗教の信者がいなくなっても、その歴史を探索できます。
+
+## 6. 系譜の可視化
+
+王朝の家系図だけでなく、思想、宗教、国家、民族、文化、技術についても系譜を表示します。
+
+<card gap={2}>
+  <title>光明教の宗教系譜</title>
+  <svg viewBox="0 0 340 280" width="100%">
+    {#each ["M170 45 V75 H85 V105","M170 75 H255 V105","M85 145 V180 H48 V210","M85 180 H145 V210","M255 145 V210"] as p}
+      <path d={p} fill="none" stroke="#929ca5" strokeWidth="1.5"/>
+    {/each}
+    {#each [{x:170,y:25,n:"光明教",d:"125年",c:"#b99a54"},{x:85,y:125,n:"正統光明教",d:"380年",c:"#b99a54"},{x:255,y:125,n:"改革光明教",d:"380年",c:"#729bc9"},{x:48,y:230,n:"王権派",d:"620年",c:"#b99a54"},{x:145,y:230,n:"平等派",d:"710年",c:"#6fa68e"},{x:255,y:230,n:"自由光明教",d:"850年",c:"#729bc9"}] as p}
+      <rect x={p.x-44} y={p.y-19} width="88" height="40" rx="6" fill={p.c} fillOpacity=".15" stroke={p.c}/>
+      <text x={p.x} y={p.y-2} textAnchor="middle" fontSize="11" fontWeight="bold" fill="currentColor">{p.n}</text>
+      <text x={p.x} y={p.y+13} textAnchor="middle" fontSize="10" fill="currentColor">{p.d}</text>
+    {/each}
+    <path d="M145 251 Q200 285 255 251" fill="none" stroke="#6fa68e" strokeDasharray="4 3"/>
+    <text x="200" y="278" fontSize="10" textAnchor="middle" fill="currentColor">後世の教義交流</text>
+  </svg>
+  <caption>分裂・継承・融合・交流を表す架空の系譜。</caption>
+</card>
+
+思想の融合や王朝間の婚姻があるため、単純な樹形図だけでなく、複数の親を持つネットワーク型の系譜にも対応します。
+
+## 7. 歴史地図と時間旅行
+
+現在の世界暦が2000年であっても、500年前、1000年前の世界を閲覧できるようにします。
+
+{@body const [year,setYear]=DIL.useState(2000)}
+<card gap={3}>
+  <row><title>HISTORICAL ATLAS</title><spacer/><caption>表示例</caption></row>
+  <title size="2xl" textAlign="center" tabularNums={true}>世界暦 {year}年</title>
+  <svg viewBox="0 0 320 205" width="100%">
+    <rect width="320" height="205" rx="8" fill="#182f44"/>
+    {#each [{p:"M20 45 L72 25 125 43 130 80 91 99 45 87Z",c:year<500?"#729bc9":year<1500?"#b99a54":"#6fa68e"},{p:"M91 99 L130 80 170 95 156 150 109 173 77 143Z",c:year<1000?"#bc7973":year<1500?"#b99a54":"#6fa68e"},{p:"M140 42 L200 20 251 44 230 89 170 95 130 80Z",c:year<500?"#6fa68e":year<1500?"#b99a54":"#729bc9"},{p:"M230 89 L251 44 294 66 300 123 260 154 216 135Z",c:year<1000?"#8e7cae":"#729bc9"},{p:"M170 95 L230 89 216 135 192 178 156 150Z",c:year<500?"#b99a54":year<1500?"#b99a54":"#bc7973"}] as p}
+      <path d={p.p} fill={p.c} stroke="#182f44" strokeWidth="1.5"/>
+    {/each}
+    {#each [[72,60],[110,130],[190,55],[260,100],[185,140]] as p}<circle cx={p[0]} cy={p[1]} r="3" fill="#f1dfb0"/>{/each}
+    <text x="160" y="194" textAnchor="middle" fontSize="10" fill="#ffffff">{year<500?"諸王国時代":year<1500?"大帝国時代":"帝国分裂後の時代"}</text>
+  </svg>
+  <slider min={0} max={2000} step={100} value={year} onChange={setYear} marks={[{value:0,label:"0年"},{value:1000,label:"1000年"},{value:2000,label:"2000年"}]}/>
+  <caption>過去の地図を閲覧する機能の模式例。実際の保存データではありません。</caption>
+</card>
+
+ここで重要なのは、過去を閲覧することと、過去に戻ってシミュレーションを再開することを区別する点です。
+
+| 機能 | 現在の世界への影響 |
+|---|---|
+| 歴史閲覧 | なし |
+| 過去の統計閲覧 | なし |
+| 保存時点への復元 | 世界状態を復元 |
+| 歴史の分岐 | 別の世界を新規生成 |
+
+## 8. パラレルワールド
+
+新たに提案したいのが、歴史の分岐機能です。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 220" width="100%">
+    <path d="M170 20 V75 M170 75 Q170 100 65 120 V190 M170 75 V190 M170 75 Q170 100 275 120 V190" stroke="#929ca5" strokeWidth="2" fill="none"/>
+    <circle cx="170" cy="75" r="6" fill="#b99a54"/>
+    <text x="170" y="15" textAnchor="middle" fontSize="12" fill="currentColor">共通の歴史</text>
+    <text x="180" y="65" fontSize="10" fill="currentColor">800年・分岐点</text>
+    {#each [{x:65,n:"世界A",d:"帝国が存続",c:"#729bc9"},{x:170,n:"世界B",d:"連邦へ移行",c:"#6fa68e"},{x:275,n:"世界C",d:"帝国が分裂",c:"#bc7973"}] as p}
+      <rect x={p.x-48} y="125" width="96" height="46" rx="6" fill={p.c} fillOpacity=".15" stroke={p.c}/>
+      <text x={p.x} y="142" textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+      <text x={p.x} y="158" textAnchor="middle" fontSize="10" fill="currentColor">{p.d}</text>
+      <circle cx={p.x} cy="190" r="4" fill={p.c}/>
+      <text x={p.x} y="209" textAnchor="middle" fontSize="10" fill="currentColor">2000年</text>
+    {/each}
+  </svg>
+</box>
+
+例えば、世界暦800年に発生した帝国の継承戦争について、神の介入によって異なる後継者を即位させた場合、その後の1200年間の歴史がどう変わるかを観察できます。
+
+これは文明シミュレーターとしてだけでなく、歴史の因果関係を研究する実験環境としても面白いと思います。
+
+## 9. 三つの歴史認識
+
+正式仕様14-Bで決定した歴史的事実・伝承・政治的解釈の分離を、画面にも反映します。
+
+<card gap={3}>
+  <title>アストリア王朝崩壊事件</title>
+  <radio-group direction="col" value={perspective} onChange={setPerspective}>
+    <radio value="神の視点">神の視点（実際の歴史）</radio>
+    <radio value="当時の視点">当時の人々の認識</radio>
+    <radio value="後世の視点">後世の歴史認識</radio>
+  </radio-group>
+  <divider/>
+  {#if perspective==="神の視点"}
+    **王朝崩壊の実際の原因**
+
+    財政危機、後継者争い、地方軍の離反、外国からの介入が重なり、中央政府が崩壊した。
+  {:else if perspective==="当時の視点"}
+    **宮廷が発表した記録**
+
+    外国勢力の裏切りと反逆者によって、正統なる王朝は滅ぼされた。
+  {:else}
+    **後世に伝承された物語**
+
+    古の王国は異民族によって奪われた。王女エレナは祖国の復興を願い、詩を残したと伝えられている。
+  {/if}
+  <caption>同じ架空の事件に対する異なる歴史認識。</caption>
+</card>
+
+神の視点では実際の原因を確認できますが、ゲーム内の人物や国家がその事実を知っているとは限りません。
+
+## 10. 追跡機能
+
+世界全体を観察していると、興味深い国家や人物を見失うことがあります。
+
+そこで、任意の対象をフォローできる機能を設けます。
+
+<card gap={2}>
+  <title>WATCHLIST</title>
+  <caption>追跡対象の表示例</caption>
+  {#each [{i:"crown",n:"アストリア王家",d:"亡命中・第18代当主"},{i:"landmark",n:"リベルタ",d:"学術覇権世界第1位"},{i:"book-open",n:"失われし春の王国",d:"新たな翻訳版が出版"},{i:"coins",n:"ポルト金貨",d:"国際準備通貨シェア42%"},{i:"map-pin",n:"銀嶺地方",d:"外国軍駐留・自治運動"}] as x}
+    <row align="center" gap={3}>
+      <icon name={x.i} color="secondary" size="lg"/>
+      <box flex={1} gap={1}>**{x.n}**<caption>{x.d}</caption></box>
+      <icon name="star" color="#b99a54"/>
+    </row>
+    <divider/>
+  {/each}
+</card>
+
+追跡対象に関連する重大事件だけを通知したり、その事件が発生した時点で自動停止したりできます。
+
+## 11. 神の介入 — GOD MODE
+
+神の介入は三種類に分けることを提案します。
+
+| 介入方式 | 内容 |
+|---|---|
+| 環境介入 | 気候・資源・自然災害などの条件変更 |
+| 間接介入 | 発展・発明・思想普及などの確率や条件の変更 |
+| 直接介入 | 国家・人物・制度などの状態を直接変更 |
+
+自然な歴史の生成を重視する場合は間接介入を利用し、特定の歴史的仮説を検証する場合は直接介入を利用できます。
+
+<card gap={3}>
+  <title>GOD MODE — 介入項目</title>
+  <caption>操作項目の設計案</caption>
+  {#each [{i:"cloud-sun",n:"自然環境",d:"気候変動・災害・資源発見・土地肥沃度"},{i:"users",n:"人口・社会",d:"人口増減・移住・社会階級・帰属意識"},{i:"landmark",n:"政治・統治",d:"政権交代・独立・統合・自治・制度変更"},{i:"crown",n:"人物・王朝",d:"人物誕生・能力変更・後継者・任命"},{i:"book-open",n:"思想・宗教",d:"思想誕生・宗教改革・布教・寛容政策"},{i:"coins",n:"経済・金融",d:"資金援助・恐慌・資源価格・産業支援"},{i:"handshake",n:"外交・戦争",d:"関係改善・和平・同盟・外交危機"},{i:"graduation-cap",n:"学術・技術",d:"研究支援・発明・知識伝播・再発見"},{i:"activity",n:"疫病・医療",d:"疫病発生・流行抑制・医療制度改善"},{i:"scroll-text",n:"文化・歴史",d:"作品誕生・史料発見・文化遺産保護"}] as x}
+    <row align="center" gap={3}>
+      <icon name={x.i} size="lg" color="secondary"/>
+      <box flex={1}>**{x.n}**<caption>{x.d}</caption></box>
+    </row>
+  {/each}
+</card>
+
+神の介入はすべて記録します。
+
+自然発生した革命なのか、プレイヤーが発生させた革命なのかを、システム上では明確に区別します。ただし、ゲーム内の住民には神の介入を直接知らせません。
+
+## 12. シミュレーションパラメーター
+
+{@body const params=[["人口増加",100],["国家形成",100],["政治思想の発展",100],["宗教の発展",150],["世俗化の自動進行",0],["国家統合",150],["国家分裂",100],["戦争・紛争",100],["歴史的怨恨",100],["辺境化",130],["人口移動",100],["旅行・文化交流",100],["経済成長",100],["経済危機",100],["学術研究",100],["疫病",100],["気候変動",100]]}
+{@body const [pv,setPv]=DIL.useState(params.map(x=>x[1]))}
+<card gap={3}>
+  <title>WORLD PARAMETERS</title>
+  <caption>調整画面の試作。数値100は標準倍率を表します。</caption>
+  {#each params as p,i}
+    <box gap={1}>
+      <row><label>{p[0]}</label><spacer/><text tabularNums={true}>{pv[i]}%</text></row>
+      <slider min={0} max={300} step={5} value={pv[i]} onChange={v=>setPv(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <button block variant="outline" onClick={()=>setPv(params.map(x=>x[1]))}>初期設定に戻す</button>
+</card>
+
+以前決定した世俗化係数0は維持します。時間経過や科学技術の発展だけを理由とする自動的な世俗化は発生させません。
+
+ただし、社会的・政治的な原因による信仰の変化は許容します。
+
+他の係数は実装後のシミュレーション検証を通じて調整します。
+
+## 13. 保存・復元・再現性
+
+GitHub Pagesへの移植を活かし、チャット内のアプリで問題になった長大な保存コードのコピーを原則不要にします。
+
+| 保存形式 | 用途 |
+|---|---|
+| `.civitas` | 世界全体の完全保存 |
+| `.json` | 構造化された世界データ |
+| `.csv` | 統計分析・グラフ作成 |
+| `.txt` | 歴史・年代記の閲覧 |
+| `.html` | 百科事典・歴史資料の閲覧 |
+| `.png` | 地図・統計グラフの保存 |
+
+完全保存には世界状態、歴史、乱数生成器の状態、介入履歴、設定、エンジンのバージョンを含めます。
+
+同じ保存データから、同じエンジン・同じ条件で進行させた場合に同じ歴史を再現できる設計を目指します。
+
+## 14. 処理性能とシステム構造
+
+約3000の陸地タイルに、国家、人口集団、人物、企業、宗教、文化、金融、感染症を持たせるため、処理性能は重要です。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="surface" border radius="md" padding={3} align="center">
+    **CIVITAS UI**
+
+    <caption>地図・操作・百科事典・統計</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+  <box background="surface" border radius="md" padding={3} align="center">
+    **SIMULATION ENGINE**
+
+    <caption>時間管理・イベント処理・乱数管理</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+  <grid columns={3} gap={1}>
+    {#each ["政治・外交","人口・文化","経済・金融","宗教・権威","学術・技術","医療・環境"] as x}
+      <grid-item><box border radius="sm" padding={2} align="center"><text size="xs">{x}</text></box></grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **WORLD DATABASE**
+
+    <caption>独立ID・世界状態・歴史・保存データ</caption>
+  </box>
+</box>
+
+従来のように一つのHTMLファイルにすべてを詰め込む方式から、機能別に分離した構造へ移行することを推奨します。
+
+内部計算にはWeb Workerなどを利用し、長期間のシミュレーション中でも画面操作が可能になるよう設計します。
+
+また、全タイル・全組織について毎年すべての組み合わせを計算するのではなく、活動中の主体、交通網、経済関係、隣接地域などを中心に計算することで負荷を抑えます。
+
+---
+
+## 15. 正式仕様19の選択
+
+<card gap={3}>
+  <caption>仕様策定 19 / 20</caption>
+  <title size="lg">画面構成・地図モード・神の介入</title>
+  {#each qs as q,i}
+    <checkbox checked={a[i]} onChange={v=>setA(old=>old.map((x,j)=>i===j?v:x))}>
+      **{i+1}. {q[0]}**
+
+      <text size="sm" color="secondary">{q[1]}</text>
+    </checkbox>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <row align="center">
+    <caption>採用予定項目</caption>
+    <spacer/>
+    <title size="xl">{a.filter(Boolean).length} / {qs.length}</title>
+  </row>
+  <button block variant="outline" onClick={()=>setA(qs.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様19の選択："+qs.map((q,i)=>q[0]+"="+(a[i]?q[1]:"再検討")).join("、")+"。"+(a.every(Boolean)?"正式仕様19を確定し、20に進みましょう。":"未採用項目を再検討しましょう。"))}>正式仕様19を確定する</button>
+</card>
+
+今回の画面配置、地図モードの分類、追跡機能、パラレルワールド、保存形式、モジュール構造は新規提案を含みます。実際の処理速度、保存容量、スマートフォンでの長期計算性能、旧バージョンとの保存互換性は未検証です。GitHubへの変更も行っていません。
+
+---
+
+## 次回：最後の正式仕様20
+
+**ヘッドライン・LEGACY・歴史保存**
+
+最後はCIVITASの世界で起こった出来事を、どのように歴史として残すかです。
+
+単なるイベントログではなく、時代区分、黄金時代、暗黒時代、文明の興亡、歴史的転換点、歴史的偉人、文化遺産、世界史の自動編纂まで設計したいと思います。
+
+最終的には、10000年間シミュレーションした世界について、『アウレリア帝国興亡史』『光明教二千年史』『世界金融史』『アストリア民族の形成と独立』といった歴史書を、その世界の実際の記録に基づいて生成できる構造にしたいですね。

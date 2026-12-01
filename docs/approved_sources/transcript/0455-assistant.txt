@@ -1,0 +1,171 @@
+# CIVITAS 正式仕様01：世界地理・土地構造
+
+今回の選択を基本仕様として採用します。
+
+- **地図：北極中心の正距方位図法**
+- **地理：現実の地球の大陸・海洋**
+- **土地：細分化したタイルと内部土地利用**
+
+ここで重要なのは、地理は現実の地球を再現しながらも、国家・民族・宗教・文明の歴史は全く独立して発生するという構造です。現実とは異なる場所に文明の中心が生まれ、数千年後には全く異なる世界史が形成されます。
+
+## 1. 世界地図と距離
+
+<AsyncImage query="north pole centered azimuthal equidistant entire earth world map Antarctica outer ring geographic continents" aspectRatio="1:1" maxWidth="340px" fit="contain"/>
+<caption>採用する世界地図の参考イメージ</caption>
+
+正距方位図法には、南極に近づくほど面積が大きく歪むという特徴があります。また、北極以外の任意の二地点間の距離は正確には表示されません。<Cite refs={["turn195784search12","turn195784search2"]}/>
+
+そのため、ゲーム内部の座標と画面表示を分離します。
+
+| 項目 | 採用する方式 |
+|---|---|
+| 地図表示 | 北極中心の正距方位図法 |
+| 内部座標 | 緯度・経度 |
+| 距離計算 | 球面上の距離 |
+| 領土面積 | 実際の地表面積 |
+| 陸海判定 | 現実の地理データ |
+| 現代の国境 | 使用しない |
+| 現代の都市 | 使用しない |
+
+これにより、南半球の国家が地図上の面積の歪みによって有利になることを防ぎます。
+
+## 2. 土地の階層構造
+
+<svg viewBox="0 0 340 224" width="100%">
+  <rect x="5" y="5" width="330" height="214" rx="9" fill="#597a55" fillOpacity=".12" stroke="#75916b"/>
+  <text x="17" y="25" fontSize="12" fill="currentColor">領土国家</text>
+  {#each [0,1,2,3,4,5,6,7] as i}
+    <rect x={15+i%4*79} y={36+Math.floor(i/4)*86} width="73" height="80" rx="3" fill={i===5?"#b59565":"#597a55"} fillOpacity=".35" stroke="#809778"/>
+  {/each}
+  <path d="M15 116 H325 M167 36 V202" stroke="currentColor" strokeDasharray="4 4" opacity=".5"/>
+  <g fill="#a9b77a">
+    <rect x="22" y="44" width="26" height="24"/><rect x="52" y="44" width="26" height="24"/>
+    <rect x="101" y="132" width="25" height="22"/><rect x="128" y="132" width="25" height="22"/>
+  </g>
+  <g fill="#708fb1">
+    <rect x="183" y="52" width="13" height="20"/><rect x="199" y="44" width="14" height="28"/><rect x="217" y="56" width="19" height="16"/>
+    <rect x="261" y="133" width="16" height="28"/><rect x="281" y="140" width="12" height="21"/>
+  </g>
+  <g fill="#bd9460"><rect x="26" y="132" width="25" height="16"/><rect x="55" y="145" width="21" height="18"/></g>
+  <path d="M50 80 L130 80 L210 80 L290 80 L290 175 L210 175 L130 175 L50 175" stroke="#b7a489" strokeWidth="4" fill="none"/>
+  <circle cx="210" cy="55" r="22" stroke="#d7b66c" fill="none" strokeWidth="2"/>
+  <text x="210" y="106" fill="currentColor" textAnchor="middle" fontSize="11">首都タイル</text>
+  <text x="50" y="106" fill="currentColor" textAnchor="middle" fontSize="11">農業地域</text>
+  <text x="130" y="195" fill="currentColor" textAnchor="middle" fontSize="11">辺境化地域</text>
+  <text x="290" y="195" fill="currentColor" textAnchor="middle" fontSize="11">工業地域</text>
+</svg>
+<caption>国家・タイル・内部土地利用の関係（模式図）</caption>
+
+国家を構成する最小の地理的単位はタイルとし、各タイル内部に複数の土地利用を認めます。
+
+従来のように、タイル全体を農業都市や工業都市と定義するのではなく、各用途が面積を奪い合う構造です。
+
+## 3. タイル内部の土地利用
+
+{@body const uses=[["住宅","#7298bc"],["農業","#82a36d"],["工業","#bd9460"],["商業","#cbb55e"],["文化・学術","#a68bc3"],["宗教","#c78394"],["公共・軍事","#80939e"],["未開発・放棄地","#827967"]]}
+{@body const scenarios=[{name:"初期集落",v:[5,25,0,2,0,3,0,65]},{name:"農業地域",v:[10,65,3,5,2,2,3,10]},{name:"大都市",v:[35,8,18,15,10,4,8,2]},{name:"荒廃した都市",v:[15,12,5,5,3,3,7,50]}]}
+{@body const [sc,setSc]=DIL.useState("大都市")}
+<card gap={3}>
+  <title>土地利用モデル</title>
+  <segmented-control size="md" value={sc} onChange={setSc} options={scenarios.map(s=>({label:s.name,value:s.name}))}/>
+  <svg viewBox="0 0 300 125" width="100%">
+    {#each uses as u,i}
+      <rect x={3+scenarios.find(s=>s.name===sc).v.slice(0,i).reduce((a,b)=>a+b,0)*2.94} y="5" width={scenarios.find(s=>s.name===sc).v[i]*2.94} height="114" fill={u[1]} stroke="#ffffff" strokeOpacity=".15" strokeWidth=".5"/>
+    {/each}
+  </svg>
+  {#each uses as u,i}
+    <row align="center">
+      <box size="10px" background={u[1]} radius="sm"/>
+      <text>{u[0]}</text>
+      <spacer/>
+      <text tabularNums={true}>{scenarios.find(s=>s.name===sc).v[i]}%</text>
+    </row>
+  {/each}
+  <caption>数値は仕様検討用の例で、固定パラメータではありません。</caption>
+</card>
+
+土地利用は固定せず、人口、経済、技術、宗教、戦争、自然環境によって年々変化するものとします。
+
+例えば、農村の工業化が進み、食糧を他国からの輸入に依存するようになり、その後の戦争によって交易網が崩壊すると都市が荒廃する、といった連続的な変化が生まれます。
+
+## 4. 辺境の定義の統一
+
+ここは過去の仕様変更を整理する上で重要です。
+
+| バージョン | 辺境の意味 |
+|---|---|
+| v1.6 | 国家の外側にある未開拓地域 |
+| v2.9 | 移民や難民が流入する地域 |
+| v3.0 | 国家内部で政府の実効支配が弱まった地域 |
+
+これらは排他的ではないため、すべて継承します。
+
+ただし、**未開発率・荒廃率・辺境化率は別々の変数**にします。
+
+例えば、手つかずの森林が豊富に残る安定した国家は、未開発率が高くても辺境化率が高いとは限りません。逆に、荒廃した旧首都では、高度なインフラが残っていても政府の実効支配が失われ、抵抗勢力の拠点となり得ます。
+
+## 5. タイルが保有する基本情報
+
+| 分類 | パラメータ |
+|---|---|
+| 地理 | 緯度、経度、面積、標高、地形 |
+| 自然 | 気温、降水量、肥沃度、水資源 |
+| 天然資源 | 鉱物、森林、エネルギー資源 |
+| 人口 | 人口数、民族、宗教、思想、社会階級 |
+| 土地 | 各用途の面積比率 |
+| 経済 | 生産量、消費量、備蓄、資本 |
+| インフラ | 道路、港湾、輸送能力 |
+| 統治 | 所属国家、行政区、実効支配率 |
+| 社会 | 治安、荒廃率、辺境化率 |
+| 歴史 | 過去の所属国家、文化的帰属、主要事件 |
+
+国家が滅亡しても、土地そのものの歴史は消滅しない設計とします。
+
+同じ土地を数百年後に旧王朝の末裔が奪還する、といった歴史を表現するためです。
+
+## 6. 残る仕様の選択
+
+特にタイル数は、シミュレーションの速度と歴史の精緻さの両方に影響します。
+
+{@body const [density,setDensity]=DIL.useState("medium")}
+{@body const [resource,setResource]=DIL.useState("mixed")}
+{@body const [terrain,setTerrain]=DIL.useState("real")}
+{@body const [initial,setInitial]=DIL.useState("natural")}
+<card gap={3}>
+  <title>正式仕様01 — 詳細決定</title>
+  **A. 陸地タイル数**
+  <radio-group direction="col" value={density} onChange={setDensity}>
+    <radio value="low">約1,000（高速進行重視）</radio>
+    <radio value="medium">約3,000（速度と精緻さの両立）</radio>
+    <radio value="high">約10,000（詳細な地域史重視）</radio>
+    <radio value="variable">新世界生成時に選択可能</radio>
+  </radio-group>
+  <divider/>
+  **B. 天然資源の分布**
+  <radio-group direction="col" value={resource} onChange={setResource}>
+    <radio value="real">現実の地球に準拠</radio>
+    <radio value="random">ランダム生成</radio>
+    <radio value="mixed">地質・地形に応じた確率的生成</radio>
+  </radio-group>
+  <divider/>
+  **C. 地形・気候**
+  <radio-group direction="col" value={terrain} onChange={setTerrain}>
+    <radio value="real">現実の山脈・河川・気候に準拠</radio>
+    <radio value="simple">緯度と平地・山地による簡易計算</radio>
+    <radio value="dynamic">現実の地形＋長期的な気候変動</radio>
+  </radio-group>
+  <divider/>
+  **D. ゲーム開始時の人口分布**
+  <radio-group direction="col" value={initial} onChange={setInitial}>
+    <radio value="cities">原初六都市とその周辺のみに人口が存在</radio>
+    <radio value="natural">世界に少数の先住人口が存在し、六都市が文明の中心となる</radio>
+    <radio value="uniform">居住可能地域に均等に少数人口を配置</radio>
+  </radio-group>
+  <button block onClick={()=>GenUI.issueNewTurn("正式仕様01の詳細選択：タイル数="+({low:"約1000",medium:"約3000",high:"約10000",variable:"選択可能"}[density])+"、資源="+({real:"現実準拠",random:"ランダム",mixed:"地質地形に応じた確率生成"}[resource])+"、地形気候="+({real:"現実準拠",simple:"簡易計算",dynamic:"現実地形と長期気候変動"}[terrain])+"、初期人口="+({cities:"六都市周辺のみ",natural:"先住人口と六都市",uniform:"均等配置"}[initial])+"。正式仕様01を確定し、02に進みましょう。")}>詳細仕様を決定する</button>
+</card>
+
+私としては、先住人口の存在が特に重要だと思います。文明の拡大が単なる無人地帯の開拓ではなく、先住民族との交易、同化、共存、対立を伴うものになるからです。
+
+なお、タイル数については実際のAndroid上での処理速度をまだ検証していません。今回の数値は設計候補であり、GitHubのプログラムもまだ変更していません。
+
+次は **正式仕様02：原初六都市国家の定義** に進みます。

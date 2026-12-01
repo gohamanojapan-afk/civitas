@@ -1,0 +1,669 @@
+{@body const qs=[["経済の基本構造","実物経済・貨幣経済・金融経済を独立管理し相互に接続"],["産業構造","12産業分野の生産・雇用・資本・技術・需要を管理"],["資源分布","地理・気候・埋蔵資源・技術による地域特化を許容"],["食糧経済","生産・消費・備蓄・輸送・輸入・価格を個別管理"],["工業生産","原材料から最終製品までの多段階サプライチェーンを管理"],["企業","企業・商会・財閥・協同組合・国営企業を独立IDで管理"],["市場価格","需給・輸送費・在庫・競争・期待による価格形成"],["交通物流","交易・旅客需要による道路・港湾・鉄道の発展と衰退"],["通貨の誕生","物々交換・商品貨幣・金属貨幣・信用貨幣などの自然発生"],["通貨制度","国家通貨・地方通貨・民間通貨・共通通貨の併存を許容"],["為替","購買力・貿易・金利・信用・資本移動による変動"],["銀行制度","預金・融資・信用創造・銀行間取引・銀行破綻を管理"],["中央銀行","中央銀行の自然発生と金融政策・独立性を管理"],["国家財政","税収・歳出・公債・財政赤字・債務不履行を管理"],["金融市場","株式・債券・商品・為替市場の自然発生を許容"],["資産価格","実体価値と市場価格を分離しバブルと暴落を許容"],["景気循環","投資・消費・信用・在庫・雇用による内生的な景気循環"],["所得と資産格差","階級別所得・資産・税負担・生活水準を独立管理"],["経済体制","所有制度・市場自由度・再分配・国家介入を独立管理"],["国際経済","貿易収支・経常収支・資本移動・対外資産・債務を管理"],["経済制裁","制裁国・対象国・第三国への影響と代替経済圏を管理"],["経済統合","自由貿易・関税同盟・共同市場・通貨統合・財政統合を独立管理"],["経済分断","国家分裂による供給網・通貨・信用・財政移転の断絶を管理"],["観光経済","旅行者消費・サービス輸出・観光雇用・観光依存を管理"],["金融覇権","領土面積とは独立した国際金融・決済・準備通貨の影響力"],["経済危機と復興","飢饉・恐慌・通貨危機・財政破綻・産業転換・復興を許容"],["経済史","産業革命・通貨誕生・金融危機・経済覇権などをLEGACYとして保存"]]}
+{@body const [a,setA]=DIL.useState(qs.map(()=>true))}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様15 確定</text>
+  <spacer/>
+  <caption>15 / 20項目</caption>
+</row>
+<box height={7} background="surface-tertiary" radius="full" clip={true}><box height="100%" width="75%" background="#648bbd"/></box>
+
+正式仕様15-Aの全22項目、15-Bの全14項目、合計36項目を正式採用します。
+
+人口動態、民族創生、言語、ディアスポラ、強制移民、旅行、観光、文化交流までが確定しました。
+
+---
+
+# 16. 食糧・工業・金融・サプライチェーン
+
+今回はCIVITASの経済的な根幹を設計します。
+
+政治的には小国でありながら世界の金融を支配する都市国家、軍事的には最強でありながら財政破綻する帝国、独立を達成したものの食糧供給網を失って荒廃する共和国。
+
+こうした歴史を自然発生させるため、経済を単なる国家の保有資金やGDPの増減ではなく、独自の法則を持つシステムとして構築します。
+
+## 1. 経済を構成する三つの層
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3}>
+    <title size="lg">金融経済</title>
+    <caption>株式・債券・融資・信用・資産価格・資本移動</caption>
+  </box>
+  <row justify="center"><icon name="arrow-up-down" color="secondary"/></row>
+  <box border radius="md" padding={3}>
+    <title size="lg">貨幣経済</title>
+    <caption>通貨・物価・賃金・税収・為替・決済</caption>
+  </box>
+  <row justify="center"><icon name="arrow-up-down" color="secondary"/></row>
+  <box border radius="md" padding={3}>
+    <title size="lg">実物経済</title>
+    <caption>食糧・資源・工場・労働力・住宅・物流・サービス</caption>
+  </box>
+</box>
+
+貨幣を大量に発行しても、食糧や工場が直接増えるわけではありません。
+
+反対に、農業や工業の生産能力が十分であっても、金融危機によって企業が資金を調達できず、生産が停止することがあります。
+
+この三層の乖離が、インフレーション、恐慌、バブル、通貨危機を生み出します。
+
+## 2. 産業の12分類
+
+| 産業 | 主な生産物・機能 |
+|---|---|
+| 農林水産業 | 食糧・木材・天然資源 |
+| 鉱業 | 鉄・銅・貴金属・鉱物 |
+| エネルギー産業 | 燃料・電力 |
+| 基礎工業 | 金属・化学・建材 |
+| 加工工業 | 衣料・食品・生活用品 |
+| 高度工業 | 機械・精密機器・電子機器 |
+| 建設・不動産 | 住宅・工場・公共施設 |
+| 商業 | 卸売・小売・国際貿易 |
+| 交通・物流 | 貨物輸送・旅客輸送 |
+| 金融・保険 | 融資・決済・投資・保険 |
+| 観光・文化 | 宿泊・飲食・芸術・娯楽 |
+| 知識・公共サービス | 教育・医療・研究・行政 |
+
+産業ごとに労働者数、生産設備、資本、技術、生産量、需要、利益率を管理します。
+
+技術が存在することと、実際にその技術を用いた製品を生産できることは区別します。
+
+## 3. 工業サプライチェーン
+
+<box border radius="lg" padding={3} gap={2}>
+  <grid columns={3} gap={2}>
+    {#each [{n:"鉄鉱石",ic:"mountain"},{n:"燃料",ic:"flame"},{n:"木材",ic:"trees"}] as x}
+      <grid-item><box border radius="md" padding={2} align="center"><icon name={x.ic} size="xl"/><text size="sm">{x.n}</text></box></grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **基礎工業**
+    <caption>鉄鋼・化学製品・建材</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **加工・部品産業**
+    <caption>機械部品・工具・電子部品</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **最終製品**
+    <caption>農業機械・船舶・鉄道・軍需品</caption>
+  </box>
+</box>
+
+一つの帝国の内部で地域間分業が進むと、各州は特定の産業に特化するようになります。
+
+その結果、帝国全体では非常に効率的な経済が成立しますが、各州の経済的自立性は低下する可能性があります。
+
+### 国家分裂による供給網の崩壊
+
+{@body const [border,setBorder]=DIL.useState(0)}
+{@body const [reserve,setReserve]=DIL.useState(20)}
+{@body const [alternative,setAlternative]=DIL.useState(10)}
+{@body const raw=Math.min(100,100-border+alternative)}
+{@body const basic=Math.min(100,raw*.95+reserve*.3)}
+{@body const parts=Math.min(100,basic*.92+reserve*.2)}
+{@body const final=Math.min(100,parts*.9+reserve*.1)}
+<card gap={3}>
+  <title>帝国分裂シミュレーター</title>
+  <caption>国境障壁が工業生産に与える影響・簡易モデル</caption>
+  {#each [{n:"国境・貿易障壁",v:border,f:setBorder},{n:"原材料備蓄",v:reserve,f:setReserve},{n:"代替調達能力",v:alternative,f:setAlternative}] as x}
+    <box gap={1}>
+      <row><label>{x.n}</label><spacer/>{x.v}%</row>
+      <slider min={0} max={100} step={5} value={x.v} onChange={x.f}/>
+    </box>
+  {/each}
+  <divider/>
+  {#each [{n:"原材料供給",v:raw},{n:"基礎工業",v:basic},{n:"部品産業",v:parts},{n:"最終製品",v:final}] as x}
+    <box gap={1}>
+      <row><text size="sm">{x.n}</text><spacer/>{x.v.toFixed(1)}%</row>
+      <box height={12} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background={x.v>75?"#6fa68e":x.v>40?"#b99a54":"#bc7973"}/></box>
+    </box>
+  {/each}
+  <caption>説明用の暫定計算式。実装では製品別の投入量、在庫消費、輸送能力、代替材料などを計算します。</caption>
+</card>
+
+以前決定した「独立が必ずしも良い結果をもたらさない」という仕様を、ここで経済的に実現します。
+
+## 4. 食糧安全保障
+
+食糧生産量と食糧自給率、実際の食糧充足率を区別します。
+
+<card gap={2}>
+  <title>ポルト共和国の食糧需給</title>
+  <caption>架空の年間需給・需要100を基準</caption>
+  <row height="32px" gap={1} radius="sm" clip={true}>
+    <box width="35%" background="#6fa68e" align="center" justify="center"><text color="#ffffff">35%</text></box>
+    <box width="55%" background="#729bc9" align="center" justify="center"><text color="#ffffff">55%</text></box>
+    <box width="10%" background="#b99a54" align="center" justify="center"><text size="xs" color="#ffffff">10%</text></box>
+  </row>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#6fa68e"/><caption>国内生産</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>輸入</caption></row>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>備蓄取り崩し</caption></row>
+  </row>
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>食糧自給率</caption><title size="2xl">35%</title></grid-item>
+    <grid-item><caption>食糧充足率</caption><title size="2xl">100%</title></grid-item>
+  </grid>
+</card>
+
+農地が少ない都市国家でも、商業や金融、観光による収入で食糧を輸入できれば繁栄します。
+
+ただし、海上封鎖、戦争、通貨危機などによって輸入が困難になると、急速に食糧危機へ転落する可能性があります。
+
+備蓄は実際の数量として管理し、使用すれば減少するようにします。
+
+## 5. 企業・商会・財閥の誕生
+
+国家だけでなく、経済活動を行う組織にも独立したIDを付与します。
+
+| 経済組織 | 特徴 |
+|---|---|
+| 家族経営 | 農家・職人・商店 |
+| 商会 | 国内外の交易 |
+| ギルド | 職人・商人の共同組織 |
+| 協同組合 | 共同所有・共同利益 |
+| 株式会社 | 出資による資本調達 |
+| 財閥 | 複数産業・金融機関の支配 |
+| 国営企業 | 国家による所有・経営 |
+| 宗教法人 | 宗教施設・土地・慈善事業 |
+| 特許会社 | 国家から特別な営業権を付与 |
+| 多国籍企業 | 複数国家に生産・販売拠点 |
+
+企業は創業者、株主、経営者、資産、負債、従業員、技術、事業拠点を持ちます。
+
+王朝が滅亡しても、その時代に成立した商会が別の国家で活動を続けることがあります。
+
+また、財閥が政党や王朝を支援し、政治的な影響力を獲得することも認めます。
+
+## 6. 通貨の自然発生
+
+ゲーム開始時から全世界に共通通貨が存在する方式は採用しません。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"物々交換",d:"地域内での直接的な交換"},{n:"商品貨幣",d:"穀物・塩・家畜・貴金属など"},{n:"金属貨幣",d:"重量・純度・刻印による価値の保証"},{n:"兌換紙幣",d:"金属や商品との交換を約束する証書"},{n:"信用貨幣",d:"国家・銀行・社会の信用に基づく通貨"},{n:"国際決済通貨",d:"国境を越えた貿易・金融で利用される通貨"}] as x,i}
+    <box border radius="md" padding={2}>
+      **{x.n}**
+      <caption>{x.d}</caption>
+    </box>
+    {#if i<5}<row justify="center"><icon name="arrow-down" size="sm" color="secondary"/></row>{/if}
+  {/each}
+  <caption>発展経路の一例。複数制度の併存や旧制度への回帰も可能。</caption>
+</box>
+
+戦争のために政府が兵士や物資の供給者に支払証書を発行し、それが納税にも使用できるようになり、次第に通貨として流通することも考えられます。
+
+通貨の誕生自体が歴史的イベントになります。
+
+## 7. 一つの国家に複数の通貨
+
+以前話題にした江戸時代の藩札のような仕組みも取り入れます。
+
+<card gap={2}>
+  <title>アウレリア帝国の通貨流通</title>
+  <caption>世界暦850年・架空例</caption>
+  <Chart content={{"chartType":"pie","nameKey":"name","valueKey":"value","data":[{"name":"帝国金貨","value":45},{"name":"地方政府紙幣","value":25},{"name":"商業銀行券","value":15},{"name":"外国通貨","value":10},{"name":"商品貨幣","value":5}]}}/>
+  <caption>決済額に占める各通貨の割合</caption>
+</card>
+
+通貨の発行主体は国家に限定しません。
+
+地方政府、都市国家、銀行、商会、連邦中央政府などが発行できるようにします。
+
+政治的な国家統合が成立しても、通貨統合が成立するとは限りません。
+
+逆に、政治的には独立した複数国家が同じ通貨を利用することもあります。
+
+## 8. 為替市場
+
+為替レートは国家の強さを直接数値化したものではなく、通貨に対する需要と供給によって形成します。
+
+主な変動要因は以下の通りです。
+
+| 要因 | 通貨への影響 |
+|---|---|
+| 相対的な物価 | 購買力の変化 |
+| 貿易収支 | 決済通貨への需要 |
+| 金利差 | 資本移動 |
+| 財政の健全性 | 通貨への信用 |
+| 政治的安定性 | 安全資産需要 |
+| 通貨供給量 | 希少性・インフレ |
+| 国際的な利用度 | 準備通貨需要 |
+| 将来への期待 | 投資・投機的資金移動 |
+
+固定相場制、金本位制、変動相場制、管理変動相場制、共通通貨制度なども自然発生させます。
+
+為替変動には、国家間の経済的なショックを吸収する役割を持たせます。
+
+## 9. 中央銀行と金融政策
+
+中央銀行は最初から存在するのではなく、通貨の乱立、戦費調達、銀行危機、決済制度の発展などを背景に成立します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>金融政策の波及経路</title>
+  {#each ["政策金利の引き上げ","融資金利・国債利回りの変化","企業投資・住宅需要の減少","雇用・消費・生産の変化","物価上昇圧力の低下"] as x,i}
+    <box border radius="md" padding={2} align="center"><text size="sm">{x}</text></box>
+    {#if i<4}<row justify="center"><icon name="arrow-down" color="secondary" size="sm"/></row>{/if}
+  {/each}
+  <caption>典型的な波及経路。効果の大きさや時間差は経済環境によって変化。</caption>
+</box>
+
+中央銀行の政策目的も独立管理します。
+
+物価安定、雇用、為替安定、金融システムの安定、政府への資金供給などです。
+
+中央銀行の独立性が低い国家では、政府が戦費調達のために通貨発行を要求し、インフレーションを引き起こす可能性があります。
+
+## 10. 国家財政と国債
+
+国家には実際の収入と支出を持たせます。
+
+<card gap={3}>
+  <title>アウレリア帝国の国家予算</title>
+  <caption>架空の年間予算・単位：億帝国貨</caption>
+  <grid columns={2}>
+    <grid-item><caption>歳入</caption><title size="2xl">1,200</title></grid-item>
+    <grid-item><caption>歳出</caption><title size="2xl">1,650</title></grid-item>
+  </grid>
+  {#each [{n:"軍事費",v:650},{n:"行政費",v:250},{n:"社会保障",v:220},{n:"公共投資",v:180},{n:"国債利払い",v:200},{n:"地方への財政移転",v:150}] as x}
+    <box gap={1}>
+      <row><caption>{x.n}</caption><spacer/>{x.v}</row>
+      <box height={8} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v/1650*100}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <divider/>
+  <row><text>年間財政赤字</text><spacer/><title color="danger">450億</title></row>
+</card>
+
+財政赤字を補う方法には、増税、国債発行、資産売却、外国からの借入、通貨発行、歳出削減などがあります。
+
+国債は国家の負債であると同時に、保有する銀行、国民、外国政府などの資産になります。
+
+国家が債務不履行を起こすと、債権者側にも損失が発生します。
+
+### 財政の持続可能性
+
+{@body const [debt,setDebt]=DIL.useState(150)}
+{@body const [interest,setInterest]=DIL.useState(6)}
+{@body const [growth,setGrowth]=DIL.useState(3)}
+{@body const [deficit,setDeficit]=DIL.useState(4)}
+{@body const projection=Array.from({length:11},(_,i)=>({year:String(i),value:Array.from({length:i}).reduce(d=>(d*(1+interest/100)+deficit)/(1+growth/100),debt)}))}
+<card gap={3}>
+  <title>国家債務シミュレーター</title>
+  {#each [{n:"初期債務残高 / GDP",v:debt,f:setDebt,min:0,max:300,step:10},{n:"平均名目金利",v:interest,f:setInterest,min:0,max:20,step:.5},{n:"名目GDP成長率",v:growth,f:setGrowth,min:-10,max:15,step:.5},{n:"基礎的財政赤字 / GDP",v:deficit,f:setDeficit,min:-10,max:20,step:1}] as x}
+    <box gap={1}>
+      <row><label>{x.n}</label><spacer/>{x.v}%</row>
+      <slider min={x.min} max={x.max} step={x.step} value={x.v} onChange={x.f}/>
+    </box>
+  {/each}
+  <svg viewBox="0 0 320 180" width="100%">
+    {#each [0,.25,.5,.75,1] as t}
+      <line x1="40" x2="305" y1={150-t*130} y2={150-t*130} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="35" y={154-t*130} textAnchor="end" fontSize="9" fill="currentColor">{Math.round(Math.max(100,...projection.map(p=>p.value))*t)}%</text>
+    {/each}
+    <polyline points={projection.map((p,i)=>`${40+i*26.5},${150-p.value/Math.max(100,...projection.map(p=>p.value))*130}`).join(" ")} fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    {#each [0,2,4,6,8,10] as i}<text x={40+i*26.5} y="168" textAnchor="middle" fontSize="10" fill="currentColor">{i}年</text>{/each}
+  </svg>
+  <caption>10年後の債務残高 / GDP</caption>
+  <title size="2xl" color={projection[10].value>debt?"danger":"success"}>{projection[10].value.toFixed(1)}%</title>
+  <caption>金利・成長率・基礎的財政収支を一定とした簡易モデル。借換えや債務不履行は未反映。</caption>
+</card>
+
+軍事的に勝利を続けている帝国でも、戦費と利払いが増え続ければ、財政的には崩壊に向かうことがあります。
+
+## 11. 株式市場と企業価値
+
+商業や工業が発達すると、個人の資産だけでは大規模な事業を行うことが難しくなります。
+
+そこで、出資制度や株式市場が自然発生します。
+
+企業には次の二種類の価値を持たせます。
+
+- 実体価値：利益、資産、技術、将来の収益力。
+- 市場価値：投資家の期待、金利、需給、信用によって決まる価格。
+
+<card gap={2}>
+  <title>ポルト東方貿易会社の株価</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"market","label":"市場価格"},{"dataKey":"fair","label":"推定実体価値"}],"yAxisMin":0,"data":[{"year":"800","market":100,"fair":100},{"year":"805","market":125,"fair":115},{"year":"810","market":180,"fair":130},{"year":"815","market":300,"fair":150},{"year":"820","market":510,"fair":165},{"year":"825","market":190,"fair":155},{"year":"830","market":85,"fair":130},{"year":"835","market":120,"fair":140},{"year":"840","market":165,"fair":155}]}}/>
+  <caption>架空の貿易会社におけるバブル形成と崩壊。</caption>
+</card>
+
+企業の業績が良好であっても、株価が下落することがあります。
+
+反対に、将来の利益に対する過剰な期待によって、企業の実体価値を大きく超える株価が形成されることもあります。
+
+信用取引や借入による投資が普及した社会では、資産価格の下落が金融機関や実物経済へ波及する仕組みも取り入れます。
+
+## 12. 金融危機の連鎖
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each ["信用拡大・資産価格上昇","過剰投資・債務増加","資産価格の下落","担保価値低下・債務不履行","銀行の損失・融資縮小","企業倒産・失業増加","消費減少・税収減少","国家財政悪化・社会不安"] as x,i}
+    <box border radius="md" padding={2} align="center"><text size="sm">{x}</text></box>
+    {#if i<7}<row justify="center"><icon name="arrow-down" size="sm" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+この過程で、民主主義国家における政権交代、共産主義思想の拡大、全体主義の台頭、地方の独立運動などが起こる可能性があります。
+
+ただし、恐慌が特定の政治思想を必ず生むような固定ルールは設けません。
+
+## 13. 景気循環の自然発生
+
+<card gap={2}>
+  <title>長期的な経済成長と景気循環</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"actual","label":"実際のGDP"},{"dataKey":"potential","label":"潜在GDP"}],"data":[{"year":"1000","actual":100,"potential":100},{"year":"1010","actual":140,"potential":125},{"year":"1020","actual":190,"potential":150},{"year":"1030","actual":140,"potential":180},{"year":"1040","actual":155,"potential":215},{"year":"1050","actual":255,"potential":255},{"year":"1060","actual":360,"potential":300},{"year":"1070","actual":430,"potential":350},{"year":"1080","actual":280,"potential":410},{"year":"1090","actual":350,"potential":470},{"year":"1100","actual":540,"potential":540}]}}/>
+  <caption>説明用の架空GDP指数。景気循環の周期は固定しません。</caption>
+</card>
+
+景気の拡大によって企業が設備投資を増やし、それが過剰生産や在庫増加につながることがあります。
+
+また、技術革新によって新産業が成立し、経済全体の潜在成長率が上昇することもあります。
+
+短期的な景気循環と長期的な文明発展を分離します。
+
+## 14. 経済体制と政治思想の分離
+
+正式仕様05の思想と制度の分離を経済にも適用します。
+
+経済体制は次の8軸で評価することを提案します。
+
+<card gap={2}>
+  <title>ある立憲王国の経済体制</title>
+  {#each [{n:"私有財産の保障",v:90},{n:"市場価格の自由度",v:85},{n:"国家による産業所有",v:25},{n:"所得再分配",v:60},{n:"労働者の権利保障",v:75},{n:"国際貿易の自由度",v:80},{n:"資本移動の自由度",v:70},{n:"金融規制の強度",v:65}] as x}
+    <box gap={1}>
+      <row><text size="sm">{x.n}</text><spacer/>{x.v}</row>
+      <box height={9} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+</card>
+
+民主主義国家でも国営企業が多い場合があり、王政国家でも自由市場が発達する場合があります。
+
+共産主義を掲げる国家が市場経済を部分的に導入することも可能にします。
+
+奴隷労働への依存率や法的身分による経済活動の制限については、正式仕様12-Cと接続します。
+
+## 15. GDPと国民の豊かさは異なる
+
+<card gap={2}>
+  <title>二つの国家の経済比較</title>
+  <caption>架空の経済指標</caption>
+  <table>
+    <table-row>
+      <table-cell/>
+      <table-cell>北方帝国</table-cell>
+      <table-cell>ポルト共和国</table-cell>
+    </table-row>
+    {#each [["人口","8,000万人","500万人"],["GDP","8,000億","2,000億"],["一人当たりGDP","10,000","40,000"],["所得中央値","4,500","32,000"],["食糧充足率","85%","100%"],["財政債務/GDP","180%","45%"],["識字率","55%","96%"],["平均寿命","48歳","75歳"]] as x}
+      <table-row>
+        {#each x as v}<table-cell><text size="sm">{v}</text></table-cell>{/each}
+      </table-row>
+    {/each}
+  </table>
+</card>
+
+GDPが世界最大の帝国であっても、国民の多くが貧困状態にあることを認めます。
+
+階級ごとの所得、資産、負債、生活水準を計算し、経済成長の恩恵を誰が受けているのかを可視化します。
+
+経済規模だけで文明の優劣を判定しません。
+
+## 16. 国際経済と経済圏
+
+政治的な国境とは別に、経済的な勢力圏を形成します。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 260" width="100%">
+    <ellipse cx="115" cy="110" rx="105" ry="90" fill="#729bc9" fillOpacity=".12" stroke="#729bc9" strokeDasharray="5 4"/>
+    <ellipse cx="235" cy="160" rx="95" ry="85" fill="#b99a54" fillOpacity=".12" stroke="#b99a54" strokeDasharray="5 4"/>
+    {#each [{x:70,y:60,n:"農業国"},{x:220,y:55,n:"鉱業国"},{x:85,y:200,n:"工業国"},{x:270,y:210,n:"観光国"}] as p}
+      <line x1={p.x} y1={p.y} x2="170" y2="125" stroke="#929ca5" strokeWidth="3"/>
+      <rect x={p.x-35} y={p.y-16} width="70" height="32" rx="6" fill="#888888" fillOpacity=".15" stroke="#929ca5"/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="125" r="37" fill="#729bc9" fillOpacity=".3" stroke="#729bc9" strokeWidth="2"/>
+    <text x="170" y="120" fontSize="12" textAnchor="middle" fontWeight="bold" fill="currentColor">金融都市</text>
+    <text x="170" y="137" fontSize="10" textAnchor="middle" fill="currentColor">国際決済</text>
+    <text x="78" y="18" fontSize="10" fill="#729bc9">北方経済圏</text>
+    <text x="240" y="252" fontSize="10" fill="#b99a54">南方経済圏</text>
+  </svg>
+  <caption>政治的には異なる国家が、同じ金融都市を中心に経済活動を行う概念図。</caption>
+</box>
+
+農業国、工業国、資源国、観光国、金融国が相互に依存する世界です。
+
+敵対する政治体制を持つ国家同士でも、経済的な相互依存が深ければ、戦争を回避する動機になります。
+
+一方で、依存関係そのものが外交的な圧力の手段にもなります。
+
+## 17. 経済制裁と経済圏の分断
+
+経済制裁は対象国だけに損害を与えるとは限りません。
+
+| 制裁の種類 | 想定される影響 |
+|---|---|
+| 食糧輸出制限 | 食糧価格・農業国の輸出収入 |
+| 資源禁輸 | エネルギー価格・工業生産 |
+| 技術輸出規制 | 高度産業・研究開発 |
+| 金融制裁 | 国際決済・資金調達 |
+| 資産凍結 | 政府・企業・金融機関 |
+| 関税引き上げ | 輸入価格・国内産業 |
+| 渡航制限 | 観光・学術・文化交流 |
+| 海上封鎖 | 物流・食糧・工業全般 |
+
+制裁を受けた国家が、別の経済圏との貿易を拡大したり、独自の通貨決済網を構築したりすることも認めます。
+
+長期的には制裁国の金融覇権が低下する可能性もあります。
+
+## 18. 金融都市国家の世界的影響力
+
+原初六都市国家のうち、商業性の高い都市が世界金融の中心になることも考えられます。
+
+<card gap={2}>
+  <title>世界金融影響力ランキング</title>
+  <caption>世界暦1200年・架空例</caption>
+  {#each [{n:"ポルト都市国家",v:38},{n:"リベルタ共和国",v:24},{n:"アウレリア帝国",v:18},{n:"東方連邦",v:12},{n:"その他",v:8}] as x}
+    <box gap={1}>
+      <row><text size="sm">{x.n}</text><spacer/>{x.v}%</row>
+      <box height={12} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>国際決済・融資・金融資産管理などを合成した相対的影響力。</caption>
+</card>
+
+金融覇権の評価には、国際決済シェア、対外融資、金融資産管理、準備通貨としての利用、信用力などを反映します。
+
+都市国家が軍事的に征服された際、銀行家や資本が別の都市へ逃げ出せば、占領国は領土を獲得しても金融覇権を獲得できない場合があります。
+
+これは正式仕様14の権威都市陥落とも連動します。
+
+## 19. 統合シミュレーション例：ある帝国の経済史
+
+<box border radius="lg" padding={3} gap={3}>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>世界暦180年</caption>
+      **帝国金貨の誕生**
+
+      広域交易と軍事費の支払いを目的として統一貨幣が発行される。
+    </list-item>
+    <list-item>
+      <caption>世界暦320年</caption>
+      **大陸共同市場の成立**
+
+      域内関税が撤廃され、各州が農業・鉱業・工業に特化する。
+    </list-item>
+    <list-item>
+      <caption>世界暦480年</caption>
+      **ポルト国際銀行設立**
+
+      帝国全域の商人に融資し、国際金融の中心となる。
+    </list-item>
+    <list-item>
+      <caption>世界暦560年</caption>
+      **第一次産業革命**
+
+      機械化と鉄道整備によって工業生産が急増する。
+    </list-item>
+    <list-item>
+      <caption>世界暦610年</caption>
+      **鉄道株バブル**
+
+      将来の成長への期待から、株式市場が過熱する。
+    </list-item>
+    <list-item>
+      <caption>世界暦625年</caption>
+      **大恐慌**
+
+      鉄道会社の倒産を契機に銀行危機が発生。失業者が急増する。
+    </list-item>
+    <list-item>
+      <caption>世界暦650年</caption>
+      **帝国の財政危機**
+
+      税収減少と軍事費の増大によって国債への信用が低下する。
+    </list-item>
+    <list-item>
+      <caption>世界暦680年</caption>
+      **帝国分裂**
+
+      各州が独立するが、食糧と工業の供給網が崩壊する。
+    </list-item>
+    <list-item>
+      <caption>世界暦710年</caption>
+      **地方通貨危機**
+
+      独立国家の一部が独自通貨を発行するものの、輸入物価が急騰する。
+    </list-item>
+    <list-item>
+      <caption>世界暦780年</caption>
+      **旧帝国経済共同体成立**
+
+      独立を維持したまま自由貿易と共同決済制度を復活させる。
+    </list-item>
+    <list-item>
+      <caption>世界暦900年</caption>
+      **第二の黄金時代**
+
+      経済統合と旅行の自由化により、かつての帝国より豊かな文明圏が成立する。
+    </list-item>
+  </list>
+  <caption>仕様を組み合わせた架空の歴史。実際のシミュレーション結果ではありません。</caption>
+</box>
+
+政治的な再統一を行わなくても、経済的な再統合によって繁栄を取り戻せるようにします。
+
+## 20. 経済地図モード
+
+| 地図モード | 表示内容 |
+|---|---|
+| GDP | 地域経済の規模 |
+| 一人当たりGDP | 生産・所得水準 |
+| 食糧自給率 | 国内生産への依存 |
+| 食糧充足率 | 実際の食糧供給 |
+| 産業分布 | 農業・工業・サービス |
+| 工業稼働率 | 設備の実際の利用 |
+| 資源分布 | 鉱物・燃料・農業資源 |
+| 物流ネットワーク | 貿易量・輸送能力 |
+| 通貨圏 | 使用される主要通貨 |
+| 金融勢力圏 | 融資・決済・資本依存 |
+| 財政健全性 | 国家債務・財政収支 |
+| 物価上昇率 | インフレーション |
+| 失業率 | 労働市場の状態 |
+| 所得格差 | 階級間・地域間格差 |
+| 観光経済 | 旅行者・観光収入 |
+| 経済荒廃 | 生産能力・資本の喪失 |
+
+画面構成については正式仕様19で最終決定します。
+
+## 21. 経済史のヘッドラインとLEGACY
+
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦180年　LEGACY</caption>
+  **世界初の統一金貨が誕生**
+
+  <text size="sm" color="secondary">アウレリア帝国が共通貨幣を発行。大陸規模の商業活動が拡大する。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦560年　LEGACY</caption>
+  **ポルト文明圏で産業革命**
+
+  <text size="sm" color="secondary">機械化によって工業生産力が飛躍的に向上。周辺国から労働者が流入する。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦625年　重大ニュース</caption>
+  **世界金融恐慌、主要銀行が相次いで破綻**
+
+  <text size="sm" color="secondary">資産価格の急落が実物経済へ波及。各国で失業と社会不安が拡大。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦710年　重大ニュース</caption>
+  **旧帝国北部、通貨危機から食糧危機へ**
+
+  <text size="sm" color="secondary">通貨価値の下落によって食糧輸入が困難となり、住民の国外流出が始まる。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦900年　LEGACY</caption>
+  **ポルト貨、世界最大の国際決済通貨に**
+
+  <text size="sm" color="secondary">小さな都市国家が、領土面積とは不釣り合いな世界的金融影響力を獲得。</text>
+</box>
+
+---
+
+## 22. 正式仕様16の選択
+
+<card gap={3}>
+  <caption>仕様策定 16 / 20</caption>
+  <title size="lg">食糧・工業・金融・サプライチェーン</title>
+  <caption>従来の仕様との整合性を考慮した推奨案です。</caption>
+  {#each qs as q,i}
+    <checkbox checked={a[i]} onChange={v=>setA(old=>old.map((x,j)=>i===j?v:x))}>
+      **{i+1}. {q[0]}**
+
+      <text size="sm" color="secondary">{q[1]}</text>
+    </checkbox>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <row align="center">
+    <caption>採用予定項目</caption>
+    <spacer/>
+    <title size="xl">{a.filter(Boolean).length} / 27</title>
+  </row>
+  <button block variant="outline" onClick={()=>setA(qs.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様16の選択："+qs.map((q,i)=>q[0]+"="+(a[i]?q[1]:"再検討")).join("、")+"。"+(a.every(Boolean)?"正式仕様16を確定し、17に進みましょう。":"未採用項目を再検討しましょう。"))}>正式仕様16を確定する</button>
+</card>
+
+## 現在の仕様策定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・文明の記憶","人口・民族・文化・大移動・旅行","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<15?"check-circle-filled":i===15?"circle-dot":"circle"} color={i<15?"success":i===15?"#648bbd":"tertiary"} size="sm"/>
+      <text size="sm" color="secondary">{String(i+1).padStart(2,"0")}</text>
+      <box flex={1}><text size="sm" color={i>15?"secondary":"default"} weight={i===15?"medium":"normal"}>{s}</text></box>
+      {#if i===15}<caption>検討中</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回の12産業分類、10種類の経済組織、8軸の経済体制、金融市場の構造は新規提案です。
+
+約3000タイルで全企業・全製品・全金融取引を逐一計算すると処理負荷が大きくなるため、一般企業は産業集団として集約し、歴史的に重要な企業や金融機関は個別管理する方式を検討します。価格形成式、通貨発行条件、信用創造の計算方法、計算頻度は未確定です。GitHubへの変更も行っていません。
+
+---
+
+次は **正式仕様17：辺境経済・抵抗勢力** です。
+
+今回の経済システムを導入することで、辺境にも独自の経済を持たせることができます。
+
+中央政府が財政破綻して地方への公共サービスを停止しても、地方の商人、農民、宗教組織、旧貴族などが独自の経済圏を形成し、地域社会を維持するかもしれません。
+
+そして、その地域が独自の通貨、税制、行政機関を持ち始める。
+
+**国家が崩壊した土地から、再び国家が生まれていく過程**を次の仕様で設計しましょう。

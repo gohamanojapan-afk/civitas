@@ -1,0 +1,332 @@
+これは非常に面白い追加です。CIVITASにおいて、歴史が単なる過去の記録ではなく、**後世の人々の思想や行動を変える政治的・文化的資源になる**ということですね。
+
+実際に起きた歴史と、人々によって語り継がれる歴史、そして権力者が利用する歴史を分離しましょう。
+
+正式仕様14-Bとして「文化的アーティファクト・歴史的記憶・神話」を追加することを提案します。
+
+# 14-B. 文化的アーティファクトと歴史の継承
+
+## 1. アーティファクトの種類
+
+文化的アーティファクトは、物理的な遺物だけでなく、世代を超えて伝承される無形の文化資産も含みます。
+
+| 分類 | アーティファクト |
+|---|---|
+| 文学 | 詩・小説・戯曲・叙事詩 |
+| 宗教 | 聖典・預言書・宗教説話 |
+| 思想 | 哲学書・政治論・人権宣言 |
+| 歴史 | 年代記・戦争記録・回想録 |
+| 神話 | 民族創生・建国神話 |
+| 英雄伝 | 解放者・建国者・殉教者の物語 |
+| 音楽 | 民謡・国歌・宗教音楽 |
+| 美術 | 絵画・彫刻・工芸品 |
+| 法制度 | 憲法・法典・勅書・条約 |
+| 王朝遺物 | 王冠・宝剣・印章・系図 |
+| 建造物 | 宮殿・神殿・記念碑・墓陵 |
+| 口承文化 | 伝説・民話・祭礼・伝統儀式 |
+
+すべてに固有のArtifact IDを付与し、創作者、成立年代、発祥地、関連人物、関連事件、継承者を記録します。
+
+## 2. 歴史から文学が自然発生する
+
+例えば、ある王朝が滅亡したとします。
+
+<box border radius="lg" padding={3} gap={2}>
+  <caption>世界暦412年</caption>
+  **アストリア王朝滅亡**
+
+  王女エレナは故郷を失い、遠方の王国へ亡命する。
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <caption>世界暦428年</caption>
+  **亡命先で詩集を執筆**
+
+  故郷への思い、失われた家族、戦争の悲しみを詩に残す。
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box background="surface-secondary" radius="md" padding={3}>
+    <caption>文化的アーティファクト No.00842</caption>
+    <title size="lg">『失われし春の王国』</title>
+    <text italic={true}>父祖の鐘はもう鳴らず、</text>
+    <text italic={true}>城の庭には名もなき花が咲く。</text>
+    <text italic={true}>私の帰るべき国はなくとも、</text>
+    <text italic={true}>我が国は私の心に眠る。</text>
+    <divider/>
+    <caption>作者：エレナ・アストリア王女</caption>
+    <caption>分類：詩集・亡命文学</caption>
+    <caption>原典成立：世界暦428年</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <caption>世界暦600年</caption>
+  **旧アストリア民族の代表的文学となる**
+
+  祖国を知らない亡命者の子孫にも伝承される。
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <caption>世界暦810年</caption>
+  **アストリア復興運動が詩集を政治的象徴として採用**
+
+  王女の死から数百年後、祖国復興を求める政治運動が成立する。
+</box>
+
+王女本人は戦争の悲しみを詠んだだけだったのに、400年後の政治家がその詩を開戦の根拠にすることもあります。
+
+作者の意図と後世の解釈が一致する必要はありません。
+
+## 3. 三種類の歴史を独立管理する
+
+ここが今回の仕様の核心です。
+
+<grid columns={3} gap={2}>
+  <grid-item>
+    <box border radius="md" padding={2}>
+      **実際の歴史**
+      <caption>シミュレーション内で本当に起きた出来事</caption>
+    </box>
+  </grid-item>
+  <grid-item>
+    <box border radius="md" padding={2}>
+      **伝承された歴史**
+      <caption>文学・神話・教育を通じて人々が認識する歴史</caption>
+    </box>
+  </grid-item>
+  <grid-item>
+    <box border radius="md" padding={2}>
+      **政治的な歴史**
+      <caption>政府や政党が正統性を主張するために提示する歴史</caption>
+    </box>
+  </grid-item>
+</grid>
+
+例えば、ある土地に関して次のような異なる認識が成立します。
+
+| 主体 | 歴史認識 |
+|---|---|
+| 実際の歴史 | 複数民族が長期間居住していた |
+| A民族の伝承 | 神から授けられた祖先の土地 |
+| B民族の伝承 | 英雄が解放した約束の土地 |
+| A国政府 | 歴史的領土の回復を主張 |
+| B国政府 | 現在の住民の自決権を主張 |
+| 歴史学者 | 双方の伝承と史料を比較検証 |
+
+プレイヤーは神の視点から実際の歴史を確認できますが、ゲーム内の人物は必ずしも真実を知っているわけではありません。
+
+## 4. アーティファクトの属性
+
+アーティファクト自体にも独立したパラメータを持たせます。
+
+<card gap={2}>
+  <caption>アーティファクト詳細画面・架空例</caption>
+  <title size="lg">『七王国解放叙事詩』</title>
+  <caption>成立：世界暦316年</caption>
+  <caption>作者：解放民出身の詩人アルノ</caption>
+  <divider/>
+  {#each [{n:"芸術的価値",v:85},{n:"歴史的価値",v:75},{n:"宗教的神聖性",v:40},{n:"民族的象徴性",v:95},{n:"政治的影響力",v:80},{n:"国際的知名度",v:55},{n:"史実との整合性",v:60},{n:"保存状態",v:90}] as a}
+    <box gap={1}>
+      <row><text size="sm">{a.n}</text><spacer/>{a.v}</row>
+      <box height={8} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <divider/>
+  **現在の解釈**
+  <text size="sm">民族解放の象徴、宗教的寓話、旧帝国復興の根拠など、複数の解釈が存在する。</text>
+</card>
+
+芸術的価値が高い作品が政治的影響力を持つとは限りません。逆に、文学的には平凡な文書が、建国の根拠として極めて重要になることもあります。
+
+## 5. 歴史の神話化
+
+歴史的な事件は、世代を経るにつれて神話や伝説へと変化する可能性があります。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"実在した人物",d:"地方の解放運動を率いた指導者"},{n:"英雄",d:"死後、その功績が文学として伝承される"},{n:"民族の父",d:"後世の国家が建国の象徴として採用する"},{n:"伝説的人物",d:"実際の功績にさまざまな逸話が加わる"},{n:"神聖な存在",d:"宗教的な崇敬や新しい教義の対象になる"}] as a,i}
+    <box border radius="md" padding={2}>
+      **{a.n}**
+      <caption>{a.d}</caption>
+    </box>
+    {#if i<4}<row justify="center"><icon name="arrow-down" size="sm" color="secondary"/></row>{/if}
+  {/each}
+  <caption>神話化の一例。必ずこの順序で進むわけではありません。</caption>
+</box>
+
+奴隷解放の指導者が後世に聖人として崇敬され、その人物の言葉が聖典となり、やがて新しい宗教が生まれることも可能です。
+
+仕様09の宗教・思想の自然発生システムとも接続します。
+
+## 6. 同じ作品から異なる思想が生まれる
+
+一つの文学作品や聖典が、全く異なる政治運動の源流になることも認めます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3} align="center">
+    **『失われし春の王国』**
+    <caption>王女エレナの亡命文学</caption>
+  </box>
+  <row justify="center"><icon name="git-fork" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each [{n:"王政復古派",d:"旧王朝の復興を求める"},{n:"民族自決派",d:"祖先の土地で独立国家を求める"},{n:"博愛主義派",d:"戦争と迫害のない世界を求める"},{n:"帝国復興派",d:"旧王国の歴史的領土の回復を求める"}] as a}
+      <grid-item>
+        <box border radius="md" padding={2}>
+          **{a.n}**
+          <caption>{a.d}</caption>
+        </box>
+      </grid-item>
+    {/each}
+  </grid>
+</box>
+
+同じ王女の詩を引用して、ある政党は平和を訴え、別の政党は戦争を正当化する。
+
+思想や宗教の系譜だけでなく、**解釈の系譜**も管理したいところです。
+
+## 7. 歴史的領有権と政治利用
+
+領土に対する主張を複数の根拠から構成します。
+
+| 主張の根拠 | 内容 |
+|---|---|
+| 歴史的統治 | かつて自国が統治していた |
+| 民族的帰属 | 祖先が居住していた |
+| 宗教的聖地 | 聖典や宗教伝承に記載されている |
+| 王朝的継承 | 旧王朝の相続権を主張 |
+| 法的根拠 | 条約・勅書・国際協定 |
+| 神話的根拠 | 建国神話・民族創生の伝説 |
+| 文学的象徴 | 詩・英雄伝・亡命文学 |
+| 現在の住民意思 | 現地住民の帰属意識や自決 |
+
+ただし、主張が存在することと、その主張が正当であることは区別します。
+
+政治家の野心、清廉性、正統性重視、目的至上性などの属性によって、歴史を誠実に解釈する人物もいれば、自らの政治目的に都合よく利用する人物も現れます。
+
+これは仕様07の人物属性、仕様10の歴史的怨恨、仕様11の公式の開戦理由と実際の目的の分離にも接続できます。
+
+## 8. アーティファクトの保存・喪失・再発見
+
+文明が崩壊すると、文化的アーティファクトも失われる可能性があります。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{y:240,n:"『初代皇帝年代記』成立"},{y:480,n:"首都陥落・王立図書館焼失"},{y:481,n:"年代記の原本が失われる"},{y:650,n:"一部の記述が修道院の写本に残る"},{y:920,n:"学者が古い写本を再発見"},{y:940,n:"翻訳・研究によって世界に普及"},{y:980,n:"古代文明復興運動が成立"}] as a,i}
+    <row align="center" gap={3}>
+      <text color="secondary" size="sm" width="65px">{a.y}年</text>
+      <box flex={1}><text size="sm">{a.n}</text></box>
+    </row>
+    {#if i<6}<divider/>{/if}
+  {/each}
+</box>
+
+アーティファクトの保存手段には、口承、写本、翻訳、印刷、図書館、博物館、宗教施設などを用意します。
+
+技術が発展すると複製や保存が容易になりますが、戦乱や迫害、言語の消滅によって読解できなくなる場合もあります。
+
+また、偽書や誤訳、作者不明の作品、後世の加筆も存在できるようにします。
+
+## 9. 文化的アーティファクトの影響力
+
+<card gap={2}>
+  <title>『失われし春の王国』の600年間</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"a","label":"文化的知名度"},{"dataKey":"b","label":"政治的影響力"},{"dataKey":"c","label":"民族的象徴性"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"428年","a":5,"b":0,"c":10},{"year":"500年","a":25,"b":5,"c":35},{"year":"600年","a":50,"b":15,"c":65},{"year":"700年","a":65,"b":10,"c":70},{"year":"810年","a":80,"b":95,"c":95},{"year":"850年","a":90,"b":85,"c":98},{"year":"950年","a":95,"b":25,"c":85},{"year":"1050年","a":98,"b":10,"c":75}]}}/>
+  <caption>架空の推移。復興運動の時代に政治的影響力が急上昇し、その後は文学作品として広く親しまれる。</caption>
+</card>
+
+作品が成立した時点ではほとんど注目されず、数百年後に突然大きな影響力を持つこともあります。
+
+これは歴史的怨恨の再燃にもつながります。
+
+## 10. CIVITAS内の世界文化遺産
+
+文化的アーティファクトを国家の所有物としてだけでなく、民族、宗教、文明、さらには全人類の共有財産として扱うことも提案します。
+
+国家が滅亡しても、その国家が生み出した文学や音楽が世界中で親しまれることがあります。
+
+<card gap={2}>
+  <title>世界文化遺産ランキング</title>
+  <caption>世界暦1200年・架空の表示例</caption>
+  {#each [{n:"失われし春の王国",s:"亡命文学・アストリア王女",v:98},{n:"七王国解放叙事詩",s:"英雄伝・解放民の詩人",v:91},{n:"普遍慈愛の書",s:"聖典・コンコルディア",v:86},{n:"ポルト夜想曲",s:"音楽・解放民文化",v:79},{n:"万民平等宣言",s:"人権思想・リベルタ",v:72}] as a,i}
+    <row align="center">
+      <title color="secondary" size="lg" width="22px">{i+1}</title>
+      <box flex={1} gap={1}>
+        **{a.n}**
+        <caption>{a.s}</caption>
+        <box height={6} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background="#729bc9"/></box>
+      </box>
+      <text tabularNums={true}>{a.v}</text>
+    </row>
+    {#if i<4}<divider/>{/if}
+  {/each}
+</card>
+
+軍事的には滅亡した小国が、文化的には世界最大の帝国よりも大きな影響を後世に残す可能性があります。
+
+## 11. 新しいLEGACYとヘッドライン
+
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦428年　文化史</caption>
+  **亡命王女エレナ、詩集『失われし春の王国』を完成**
+  <text size="sm" color="secondary">祖国の滅亡と亡命生活を綴った作品が、亡命者の間で広まり始める。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦810年　重大ニュース</caption>
+  **「古の姫君の無念を晴らす時が来た」**
+  <text size="sm" color="secondary">アストリア復興党が王女の詩を引用し、旧王国領の返還を要求。現地政府はこれを拒否。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦835年　学術史</caption>
+  **古文書の発見、建国神話に新たな解釈**
+  <text size="sm" color="secondary">歴史学者が従来の領有権主張と矛盾する史料を発見。国内で論争が起きる。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦1050年　LEGACY</caption>
+  **王女エレナの詩、全大陸で翻訳される**
+  <text size="sm" color="secondary">成立から622年。亡命文学の代表作として世界的な文化遺産となる。</text>
+</box>
+
+---
+
+## 正式仕様14-Bの選択
+
+{@body const qs=[{n:"アーティファクト",o:["12分野の有形・無形文化資産を独立IDで管理","物理的な遺物のみ管理"]},{n:"文化作品の誕生",o:["人物の経験・歴史的事件・文化交流から自然生成","ランダムな文化イベントとして生成"]},{n:"歴史認識",o:["実際の歴史・伝承された歴史・政治的な歴史を独立管理","すべての人物が実際の歴史を共有"]},{n:"アーティファクトの価値",o:["8分野の価値・影響力・保存状態を独立管理","単一の文化価値で管理"]},{n:"神話化",o:["英雄伝・民族創生神話・聖典への発展を許容","史実のみ伝承"]},{n:"作品の解釈",o:["作者の意図と後世の解釈を分離し解釈の系譜を保存","作品の意味を固定"]},{n:"歴史の政治利用",o:["領有権・王権・民族意識・開戦理由への政治利用を許容","文化作品と政治を分離"]},{n:"歴史的領有権",o:["8種類の主張根拠と実際の正統性・住民意思を独立管理","旧領土のみを根拠とする"]},{n:"文化の保存",o:["口承・写本・翻訳・印刷・図書館などによる保存と喪失","成立した文化作品は永久保存"]},{n:"史料の信頼性",o:["偽書・誤訳・加筆・史料批判・再発見を許容","すべての史料を正確な記録とする"]},{n:"文化的影響力",o:["国家滅亡後も文化的影響力の拡大・衰退を許容","国家の存続と文化的影響力を連動"]},{n:"文化遺産",o:["民族・国家・宗教・文明・全人類の文化遺産として承認","発祥国家の文化資産としてのみ管理"]},{n:"歴史記録",o:["作品誕生・神話化・再発見・政治利用・世界的普及をLEGACYとして保存","文化作品の成立のみ記録"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>追加仕様 14-B</caption>
+  <title size="lg">文化的アーティファクト・歴史的記憶・神話</title>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様14-Bの選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様14・14-Bを統合して最終確認しましょう。")}>正式仕様14-Bを採用する</button>
+</card>
+
+今回の12分類、8評価指標、8種類の領有権主張は新規提案です。作品の自動生成方法、伝承の変質速度、保存に必要な計算資源などは未確定です。GitHubへの変更も行っていません。
+
+---
+
+これまでのCIVITASでは、歴史的事件が国家や民族を変化させていました。
+
+今回の仕様では、さらに循環が生まれます。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 300" width="100%">
+    <defs>
+      <marker id="cycle14b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#929ca5"/></marker>
+    </defs>
+    {#each Array.from({length:6},(_,i)=>i) as i}
+      <path d={`M${170+Math.sin((i+.32)*Math.PI/3)*110} ${150-Math.cos((i+.32)*Math.PI/3)*110} Q${170+Math.sin((i+.5)*Math.PI/3)*120} ${150-Math.cos((i+.5)*Math.PI/3)*120} ${170+Math.sin((i+.68)*Math.PI/3)*110} ${150-Math.cos((i+.68)*Math.PI/3)*110}`} stroke="#929ca5" strokeWidth="1.8" fill="none" markerEnd="url(#cycle14b)"/>
+    {/each}
+    {#each ["歴史的事件","文学・芸術","伝承・神話","帰属意識","思想・政治運動","新たな歴史"] as n,i}
+      <rect x={170+Math.sin(i*Math.PI/3)*110-64} y={150-Math.cos(i*Math.PI/3)*110-20} width="128" height="40" rx="7" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={170+Math.sin(i*Math.PI/3)*110} y={154-Math.cos(i*Math.PI/3)*110} fontSize="12" textAnchor="middle" fill="currentColor">{n}</text>
+    {/each}
+    <text x="170" y="144" textAnchor="middle" fontSize="14" fontWeight="bold" fill="currentColor">CIVITAS</text>
+    <text x="170" y="163" textAnchor="middle" fontSize="11" fill="currentColor">歴史の自己生成</text>
+  </svg>
+</box>
+
+**歴史が物語を生み、物語が新しい歴史を生む。**
+
+2000年間シミュレーションした後に、ある戦争の原因を調べていくと、1200年前に亡命先で一人の姫が書いた詩にたどり着く。
+
+そんな世界を実現できれば、CIVITASは国家シミュレーションを超えて、文明の記憶そのものをシミュレーションするゲームになりますね。

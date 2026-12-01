@@ -1,0 +1,356 @@
+# CIVITAS MASTER SPECIFICATION
+## 正式仕様12 統合版 ― 国家統合・国民形成・人権・文化
+
+<row align="center">
+  <caption>11 / 20項目確定済み</caption>
+  <spacer/>
+  <badge color="info">仕様12 最終確認</badge>
+</row>
+<box height={6} background="surface-tertiary" radius="full" clip={true}>
+  <box height="100%" width="55%" background="#648bbd"/>
+</box>
+
+正式仕様12-Cの全13項目を採用します。
+
+今回の追加によって、仕様12は当初の国家統合システムから、国家が人々を統合し、新しい国民、文化、社会制度を生み出す過程を扱う、より大きな仕様へと発展しました。
+
+12-A（国家統合）、12-B（帰属意識）、12-C（奴隷制・人権・文化）を統合して最終確認します。
+
+# 1. 統合仕様の基本構造
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3} align="center">
+    **国家・政治共同体**
+    <caption>統治制度・主権・権威・法律</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **経済的統合**
+        <caption>市場・産業・通貨・労働</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **社会的統合**
+        <caption>帰属意識・身分・人権</caption>
+      </box>
+    </grid-item>
+  </grid>
+  <row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **人口移動**
+        <caption>移民・難民・強制移民</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **文化・思想**
+        <caption>継承・発明・融合・改革</caption>
+      </box>
+    </grid-item>
+  </grid>
+  <row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **新しい文明・国民・民族の誕生**
+    <caption>次世代の国家形成や政治思想の基盤</caption>
+  </box>
+</box>
+
+各システムは相互に影響しますが、必ずしも同じ方向に発展するわけではありません。
+
+政治的には統一されていても民族間の対立が激しい帝国や、政治的には分裂していても共通の国民意識を持つ文化圏、経済的には繁栄していても人権保障が著しく遅れている共和国などが存在できます。
+
+# 2. 統合後のデータ管理構造
+
+従来の仕様と重複する部分を整理し、以下の主体を独立して管理します。
+
+| 管理主体 | ID | 管理する内容 |
+|---|---|---|
+| 国家 | State ID | 主権・領土・政府 |
+| 政治共同体 | Union ID | 連盟・連邦・帝国 |
+| 地方政府 | Region ID | 州・自治領・都市 |
+| 王朝・家系 | Dynasty ID | 血統・継承・家系 |
+| 人物 | Person ID | 能力・身分・思想 |
+| 人口集団 | Cohort ID | 人口・世代・社会階級 |
+| 民族 | Ethnic ID | 祖先・民族的系譜 |
+| 帰属意識 | Identity ID | 国民・地域・文明意識 |
+| 文化 | Culture ID | 音楽・言語・食文化など |
+| 法的身分制度 | Status ID | 権利・自由・法的制限 |
+| 思想 | Idea ID | 政治・社会・人権思想 |
+| 宗教 | Religion ID | 信仰・教義・宗派 |
+| 歴史的事件 | Event ID | 戦争・改革・移民など |
+
+特に重要なのは、国家ID、民族ID、文化ID、帰属意識IDを分離することです。
+
+国家が滅亡しても民族や文化は残り、国民意識が存続することもあります。逆に、国家が存続している間に新しい民族や文化が誕生することもあります。
+
+# 3. 人口集団の構造
+
+約3000の陸地タイルで長期間のシミュレーションを行うため、一般住民は人口集団単位で管理する案を採用します。
+
+<card gap={2}>
+  <caption>人口集団データの表示例（架空）</caption>
+  <title size="lg">ポルト市・第三世代解放民共同体</title>
+  <title size="2xl" tabularNums={true}>24,800人</title>
+  <divider/>
+  <row><text color="secondary">法的国籍</text><spacer/>アウレリア帝国</row>
+  <row><text color="secondary">法的身分</text><spacer/>解放民・制限市民</row>
+  <row><text color="secondary">祖先民族</text><spacer/>南方系・オリエンス系</row>
+  <row><text color="secondary">主な言語</text><spacer/>ポルト混合語</row>
+  <row><text color="secondary">宗教</text><spacer/>普遍慈愛教</row>
+  <divider/>
+  **社会階級構成**
+  <row height="22px" gap={1} radius="sm" clip={true}>
+    {#each [{v:45,c:"#729bc9"},{v:25,c:"#6fa68e"},{v:15,c:"#b99a54"},{v:10,c:"#a18ac4"},{v:5,c:"#929ca5"}] as a}
+      <box width={`${a.v}%`} background={a.c}/>
+    {/each}
+  </row>
+  {#each [{n:"労働者・職人",v:45,c:"#729bc9"},{n:"農民",v:25,c:"#6fa68e"},{n:"商人",v:15,c:"#b99a54"},{n:"知識人",v:10,c:"#a18ac4"},{n:"その他",v:5,c:"#929ca5"}] as a}
+    <row gap={2}><box size="9px" background={a.c}/><caption>{a.n}</caption><spacer/><text size="sm">{a.v}%</text></row>
+  {/each}
+  <divider/>
+  **帰属意識**
+  {#each [{n:"祖先民族",v:65},{n:"ポルト市民",v:90},{n:"帝国民",v:75},{n:"解放民共同体",v:85},{n:"宗教共同体",v:70}] as a}
+    <box gap={1}>
+      <row><text size="sm">{a.n}</text><spacer/>{a.v}</row>
+      <box height={8} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <divider/>
+  **歴史的背景**
+
+  <caption>祖先は150年前の戦争によって強制移住。70年前に奴隷身分から解放された。独自の音楽・食文化を形成し、市民権の完全保障を求める政治運動が発展している。</caption>
+</card>
+
+このような人口集団が、世代交代、婚姻、移民、階級移動、教育、政治参加によって変化していきます。
+
+# 4. 法的身分と人権の詳細
+
+12-Cで採用した9種類の法的身分について、実装上は完全に排他的な分類にしないことを提案します。
+
+例えば、解放民でありながら完全市民である人物や、外国人でありながら戦争捕虜である人物も存在するためです。
+
+権利についても独立した属性を設けます。
+
+| 権利 | 管理する内容 |
+|---|---|
+| 人身の自由 | 隷属・拘束からの自由 |
+| 移動の自由 | 居住地・移住先の選択 |
+| 財産権 | 財産の所有・相続 |
+| 職業選択権 | 職業・労働契約の自由 |
+| 婚姻・家族権 | 婚姻・家族形成 |
+| 教育を受ける権利 | 教育機会へのアクセス |
+| 信仰の自由 | 宗教の選択・実践 |
+| 言論・結社の自由 | 思想表明・政治組織 |
+| 司法上の権利 | 法的保護・裁判 |
+| 政治参加権 | 選挙・公職への参加 |
+
+法的に保障された権利と、実際に享受できる権利を区別します。
+
+これにより、奴隷制を廃止した国家であっても、差別や事実上の強制労働が残る状態を表現できます。
+
+# 5. 文明の発展を多次元で評価する
+
+これまでは人口、経済、技術、軍事力などが国家の発展を示す主な指標でした。
+
+今回の仕様を踏まえ、文明の発展を次の8分野から評価することを提案します。
+
+{@body const axes=["経済","科学技術","行政統治","軍事","文化芸術","社会統合","人権保障","教育・学術"]}
+{@body const civs=[{n:"巨大な軍事帝国",v:[90,65,85,98,75,45,15,55],c:"#b99a54"},{n:"自由学術都市",v:[65,95,70,20,90,85,95,98],c:"#729bc9"},{n:"多民族商業連邦",v:[95,80,75,55,85,90,80,85],c:"#6fa68e"}]}
+{@body const [ci,setCi]=DIL.useState(0)}
+<card gap={3}>
+  <title>文明発展プロファイル</title>
+  <segmented-control size="md" value={String(ci)} onChange={v=>setCi(Number(v))} options={[{"label":"帝国","value":"0"},{"label":"学術都市","value":"1"},{"label":"商業連邦","value":"2"}]}/>
+  <title textAlign="center">{civs[ci].n}</title>
+  <svg viewBox="0 0 340 300" width="100%">
+    {#each [20,40,60,80,100] as r}
+      <polygon points={axes.map((_,i)=>`${170+Math.sin(i*Math.PI/4)*r},${145-Math.cos(i*Math.PI/4)*r}`).join(" ")} fill="none" stroke="currentColor" opacity=".15"/>
+    {/each}
+    {#each axes as a,i}
+      <line x1="170" y1="145" x2={170+Math.sin(i*Math.PI/4)*100} y2={145-Math.cos(i*Math.PI/4)*100} stroke="currentColor" opacity=".15"/>
+      <text x={170+Math.sin(i*Math.PI/4)*130} y={149-Math.cos(i*Math.PI/4)*125} fontSize="11" textAnchor="middle" fill="currentColor">{a}</text>
+    {/each}
+    <polygon points={civs[ci].v.map((v,i)=>`${170+Math.sin(i*Math.PI/4)*v},${145-Math.cos(i*Math.PI/4)*v}`).join(" ")} fill={civs[ci].c} fillOpacity=".22" stroke={civs[ci].c} strokeWidth="2"/>
+    {#each civs[ci].v as v,i}
+      <circle cx={170+Math.sin(i*Math.PI/4)*v} cy={145-Math.cos(i*Math.PI/4)*v} r="3" fill={civs[ci].c}/>
+    {/each}
+  </svg>
+  <grid columns={2} gap={2}>
+    {#each axes as a,i}
+      <grid-item>
+        <row><caption>{a}</caption><spacer/>**{civs[ci].v[i]}**</row>
+      </grid-item>
+    {/each}
+  </grid>
+  <caption>架空の文明比較。仕様05の文明維持能力とは別の評価・表示用指標です。</caption>
+</card>
+
+世界最大の帝国が、最も文化的・倫理的に発展した文明とは限りません。
+
+また、人権保障に優れた小さな都市国家が、軍事力ではなく思想的権威によって世界を変えていくことも可能になります。
+
+# 6. 統合された歴史シミュレーションの例
+
+12-A・B・Cが相互作用すると、次のような歴史が自然に生まれる可能性があります。
+
+<card gap={3}>
+  <title size="lg">アウレリア文明千年史</title>
+  <caption>仕様の相互作用を示す架空の歴史</caption>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>世界暦100年</caption>
+      **三王国による防衛連盟の成立**
+
+      共通の敵国に対抗するため、異なる民族の王国が同盟を結ぶ。
+    </list-item>
+    <list-item>
+      <caption>世界暦220年</caption>
+      **アウレリア帝国の成立**
+
+      経済・軍事・外交が統合され、旧王国は自治領となる。
+    </list-item>
+    <list-item>
+      <caption>世界暦310年</caption>
+      **海外征服と奴隷制の拡大**
+
+      戦争による強制移民が増加し、帝国内の人口構成が変化する。
+    </list-item>
+    <list-item>
+      <caption>世界暦420年</caption>
+      **帝国民意識の成立**
+
+      旧王国の民族差を超えた帰属意識が形成される。ただし、奴隷身分の住民は多くの権利から排除されている。
+    </list-item>
+    <list-item>
+      <caption>世界暦510年</caption>
+      **普遍平等思想の誕生**
+
+      聖職者が宗教教義と奴隷制の矛盾を指摘。新しい社会思想が誕生する。
+    </list-item>
+    <list-item>
+      <caption>世界暦580年</caption>
+      **解放戦争と帝国の分裂**
+
+      奴隷制廃止をめぐって中央政府と地方領主が対立。内戦へ発展する。
+    </list-item>
+    <list-item>
+      <caption>世界暦630年</caption>
+      **奴隷制の廃止**
+
+      解放民の一部は自治都市を形成し、独自の政治運動を開始する。
+    </list-item>
+    <list-item>
+      <caption>世界暦710年</caption>
+      **ポルト文化の黄金時代**
+
+      解放民の伝統と帝国文化が融合し、新しい音楽・文学・食文化が発展する。
+    </list-item>
+    <list-item>
+      <caption>世界暦850年</caption>
+      **新しいアウレリア国民の誕生**
+
+      祖先民族や旧来の法的身分を超えた共通の国民意識が広がる。
+    </list-item>
+    <list-item>
+      <caption>世界暦1100年</caption>
+      **アウレリア連邦共和国の成立**
+
+      旧帝国の文化と国民意識を基盤として再統一。帝政ではなく、自由と平等を掲げる連邦国家が誕生する。
+    </list-item>
+  </list>
+</card>
+
+同じ文明の中で、王朝史、戦争史、宗教史、文化史、人権史が並行して進んでいきます。
+
+こうした歴史を、あらかじめ用意したイベントシナリオではなく、各システムの相互作用から自然発生させることが目標です。
+
+# 7. 他の正式仕様との整合性
+
+| 正式仕様 | 今回の追加・変更 |
+|---|---|
+| 03 国家形成 | 解放民・移民共同体による建国 |
+| 05 政治思想 | 人権思想・解放思想の自然発生 |
+| 06 社会階級 | 法的身分・階級・帰属意識の分離 |
+| 07 人物・王朝 | 人物の身分変化・複数の帰属意識 |
+| 08 権威 | 人権思想や文化による権威形成 |
+| 09 宗教 | 奴隷制と教義の矛盾・宗教改革 |
+| 10 外交 | 奴隷貿易禁止条約・人権外交 |
+| 11 戦争 | 捕虜・強制移民・解放戦争 |
+| 13 国家分裂 | 国民意識の存続・再統一 |
+| 15 人口・民族 | 世代交代・文化融合・新民族 |
+| 16 経済 | 奴隷労働依存・廃止後の産業転換 |
+| 17 辺境 | 逃亡者・解放民の自治共同体 |
+| 19 画面構成 | 帰属意識・人権・文化の地図表示 |
+| 20 歴史保存 | 国民史・文化史・人権史 |
+
+# 8. 正式仕様12 統合版の最終確認
+
+12-Aの21項目、12-Bの13項目、12-Cの13項目、合計47項目を以下に整理します。12-Cは今回の選択で確定済みです。12-A・Bについても従来の推奨案を維持する形で最終確認します。
+
+{@body const groups=[{n:"12-A　国家統合",q:["6段階の可逆的な国家統合","帝国と統合段階の分離","10種類の共同体誕生経路","8分野の主権委譲","多要因による統合判断","10種類の統治機関","多様な議決権配分","多様な意思決定制度","覇権国の交代","地域間分業・経済依存","統合の利益と負担","階級・地域別統合支持率","共同体への重複加盟","共同体の入れ子構造","8種類の帝国属性","原初六都市系譜の保存","旧国家の州への移行と歴史保存","統治能力による規模の制約","国家数の自然調整","世界統一後の歴史継続","統合史のLEGACY"]},{n:"12-B　帰属意識・国民形成",q:["11分野の多層的帰属意識","世代交代による変化","11階級別の帰属意識","新しい帰属意識IDの生成","帰属意識の系譜保存","国籍・国民意識・民族の分離","社会環境による国民形成","差別・信頼・文化差の独立管理","多文化共存・融合・新民族","政治・経済・社会統合の分離","帰属意識の退行・再燃","国家滅亡後の国民意識保存","国民史・民族史のLEGACY"]},{n:"12-C　奴隷制・人権・文化",q:["社会階級と法的身分の分離","7経路による奴隷制の発生","強制移民と通常移民の区別","奴隷貿易の抽象的管理","奴隷経済と社会的費用","思想・宗教と人権の矛盾","多様な奴隷解放運動","解放と市民権・社会統合の分離","解放民の多様な進路","10文化分野の発明・融合","文化IDと系譜保存","人権の進歩・停滞・退行","人権史・文化史のLEGACY"]}]}
+{@body const [opened,setOpened]=DIL.useState([false,false,false])}
+{@body const [accepted,setAccepted]=DIL.useState([true,true,true])}
+{@body const extra=["13種類の管理主体を独立したIDで管理","人口集団単位の計算と重要人物の個別管理","9種類の法的身分の重複を許容","10分野の権利を法的保障と実態に分けて管理","8分野の文明発展プロファイルを表示"]}
+{@body const [ex,setEx]=DIL.useState(extra.map(()=>true))}
+{@body const [note,setNote]=DIL.useState("")}
+<card gap={3}>
+  <title size="lg">正式仕様12 最終承認</title>
+  <caption>各仕様の詳細は展開して確認できます。</caption>
+  {#each groups as g,i}
+    <box border radius="md" padding={3} gap={2}>
+      <row align="center">
+        <checkbox checked={accepted[i]} onChange={v=>setAccepted(old=>old.map((x,j)=>j===i?v:x))}>{g.n}</checkbox>
+        <spacer/>
+        <button size="sm" variant="ghost" onClick={()=>setOpened(old=>old.map((x,j)=>j===i?!x:x))}><icon name={opened[i]?"chevron-up":"chevron-down"}/></button>
+      </row>
+      <caption>{g.q.length}項目・{i===2?"選択済み":"最終確認"}</caption>
+      {#if opened[i]}
+        {#each g.q as q,j}
+          <row align="start" gap={2}>
+            <icon name="check" size="xs" color="success"/>
+            <text size="sm">{j+1}. {q}</text>
+          </row>
+        {/each}
+      {/if}
+    </box>
+  {/each}
+  <divider/>
+  **今回の統合に伴う追加提案**
+  {#each extra as e,i}
+    <checkbox checked={ex[i]} onChange={v=>setEx(old=>old.map((x,j)=>i===j?v:x))}>{e}</checkbox>
+  {/each}
+  <label>追加・修正事項（任意）</label>
+  <textarea rows={2} value={note} onChange={setNote} placeholder="変更したい仕様があれば入力"/>
+  <divider/>
+  <row align="center">
+    <caption>承認対象</caption>
+    <spacer/>
+    **{groups.reduce((s,g,i)=>s+(accepted[i]?g.q.length:0),0)} / 47項目**
+  </row>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様12統合版の最終確認："+groups.map((g,i)=>g.n+"="+(accepted[i]?"全"+g.q.length+"項目採用":"再検討")).join("、")+"。統合追加仕様："+extra.map((e,i)=>e+"="+(ex[i]?"採用":"再検討")).join("、")+(note?"。追加修正事項："+note:"")+"。"+(accepted.every(Boolean)&&ex.every(Boolean)&&!note.trim()?"正式仕様12を確定し、13に進みましょう。":"未確定項目を検討しましょう。"))}>正式仕様12 統合版を承認する</button>
+</card>
+
+# 9. 現在の仕様策定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・解放戦争","人口・民族・文化・大移動","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<11?"check-circle-filled":i===11?"circle-dot":"circle"} color={i<11?"success":i===11?"#648bbd":"tertiary"} size="sm"/>
+      <text size="sm" color="secondary" tabularNums={true}>{String(i+1).padStart(2,"0")}</text>
+      <box flex={1}><text size="sm" color={i>11?"secondary":"default"} weight={i===11?"medium":"normal"}>{s}</text></box>
+      {#if i===11}<caption>最終確認</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回、法的身分の重複、10分野の権利、文明発展プロファイルなどを新たに提案しました。人口集団の細分化による処理負荷、文化の自動命名、ID生成条件、各種計算係数は今後の実装設計で検討します。GitHubへの変更はまだ行っていません。
+
+次の正式仕様13では、今回の帰属意識の概念を活用します。
+
+**国家は分裂しても、国民まで分裂するとは限らない。逆に、国家が統一されていても、国民意識が分裂することがある。**
+
+この二つの現象を独立して扱うことで、国家の分裂から数百年後の再統一や、かつて存在しなかった新しい民族による独立運動も、自然に表現できるようになります。

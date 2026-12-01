@@ -1,0 +1,601 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様09 確定</text>
+  <spacer/>
+  <caption>9 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="45%" height="100%"/>
+</box>
+
+## 09. 宗教・宗派・教義・思想の相互発展（確定）
+
+09本体・09-B・統合追加仕様の全26項目を正式採用します。
+
+| 分野 | 正式採用仕様 |
+|---|---|
+| 宗教の誕生 | 原始信仰・独立発明・融合 |
+| 教義 | 12教義軸＋補助教則 |
+| 宗教制度 | 8制度要素から自然生成 |
+| 管理構造 | 系譜・宗派・組織・権威・信者・聖地を分離 |
+| 宗派数 | 固定上限なし・自然調整 |
+| 信仰 | 帰属・強度・組織力を分離 |
+| 伝播 | 9経路・思想との伝播網共有 |
+| 宗教政策 | 6政策軸・制度と実態を分離 |
+| 迫害 | 衰退・殉教・亡命・復興 |
+| 世俗化 | 自動世俗化係数0 |
+| 宗教と科学 | 協力・対立・改革 |
+| 聖地 | 巡礼・経済・国際関係 |
+| 宗教融合 | 複数の宗教的伝統の共存 |
+| 思想分類 | 宗教・社会・経済・政治・哲学 |
+| 思想発明 | 宗教と政治思想の双方向の発展 |
+| 思想系譜 | 創始者・源流・派生・融合を保存 |
+| 思想の独立性 | 源流宗教からの離脱を許容 |
+| 思想の親和性 | 歴史に応じた動的変化 |
+| 歴史保存 | LEGACY・消滅・再発見・復興 |
+
+---
+
+# 10. 外交・歴史的怨恨・和解
+
+今回のテーマは、**歴史を記憶する外交**です。
+
+単純に政治思想や宗教が同じだから友好国となり、異なるから敵対国となるのではなく、過去の戦争、裏切り、援助、婚姻、経済的依存、共通の敵などが積み重なって国際関係を形成する仕組みを設計します。
+
+昨日までの敵国が今日の同盟国になり、数百年来の友好国が権威をめぐって戦争を始める世界を目指します。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v0.1〜0.9 | 政治思想間の親和性・非対称性 |
+| v1.0 | 歴史的怨恨・外国の介入 |
+| v1.2 | 国際陣営・帝国・従属国 |
+| v1.6 | 国際連盟・経済連合 |
+| v1.7 | 覇権国への依存・融資・議決権 |
+| v2.1 | 国際的非難・共同解放戦線 |
+| v2.3 | 政治組織間の秘密主義・不信 |
+| v2.4 | 永世中立・亡命者保護・経済制裁 |
+| v2.7 | 原初都市を中心とする権威圏 |
+| v2.8 | 都市国家間の怨恨・宗教的対立 |
+| v2.9 | 共通の敵・和解・学術交流 |
+| v3.0 | 傀儡権威・任命権をめぐる対立 |
+| 正式仕様07〜09 | 王朝・権威・宗教・思想の独立管理 |
+
+従来の問題として、長い歴史を経ると都市国家間の怨恨が蓄積し続け、ほとんどの国家が敵対的になってしまう傾向がありました。
+
+今回は、怨恨の蓄積だけでなく、関係改善にも十分な力を持たせます。
+
+## 2. 外交関係の基本構造
+
+国家間の関係を、単一の友好度ではなく、12の独立した指標で管理することを提案します。
+
+<box gap={3}>
+  {#each [{n:"Ⅰ. 感情と歴史",c:"#bc7973",a:[["現在の好感度","現在の相手国への感情"],["歴史的怨恨","過去の戦争・迫害・裏切り"],["歴史的恩義","過去の救援・保護・解放"]]},{n:"Ⅱ. 信頼と安全保障",c:"#729bc9",a:[["外交的信頼","条約や約束を守るという期待"],["脅威認識","相手国から受ける危険性"],["共通脅威","第三国などに対する共通の危機"]]},{n:"Ⅲ. 文明的関係",c:"#b99a54",a:[["思想的親和性","政治・社会・経済思想の共通性"],["宗教的親和性","信仰・宗派・宗教権威の共通性"],["文化的親近性","民族・言語・歴史・慣習"]]},{n:"Ⅳ. 利益と権力",c:"#6fa68e",a:[["経済的相互依存","貿易・金融・供給網"],["権威への依存","承認・任命・学術・宗教"],["戦略的利益の一致","領土・安全保障・経済秩序"]]}] as g}
+    <box border radius="lg" padding={3} gap={2}>
+      <row align="center">
+        <box width="5px" height="22px" background={g.c} radius="sm"/>
+        **{g.n}**
+      </row>
+      {#each g.a as a}
+        <row align="start">
+          <text size="sm" weight="medium" width="110px">{a[0]}</text>
+          <box flex={1}><text size="sm" color="secondary">{a[1]}</text></box>
+        </row>
+      {/each}
+    </box>
+  {/each}
+</box>
+
+これらを独立させることで、歴史的には敵対しているが経済的には切り離せない国家や、宗教的には親しいが軍事的には脅威となる国家を表現できます。
+
+## 3. 外交関係の非対称性
+
+初期バージョンで採用していた非対称性を全面的に継承します。
+
+国家Aが国家Bを好意的に評価していても、国家Bが国家Aを好意的に評価するとは限りません。
+
+<card gap={3}>
+  <title>国家間の非対称な外交関係</title>
+  <svg viewBox="0 0 340 155" width="100%">
+    <rect x="5" y="48" width="95" height="60" rx="7" fill="#729bc9" fillOpacity=".2" stroke="#729bc9"/>
+    <rect x="240" y="48" width="95" height="60" rx="7" fill="#b99a54" fillOpacity=".2" stroke="#b99a54"/>
+    <text x="52" y="72" textAnchor="middle" fontSize="13" fill="currentColor">北方帝国</text>
+    <text x="52" y="90" textAnchor="middle" fontSize="10" fill="currentColor">大国</text>
+    <text x="287" y="72" textAnchor="middle" fontSize="13" fill="currentColor">南方王国</text>
+    <text x="287" y="90" textAnchor="middle" fontSize="10" fill="currentColor">小国</text>
+    <path d="M105 62 H230 L222 56 M230 62 L222 68" fill="none" stroke="#6fa68e" strokeWidth="2"/>
+    <path d="M235 94 H110 L118 88 M110 94 L118 100" fill="none" stroke="#bc7973" strokeWidth="2"/>
+    <text x="170" y="49" textAnchor="middle" fontSize="11" fill="#6fa68e">好感度 +65</text>
+    <text x="170" y="115" textAnchor="middle" fontSize="11" fill="#bc7973">好感度 −45</text>
+    <text x="170" y="143" textAnchor="middle" fontSize="10" fill="currentColor">保護する側と支配される側の認識の違い</text>
+  </svg>
+  | 指標 | 帝国→王国 | 王国→帝国 |
+  |---|---:|---:|
+  | 歴史的怨恨 | 10 | 80 |
+  | 外交的信頼 | 75 | 30 |
+  | 脅威認識 | 5 | 90 |
+  | 経済的依存 | 15 | 85 |
+  | 権威への依存 | 0 | 70 |
+  <caption>架空の外交関係。各数値は独立した指数です。</caption>
+</card>
+
+大国が友好的な保護政策だと考えている行為を、小国は内政干渉と認識することもあります。
+
+この認識の違いが、独立運動や反覇権同盟につながります。
+
+## 4. 外交主体の多層化
+
+外交を行う主体は国家だけではありません。
+
+| 外交主体 | 主な外交活動 |
+|---|---|
+| 中央政府 | 条約・国家承認・外交交渉 |
+| 原初都市国家 | 権威承認・仲裁・制裁 |
+| 王朝・名門一族 | 婚姻・継承・亡命支援 |
+| 地方政府・諸侯 | 地域交易・独自外交 |
+| 政党・派閥 | 国際的な思想連帯 |
+| 宗教組織 | 宗派間交流・宗教的承認 |
+| 経済組織 | 融資・投資・交易 |
+| 学術機関 | 研究協力・知識交流 |
+| 亡命政府 | 国家承認・復興支援 |
+| 抵抗勢力 | 外国からの政治的支援 |
+
+ただし、地方政府や政党の合意が直ちに国家間条約になるわけではありません。法的な外交権限と実際の対外活動を区別します。
+
+例えば、二つの国家が敵対していても、両国の民主主義政党が協力関係を維持することができます。
+
+政権交代によって、それまでの政党間の友好関係が正式な国家間の同盟に発展することも可能です。
+
+## 5. 歴史的怨恨と歴史的恩義
+
+外交上の出来事を、単なる数値変化ではなく歴史記録として保存します。
+
+| 歴史的事件 | 主な影響 |
+|---|---|
+| 領土の征服 | 怨恨・脅威 |
+| 首都・聖地の破壊 | 長期的な怨恨 |
+| 王朝の廃絶 | 王朝間の怨恨 |
+| 条約の破棄 | 外交的信頼の低下 |
+| 宗教迫害 | 宗教共同体の怨恨 |
+| 債務不履行 | 経済的信頼の低下 |
+| 解放戦争への支援 | 恩義・信頼 |
+| 飢饉・災害時の救援 | 恩義・好感度 |
+| 亡命者の保護 | 恩義・政治的連帯 |
+| 王朝の復興支援 | 王朝間の恩義 |
+| 国際紛争の仲裁 | 信頼・権威 |
+| 長期的な交易 | 信頼・相互依存 |
+
+**恩義は怨恨と相殺して消去するのではなく、別々に保存します。**
+
+過去に侵略された経験がある一方、その後の大戦では救援を受けたという、複雑な歴史を持つ国家も成立します。
+
+## 6. 歴史的記憶の継承
+
+国家が滅亡したり政権が交代したりしても、歴史的記憶が完全に消えることはありません。
+
+記憶の保有主体を分けます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3} align="center">
+    **歴史的事件**
+    <caption>旧帝国による王国の征服</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each [{n:"国家の記憶",d:"外交史・条約・領土問題"},{n:"民族の記憶",d:"征服・移住・文化的喪失"},{n:"王朝の記憶",d:"廃位・亡命・継承権"},{n:"宗教の記憶",d:"迫害・聖地・殉教"},{n:"政党の記憶",d:"弾圧・外国支援"},{n:"地域の記憶",d:"戦災・占領・復興"}] as a}
+      <grid-item>
+        <box border radius="md" padding={2} align="center">
+          **{a.n}**
+          <caption>{a.d}</caption>
+        </box>
+      </grid-item>
+    {/each}
+  </grid>
+</box>
+
+例えば、帝国が分裂して三つの共和国になった場合、旧帝国の外交関係をそのまま三等分するのではなく、それぞれの住民、文化、王朝、地域の歴史に応じて継承させます。
+
+これによって、国家が消滅して数百年後に復興した場合でも、かつての同盟関係や対立関係が再び意味を持つことがあります。
+
+## 7. 怨恨の減衰と再燃
+
+怨恨が永久に増加し続ける問題を解決するため、歴史的事件の記録と、その事件が現在の外交に与える影響を区別します。
+
+{@body const [years,setYears]=DIL.useState(100)}
+{@body const [reconcile,setReconcile]=DIL.useState(50)}
+{@body const [education,setEducation]=DIL.useState(40)}
+{@body const [renew,setRenew]=DIL.useState(false)}
+{@body const hatred=Math.min(100,80*Math.exp(-years*(.002+reconcile*.00012)*(1-education*.008))+(renew?30:0))}
+<card gap={3}>
+  <title>歴史的怨恨の変化モデル</title>
+  <caption>戦争終結時の怨恨指数：80</caption>
+  <row><label>戦争終結からの経過年数</label><spacer/>**{years}年**</row>
+  <slider min={0} max={500} step={10} value={years} onChange={setYears}/>
+  <row><label>和解・交流の進展</label><spacer/>**{reconcile}**</row>
+  <slider min={0} max={100} step={5} value={reconcile} onChange={setReconcile}/>
+  <row><label>怨恨を強調する教育・政治宣伝</label><spacer/>**{education}**</row>
+  <slider min={0} max={100} step={5} value={education} onChange={setEducation}/>
+  <checkbox checked={renew} onChange={setRenew}>新たな対立事件が発生</checkbox>
+  <divider/>
+  <caption>現在の外交に作用する怨恨</caption>
+  <title size="2xl" color="#bc7973" tabularNums={true}>{hatred.toFixed(1)} / 100</title>
+  <box height={15} background="surface-tertiary" radius="full" clip={true}>
+    <box height="100%" width={`${hatred}%`} background="#bc7973"/>
+  </box>
+  <svg viewBox="0 0 320 135" width="100%">
+    {#each [0,25,50,75,100] as v}
+      <line x1="25" y1={110-v} x2="305" y2={110-v} stroke="currentColor" opacity=".12"/>
+      <text x="20" y={113-v} fontSize="9" textAnchor="end" fill="currentColor">{v}</text>
+    {/each}
+    <polyline points={Array.from({length:51},(_,i)=>`${25+i*5.6},${110-80*Math.exp(-i*10*(.002+reconcile*.00012)*(1-education*.008))}`).join(" ")} fill="none" stroke="#bc7973" strokeWidth="2.5"/>
+    <circle cx={25+years*.56} cy={110-hatred} r="4" fill="#bc7973"/>
+    {#each [0,100,200,300,400,500] as y}
+      <text x={25+y*.56} y="128" textAnchor="middle" fontSize="9" fill="currentColor">{y}年</text>
+    {/each}
+  </svg>
+  <caption>暫定的な減衰モデル。歴史上の事件そのものは永久に保存されます。</caption>
+</card>
+
+世代交代、文化交流、和解によって怨恨の影響は弱まります。
+
+しかし、政治家が過去の事件を再び強調したり、同様の事件が発生したりすることで、数百年前の怨恨が再燃することも認めます。
+
+## 8. 共通の敵による関係改善
+
+これは以前から検討していた重要な仕組みです。
+
+思想も宗教も異なり、長年対立してきた国家が、巨大な帝国の台頭をきっかけに協力関係を形成することを認めます。
+
+{@body const [threat,setThreat]=DIL.useState(80)}
+<card gap={3}>
+  <title>共通脅威による外交関係の変化</title>
+  <svg viewBox="0 0 340 235" width="100%">
+    <path d="M80 170 L260 170" stroke={threat>60?"#6fa68e":"#bc7973"} strokeWidth={2+threat/25} strokeDasharray={threat>60?"0":"5 4"}/>
+    <path d="M170 65 L80 140 M170 65 L260 140" stroke="#bc7973" strokeWidth={1+threat/25} strokeDasharray="5 3" opacity={.3+threat*.007}/>
+    <rect x="105" y="5" width="130" height="60" rx="7" fill="#bc7973" fillOpacity=".2" stroke="#bc7973"/>
+    <text x="170" y="28" textAnchor="middle" fontSize="14" fill="currentColor">拡張主義帝国</text>
+    <text x="170" y="46" textAnchor="middle" fontSize="11" fill="currentColor">共通脅威 {threat}</text>
+    {#each [{x:15,n:"神聖王国",s:"王権・宗教重視",c:"#b99a54"},{x:195,n:"自由共和国",s:"民主・自由重視",c:"#729bc9"}] as a}
+      <rect x={a.x} y="140" width="130" height="60" rx="7" fill={a.c} fillOpacity=".2" stroke={a.c}/>
+      <text x={a.x+65} y="162" textAnchor="middle" fontSize="13" fill="currentColor">{a.n}</text>
+      <text x={a.x+65} y="182" textAnchor="middle" fontSize="10" fill="currentColor">{a.s}</text>
+    {/each}
+    <text x="170" y="224" textAnchor="middle" fontSize="12" fill={threat>60?"#6fa68e":"#bc7973"}>{threat>80?"共同防衛同盟":threat>60?"軍事・外交協力":threat>35?"限定的な協力":"従来の対立関係"}</text>
+  </svg>
+  <row><label>第三国による共通脅威</label><spacer/>**{threat}**</row>
+  <slider min={0} max={100} step={5} value={threat} onChange={setThreat}/>
+  {#each [{n:"思想的親和性",v:20,c:"#929ca5"},{n:"宗教的親和性",v:15,c:"#929ca5"},{n:"戦略的利益の一致",v:threat,c:"#6fa68e"},{n:"協力への動機",v:Math.min(100,10+threat*.9),c:"#729bc9"}] as a}
+    <box gap={1}>
+      <row><text size="sm">{a.n}</text><spacer/>{Math.round(a.v)}</row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background={a.c}/></box>
+    </box>
+  {/each}
+  <caption>架空の概念モデル。実際の同盟成立は信頼・軍事負担・国内政治なども考慮します。</caption>
+</card>
+
+さらに、共通の敵が消滅した後の関係も重要です。
+
+共同戦争を通じて信頼関係が形成され、恒久的な連合へ発展する場合もあれば、戦後の領土配分をめぐって対立し、再び敵対関係に戻る場合もあります。
+
+## 9. 外交関係と条約の分離
+
+外交上の感情と、法的な条約関係は独立管理します。
+
+| 条約・協定 | 内容 |
+|---|---|
+| 国交樹立 | 相互承認・外交使節 |
+| 不可侵条約 | 相互の軍事攻撃を制限 |
+| 相互防衛条約 | 攻撃を受けた場合の支援 |
+| 軍事同盟 | 共同の安全保障政策 |
+| 通商条約 | 貿易・関税・市場アクセス |
+| 自由貿易協定 | 経済障壁の削減 |
+| 通行・駐留協定 | 外国軍・物流の通行 |
+| 研究協力協定 | 技術・学術交流 |
+| 宗教保護協定 | 巡礼・宗教施設の保護 |
+| 難民保護協定 | 亡命者・難民の受け入れ |
+| 王朝間協定 | 婚姻・継承権・相互承認 |
+| 中立保障条約 | 第三国による中立の保障 |
+| 講和条約 | 戦争終結・戦後処理 |
+| 軍備制限条約 | 軍備拡張の制限 |
+
+複数の条約を同時に締結でき、有効期限、適用条件、加盟国、履行状況を個別管理します。
+
+条約の違反や破棄も可能ですが、外交的信頼を失うことになります。
+
+## 10. 勢力均衡と覇権国家
+
+強大な国家が誕生すると、周辺国家はそれぞれの事情に応じて異なる対応を取ります。
+
+<box gap={2}>
+  {#each [{n:"対抗同盟",d:"複数の国家が連携して覇権国に対抗する。",c:"#729bc9"},{n:"覇権国への追随",d:"安全保障や経済的利益を求めて強国に接近する。",c:"#b99a54"},{n:"中立政策",d:"双方との関係を維持し、戦争への参加を避ける。",c:"#6fa68e"},{n:"自主防衛",d:"軍備・経済・食糧供給の自立を進める。",c:"#a18ac4"},{n:"仲介外交",d:"対立陣営間の仲裁によって独自の権威を高める。",c:"#c18b63"}] as a}
+    <row align="start" gap={2}>
+      <box width="5px" height="44px" radius="sm" background={a.c}/>
+      <box flex={1} gap={1}>
+        **{a.n}**
+        <text size="sm" color="secondary">{a.d}</text>
+      </box>
+    </row>
+  {/each}
+</box>
+
+覇権国が強大だからといって、すべての国家が対抗同盟に参加する必要はありません。
+
+地理的位置、経済依存、国内世論、歴史的怨恨、統治者の性格によって外交戦略を選択します。
+
+## 11. 冷戦と国際的な陣営
+
+直接戦争を行わず、思想・宗教・権威・経済を通じて競争する状態を導入します。
+
+<card gap={2}>
+  <title>多極化した世界の国際関係</title>
+  <svg viewBox="0 0 350 290" width="100%">
+    <ellipse cx="87" cy="95" rx="80" ry="85" fill="#729bc9" fillOpacity=".09" stroke="#729bc9" strokeDasharray="4 4"/>
+    <ellipse cx="263" cy="95" rx="80" ry="85" fill="#bc7973" fillOpacity=".09" stroke="#bc7973" strokeDasharray="4 4"/>
+    <ellipse cx="175" cy="220" rx="90" ry="63" fill="#6fa68e" fillOpacity=".09" stroke="#6fa68e" strokeDasharray="4 4"/>
+    <path d="M87 75 H263" stroke="#bc7973" strokeWidth="2" strokeDasharray="5 4"/>
+    <path d="M87 75 L175 210 L263 75" stroke="#929ca5" strokeWidth="1.5" strokeDasharray="3 4" fill="none"/>
+    {#each [{x:87,y:75,r:29,n:"連邦A",c:"#729bc9"},{x:263,y:75,r:29,n:"帝国B",c:"#bc7973"},{x:175,y:210,r:24,n:"都市C",c:"#6fa68e"},{x:38,y:130,r:14,n:"A1",c:"#729bc9"},{x:125,y:140,r:16,n:"A2",c:"#729bc9"},{x:225,y:140,r:16,n:"B1",c:"#bc7973"},{x:310,y:125,r:14,n:"B2",c:"#bc7973"},{x:112,y:238,r:14,n:"C1",c:"#6fa68e"},{x:238,y:238,r:14,n:"C2",c:"#6fa68e"}] as a}
+      <circle cx={a.x} cy={a.y} r={a.r} fill={a.c} fillOpacity=".35" stroke={a.c}/>
+      <text x={a.x} y={a.y+4} textAnchor="middle" fontSize="11" fill="currentColor">{a.n}</text>
+    {/each}
+    <text x="87" y="25" textAnchor="middle" fontSize="11" fill="#729bc9">自由主義陣営</text>
+    <text x="263" y="25" textAnchor="middle" fontSize="11" fill="#bc7973">帝国主義陣営</text>
+    <text x="175" y="280" textAnchor="middle" fontSize="11" fill="#6fa68e">非同盟・中立諸国</text>
+    <text x="175" y="64" textAnchor="middle" fontSize="10" fill="currentColor">冷戦</text>
+  </svg>
+  <caption>二極対立と非同盟勢力が存在する架空の世界。</caption>
+</card>
+
+従来は国際陣営を最大3つとしていた時期がありましたが、正式仕様では固定上限を撤廃する案です。
+
+一極支配、二極対立、三極対立、多極化、非同盟運動などが世界情勢に応じて自然に成立します。
+
+冷戦の結果として、以下のような歴史も生まれます。
+
+- 軍拡競争と経済的疲弊
+- 科学技術・宇宙開発などの競争
+- 外国の政党や宗教組織への支援
+- 代理戦争・経済制裁
+- 第三国の分断と対立政権の成立
+- 緊張緩和・陣営崩壊・再統一
+
+国家分断については正式仕様13で詳細を定義します。
+
+## 12. 政府間外交と国民感情
+
+政府同士が友好関係にあっても、国民が相手国を嫌っている場合があります。
+
+逆に、政府同士が敵対していても、国民間では文化交流が盛んな場合もあります。
+
+<card gap={3}>
+  <title>ある国家の対外感情</title>
+  {#each [{n:"中央政府",v:80},{n:"王族・貴族",v:65},{n:"軍人",v:-55},{n:"資本家",v:85},{n:"労働者",v:-20},{n:"聖職者",v:-70},{n:"知識人",v:45},{n:"国民全体",v:-15}] as a}
+    <row align="center" gap={2}>
+      <text size="sm" width="80px">{a.n}</text>
+      <box flex={1}>
+        <svg viewBox="0 0 200 14" width="100%" height="14px">
+          <rect x="0" y="2" width="200" height="10" rx="3" fill="currentColor" opacity=".07"/>
+          <line x1="100" y1="0" x2="100" y2="14" stroke="currentColor" opacity=".4"/>
+          <rect x={a.v<0?100+a.v:100} y="2" width={Math.abs(a.v)} height="10" rx="2" fill={a.v<0?"#bc7973":"#6fa68e"}/>
+        </svg>
+      </box>
+      <text tabularNums={true} size="sm" width="30px" color={a.v<0?"#bc7973":"#6fa68e"}>{a.v>0?"+":""}{a.v}</text>
+    </row>
+  {/each}
+  <row justify="between"><caption>敵対的 −100</caption><caption>友好的 +100</caption></row>
+  <caption>一部の社会階級を抜粋した架空の例。</caption>
+</card>
+
+政府が不人気な同盟を維持すると、野党の支持率が上昇したり、政権交代によって外交方針が変化したりします。
+
+一方、独裁政権であれば国民感情を無視した外交政策を継続できますが、国内の不安定化につながる可能性があります。
+
+## 13. 和解のためのイベント
+
+歴史的怨恨の減衰だけではなく、積極的な和解イベントを発生させます。
+
+| 和解イベント | 主な効果 |
+|---|---|
+| 共同追悼式典 | 歴史的怨恨の緩和 |
+| 公式謝罪 | 信頼の回復 |
+| 戦後補償 | 怨恨・経済問題の緩和 |
+| 領土返還 | 領土問題の解決 |
+| 王朝間の婚姻 | 王朝間の関係改善 |
+| 宗教間会議 | 宗教的対立の緩和 |
+| 共同研究 | 学術的信頼の形成 |
+| 共同災害救援 | 恩義の蓄積 |
+| 自由貿易圏の形成 | 経済的相互依存 |
+| 共同解放戦争 | 政治・軍事的信頼 |
+| 第三国による仲裁 | 紛争解決 |
+| 歴史認識の共同研究 | 世代を超えた和解 |
+
+和解は必ず成功するとは限りません。
+
+国内の強硬派が反対し、和解を推進した政府が支持を失うこともあります。
+
+また、謝罪や補償が誠実であると評価されなければ、かえって不信感が高まることもあります。
+
+## 14. 経済関係と外交の相互作用
+
+仕様16で詳しく扱う経済システムと接続します。
+
+経済的相互依存は戦争を抑制する要因になりますが、依存度の非対称性が大きい場合には、経済的な支配や外交的圧力の源泉にもなります。
+
+<card gap={2}>
+  <title>二国間の経済的依存関係</title>
+  <caption>架空の工業国家と資源国家</caption>
+  {#each [{n:"食糧",a:75,b:10},{n:"鉱物資源",a:90,b:5},{n:"エネルギー",a:85,b:10},{n:"工業製品",a:10,b:80},{n:"金融・資本",a:15,b:95},{n:"先端技術",a:5,b:90}] as g}
+    <box gap={1}>
+      **{g.n}**
+      {#each [g.a,g.b] as v,i}
+        <row align="center">
+          <text size="xs" width="55px">{i===0?"工業国":"資源国"}</text>
+          <box flex={1} height={10} background="surface-tertiary" radius="sm" clip={true}>
+            <box height="100%" width={`${v}%`} background={i===0?"#729bc9":"#b99a54"}/>
+          </box>
+          <text size="sm" width="32px">{v}%</text>
+        </row>
+      {/each}
+    </box>
+  {/each}
+  <caption>相手国への分野別依存率の例。</caption>
+</card>
+
+経済制裁、禁輸、関税引き上げ、資産凍結、融資停止などが、外交上の選択肢になります。
+
+ただし、制裁を行う側にも経済的損失が発生します。
+
+第三国が代替供給国として成長し、制裁をきっかけに新たな経済圏が誕生することも可能です。
+
+## 15. 外交能力と国内統治
+
+以前検討した、国内の安定化が優先されて外交どころではなくなる国家も表現します。
+
+{@body const [crisis,setCrisis]=DIL.useState(55)}
+{@body const [capacity,setCapacity]=DIL.useState(85)}
+{@body const available=capacity*(1-crisis*.009)}
+<card gap={3}>
+  <title>国内危機と外交余力</title>
+  <row><label>国家の行政能力</label><spacer/>**{capacity}**</row>
+  <slider min={0} max={100} step={5} value={capacity} onChange={setCapacity}/>
+  <row><label>国内危機・統治負担</label><spacer/>**{crisis}**</row>
+  <slider min={0} max={100} step={5} value={crisis} onChange={setCrisis}/>
+  <divider/>
+  <caption>外交活動に利用できる能力</caption>
+  <title size="2xl" tabularNums={true}>{available.toFixed(1)} / 100</title>
+  <box height={16} background="surface-tertiary" radius="full" clip={true}>
+    <box height="100%" width={`${available}%`} background="#729bc9"/>
+  </box>
+  <text size="sm">{available>65?"積極外交・国際秩序の形成が可能":available>40?"通常の外交活動を維持":available>20?"外交活動を縮小し国内問題を優先":"国内統治の維持を最優先"}</text>
+  <caption>暫定モデル。実際には財政・外交官・制度・指導者の能力も反映します。</caption>
+</card>
+
+国内の辺境化、反乱、食糧不足、産業崩壊などによって外交余力が低下します。
+
+それまで世界各地に介入していた帝国が、国内危機によって海外から撤退し、国際秩序に空白が生まれることもあります。
+
+ただし、国内危機を理由に対外強硬策を選択する政権も存在できるようにします。外交能力の低下と、対外的な攻撃性の上昇は別の現象として扱います。
+
+## 16. 外交情報の不確実性
+
+各国家が他国の正確な情報を知っているとは限らない仕組みも導入したいと思います。
+
+| 情報 | 実際の状態 | 外国による推定 |
+|---|---:|---:|
+| 軍事力 | 85 | 60 |
+| 国内安定度 | 30 | 75 |
+| 戦争への意欲 | 20 | 80 |
+| 経済力 | 70 | 65 |
+| 外交的信頼 | 25 | 60 |
+
+外交使節、交易、学術交流、移民、情報収集などによって推定の精度が向上します。
+
+これにより、相手国の軍事力を過小評価して開戦したり、実際には存在しない脅威を恐れて軍拡を行ったりすることがあります。
+
+観察者であるプレイヤーには、実際の状態と各国家の認識の両方を閲覧できるようにします。
+
+## 17. 外交関係の可視化
+
+ゲーム内に外交マトリックスを設けます。
+
+{@body const nations=["サクラ","リベルタ","アカデミア","ポルト","フォルム","コンコルディア"]}
+{@body const matrices={好感度:[[0,-65,30,55,-20,45],[-80,0,75,60,-45,30],[40,65,0,80,15,55],[70,45,85,0,50,65],[-35,-60,20,65,0,-15],[55,35,60,75,-25,0]],歴史的怨恨:[[0,85,20,10,45,15],[95,0,5,15,70,20],[25,10,0,5,30,10],[5,15,10,0,20,5],[60,80,25,15,0,45],[20,15,10,5,50,0]],外交的信頼:[[0,15,65,80,35,75],[10,0,85,75,20,60],[70,80,0,90,50,80],[85,70,90,0,65,85],[30,15,45,70,0,35],[75,65,80,85,30,0]],経済的依存:[[0,15,40,80,25,30],[10,0,65,70,15,35],[20,30,0,55,10,25],[25,35,30,0,40,20],[35,10,45,90,0,15],[30,25,40,75,15,0]]}}
+{@body const [mode,setMode]=DIL.useState("好感度")}
+{@body const [pair,setPair]=DIL.useState([0,1])}
+<card gap={3}>
+  <title>原初六都市の外交マトリックス</title>
+  <segmented-control size="md" value={mode} onChange={setMode} options={Object.keys(matrices).map(k=>({label:k,value:k}))}/>
+  <grid columns={7} gap={1}>
+    <grid-item><box height="30px" justify="center"><caption>↓主体</caption></box></grid-item>
+    {#each ["サク","リベ","アカ","ポル","フォ","コン"] as n}
+      <grid-item><box height="30px" justify="center" align="center"><caption>{n}</caption></box></grid-item>
+    {/each}
+    {#each nations as n,i}
+      <grid-item><box height="36px" justify="center"><text size="xs">{["サク","リベ","アカ","ポル","フォ","コン"][i]}</text></box></grid-item>
+      {#each matrices[mode][i] as v,j}
+        <grid-item>
+          <pressable height="36px" radius="sm" align="center" justify="center" border={pair[0]===i&&pair[1]===j?{size:2,color:"#729bc9"}:false} background={i===j?"surface-tertiary":mode==="好感度"?v<0?`rgba(188,90,85,${.12+Math.abs(v)*.006})`:`rgba(75,160,125,${.12+v*.006})`:mode==="歴史的怨恨"?`rgba(188,90,85,${.08+v*.007})`:`rgba(75,140,200,${.08+v*.007})`} onClick={()=>setPair([i,j])}>
+            <text size="xs" tabularNums={true}>{i===j?"—":v}</text>
+          </pressable>
+        </grid-item>
+      {/each}
+    {/each}
+  </grid>
+  <caption>セルを選択すると二都市間の関係を比較できます。</caption>
+  <divider/>
+  **{nations[pair[0]]} → {nations[pair[1]]}**
+  {#each Object.keys(matrices) as k}
+    <row>
+      <text size="sm" color="secondary">{k}</text>
+      <spacer/>
+      <text tabularNums={true}>{matrices[k][pair[0]][pair[1]]}</text>
+    </row>
+  {/each}
+  <caption>架空の外交データによる操作見本。</caption>
+</card>
+
+このマトリックスに加え、外交地図モードでは同盟、敵対、従属、経済依存、宗教権威、冷戦陣営などを切り替えて表示します。
+
+## 18. 外交史のLEGACY
+
+外交によって成立した国際秩序も歴史として保存します。
+
+| LEGACY | 内容 |
+|---|---|
+| 大同盟の成立 | 大規模な国際同盟の誕生 |
+| 覇権秩序の成立 | 一国による広範な国際秩序 |
+| 冷戦の始まり | 世界規模の陣営対立 |
+| 大和解 | 長期的な敵対関係の解消 |
+| 百年の平和 | 長期的な平和秩序の維持 |
+| 永世中立の確立 | 長期間の中立と国際承認 |
+| 国際秩序の崩壊 | 同盟・条約・権威体系の崩壊 |
+| 冷戦の終結 | 陣営対立の解消 |
+| 多極世界の成立 | 複数の独立した大国の台頭 |
+| 世界的協調体制 | 広範な国際協力機構の成立 |
+
+戦争による世界統一だけでなく、外交による平和秩序の形成も文明史上の大きな功績として扱います。
+
+---
+
+## 19. 正式仕様10の選択
+
+{@body const qs=[{n:"外交関係の構成",o:["4分野・12外交指標を独立管理","単一の外交友好度を中心に管理"]},{n:"外交関係の方向性",o:["非対称・双方の認識を独立管理","双方共通の外交関係値"]},{n:"外交主体",o:["国家・王朝・政党・宗教・地方政府など多層管理","中央政府と都市国家のみ"]},{n:"歴史的記憶",o:["怨恨と恩義を独立管理し歴史的事件を保存","友好度への数値変化のみ保存"]},{n:"記憶の継承",o:["国家・民族・王朝・宗教・政党・地域ごとに継承","国家単位のみ継承"]},{n:"怨恨の変化",o:["世代交代・和解による減衰と政治的再燃を許容","時間経過による単純減衰","原則として永久に蓄積"]},{n:"共通脅威",o:["思想・宗教を超えた協力と戦後の関係変化を許容","思想的親和性を優先"]},{n:"条約制度",o:["14種類の条約・条件・期限・履行・違反を独立管理","同盟・不可侵・通商のみ"]},{n:"勢力均衡",o:["対抗同盟・追随・中立・自主防衛・仲介を自然選択","強大国に対する対抗同盟を優先"]},{n:"国際陣営",o:["固定上限なし・一極から多極まで自然形成","最大3陣営を維持"]},{n:"冷戦",o:["軍拡・技術競争・代理戦争・経済制裁・緊張緩和を許容","直接的な軍事対立のみ"]},{n:"国内世論",o:["政府・社会階級・国民の対外感情を独立管理","政府の外交方針のみ管理"]},{n:"和解",o:["積極的な和解イベント・国内反発・失敗を許容","時間経過による関係改善のみ"]},{n:"経済外交",o:["分野別依存・相互制裁コスト・代替供給網を管理","経済制裁による相手国への損害のみ"]},{n:"外交能力",o:["行政能力・財政・国内危機による外交余力の変化","国家規模に応じた固定外交能力"]},{n:"外交情報",o:["実際の状態と各国家の推定を独立管理","全国家が正確な情報を共有"]},{n:"外交の可視化",o:["外交マトリックス・地図モード・歴史記録","外交友好度の一覧のみ"]},{n:"外交史",o:["同盟・冷戦・和解・平和秩序をLEGACYとして保存","戦争と講和のみ保存"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 10 / 20</caption>
+  <title size="lg">外交・歴史的怨恨・和解</title>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様10の選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様10を確定し、11に進みましょう。")}>正式仕様10を確定する</button>
+</card>
+
+---
+
+今回の設計で特に重視したいのは、外交関係に複数の時間軸を持たせることです。
+
+| 外交要素 | 変化する時間軸 |
+|---|---|
+| 現在の好感度 | 数か月〜数年 |
+| 共通の脅威 | 数年〜数十年 |
+| 外交的信頼 | 数年〜数十年 |
+| 経済的相互依存 | 数十年〜数百年 |
+| 歴史的恩義 | 数十年〜数百年 |
+| 歴史的怨恨 | 数十年〜千年以上 |
+| 文化的親近性 | 数百年〜数千年 |
+
+短期的な外交上の利益と、長期的な文明の記憶が必ずしも一致しないことが、CIVITASの国際政治を面白くすると思います。
+
+なお、12外交指標、歴史的恩義の独立管理、14種類の条約、外交情報の不確実性は今回の追加・拡張提案です。計算係数と処理負荷対策は未確定であり、GitHubへの変更もまだ行っていません。
+
+次は **正式仕様11：戦争・内戦・代理戦争** です。開戦理由、戦争目的、兵站、占領、戦争疲弊、講和、戦後秩序を一体的に設計していきます。

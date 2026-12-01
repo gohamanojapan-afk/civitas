@@ -1,0 +1,369 @@
+{@body const qs=[["旅行の独立管理","移住とは異なる一時的な人口移動として管理"],["旅行の発生","所得・余暇・交通・安全性・文化的関心に応じて自然発生"],["旅行の目的","巡礼・文化・歴史・保養・学術・商業など10種類の目的を管理"],["文化的アーティファクト","文学・音楽・聖典・英雄伝などが旅行需要を生む"],["移動の自由","出入国制度・通行権・治安・交通費を独立管理"],["観光産業","宿泊・飲食・交通・案内・文化施設などを自然発展させる"],["旅行の大衆化","富裕層から中間層・一般市民への普及を経済発展に応じて許容"],["文化的理解","旅行による異文化理解・親近感・偏見の変化を管理"],["旅行と帰属意識","国家・連邦・帝国・文明への帰属意識の変化を許容"],["文化交流","旅行を通じた文化・思想・宗教・技術の双方向伝播"],["観光地の変遷","観光地の誕生・繁栄・衰退・再発見を許容"],["観光の負の側面","混雑・物価上昇・環境負荷・文化財損傷・住民との摩擦を管理"],["旅行と外交","民間交流による関係改善と政府間関係を独立管理"],["歴史記録","巡礼路・観光文化・国際旅行の大衆化などをLEGACYとして保存"]]}
+{@body const [a,setA]=DIL.useState(qs.map(()=>true))}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様15 全22項目採用</text>
+  <spacer/>
+  <caption>15 / 20項目</caption>
+</row>
+<box height={7} background="surface-tertiary" radius="full" clip={true}><box height="100%" width="75%" background="#648bbd"/></box>
+
+これはぜひ取り入れたいですね。
+
+これまでCIVITASにおける人間の移動は、戦争、迫害、食糧不足、経済的機会など、生活の必要性に基づくものが中心でした。
+
+しかし、文明が成熟すれば、**好奇心や感動そのものが人間を移動させる動機になる**はずです。
+
+そして、かつての戦争が生み出した文学作品が、数百年後には民族間の和解を促す観光資源になるかもしれません。
+
+正式仕様15-Bとして追加しましょう。
+
+# 15-B. 旅行・観光・文明間交流
+
+## 1. アーティファクトが人々を旅へ誘う
+
+<box border radius="lg" padding={3} gap={2}>
+  <caption>世界暦428年</caption>
+  **亡命王女エレナが詩集を執筆**
+
+  『失われし春の王国』に、幼少期を過ごした湖畔の宮殿や故郷の美しい風景を描く。
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <caption>世界暦810年</caption>
+  **詩集が世界各地で翻訳される**
+
+  王女の故郷を一度訪れてみたいと考える読者が現れる。
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <caption>世界暦920年</caption>
+  **大陸連邦成立・域内移動の自由化**
+
+  旧王国領への旅行が容易になる。
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <AsyncImageGroup query={["romantic ruined medieval palace beside tranquil european lake","historic cobblestone medieval town inn mountain countryside","old stone arched bridge scenic historic european trade road"]} aspectRatio="5:4" layout="bento"/>
+  <caption>世界暦950年</caption>
+  **「エレナ王女の足跡を辿る旅」が富裕層の間で流行**
+
+  宮殿跡、王女の生家、亡命時に通った街道などが観光地となる。
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <caption>世界暦1100年</caption>
+  **旧王国領が国際的な文化観光地へ発展**
+
+  旅行者は現在そこに住む民族の生活や文化にも触れ、祖先の伝承だけでは知り得なかった歴史を学ぶ。
+</box>
+
+同じ詩集が、ある時代には領土回復戦争の根拠となり、別の時代には観光や民族間交流のきっかけになる。
+
+これは非常にCIVITASらしい歴史の変化です。
+
+## 2. 旅行の10種類
+
+| 旅行目的 | 主な動機 |
+|---|---|
+| 宗教巡礼 | 聖地・聖人・宗教施設 |
+| 文学旅行 | 小説・詩・叙事詩の舞台 |
+| 歴史旅行 | 古戦場・遺跡・旧王朝 |
+| 芸術旅行 | 音楽・美術・建築 |
+| 自然観光 | 山岳・湖・海岸・景勝地 |
+| 保養旅行 | 温泉・避暑・療養 |
+| 学術旅行 | 大学・研究施設・古文書 |
+| 商業旅行 | 交易・見本市・商談 |
+| 祖先訪問 | 祖先の故郷・親族 |
+| 娯楽旅行 | 祭典・競技・食文化 |
+
+旅行者は居住地の人口から恒久的に移動するわけではありません。
+
+移民とは独立して、旅行者数、滞在期間、消費額、訪問地域、帰国後の文化的影響を管理します。
+
+## 3. 旅行文化の発展
+
+旅行が一般市民に普及するまでには、経済的・技術的な発展が必要です。
+
+<box border radius="lg" padding={3} gap={3}>
+  <row align="start">
+    <AsyncImage query="medieval pilgrims walking historic pilgrimage road illustration" aspectRatio="4:3" maxWidth="112px"/>
+    <box flex={1}>
+      **第1段階：巡礼・交易の時代**
+
+      <text size="sm">聖職者、巡礼者、商人など、特定の目的を持つ人々が遠方へ移動する。</text>
+    </box>
+  </row>
+  <divider/>
+  <row align="start">
+    <AsyncImage query="18th century grand tour aristocrats visiting classical ruins painting" aspectRatio="4:3" maxWidth="112px"/>
+    <box flex={1}>
+      **第2段階：富裕層の旅行**
+
+      <text size="sm">王族・貴族・資本家の間で、芸術や歴史を学ぶ教養旅行が流行する。</text>
+    </box>
+  </row>
+  <divider/>
+  <row align="start">
+    <AsyncImage query="19th century railway station steam train passengers historical painting" aspectRatio="4:3" maxWidth="112px"/>
+    <box flex={1}>
+      **第3段階：中間層への普及**
+
+      <text size="sm">鉄道や蒸気船の発展によって移動費用が低下し、旅行業が成立する。</text>
+    </box>
+  </row>
+  <divider/>
+  <row align="start">
+    <AsyncImage query="international tourists walking historic european city square" aspectRatio="4:3" maxWidth="112px"/>
+    <box flex={1}>
+      **第4段階：大衆観光**
+
+      <text size="sm">所得の増加、余暇、交通技術、国際的な移動の自由によって旅行が一般化する。</text>
+    </box>
+  </row>
+</box>
+
+ただし、この順序は固定しません。戦争や経済危機によって旅行文化が衰退することもあります。
+
+## 4. 政治統合が旅行を促進する
+
+正式仕様12の国家統合システムと接続します。
+
+| 政治的関係 | 旅行への影響 |
+|---|---|
+| 敵対国家 | 渡航制限・危険性の増大 |
+| 国交正常化 | 外国への旅行が可能になる |
+| 友好条約 | 入国手続きの簡素化 |
+| 連盟 | 安全な国際街道の整備 |
+| 経済連合 | 通貨・決済・交通の利便性向上 |
+| 連邦 | 域内移動の自由化が進む |
+| 統一国家・帝国 | 広域の国内旅行が可能になる |
+
+ただし、帝国であっても身分や民族、宗教によって移動が制限される場合があります。
+
+政治統合の深さと移動の自由は独立して管理します。
+
+## 5. 観光地だけでなく街道沿いも発展する
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 240" width="100%">
+    <path d="M0 190 Q80 100 160 175 T340 100 V240 H0Z" fill="#6fa68e" fillOpacity=".12"/>
+    <path d="M30 170 Q85 180 110 115 T200 105 T300 45" fill="none" stroke="#b99a54" strokeWidth="9" strokeOpacity=".22"/>
+    <path d="M30 170 Q85 180 110 115 T200 105 T300 45" fill="none" stroke="#b99a54" strokeWidth="2.5" strokeDasharray="5 3"/>
+    {#each [{x:30,y:170,n:"出発都市",e:"🚉"},{x:91,y:143,n:"宿場町",e:"🏘️"},{x:144,y:94,n:"市場",e:"🏪"},{x:219,y:95,n:"修道院",e:"⛪"},{x:300,y:45,n:"王宮跡",e:"🏛️"}] as p}
+      <circle cx={p.x} cy={p.y} r="16" fill="#729bc9" fillOpacity=".15" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+5} textAnchor="middle" fontSize="19">{p.e}</text>
+      <text x={p.x} y={p.y+32} textAnchor="middle" fontSize="11" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="226" textAnchor="middle" fontSize="12" fill="currentColor">王女エレナの歴史街道</text>
+  </svg>
+  <caption>文化的アーティファクトから生まれた観光経済圏の概念図。</caption>
+</box>
+
+旅行者が増えることで、街道沿いにも新しい産業が生まれます。
+
+- 宿屋・ホテル・飲食店
+- 馬車・鉄道・旅客船
+- 土産物・伝統工芸品
+- 通訳・観光案内人
+- 博物館・劇場・文化施設
+- 旅行代理店・両替商
+
+これまで道路は主に物流や軍事、交易のために存在していましたが、旅客需要によっても発展するようにします。
+
+農業や工業に乏しい地域が、歴史遺産と自然景観を活用して豊かな観光地域になる可能性もあります。
+
+## 6. 旅行による民族間の理解
+
+ここが今回の追加仕様で最も重要な部分だと思います。
+
+政府同士の外交関係と、国民同士の親近感は必ずしも一致しません。
+
+<card gap={2}>
+  <title>旧敵対国間の関係の変化</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"a","label":"歴史的怨恨"},{"dataKey":"b","label":"国民間の親近感"},{"dataKey":"c","label":"政府間の友好度"},{"dataKey":"d","label":"旅行交流の規模指数"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"800年","a":90,"b":10,"c":15,"d":0},{"year":"850年","a":85,"b":15,"c":20,"d":5},{"year":"900年","a":80,"b":25,"c":40,"d":20},{"year":"950年","a":65,"b":50,"c":45,"d":55},{"year":"1000年","a":50,"b":75,"c":55,"d":80},{"year":"1050年","a":40,"b":85,"c":75,"d":95}]}}/>
+  <caption>旅行交流が長期的な関係改善に寄与した架空例。実際の変化は社会環境に依存します。</caption>
+</card>
+
+旅行者は帰国後、訪問先で得た経験を家族や友人、所属する社会階級に伝えます。
+
+それによって、外国の民族に対する認識が変化します。
+
+旅行先で差別や暴力を経験すれば、逆に関係が悪化することもあります。旅行による友好度の上昇を無条件には設定しません。
+
+## 7. 旅行による帝国民意識の形成
+
+正式仕様12-Bの帰属意識とも接続します。
+
+<card gap={2}>
+  <title>ある連邦市民の帰属意識</title>
+  <row justify="end" gap={3}>
+    <row gap={1}><box size="10px" background="#929ca5"/><caption>旅行前</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>旅行経験後</caption></row>
+  </row>
+  {#each [{n:"出身都市への帰属",a:95,b:95},{n:"出身民族への帰属",a:90,b:85},{n:"連邦国民としての帰属",a:40,b:80},{n:"共通文明への帰属",a:25,b:75},{n:"他民族への親近感",a:20,b:70}] as x}
+    <box gap={1}>
+      <text size="sm">{x.n}</text>
+      {#each [x.a,x.b] as v,i}
+        <row align="center">
+          <box flex={1} height={9} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${v}%`} background={i===0?"#929ca5":"#729bc9"}/></box>
+          <caption>{v}</caption>
+        </row>
+      {/each}
+    </box>
+  {/each}
+  <caption>説明用の架空例。</caption>
+</card>
+
+連邦内の異なる民族の街を旅行し、共通の歴史や制度、文化を発見することで、出身民族とは別の、より広域的な帰属意識が形成されます。
+
+帝国の統一を軍事力や行政制度だけでなく、こうした市民レベルの交流が支えることになります。
+
+## 8. 旅行者自身が新しいアーティファクトを生む
+
+旅行先での経験から、旅行記、紀行文学、風景画、音楽などが誕生します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each ["古い文学作品の誕生","作品に感銘を受けた読者が旅行","旅行先で異文化や歴史に触れる","旅行記・風景画・音楽を創作","新しい作品が世界各地に普及","さらに多くの旅行者が訪れる"] as n,i}
+    <box border radius="md" padding={2} align="center">**{n}**</box>
+    {#if i<5}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+  <row justify="center"><icon name="repeat" color="secondary"/><caption>文化と旅行の循環</caption></row>
+</box>
+
+旅行記が異国への憧れを生み、さらに新しい旅行者を呼び込むこともあります。
+
+逆に、旅行者が伝えた異国の政治制度や人権保障に感銘を受けた人々が、自国の政治改革を求めることもあるでしょう。
+
+## 9. 観光資源の独立管理
+
+観光地にも固有のIDを付与します。
+
+<card gap={2}>
+  <AsyncImage query="beautiful ancient ruined palace beside mountain lake romantic landscape" aspectRatio="16:9"/>
+  <caption>観光地 No.00421・架空例</caption>
+  <title size="xl">エレナ王女の湖畔宮殿跡</title>
+  <grid columns={2}>
+    <grid-item>
+      <caption>年間旅行者</caption>
+      <title size="xl">128,400人</title>
+    </grid-item>
+    <grid-item>
+      <caption>外国人旅行者比率</caption>
+      <title size="xl">62%</title>
+    </grid-item>
+  </grid>
+  <divider/>
+  {#each [{n:"歴史的価値",v:95},{n:"文化的知名度",v:90},{n:"自然景観",v:85},{n:"交通利便性",v:70},{n:"保存状態",v:80},{n:"治安",v:92},{n:"観光収容能力",v:65}] as x}
+    <box gap={1}>
+      <row><caption>{x.n}</caption><spacer/>{x.v}</row>
+      <box height={7} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <divider/>
+  <caption>関連アーティファクト</caption>
+  **『失われし春の王国』**
+
+  <caption>関連人物：エレナ・アストリア王女</caption>
+  <caption>関連施設：王宮跡・文学博物館・記念庭園</caption>
+</card>
+
+観光地は戦争によって破壊されることもあれば、長期間忘れられていた遺跡が学術的な再発見によって観光地になることもあります。
+
+## 10. 観光と経済の関係
+
+次の正式仕様16にも接続します。
+
+外国人旅行者による消費は、訪問先の国家にとってサービス輸出となり、外貨獲得の手段になります。
+
+| 経済指標 | 観光による変化 |
+|---|---|
+| GDP | サービス産業の成長 |
+| 雇用 | 宿泊・交通・飲食業の発展 |
+| 税収 | 消費・所得・宿泊関連税 |
+| 外貨準備 | 外国人旅行者からの外貨収入 |
+| 為替 | 観光に伴う通貨需要 |
+| 地価 | 観光地の不動産需要 |
+| インフラ | 道路・港湾・鉄道の整備 |
+| 地域経済 | 辺境や地方都市の再生 |
+
+観光依存度の高い国家は、戦争や疫病による旅行者の減少で深刻な経済危機に陥ることもあります。
+
+また、観光客が増えすぎることによる住宅価格の上昇、文化財の損傷、住民の反発なども取り入れます。
+
+## 11. 新しいLEGACYとヘッドライン
+
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦950年　文化史</caption>
+  **王女エレナの歴史街道、貴族の間で人気に**
+
+  <text size="sm" color="secondary">亡命文学の舞台を訪れる旅行者が増加。街道沿いの宿場町が繁栄する。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦1080年　経済史</caption>
+  **大陸横断鉄道開通、旅行の大衆化始まる**
+
+  <text size="sm" color="secondary">これまで富裕層に限られていた遠方への旅行が一般市民にも普及。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦1150年　LEGACY</caption>
+  **旧敵対民族による共同文化祭、開催100周年**
+
+  <text size="sm" color="secondary">かつて領土を争った二つの民族が、共通の文学遺産を通じて交流を深める。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦1320年　経済危機</caption>
+  **国際旅行者が激減、観光立国に深刻な打撃**
+
+  <text size="sm" color="secondary">大陸間の外交危機と渡航制限により、観光産業の失業率が上昇。</text>
+</box>
+
+---
+
+## 正式仕様15-Bの最終確認
+
+<card gap={3}>
+  <caption>追加仕様15-B</caption>
+  <title size="lg">旅行・観光・文明間交流</title>
+  {#each qs as q,i}
+    <checkbox checked={a[i]} onChange={v=>setA(old=>old.map((x,j)=>j===i?v:x))}>
+      **{q[0]}**
+
+      <text size="sm" color="secondary">{q[1]}</text>
+    </checkbox>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <row>
+    <caption>採用予定項目</caption>
+    <spacer/>
+    <title>{a.filter(Boolean).length} / 14</title>
+  </row>
+  <button block variant="outline" onClick={()=>setA(qs.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様15-Bの選択："+qs.map((q,i)=>q[0]+"="+(a[i]?q[1]:"再検討")).join("、")+"。"+(a.every(Boolean)?"正式仕様15-A全22項目・15-B全14項目を統合して確定し、16に進みましょう。":"未採用項目を再検討しましょう。"))}>正式仕様15-Bを確定する</button>
+</card>
+
+今回の旅行目的10分類、観光地の7評価指標、旅行文化の発展段階は新規提案です。旅行需要や文化的理解の変化を計算する係数は未確定であり、GitHubへの変更もまだ行っていません。
+
+---
+
+今回の追加によって、CIVITASには二つの対照的な人口移動の循環が生まれます。
+
+<grid columns={2} gap={2}>
+  <grid-item>
+    <box border radius="lg" padding={3} align="center" gap={2}>
+      **文明の分断**
+      {#each ["戦争・迫害","強制移民・難民","歴史的怨恨","民族間の不信","新たな対立"] as n,i}
+        {#if i>0}<icon name="arrow-down" color="secondary" size="sm"/>{/if}
+        <box background="#bc797318" radius="md" padding={2} width="100%" align="center"><text size="sm">{n}</text></box>
+      {/each}
+    </box>
+  </grid-item>
+  <grid-item>
+    <box border radius="lg" padding={3} align="center" gap={2}>
+      **文明の交流**
+      {#each ["平和・移動の自由","旅行・文化交流","異文化への理解","共通の帰属意識","さらなる交流"] as n,i}
+        {#if i>0}<icon name="arrow-down" color="secondary" size="sm"/>{/if}
+        <box background="#6fa68e18" radius="md" padding={2} width="100%" align="center"><text size="sm">{n}</text></box>
+      {/each}
+    </box>
+  </grid-item>
+</grid>
+
+かつて兵士が行軍した街道を、数百年後には旅行者が歩いている。
+
+かつて民族間の憎悪を象徴していた文学作品が、今では両民族の共通の文化遺産となっている。
+
+CIVITASでは、戦争による統一だけでなく、平和そのものが文明を統合していく過程も表現できるようになりますね。

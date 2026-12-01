@@ -1,0 +1,276 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様02 確定</text>
+  <spacer/>
+  <caption>2 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="10%" height="100%"/>
+</box>
+
+## 02. 原初六都市国家（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 初期配置 | 地理的適性による確率的配置 |
+| 権威系譜 | 原初六系譜を永久に維持 |
+| 権威の分裂 | 許容 |
+| 権威の遷都 | 許容 |
+| 固有属性 | 8種類の独立した属性 |
+| 属性変化 | 長期的変化・征服や革命による急変 |
+| 直接領土 | 都市と周辺地域に限定 |
+| 広域支配 | 衛星国家を通じて実現 |
+| 権威の専門性 | 複合権威から自然に専門化 |
+| 影響力評価 | 5分野の重みが時代によって変化 |
+
+都市国家の地理的な存続と、文明的な権威の存続は別々に管理します。
+
+---
+
+# 03. 領土国家の誕生条件
+
+ここでは、以前問題になっていた「領土国家が増えすぎる」という現象も解決したいと思います。
+
+国家の誕生を単なる確率的イベントではなく、社会・経済・政治の発展の結果として位置づけます。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 建国に関する仕様 |
+|---|---|
+| v0.1〜0.9 | 小王国が独立して誕生・領土拡張 |
+| v1.2 | 帝国と属国の形成 |
+| v1.3 | 民族自治・住民投票・独立 |
+| v1.4 | 地方領主・都市・農村の発展 |
+| v1.6〜1.7 | 国際連合の形成・統合・分裂 |
+| v2.4 | 固有の建国理念 |
+| v2.5 | 亡命王朝による国家形成 |
+| v2.7 | 原初都市の衛星国家として誕生 |
+| v2.9 | 国家数の抑制・統合・後継者争い・民族移動・国際分割 |
+| v3.0 | 辺境地域での対抗勢力の成長 |
+
+初期仕様では国家が文明の出発点でしたが、後期仕様では**文明が国家を生み出す**という関係に変化しています。
+
+後期仕様を基本としつつ、初期仕様の多様な建国経路も継承することを提案します。
+
+## 2. 世界開始時の社会構造
+
+<svg viewBox="0 0 350 235" width="100%">
+  <rect x="5" y="5" width="340" height="225" rx="8" fill="#29475b"/>
+  <path d="M20 35 Q85 5 135 42 L170 65 157 110 194 152 150 212 66 195 26 140Z" fill="#627e55" stroke="#8da47b"/>
+  <path d="M205 26 L312 23 331 95 287 143 310 190 239 210 208 152 225 102Z" fill="#627e55" stroke="#8da47b"/>
+  {#each [[32,51],[57,94],[83,45],[116,88],[143,144],[98,176],[46,142],[79,128],[125,190],[224,42],[260,67],[307,51],[284,112],[240,135],[275,176],[251,193]] as p}
+    <circle cx={p[0]} cy={p[1]} r="3" fill="#c3c6a0"/>
+  {/each}
+  {#each [[62,65],[130,61],[105,151],[244,84],[300,89],[253,165]] as p,i}
+    <circle cx={p[0]} cy={p[1]} r="23" fill={["#cdb06b","#78a6d4","#bd8bbd","#79b6a0","#d58f7c","#a4a0d7"][i]} fillOpacity=".15" stroke={["#cdb06b","#78a6d4","#bd8bbd","#79b6a0","#d58f7c","#a4a0d7"][i]} strokeDasharray="3 3"/>
+    <circle cx={p[0]} cy={p[1]} r="8" fill={["#cdb06b","#78a6d4","#bd8bbd","#79b6a0","#d58f7c","#a4a0d7"][i]}/>
+    <text x={p[0]} y={p[1]+4} fontSize="11" fill="#20303c" textAnchor="middle">♜</text>
+  {/each}
+</svg>
+<row justify="center" wrap="wrap" gap={4}>
+  <caption>● 原初都市国家</caption>
+  <caption>• 先住民集落</caption>
+  <caption>破線：初期文明影響圏</caption>
+</row>
+<caption>初期世界の模式図。実際のゲームでは現実の地球を使用します。</caption>
+
+世界には最初から先住人口が存在しますが、原則として近代的な国家機構は存在しません。
+
+先住民は集落、部族、氏族、地域共同体などを形成し、原初六都市との接触によって徐々に政治的・経済的な組織化が進みます。
+
+## 3. 国家成立までの発展段階
+
+<box border radius="lg" padding={3} align="center" gap={2}>
+  <box background="surface" border radius="md" width="100%" padding={2} align="center">
+    **第0段階：集落・氏族**
+    <caption>自給自足・血縁・地域共同体</caption>
+  </box>
+  <icon name="arrow-down" color="secondary"/>
+  <box background="surface" border radius="md" width="100%" padding={2} align="center">
+    **第1段階：部族・地方共同体**
+    <caption>指導者・交易・共同防衛</caption>
+  </box>
+  <icon name="arrow-down" color="secondary"/>
+  <box background="surface" border radius="md" width="100%" padding={2} align="center">
+    **第2段階：首長国・領邦**
+    <caption>徴税・軍事組織・行政・法慣習</caption>
+  </box>
+  <icon name="arrow-down" color="secondary"/>
+  <box background="surface" border radius="md" width="100%" padding={2} align="center">
+    **第3段階：領土国家**
+    <caption>統治機構・外交・領土・正統性</caption>
+  </box>
+</box>
+
+すべての集落が国家になる必要はありません。
+
+近隣の国家に参加したり、自治領として保護を受けたり、複数の部族が共同体を形成したりすることも可能です。
+
+## 4. 国家が誕生する8つの経路
+
+<box gap={3}>
+  {#each [{n:"衛星国家型",d:"原初都市の権威・技術・資金を受け、地方統治者が国家を形成する。",i:"landmark"},{n:"先住民統合型",d:"複数の部族や氏族が共同防衛や交易を目的として統合する。",i:"users"},{n:"植民・移民型",d:"移民集団が新天地で経済圏と自治機構を形成する。",i:"ship"},{n:"民族独立型",d:"既存国家の民族・文化集団が自治を経て独立する。",i:"flag"},{n:"王朝分裂型",d:"相続や後継者争いによって帝国・王国が分裂する。",i:"crown"},{n:"革命型",d:"政治思想・宗教・階級の対立から新政権が分離独立する。",i:"scale"},{n:"国際分割型",d:"大国や権威都市の対立によって既存国家が分割される。",i:"split"},{n:"抵抗・亡命型",d:"辺境の抵抗勢力や亡命政府が統治機構を確立する。",i:"shield"}] as a,i}
+    <row align="start" gap={3}>
+      <box background="surface-secondary" radius="md" size="42px" align="center" justify="center">
+        <icon name={a.i} size="xl"/>
+      </box>
+      <box flex={1} gap={1}>
+        **{i+1}. {a.n}**
+        <text size="sm">{a.d}</text>
+      </box>
+    </row>
+  {/each}
+</box>
+
+特に重要なのは、原初都市から直接生まれていない国家も、後から原初六都市の権威を受け入れられるという点です。
+
+## 5. 国家成立の評価モデル
+
+国家成立に必要な能力を、以下の6項目で評価することを提案します。
+
+{@body const factors=["人口基盤","食糧・経済基盤","行政能力","軍事・治安能力","社会的結束","政治的正統性"]}
+{@body const [values,setValues]=DIL.useState([80,65,45,55,70,35])}
+{@body const weights=[.15,.2,.2,.15,.15,.15]}
+{@body const score=values.reduce((s,v,i)=>s+v*weights[i],0)}
+<card gap={3}>
+  <title>国家成立シミュレーター</title>
+  <row align="center">
+    <box flex={1}>
+      <caption>国家形成能力</caption>
+      <title size="3xl" color={score>=70?"success":score>=45?"warning":"secondary"} tabularNums={true}>{score.toFixed(1)} / 100</title>
+    </box>
+    <box gap={1}>
+      **{score>=70?"国家成立候補":score>=45?"首長国・領邦":"集落・部族"}**
+      <caption>暫定評価</caption>
+    </box>
+  </row>
+  <box background="surface-tertiary" height={12} radius="full" clip={true}>
+    <box background={score>=70?"#639b78":score>=45?"#c1a15e":"#8195aa"} height="100%" width={`${score}%`}/>
+  </box>
+  {#each factors as f,i}
+    <box gap={1}>
+      <row>
+        <label>{f}</label>
+        <spacer/>
+        <text tabularNums={true}>{values[i]}</text>
+      </row>
+      <slider min={0} max={100} step={5} value={values[i]} onChange={v=>setValues(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <caption>重みと閾値は検討用の仮設定です。実際の建国判定には持続期間や周辺情勢も加味します。</caption>
+</card>
+
+ただし、食糧自給率が低いから国家になれない、という単純な判定にはしません。安定した輸入経路や外国からの支援があれば、食糧生産力の乏しい国家でも成立できます。
+
+逆に、独立直後は外国の支援で存続できても、支援が途絶えると荒廃することもあります。
+
+## 6. 国家の独立性と実効性
+
+国家の成立と、国家として十分に機能することを区別したいと思います。
+
+| 国家の状態 | 特徴 |
+|---|---|
+| 独立国家 | 自ら統治・外交を行う |
+| 衛星国家 | 特定の都市国家から強い影響を受ける |
+| 保護国 | 外交・防衛を他国に依存 |
+| 傀儡国家 | 統治者や主要政策が外国に支配される |
+| 未承認国家 | 実効支配はあるが国際的承認が乏しい |
+| 亡命国家 | 領土を失っても政府・正統性が残る |
+| 破綻国家 | 名目上存在するが統治機構が機能しない |
+
+これらは固定された国家の種類ではなく、時間とともに変化する状態です。また、衛星国家でありながら独立国家でもあるなど、複数の状態が重なることを許容します。
+
+## 7. 国家の乱立を防ぐ仕組み
+
+以前の国家数が増えすぎる問題については、世界の国家数に強制的な上限を設定するよりも、国家を維持すること自体にコストを課す方が自然だと思います。
+
+<svg viewBox="0 0 340 170" width="100%">
+  <g fill="#729bc9" fillOpacity=".25" stroke="#729bc9">
+    {#each Array.from({length:12},(_,i)=>i) as i}
+      <rect x={10+i%4*22} y={27+Math.floor(i/4)*24} width="19" height="21" rx="2"/>
+    {/each}
+  </g>
+  <path d="M106 61 H130 M124 55 L130 61 124 67" stroke="currentColor" fill="none" strokeWidth="1.5"/>
+  <g stroke="#6fa68e" fill="#6fa68e" fillOpacity=".25">
+    <rect x="140" y="27" width="35" height="45" rx="3"/>
+    <rect x="178" y="27" width="35" height="45" rx="3"/>
+    <rect x="140" y="75" width="73" height="21" rx="3"/>
+  </g>
+  <path d="M221 61 H245 M239 55 L245 61 239 67" stroke="currentColor" fill="none" strokeWidth="1.5"/>
+  <rect x="255" y="27" width="75" height="69" rx="5" fill="#b68d48" fillOpacity=".3" stroke="#b68d48" strokeWidth="2"/>
+  <path d="M255 72 H330 M291 27 V72" stroke="#b68d48" strokeDasharray="3 3"/>
+  <g fontSize="11" fill="currentColor" textAnchor="middle">
+    <text x="53" y="118">小国家乱立</text>
+    <text x="177" y="118">地域統合</text>
+    <text x="292" y="118">連邦・帝国</text>
+    <text x="170" y="148" opacity=".7">旧国家の文化・行政区・歴史は存続</text>
+  </g>
+</svg>
+
+小国家は独立による利益と、軍事・行政・外交・経済の維持費を比較します。
+
+維持が困難な場合は、近隣国家への加盟、保護国化、連邦参加、併合などを選択するようにします。
+
+一方、交易によって繁栄する小国家や、強力な外交的保護を受ける小国家は長期間存続できます。
+
+## 8. 正式仕様03の選択
+
+{@body const [birth,setBirth]=DIL.useState("gradual")}
+{@body const [recognition,setRecognition]=DIL.useState("optional")}
+{@body const [routes,setRoutes]=DIL.useState("all")}
+{@body const [limit,setLimit]=DIL.useState("natural")}
+{@body const [identity,setIdentity]=DIL.useState("persistent")}
+{@body const [duration,setDuration]=DIL.useState("flexible")}
+<card gap={3}>
+  <caption>仕様策定 03 / 20</caption>
+  <title size="lg">領土国家の誕生条件</title>
+  **A. 初期の国家形成**
+  <radio-group direction="col" value={birth} onChange={setBirth}>
+    <radio value="instant">開始時に六都市の衛星国家も配置</radio>
+    <radio value="gradual">先住民共同体から段階的に国家が形成される（推奨）</radio>
+    <radio value="mixed">初期衛星国家と自然発生を併用</radio>
+  </radio-group>
+  <divider/>
+  **B. 都市国家による建国承認**
+  <radio-group direction="col" value={recognition} onChange={setRecognition}>
+    <radio value="required">原初都市の承認を建国の必須条件とする</radio>
+    <radio value="optional">承認は有利だが、未承認でも国家成立可能（推奨）</radio>
+    <radio value="none">建国承認制度を設けない</radio>
+  </radio-group>
+  <divider/>
+  **C. 国家誕生の経路**
+  <radio-group direction="col" value={routes} onChange={setRoutes}>
+    <radio value="all">8種類すべての建国経路を採用</radio>
+    <radio value="satellite">衛星国家を起源とする建国を原則とする</radio>
+  </radio-group>
+  <divider/>
+  **D. 国家数の抑制**
+  <radio-group direction="col" value={limit} onChange={setLimit}>
+    <radio value="natural">維持コストと統合の利益による自然な調整（推奨）</radio>
+    <radio value="soft">自然調整＋国家数に応じた建国難易度の上昇</radio>
+    <radio value="hard">世界の国家数に上限を設定</radio>
+  </radio-group>
+  <divider/>
+  **E. 滅亡した国家の扱い**
+  <radio-group direction="col" value={identity} onChange={setIdentity}>
+    <radio value="persistent">国家ID・歴史・王朝・文化を保存し、再興を許容（推奨）</radio>
+    <radio value="new">再興時には新国家として登録</radio>
+  </radio-group>
+  <divider/>
+  **F. 建国条件の持続期間**
+  <radio-group direction="col" value={duration} onChange={setDuration}>
+    <radio value="fixed">一定の条件を10年間維持</radio>
+    <radio value="flexible">通常は5〜20年程度。革命・戦争・国家分割では即時成立も可能（推奨）</radio>
+    <radio value="instant">条件を満たした時点で即時成立</radio>
+  </radio-group>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様03の選択：初期国家形成="+({instant:"初期衛星国家配置",gradual:"先住民共同体から段階形成",mixed:"初期配置と自然発生併用"}[birth])+"、建国承認="+({required:"必須",optional:"有利だが未承認国家も可",none:"不要"}[recognition])+"、建国経路="+({all:"8種類すべて",satellite:"衛星国家原則"}[routes])+"、国家数="+({natural:"維持コストによる自然調整",soft:"自然調整と建国難易度",hard:"上限設定"}[limit])+"、滅亡国家="+({persistent:"ID・歴史・王朝・文化保存と再興",new:"新国家登録"}[identity])+"、成立期間="+({fixed:"10年間",flexible:"通常5〜20年・例外的即時成立",instant:"即時"}[duration])+"。仕様03を確定し、04に進みましょう。")}>正式仕様03の選択を確定する</button>
+</card>
+
+今回の設計では、国家の数そのものではなく、**国家を成立させ、維持し続ける能力**を重視しています。
+
+国家が増えすぎる問題についても、歴史の自然な流れの中で解決できることを目指します。具体的な成立閾値や維持コストは、将来のシミュレーション試験で調整する必要があります。
+
+GitHubのコードはまだ変更していません。
+
+次は **正式仕様04：都市・州・辺境の関係** です。

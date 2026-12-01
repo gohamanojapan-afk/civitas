@@ -1,0 +1,657 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様11 確定</text>
+  <spacer/>
+  <caption>11 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="55%" height="100%"/>
+</box>
+
+正式仕様11の全18項目を採用します。戦争の発生、軍事組織、兵站、占領、内戦、外国介入、講和、戦後復興を一体的に管理することが確定しました。
+
+---
+
+# 12. 連盟・連合・連邦・帝国
+
+今回の仕様は、CIVITASの世界における国家数の自然調整にも関わる、非常に重要な部分です。
+
+以前、領土国家が増えすぎる問題がありました。その解決策として国家数に上限を設けるのではなく、**国家同士が共通の利益を見いだし、段階的に主権を共有し、より大きな政治共同体へと発展する仕組み**を採用する方向で検討してきました。
+
+今回は、この統合過程そのものを文明史の中心的な要素にします。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v1.2 | 帝国・従属国・国際陣営 |
+| v1.6 | 連盟・経済連合・連邦・帝国 |
+| v1.7 | 覇権国への依存・融資・議決権 |
+| v2.1 | 共同解放戦線 |
+| v2.4 | 自由貿易圏・思想を超えた連帯 |
+| v2.7 | 原初都市国家を中心とする権威圏 |
+| v2.8 | 権威圏間の対立と代理戦争 |
+| v2.9 | 段階的な国家統合・旧国家の州への移行 |
+| v3.0 | 国内統治負担・辺境化による中央権力の衰退 |
+| 正式仕様04 | 地方自治権の分野別管理 |
+| 正式仕様07 | 同君連合・王朝・官位制度 |
+| 正式仕様10 | 多極化・国際条約・勢力均衡 |
+| 正式仕様11 | 戦争・占領・政治的統合 |
+
+これまでの仕様では、連盟から帝国までを一方向の発展段階として扱う傾向がありました。
+
+今回は、統合の深さと政治体制を分離することを提案します。
+
+## 2. 国家統合の基本構造
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"独立国家群",s:"それぞれが完全な主権を持つ",v:100,c:"#929ca5"},{n:"連盟",s:"共通目的・相互協力・共同防衛",v:95,c:"#6fa68e"},{n:"連合",s:"共通市場・外交政策・共同機関",v:75,c:"#729bc9"},{n:"国家連合",s:"恒久的な共同統治機関",v:60,c:"#8c9dc9"},{n:"連邦国家",s:"中央政府と加盟国による主権の分有",v:40,c:"#a18ac4"},{n:"統一国家",s:"旧加盟国は州・自治領へ移行",v:10,c:"#b99a54"}] as a,i}
+    <box border radius="md" padding={2} gap={1}>
+      <row align="center">
+        **{a.n}**
+        <spacer/>
+        <caption>主権保持 {a.v}%</caption>
+      </row>
+      <caption>{a.s}</caption>
+      <box height={8} background="surface-tertiary" radius="sm" clip={true}>
+        <box height="100%" width={`${a.v}%`} background={a.c}/>
+      </box>
+    </box>
+    {#if i<5}<row justify="center"><icon name="arrow-down-up" color="secondary" size="sm"/></row>{/if}
+  {/each}
+  <caption>主権保持率は説明用の目安です。実際には分野別に管理し、統合も分離も可能とします。</caption>
+</box>
+
+すべての連盟が統一国家を目指す必要はありません。
+
+数千年間にわたって独立国家の連盟として繁栄する文明も、短期間で中央集権国家へと変化する文明も存在できます。
+
+## 3. 帝国と連邦を別の概念として扱う
+
+ここは従来の仕様から修正したいところです。
+
+帝国は必ずしも国家統合の最終段階ではありません。高度に中央集権化された帝国もあれば、多数の王国や自治領を抱える分権的な帝国もあります。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 285" width="100%">
+    <rect x="45" y="15" width="280" height="220" rx="4" fill="currentColor" opacity=".025"/>
+    {#each [0,1,2,3,4] as i}
+      <line x1={45+i*70} y1="15" x2={45+i*70} y2="235" stroke="currentColor" opacity=".09"/>
+      <line x1="45" y1={15+i*55} x2="325" y2={15+i*55} stroke="currentColor" opacity=".09"/>
+    {/each}
+    <path d="M45 15 V235 H325" stroke="currentColor" opacity=".5" fill="none"/>
+    {#each [{x:85,y:210,n:"自由貿易連盟",c:"#6fa68e"},{x:120,y:155,n:"国家連合",c:"#729bc9"},{x:195,y:195,n:"民主連邦",c:"#729bc9"},{x:150,y:50,n:"封建帝国",c:"#b99a54"},{x:278,y:38,n:"中央集権帝国",c:"#bc7973"},{x:270,y:175,n:"統一共和国",c:"#a18ac4"},{x:220,y:105,n:"連邦帝国",c:"#b99a54"}] as a}
+      <circle cx={a.x} cy={a.y} r="6" fill={a.c}/>
+      <text x={a.x} y={a.y-11} fontSize="10" textAnchor="middle" fill="currentColor">{a.n}</text>
+    {/each}
+    <text x="185" y="275" fontSize="12" textAnchor="middle" fill="currentColor">中央集権性 →</text>
+    <text x="45" y="252" fontSize="10" fill="currentColor">分権</text>
+    <text x="325" y="252" fontSize="10" textAnchor="end" fill="currentColor">集権</text>
+    <text transform="translate(13 125) rotate(-90)" fontSize="11" textAnchor="middle" fill="currentColor">加盟主体間の権力格差 →</text>
+  </svg>
+  <caption>政治共同体の分類例。統合の深さと加盟主体間の権力格差を区別します。</caption>
+</box>
+
+これによって、民主連邦、連邦帝国、神聖帝国、諸王国連合、社会主義連邦、商業都市連盟などが自然に生成されます。
+
+正式仕様05で確定した政治思想の12軸とも整合します。
+
+## 4. 政治共同体の誕生経路
+
+政治共同体が形成される理由を10種類に分類します。
+
+| 誕生経路 | 背景 |
+|---|---|
+| 共同防衛 | 強大な敵国への対抗 |
+| 共同解放 | 占領国からの解放 |
+| 経済統合 | 貿易・金融・供給網 |
+| 思想的連帯 | 共通の政治思想 |
+| 宗教的連帯 | 共通の信仰・宗教権威 |
+| 民族的統合 | 共通の民族・文化 |
+| 王朝的統合 | 婚姻・相続・同君連合 |
+| 権威的統合 | 共通の都市国家・皇帝の承認 |
+| 覇権的統合 | 強国による従属国の組織化 |
+| 征服による統合 | 戦争後の政治秩序の再編 |
+
+複数の誕生理由が重なることも認めます。
+
+例えば、都市国家の解放戦争を目的として成立した軍事連盟が、戦後に共同市場を形成し、やがて恒久的な連邦国家へと発展することがあります。
+
+## 5. 主権の8分野
+
+主権を一つの数値で管理するのではなく、8分野に分解します。
+
+| 主権の分野 | 共同体へ委譲される権限 |
+|---|---|
+| 外交権 | 条約・外交交渉 |
+| 軍事権 | 軍隊・防衛政策 |
+| 財政権 | 徴税・予算・公債 |
+| 通貨権 | 通貨発行・金融政策 |
+| 通商権 | 関税・貿易政策 |
+| 立法権 | 法律・制度の制定 |
+| 司法権 | 裁判・法の最終解釈 |
+| 人事任命権 | 元首・知事・官僚の任命 |
+
+教育・文化・宗教政策については、仕様04の地方自治権と仕様09の宗教政策を別途反映します。
+
+{@body const powers=["外交権","軍事権","財政権","通貨権","通商権","立法権","司法権","人事任命権"]}
+{@body const presets=[[20,30,0,0,10,0,0,0],[40,30,15,30,90,15,10,0],[85,85,60,100,100,65,70,20],[100,100,95,100,100,95,100,95]]}
+{@body const [pv,setPv]=DIL.useState(presets[2])}
+<card gap={3}>
+  <title>主権委譲シミュレーター</title>
+  <caption>中央機関にどの程度の権限を委譲するか</caption>
+  <grid columns={2} gap={1}>
+    {#each ["防衛連盟","経済連合","連邦国家","統一国家"] as n,i}
+      <grid-item><button size="sm" block variant="outline" onClick={()=>setPv([...presets[i]])}>{n}</button></grid-item>
+    {/each}
+  </grid>
+  <svg viewBox="0 0 340 280" width="100%">
+    {#each [25,50,75,100] as r}
+      <polygon points={powers.map((_,i)=>`${170+Math.sin(i*Math.PI/4)*r},${140-Math.cos(i*Math.PI/4)*r}`).join(" ")} fill="none" stroke="currentColor" opacity=".16"/>
+    {/each}
+    {#each powers as p,i}
+      <line x1="170" y1="140" x2={170+Math.sin(i*Math.PI/4)*100} y2={140-Math.cos(i*Math.PI/4)*100} stroke="currentColor" opacity=".13"/>
+      <text x={170+Math.sin(i*Math.PI/4)*132} y={144-Math.cos(i*Math.PI/4)*122} fontSize="10" textAnchor="middle" fill="currentColor">{p}</text>
+    {/each}
+    <polygon points={pv.map((v,i)=>`${170+Math.sin(i*Math.PI/4)*v},${140-Math.cos(i*Math.PI/4)*v}`).join(" ")} fill="#729bc9" fillOpacity=".24" stroke="#729bc9" strokeWidth="2"/>
+  </svg>
+  {#each powers as p,i}
+    <box gap={1}>
+      <row><label>{p}</label><spacer/><text tabularNums={true}>{pv[i]}%</text></row>
+      <slider min={0} max={100} step={5} value={pv[i]} onChange={v=>setPv(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>平均主権委譲率</caption>
+      <title size="2xl">{(pv.reduce((a,b)=>a+b,0)/8).toFixed(1)}%</title>
+    </grid-item>
+    <grid-item>
+      <caption>加盟国の平均権限保持率</caption>
+      <title size="2xl">{(100-pv.reduce((a,b)=>a+b,0)/8).toFixed(1)}%</title>
+    </grid-item>
+  </grid>
+  <caption>各分野を操作できます。平均値は表示用であり、国家形態の判定は権限の組み合わせから行います。</caption>
+</card>
+
+共通通貨を持ちながら独自軍を維持する国家や、独自通貨を持ちながら外交権を共同体に委譲する国家も成立できます。
+
+## 6. 統合を促進・阻害する要因
+
+国家統合は、単に友好度が一定値を超えたら発生するものとはしません。
+
+| 統合を促進する要因 | 統合を阻害する要因 |
+|---|---|
+| 共通の敵 | 歴史的怨恨 |
+| 経済的相互依存 | 経済格差 |
+| 共通の思想・宗教 | 正統性の競争 |
+| 共通の民族・文化 | 民族的独立志向 |
+| 長期的な外交的信頼 | 主権喪失への懸念 |
+| 共同戦争の経験 | 戦後の利益配分争い |
+| 共通の王朝 | 王位継承権の対立 |
+| 統合による行政効率 | 中央政府への不信 |
+| 共同体の繁栄 | 財政負担の不公平感 |
+
+統合には、各国の政府だけでなく、社会階級、政党、王朝、宗教組織の意向も反映します。
+
+資本家は経済統合を支持しているが、軍人は軍事権の委譲に反対している、といった国内対立も起こります。
+
+## 7. 国家統合の自然な発展例
+
+<box border radius="lg" padding={3} gap={3}>
+  <title>三王国による500年間の統合史</title>
+  <caption>架空の歴史的展開</caption>
+  {#each [{y:100,n:"三つの独立王国",d:"独立した王朝・軍隊・通貨を保有。",stage:0},{y:150,n:"北方防衛連盟",d:"共通の敵国に対抗するため共同防衛を開始。",stage:1},{y:210,n:"北方経済連合",d:"関税を撤廃し、共同市場を形成。",stage:2},{y:300,n:"北方国家連合",d:"共同議会・外交機関・中央財政を設立。",stage:3},{y:420,n:"北方連邦王国",d:"軍事・外交権を連邦政府へ委譲。",stage:4},{y:600,n:"北方統一王国",d:"旧王国は自治州となり、旧王族は地方の名門一族として存続。",stage:5}] as a}
+    <box gap={1}>
+      <caption>世界暦 {a.y}年</caption>
+      <svg viewBox="0 0 320 82" width="100%">
+        {#if a.stage>0}
+          <rect x="5" y="5" width="310" height="72" rx="10" fill="#729bc9" fillOpacity={.03+a.stage*.025} stroke="#729bc9" strokeWidth={a.stage>=4?2:1} strokeDasharray={a.stage<4?"5 4":"0"}/>
+        {/if}
+        {#each ["#729bc9","#b99a54","#6fa68e"] as c,i}
+          <rect x={a.stage===5?15+i*97:15+i*100} y="15" width={a.stage===5?97:90} height="52" rx={a.stage===5?0:6} fill={a.stage===5?"#729bc9":c} fillOpacity={a.stage===5?.35:.22} stroke={a.stage===5?"#729bc9":c} strokeDasharray={a.stage===5?"3 3":"0"}/>
+          <text x={60+i*98} y="39" fontSize="11" textAnchor="middle" fill="currentColor">{a.stage===5?["A州","B州","C州"][i]:["王国A","王国B","王国C"][i]}</text>
+          <text x={60+i*98} y="53" fontSize="9" textAnchor="middle" fill="currentColor">{a.stage===5?"地方政府":a.stage===4?"加盟国":"独立政府"}</text>
+        {/each}
+      </svg>
+      **{a.n}**
+      <text size="sm" color="secondary">{a.d}</text>
+    </box>
+    {#if a.stage<5}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+この過程は不可逆ではありません。途中で連盟が崩壊したり、一部の国家だけが統合したりすることもあります。
+
+## 8. 政治共同体の統治機関
+
+統合の進展に応じて、必要な統治機関が自然に設立されます。
+
+| 統治機関 | 役割 |
+|---|---|
+| 首脳会議 | 加盟国政府間の協議 |
+| 共同議会 | 共通政策・法律 |
+| 中央行政府 | 共同体全体の行政 |
+| 共同軍事機関 | 防衛・軍事調整 |
+| 共同裁判所 | 加盟国間の紛争解決 |
+| 中央財政機関 | 予算・加盟国負担金 |
+| 中央銀行 | 共通通貨・金融政策 |
+| 共同外交機関 | 対外関係 |
+| 権威評議会 | 王朝・宗教・政治的正統性 |
+| 地方代表機関 | 州・加盟国の利益保護 |
+
+統治機関を維持するには財政、人材、交通網、行政技術が必要です。
+
+したがって、技術水準の低い時代に巨大な中央集権国家を形成しても、実際の統治能力が不足する可能性があります。
+
+## 9. 議決権と加盟国間の権力格差
+
+共同体の意思決定方式も複数用意します。
+
+{@body const [vote,setVote]=DIL.useState("人口比例")}
+{@body const members=[{n:"北方王国",pop:50,gdp:35,mil:60,c:"#729bc9"},{n:"中央共和国",pop:30,gdp:45,mil:25,c:"#6fa68e"},{n:"南方王国",pop:15,gdp:15,mil:10,c:"#b99a54"},{n:"自由都市",pop:5,gdp:5,mil:5,c:"#a18ac4"}]}
+{@body const weights=members.map((m,i)=>vote==="国家平等"?25:vote==="人口比例"?m.pop:vote==="経済比例"?m.gdp:vote==="覇権国主導"?m.mil:(m.pop+m.gdp+25)/3)}
+<card gap={3}>
+  <title>共同体の議決権配分</title>
+  <select value={vote} onChange={setVote} options={["国家平等","人口比例","経済比例","混合方式","覇権国主導"].map(v=>({label:v,value:v}))}/>
+  <row height="30px" gap={1} radius="md" clip={true}>
+    {#each members as m,i}
+      <box width={`${weights[i]}%`} background={m.c} align="center" justify="center">
+        {#if weights[i]>=12}<text color="#ffffff" size="xs" weight="medium">{Math.round(weights[i])}%</text>{/if}
+      </box>
+    {/each}
+  </row>
+  {#each members as m,i}
+    <box gap={1}>
+      <row align="center">
+        <box size="10px" background={m.c} radius="sm"/>
+        **{m.n}**
+        <spacer/>
+        <text tabularNums={true}>{weights[i].toFixed(1)}%</text>
+      </row>
+      <caption>人口比 {m.pop}%・経済規模比 {m.gdp}%・軍事力比 {m.mil}%</caption>
+    </box>
+  {/each}
+  <caption>架空の4加盟国による議決権モデル。</caption>
+</card>
+
+これに加え、全会一致、特別多数決、拒否権、二院制、皇帝による最終裁定などを制度として管理します。
+
+議決権が小さい国家が、経済的・軍事的には重要な存在である場合もあります。
+
+## 10. 覇権国と加盟国の関係
+
+政治共同体の中心国は、必ずしも加盟国から支持され続けるわけではありません。
+
+中心国の影響力を構成する要素として、経済規模、軍事力、財政貢献、技術力、人口、歴史的権威、法的権限、加盟国からの信頼を管理します。
+
+<card gap={2}>
+  <title>共同体内部の権力移動</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"a","label":"創設時の覇権国"},{"dataKey":"b","label":"新興工業国"},{"dataKey":"c","label":"学術・金融都市"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"100年","a":85,"b":15,"c":30},{"year":"200年","a":80,"b":30,"c":35},{"year":"300年","a":65,"b":45,"c":50},{"year":"400年","a":50,"b":70,"c":60},{"year":"500年","a":35,"b":90,"c":65}]}}/>
+  <caption>独立した影響力指数の架空の推移。</caption>
+</card>
+
+創設時の中心国が衰退し、別の加盟国が共同体の指導権を獲得することも可能とします。
+
+このとき、共同体の首都が移転したり、旧覇権国が離脱したり、指導権をめぐる内戦が発生したりします。
+
+## 11. 経済統合と地域間分業
+
+これは仕様16とも密接に関係します。
+
+国家統合によって関税や物流上の障壁が減少すると、各地域は比較優位のある産業に特化するようになります。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 300" width="100%">
+    <rect x="8" y="8" width="324" height="284" rx="18" fill="#729bc9" fillOpacity=".05" stroke="#729bc9" strokeDasharray="5 4"/>
+    <g stroke="#929ca5" strokeWidth="2" fill="none">
+      <path d="M85 65 L170 145 L255 65 M85 235 L170 145 L255 235 M85 65 V235 M255 65 V235"/>
+    </g>
+    {#each [{x:85,y:65,n:"農業州",s:"食糧",c:"#6fa68e"},{x:255,y:65,n:"資源州",s:"鉱物・エネルギー",c:"#b99a54"},{x:85,y:235,n:"工業州",s:"機械・製品",c:"#729bc9"},{x:255,y:235,n:"学術都市",s:"技術・知識",c:"#a18ac4"},{x:170,y:145,n:"中央都市",s:"金融・行政",c:"#c18b63"}] as a}
+      <rect x={a.x-60} y={a.y-25} width="120" height="50" rx="7" fill={a.c} fillOpacity=".25" stroke={a.c}/>
+      <text x={a.x} y={a.y-3} textAnchor="middle" fontSize="13" fill="currentColor">{a.n}</text>
+      <text x={a.x} y={a.y+14} textAnchor="middle" fontSize="10" fill="currentColor">{a.s}</text>
+    {/each}
+  </svg>
+  <caption>共同体内部で形成された産業・経済ネットワーク。</caption>
+</box>
+
+統合が進むほど、各地域は単独では経済活動を維持しにくくなる場合があります。
+
+これは以前検討した、国家分裂が必ずしも独立地域に繁栄をもたらさないという仕様を支える重要な仕組みです。
+
+## 12. 統合による利益と負担
+
+統合には利益だけでなく、維持費用も存在します。
+
+| 統合による利益 | 統合による負担 |
+|---|---|
+| 市場規模の拡大 | 中央行政の維持費 |
+| 物流の効率化 | 地方との調整費用 |
+| 食糧供給の安定 | 財政移転 |
+| 共同防衛 | 他地域の防衛負担 |
+| 技術の共有 | 産業競争による地域衰退 |
+| 共通通貨 | 独自金融政策の制限 |
+| 人口移動の自由 | 人口流出・都市集中 |
+| 国際的な交渉力 | 地方の主権喪失 |
+
+中央政府が豊かな地域から税を徴収し、貧しい地域へ財政移転を行うことも認めます。
+
+その結果、豊かな地域で独立運動が起こる場合も、逆に貧しい地域が共同体への残留を強く希望する場合もあります。
+
+## 13. 加盟国の統合支持率
+
+{@body const [eco,setEco]=DIL.useState(80)}
+{@body const [sec,setSec]=DIL.useState(70)}
+{@body const [trust,setTrust]=DIL.useState(65)}
+{@body const [identity,setIdentity]=DIL.useState(60)}
+{@body const [burden,setBurden]=DIL.useState(40)}
+{@body const support=Math.max(0,Math.min(100,50+(eco-50)*.4+(sec-50)*.3+(trust-50)*.4-(identity-50)*.3-(burden-50)*.4))}
+<card gap={3}>
+  <title>共同体への残留支持モデル</title>
+  {#each [{n:"経済統合による利益",v:eco,f:setEco},{n:"共同防衛の必要性",v:sec,f:setSec},{n:"中央政府への信頼",v:trust,f:setTrust},{n:"地域独立への志向",v:identity,f:setIdentity},{n:"財政・統治負担",v:burden,f:setBurden}] as a}
+    <box gap={1}>
+      <row><label>{a.n}</label><spacer/>**{a.v}**</row>
+      <slider min={0} max={100} step={5} value={a.v} onChange={a.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <title size="2xl" tabularNums={true}>{support.toFixed(1)}%</title>
+  <row height="18px" gap={0} radius="sm" clip={true}>
+    <box width={`${support}%`} background="#6fa68e"/>
+    <box width={`${100-support}%`} background="#bc7973"/>
+  </row>
+  <row justify="between">
+    <caption>残留支持</caption>
+    <caption>離脱・独立支持</caption>
+  </row>
+  <caption>概念モデル。実際には社会階級・政党・地域ごとに支持率を計算します。</caption>
+</card>
+
+統合支持率が低下しても、直ちに独立が成立するわけではありません。
+
+法的な離脱権、中央政府の意向、地域の実効支配、経済的自立性、外国の支援などによって結果が変化します。
+
+## 14. 複数の政治共同体への加盟
+
+国家が一つの国際組織にしか加盟できないという制限は設けません。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 265" width="100%">
+    <circle cx="115" cy="95" r="85" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+    <circle cx="225" cy="95" r="85" fill="#6fa68e" fillOpacity=".12" stroke="#6fa68e"/>
+    <circle cx="170" cy="170" r="85" fill="#b99a54" fillOpacity=".12" stroke="#b99a54"/>
+    <text x="82" y="42" fontSize="11" fill="#729bc9" textAnchor="middle">防衛連盟</text>
+    <text x="260" y="42" fontSize="11" fill="#6fa68e" textAnchor="middle">経済連合</text>
+    <text x="170" y="244" fontSize="11" fill="#b99a54" textAnchor="middle">宗教共同体</text>
+    {#each [{x:65,y:90,n:"A"},{x:275,y:90,n:"B"},{x:170,y:65,n:"C"},{x:170,y:133,n:"D"},{x:105,y:150,n:"E"},{x:235,y:150,n:"F"},{x:170,y:215,n:"G"}] as a}
+      <circle cx={a.x} cy={a.y} r="13" fill="currentColor" opacity=".15"/>
+      <text x={a.x} y={a.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{a.n}</text>
+    {/each}
+  </svg>
+  <caption>国家Dは三つの共同体に同時加盟しています。</caption>
+</box>
+
+ただし、複数の共同体に対して同一の排他的主権を重複して委譲することは、原則として認めません。
+
+例えば、対立する二つの軍事連邦に同時加盟しようとすると、条約上の矛盾や外交問題が発生します。
+
+## 15. 入れ子構造の政治共同体
+
+政治共同体そのものが、より大きな政治共同体に加盟できるようにします。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3} gap={2}>
+    <title size="md">大陸共同体</title>
+    <caption>共通外交・大陸防衛・共通市場</caption>
+    <grid columns={2} gap={2}>
+      <grid-item>
+        <box border radius="md" padding={2} gap={2}>
+          **北方連邦**
+          {#each ["北方A州","北方B州","北方C州"] as s}
+            <box background="surface" border radius="sm" padding={2}><text size="sm">{s}</text></box>
+          {/each}
+        </box>
+      </grid-item>
+      <grid-item>
+        <box border radius="md" padding={2} gap={2}>
+          **南方王国連合**
+          {#each ["王国D","王国E","王国F"] as s}
+            <box background="surface" border radius="sm" padding={2}><text size="sm">{s}</text></box>
+          {/each}
+        </box>
+      </grid-item>
+    </grid>
+    <box border radius="md" padding={2}>独立自由都市G</box>
+  </box>
+  <caption>異なる統治制度を持つ共同体が、さらに大きな共同体を構成する例。</caption>
+</box>
+
+この構造を採用することで、小規模な国家の統合が大陸規模、さらには世界規模の統合へと発展することができます。
+
+循環的な所属関係は防止し、各権限がどの統治機関に帰属するかを明確に管理します。
+
+## 16. 帝国の多様性
+
+帝国を単一の政治体制とせず、成立経路と統治構造によって分類します。
+
+| 帝国の形態 | 特徴 |
+|---|---|
+| 中央集権帝国 | 皇帝・中央政府による直接統治 |
+| 封建帝国 | 諸侯・王国による分権統治 |
+| 神聖帝国 | 宗教的権威による正統性 |
+| 連邦帝国 | 加盟国の自治を維持 |
+| 海洋帝国 | 港湾・海外領土・交易圏 |
+| 商業帝国 | 金融・経済的依存による支配 |
+| 思想帝国 | 共通思想を中心とした覇権 |
+| 王朝帝国 | 婚姻・継承による複数王国の統合 |
+
+複数の性格を併せ持つことも可能です。
+
+また、正式仕様05の政治思想としての帝国主義と、実際の国家構造としての帝国は区別します。
+
+帝国主義を掲げる小国もあれば、拡張主義を放棄した巨大帝国も存在できます。
+
+## 17. 原初都市国家と政治共同体
+
+原初六都市の系譜は、統合後も消滅させません。
+
+都市国家は共同体の中で、独立加盟国、共同体の首都、宗教的中心地、学術都市、金融都市、自治特別区、従属都市、占領都市などの地位を取り得ます。
+
+例えば、政治的には帝国に組み込まれているものの、宗教的には皇帝を任命する権威を持つ都市国家も存在できます。
+
+逆に、帝国政府が都市国家の任命権を支配しようとすることで、同一共同体内部で正統性をめぐる戦争が発生することもあります。
+
+## 18. 旧国家の州への移行
+
+統合された旧国家の情報は削除しません。
+
+| 保存する情報 | 統合後の用途 |
+|---|---|
+| 国家ID | 再独立・歴史参照 |
+| 国名・国旗 | 地域の帰属意識 |
+| 王朝・家系 | 地方統治・復古運動 |
+| 官位・爵位 | 地方の権威序列 |
+| 旧首都 | 地域行政・文化中心地 |
+| 民族・文化 | 自治・独立運動 |
+| 旧国境 | 歴史的領土認識 |
+| 宗教・思想 | 地域政治 |
+| 外交史 | 怨恨・恩義・再独立後の外交 |
+| 経済構造 | 地域間分業・自立性 |
+
+旧国家は、統合後も歴史上の主体として存続します。
+
+知事の選出方法は、共同体の政治制度に応じて決まります。
+
+民主的な連邦では地方選挙、封建帝国では旧王族の世襲、中央集権国家では中央政府による任命などが可能です。
+
+## 19. 統合と中央集権化の限界
+
+国家が巨大化すればするほど強くなる、という単純な設計にはしません。
+
+{@body const [scale,setScale]=DIL.useState(65)}
+{@body const [central,setCentral]=DIL.useState(80)}
+{@body const [admin,setAdmin]=DIL.useState(60)}
+{@body const [transport,setTransport]=DIL.useState(50)}
+{@body const demand=scale*(.4+central*.009)}
+{@body const ability=admin*.65+transport*.35}
+{@body const ratio=demand===0?100:Math.min(100,ability/demand*100)}
+<card gap={3}>
+  <title>巨大国家の統治能力モデル</title>
+  {#each [{n:"国家の規模・複雑性",v:scale,f:setScale},{n:"中央集権性",v:central,f:setCentral},{n:"行政能力",v:admin,f:setAdmin},{n:"交通・通信技術",v:transport,f:setTransport}] as a}
+    <box gap={1}>
+      <row><label>{a.n}</label><spacer/>**{a.v}**</row>
+      <slider min={0} max={100} step={5} value={a.v} onChange={a.f}/>
+    </box>
+  {/each}
+  <divider/>
+  {#each [{n:"必要統治能力",v:demand,c:"#bc7973"},{n:"利用可能な統治能力",v:ability,c:"#729bc9"}] as a}
+    <box gap={1}>
+      <row><caption>{a.n}</caption><spacer/>{a.v.toFixed(1)}</row>
+      <box height={12} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v/1.3}%`} background={a.c}/></box>
+    </box>
+  {/each}
+  <caption>統治能力の充足率</caption>
+  <title size="2xl" color={ratio>=95?"success":ratio>=65?"default":"#bc7973"}>{ratio.toFixed(1)}%</title>
+  <text size="sm">{ratio>=95?"現在の統治構造を維持可能":ratio>=65?"行政負担が増加・地方分権化の可能性":"中央政府の統治能力不足・地方勢力の自立が進む可能性"}</text>
+  <caption>暫定的な概念モデル。地方政府の能力や文化的多様性も実際の計算に反映します。</caption>
+</card>
+
+技術水準の低い時代には、分権的な帝国の方が長期的に安定することもあります。
+
+交通・通信技術の発展によって中央集権化が可能になり、逆に文明の衰退によって地方分権化が進むことも認めます。
+
+## 20. 国家統合と分裂の循環
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 330" width="100%">
+    <defs>
+      <marker id="ar12" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#929ca5"/></marker>
+    </defs>
+    {#each [0,1,2,3,4,5] as i}
+      <path d={`M${170+Math.sin((i+.25)*Math.PI/3)*112} ${165-Math.cos((i+.25)*Math.PI/3)*112} L${170+Math.sin((i+.75)*Math.PI/3)*112} ${165-Math.cos((i+.75)*Math.PI/3)*112}`} stroke="#929ca5" strokeWidth="1.6" fill="none" markerEnd="url(#ar12)"/>
+    {/each}
+    {#each [{n:"独立国家群",c:"#929ca5"},{n:"共同利益",c:"#6fa68e"},{n:"連盟・連邦",c:"#729bc9"},{n:"大規模国家",c:"#b99a54"},{n:"中央統治の危機",c:"#bc7973"},{n:"分裂・独立",c:"#a18ac4"}] as a,i}
+      <rect x={170+Math.sin(i*Math.PI/3)*112-49} y={165-Math.cos(i*Math.PI/3)*112-20} width="98" height="40" rx="7" fill={a.c} fillOpacity=".22" stroke={a.c}/>
+      <text x={170+Math.sin(i*Math.PI/3)*112} y={169-Math.cos(i*Math.PI/3)*112} textAnchor="middle" fontSize="11" fill="currentColor">{a.n}</text>
+    {/each}
+    <text x="170" y="153" textAnchor="middle" fontSize="13" fill="currentColor">文明の</text>
+    <text x="170" y="173" textAnchor="middle" fontSize="13" fill="currentColor">統合と分裂</text>
+    <text x="170" y="192" textAnchor="middle" fontSize="10" fill="currentColor">非決定論的な循環</text>
+  </svg>
+  <caption>必ず循環するのではなく、各段階で安定・逆行・別経路への移行を許容します。</caption>
+</box>
+
+統合と分裂を繰り返すことで、同じ文化圏の中に複数の国家形態が歴史的に積み重なっていきます。
+
+一度滅亡した帝国の復興を目指す政治思想や、かつての連邦の再建を求める政党が数百年後に誕生することも可能です。
+
+## 21. 国家数の自然調整
+
+今回の仕様では、以下の数値を区別して表示することを提案します。
+
+<card gap={3}>
+  <caption>世界暦1200年・架空の世界統計</caption>
+  <grid columns={2} gap={3}>
+    <grid-item>
+      <caption>完全独立国家</caption>
+      <title size="2xl" tabularNums={true}>18</title>
+    </grid-item>
+    <grid-item>
+      <caption>連邦・帝国の加盟主体</caption>
+      <title size="2xl" tabularNums={true}>42</title>
+    </grid-item>
+    <grid-item>
+      <caption>自治州・従属領</caption>
+      <title size="2xl" tabularNums={true}>76</title>
+    </grid-item>
+    <grid-item>
+      <caption>国際政治共同体</caption>
+      <title size="2xl" tabularNums={true}>7</title>
+    </grid-item>
+    <grid-item>
+      <caption>原初都市の系譜</caption>
+      <title size="2xl" tabularNums={true}>6</title>
+    </grid-item>
+    <grid-item>
+      <caption>歴史上成立した国家の累計</caption>
+      <title size="2xl" tabularNums={true}>386</title>
+    </grid-item>
+  </grid>
+  <divider/>
+  <title>独立国家数の歴史的推移</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"n","label":"独立国家数"}],"data":[{"year":"100年","n":12},{"year":"200年","n":35},{"year":"300年","n":65},{"year":"400年","n":48},{"year":"500年","n":22},{"year":"600年","n":12},{"year":"700年","n":18},{"year":"800年","n":55},{"year":"900年","n":72},{"year":"1000年","n":43},{"year":"1100年","n":28},{"year":"1200年","n":18}]}}/>
+  <caption>統合と分裂を繰り返す世界のイメージ。実際のシミュレーション結果ではありません。</caption>
+</card>
+
+国家の累計数は増え続けても、現存する独立国家数は統合によって減少します。
+
+これによって、以前の「領土国家が多すぎる」という問題を、人工的な上限ではなく歴史的なメカニズムによって解決することを目指します。
+
+## 22. 統合史のLEGACY
+
+| LEGACY | 内容 |
+|---|---|
+| 最初の国際連盟 | 世界初の恒久的な国家間組織 |
+| 大解放連合 | 解放運動を契機とする大規模統合 |
+| 大経済圏 | 大陸規模の共同市場 |
+| 通貨統合 | 広範な共通通貨圏の成立 |
+| 大連邦の成立 | 多数の国家による連邦形成 |
+| 大帝国の成立 | 広範な覇権秩序の形成 |
+| 民族統一 | 分散した民族の政治的統合 |
+| 大陸統一 | 大陸規模の政治的統合 |
+| 世界統一 | 世界規模の統治機構の成立 |
+| 千年の共同体 | 長期間存続する政治共同体 |
+| 大分裂 | 大規模な政治共同体の解体 |
+| 旧連邦の復興 | 歴史的共同体の再建 |
+
+世界統一が成立してもゲームは終了しません。
+
+世界政府の内部対立、地方分権、宗教改革、経済危機、後継者問題などによって、再び複数の国家へ分裂する可能性を残します。
+
+---
+
+## 23. 正式仕様12の選択
+
+{@body const qs=[{n:"統合の段階",o:["独立国家・連盟・連合・国家連合・連邦・統一国家を可逆的に移行","連盟から帝国への一方向の発展"]},{n:"帝国の定義",o:["統合の深さ・権力格差・政治体制を独立管理","帝国を国家統合の最終段階とする"]},{n:"共同体の誕生",o:["10種類の誕生経路・複数理由の重複を許容","共通思想と軍事同盟を中心に形成"]},{n:"主権の管理",o:["8分野の主権委譲を個別管理","単一の主権保持率で管理"]},{n:"統合の判断",o:["経済・安全保障・歴史・文化・国内勢力を総合評価","国家間の友好度を中心に判定"]},{n:"統治機関",o:["10種類の統治機関を必要性と維持能力に応じて形成","統合段階ごとに固定された機関を設置"]},{n:"議決権",o:["国家平等・人口・経済・混合・覇権型などを自然生成","加盟国の平等な議決権を原則とする"]},{n:"意思決定制度",o:["多数決・全会一致・拒否権・二院制・元首裁定などを許容","単純多数決を基本とする"]},{n:"覇権国",o:["経済・軍事・権威・制度・信頼に応じて指導国が交代可能","創設国を恒久的な指導国とする"]},{n:"経済統合",o:["地域間分業・供給網・経済依存を自然形成","貿易量の増加のみ反映"]},{n:"統合の利益と負担",o:["共同市場・共同防衛・財政移転・地域格差・維持費を管理","統合による成長効果を中心に管理"]},{n:"統合支持率",o:["地域・階級・政党・政府ごとに独立管理","加盟国単位の支持率のみ"]},{n:"重複加盟",o:["複数共同体への加盟を許容し主権委譲の矛盾を管理","一国家につき一共同体のみ"]},{n:"共同体の階層",o:["共同体が別の共同体に加盟する入れ子構造を許容","国家のみ加盟可能"]},{n:"帝国の形態",o:["8種類の帝国属性・複合形態を許容","中央集権帝国を基本とする"]},{n:"原初都市国家",o:["六系譜を保存し独立・加盟・自治・従属など多様な地位を許容","すべての原初都市国家の独立を維持"]},{n:"旧国家の扱い",o:["国家ID・王朝・官位・文化・旧国境・歴史を保存し州へ移行","統合時に旧国家を消去"]},{n:"統治能力",o:["規模・中央集権性・行政・交通通信技術による統治限界を反映","領土規模に比例して統治能力を増加"]},{n:"国家数",o:["固定上限なし・統合と分裂による自然調整","現存国家数に上限を設定"]},{n:"世界統一",o:["世界統一後も歴史を継続し再分裂を許容","世界統一をゲーム終了条件とする"]},{n:"統合史",o:["共同体の成立・変遷・解体・復興をLEGACYとして保存","国家の統合と消滅のみ記録"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 12 / 20</caption>
+  <title size="lg">連盟・連合・連邦・帝国</title>
+  <caption>従来の仕様を継承・拡張した案を初期選択しています。</caption>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様12の選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様12を確定し、13に進みましょう。")}>正式仕様12を確定する</button>
+</card>
+
+---
+
+## 現在の仕様策定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想の相互発展","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","連盟・連合・連邦・帝国","国家分裂・独立・再統一","都市国家陥落・亡命・解放戦争","人口・民族・文化・大移動","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<11?"check-circle-filled":i===11?"circle-dot":"circle"} color={i<11?"success":i===11?"#648bbd":"tertiary"} size="sm"/>
+      <text size="sm" color="secondary" tabularNums={true}>{String(i+1).padStart(2,"0")}</text>
+      <box flex={1}><text size="sm" color={i>11?"secondary":"default"} weight={i===11?"medium":"normal"}>{s}</text></box>
+      {#if i===11}<caption>検討中</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回の主な新規提案は、帝国と統合段階の分離、8分野の主権委譲、共同体の入れ子構造、統治能力による中央集権化の限界です。具体的な統合条件、計算係数、共同体間の権限競合処理は未確定です。GitHubへの変更もまだ行っていません。
+
+次は **正式仕様13：国家分裂・独立・再統一** です。
+
+特に、政治的な独立と経済的な自立を区別し、東西ドイツや南北朝鮮のような国際的な権威対立による分断、帝国の後継者問題による群雄割拠、独立後の供給網崩壊による地域の荒廃、そして数百年後の再統一までを設計していきます。

@@ -1,0 +1,335 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様03 確定</text>
+  <spacer/>
+  <caption>3 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="15%" height="100%"/>
+</box>
+
+## 03. 領土国家の誕生条件（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 初期国家形成 | 先住民共同体から段階的に形成 |
+| 建国承認 | 有利だが必須ではない |
+| 建国経路 | 8種類すべて採用 |
+| 国家数 | 維持コストによる自然調整 |
+| 滅亡国家 | ID・歴史・王朝・文化を保存 |
+| 国家再興 | 許容 |
+| 成立期間 | 通常5〜20年・例外的即時成立 |
+
+国家の成立、国際的承認、実効支配、経済的自立をそれぞれ独立して評価する方針とします。
+
+---
+
+# 04. 都市・州・辺境の関係
+
+この仕様は、国家内部の権力構造を決めるものです。
+
+巨大な帝国であっても、中央政府が領土全体を均等に支配しているわけではありません。地方の経済力や軍事力が中央を上回り、国家の内部から新たな権力が生まれる構造を作ります。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v0.1〜0.9 | タイル単位で人口・産業・領土を管理 |
+| v1.3 | 少数民族・自治権・住民投票 |
+| v1.4 | 土地利用の競合・都市化・地方領主 |
+| v1.5 | 食糧不足による都市の衰退 |
+| v1.6 | 辺境地域と自然食糧供給 |
+| v1.15 | 地方知事・貴族・社会階級・議会 |
+| v1.16 | 都市代表と周辺地方領主による共同議会 |
+| v2.5 | 都市の自治・独立・再独立 |
+| v2.9 | 統合された旧国家の州への移行・後継者争い |
+| v3.0 | 国内の辺境化・抵抗勢力・独立した経済基盤 |
+
+これらは基本的にすべて継承可能です。ただし、都市・州・タイル・辺境の定義を明確に区別する必要があります。
+
+## 2. 国家内部の階層構造
+
+<card gap={2}>
+  <svg viewBox="0 0 350 330" width="100%">
+    <rect x="5" y="5" width="340" height="320" rx="10" fill="#729bc9" fillOpacity=".06" stroke="#729bc9"/>
+    <text x="175" y="26" fontSize="13" textAnchor="middle" fill="currentColor">領土国家</text>
+    <rect x="115" y="40" width="120" height="44" rx="5" fill="#b68d48" fillOpacity=".22" stroke="#b68d48"/>
+    <text x="175" y="58" textAnchor="middle" fontSize="12" fill="currentColor">中央政府・首都</text>
+    <text x="175" y="73" textAnchor="middle" fontSize="10" fill="currentColor">国家元首・中央議会</text>
+    <path d="M175 84 V103 H65 V120 M175 103 V120 M175 103 H285 V120" fill="none" stroke="#909ba5"/>
+    {#each [0,1,2] as i}
+      <rect x={15+i*110} y="120" width="100" height="190" rx="5" fill={["#729bc9","#6fa68e","#b68d48"][i]} fillOpacity=".12" stroke={["#729bc9","#6fa68e","#b68d48"][i]}/>
+      <text x={65+i*110} y="139" textAnchor="middle" fontSize="12" fill="currentColor">{["直轄州","自治州","旧王国州"][i]}</text>
+      <text x={65+i*110} y="155" textAnchor="middle" fontSize="10" fill="currentColor">{["任命知事","選出知事","旧王族・領主"][i]}</text>
+      {#each [0,1,2,3,4,5] as j}
+        <rect x={23+i*110+j%2*43} y={170+Math.floor(j/2)*36} width="40" height="33" rx="2" fill={j===0?"#729bc9":j===5?"#a88966":"#829b6b"} fillOpacity=".5" stroke="#9aa7a1" strokeWidth=".5"/>
+        <text x={43+i*110+j%2*43} y={190+Math.floor(j/2)*36} fontSize="10" textAnchor="middle" fill="currentColor">{j===0?"都市":j===5?"辺境":"農村"}</text>
+      {/each}
+      <text x={65+i*110} y="295" fontSize="10" textAnchor="middle" fill="currentColor">複数のタイル</text>
+    {/each}
+  </svg>
+  <caption>国家・州・都市・農村・辺境の階層構造案</caption>
+</card>
+
+重要なのは、州が単なる地図上の行政区画ではなく、独自の歴史・経済・政治的利害を持つことです。
+
+国家が統一されても、旧国家の存在が完全に消えるわけではありません。
+
+## 3. 都市の自然発展と衰退
+
+都市は人口だけでなく、経済活動の集中によって発展します。
+
+<svg viewBox="0 0 340 150" width="100%">
+  {#each [0,1,2,3] as i}
+    <rect x={7+i*85} y="12" width="72" height="95" rx="4" fill="#829b6b" fillOpacity=".2" stroke="#829b6b"/>
+    {#each Array.from({length:[3,8,20,40][i]},(_,j)=>j) as j}
+      <rect x={43+i*85+Math.cos(j*2.4)*Math.sqrt(j)*4-3} y={60+Math.sin(j*2.4)*Math.sqrt(j)*5-4} width="6" height={i===3?11:8} fill="#729bc9" stroke="#aec5d8" strokeWidth=".4"/>
+    {/each}
+    <text x={43+i*85} y="125" textAnchor="middle" fontSize="11" fill="currentColor">{["集落","町","都市","大都市圏"][i]}</text>
+  {/each}
+  {#each [0,1,2] as i}
+    <path d={`M${80+i*85} 60 h9 l-4 -4 m4 4 l-4 4`} fill="none" stroke="currentColor"/>
+  {/each}
+</svg>
+
+都市の発展段階は以下のように管理します。
+
+| 段階 | 主な特徴 |
+|---|---|
+| 集落 | 自給自足・農業中心 |
+| 町 | 市場・職人・地域交易 |
+| 都市 | 商業・行政・専門職 |
+| 大都市 | 工業・金融・学術・文化 |
+| 大都市圏 | 周辺タイルを含む広域経済圏 |
+
+都市化は不可逆ではありません。戦争、疫病、交易路の変化、産業衰退によって大都市が町や集落にまで縮小することもあります。
+
+また、首都が必ずしも国内最大の都市である必要はありません。
+
+## 4. 大都市圏と周辺地域
+
+v1.16で設計した、都市と周辺の地方領主が同じ議会に参加する仕組みを継承します。
+
+<svg viewBox="0 0 340 240" width="100%">
+  {#each Array.from({length:25},(_,i)=>i) as i}
+    <rect x={65+i%5*42} y={10+Math.floor(i/5)*42} width="40" height="40" rx="2" fill={i===12?"#729bc9":[6,7,8,11,13,16,17,18].includes(i)?"#a2aa73":"#6c8b60"} fillOpacity={i===12?.8:.3} stroke="#899d85"/>
+  {/each}
+  <rect x="104" y="49" width="130" height="130" rx="15" fill="none" stroke="#c5aa70" strokeWidth="2" strokeDasharray="5 3"/>
+  {#each [7,11,13,17] as i}
+    <line x1="169" y1="114" x2={85+i%5*42} y2={30+Math.floor(i/5)*42} stroke="#c5aa70" strokeWidth="2"/>
+  {/each}
+  <text x="169" y="118" fontSize="12" textAnchor="middle" fill="#fff">中心都市</text>
+  <text x="169" y="72" fontSize="10" textAnchor="middle" fill="currentColor">農村</text>
+  <text x="211" y="118" fontSize="10" textAnchor="middle" fill="currentColor">工業</text>
+  <text x="127" y="118" fontSize="10" textAnchor="middle" fill="currentColor">住宅</text>
+  <text x="169" y="157" fontSize="10" textAnchor="middle" fill="currentColor">物流</text>
+  <text x="170" y="235" fontSize="11" textAnchor="middle" fill="currentColor">破線内：大都市経済圏</text>
+</svg>
+
+大都市は周辺地域から食糧・労働力・原材料を受け取り、工業製品・金融・教育・行政サービスを供給します。
+
+ただし、**経済圏と行政区画は必ずしも一致しない**ものとします。
+
+国境を越えた大都市経済圏も成立可能です。国家分裂によってこの経済圏が分断されれば、双方に経済的な損失が発生します。
+
+## 5. 州の自治と中央集権
+
+州の自治度を連続的な数値として管理します。
+
+{@body const [autonomy,setAutonomy]=DIL.useState(45)}
+<card gap={3}>
+  <title>中央政府と州の権限配分モデル</title>
+  <row align="center">
+    <box flex={1}>
+      <caption>中央政府の権限</caption>
+      <title size="2xl" tabularNums={true}>{100-autonomy}%</title>
+    </box>
+    <box flex={1}>
+      <caption>州の自治権</caption>
+      <title size="2xl" tabularNums={true}>{autonomy}%</title>
+    </box>
+  </row>
+  <row height={26} gap={0} radius="md" clip={true}>
+    <box background="#729bc9" width={`${100-autonomy}%`}/>
+    <box background="#b68d48" width={`${autonomy}%`}/>
+  </row>
+  <slider min={0} max={100} step={5} value={autonomy} onChange={setAutonomy} marks={[{value:0,label:"中央集権"},{value:50,label:"分権"},{value:100,label:"独立"}]}/>
+  <divider/>
+  **{autonomy<20?"中央直轄州":autonomy<40?"一般行政州":autonomy<65?"自治州":autonomy<85?"高度自治領":autonomy<100?"準独立領":"完全自治・独立候補"}**
+  {#each [{n:"徴税権",k:1.15},{n:"立法権",k:1},{n:"軍事権",k:.8},{n:"外交権",k:.6},{n:"教育・文化政策",k:1.5}] as f}
+    <box gap={1}>
+      <row><text size="sm">{f.n}</text><spacer/><text size="sm">{Math.min(100,Math.round(autonomy*f.k))}%</text></row>
+      <box height={7} background="surface-tertiary" radius="full" clip={true}>
+        <box height="100%" width={`${Math.min(100,autonomy*f.k)}%`} background="#b68d48"/>
+      </box>
+    </box>
+  {/each}
+  <caption>権限配分の検討用モデル。正式な計算式ではありません。</caption>
+</card>
+
+実際のゲームでは、徴税・立法・軍事・外交・文化政策の権限を個別に管理することを提案します。
+
+例えば、軍事と外交は中央政府が独占する一方、宗教や教育については州が自由に決定できる国家も成立します。
+
+## 6. 州の法的自治権と実効支配
+
+ここは特に重要な区別です。
+
+|  | 中央政府の実効支配が強い | 中央政府の実効支配が弱い |
+|---|---|---|
+| 法的自治権が低い | 中央集権国家 | 群雄割拠・反乱 |
+| 法的自治権が高い | 安定した連邦国家 | 準独立・国家分裂 |
+
+例えば、応仁の乱後のように、名目上は中央政府に従属していても、地方領主が独自の軍事力・徴税権を持つ状態を表現できます。
+
+反対に、高度な自治権を持つ州が、中央政府に強い忠誠心を持つ安定した連邦国家も成立します。
+
+**地方分権そのものを国家の不安定化要因にはしません。**
+
+## 7. 辺境の種類
+
+仕様01で確定した未開発率・荒廃率・辺境化率の区別を継承します。
+
+<grid columns={2} gap={3}>
+  <grid-item>
+    <svg viewBox="0 0 150 90" width="100%">
+      <rect width="150" height="90" rx="6" fill="#526e4e"/>
+      {#each Array.from({length:25},(_,i)=>i) as i}
+        <path d={`M${8+i*37%135} ${15+i*23%60} l-5 10 h10Z`} fill="#a1b68a"/>
+      {/each}
+      <path d="M0 70 Q70 20 150 60" stroke="#6c9bb6" strokeWidth="5" fill="none"/>
+    </svg>
+    **自然辺境**
+
+    <caption>未開拓の森林・山岳・草原</caption>
+  </grid-item>
+  <grid-item>
+    <svg viewBox="0 0 150 90" width="100%">
+      <rect width="150" height="90" rx="6" fill="#8b9467"/>
+      <path d="M0 45 H150" stroke="#b9ab8c" strokeWidth="5"/>
+      {#each [20,40,60,85,110] as x}
+        <path d={`M${x} 35 l7 -7 7 7 v10 h-14Z`} fill="#c3ae8d"/>
+      {/each}
+      <path d="M100 0 V90" stroke="#c8c7b9" strokeDasharray="5 4"/>
+    </svg>
+    **開拓辺境**
+
+    <caption>移民・難民・新規集落の形成</caption>
+  </grid-item>
+  <grid-item>
+    <svg viewBox="0 0 150 90" width="100%">
+      <rect width="150" height="90" rx="6" fill="#8d7b65"/>
+      {#each [0,1,2,3,4,5] as i}
+        <path d={`M${12+i%3*46} ${35+Math.floor(i/3)*35} v-23 l8 7 7 -11 12 5 v22Z`} fill="#b5a38c" stroke="#6d6255"/>
+      {/each}
+      <path d="M0 45 H150" stroke="#62594f" strokeWidth="4" strokeDasharray="12 8"/>
+    </svg>
+    **荒廃辺境**
+
+    <caption>戦乱・経済崩壊・都市の放棄</caption>
+  </grid-item>
+  <grid-item>
+    <svg viewBox="0 0 150 90" width="100%">
+      <rect width="150" height="90" rx="6" fill="#627c65"/>
+      <path d="M0 0 H70 L95 30 75 90 H0Z" fill="#729bc9" fillOpacity=".6"/>
+      <path d="M70 0 L95 30 75 90" stroke="#d0b477" strokeWidth="2" strokeDasharray="5 3" fill="none"/>
+      {#each [[106,20],[120,60],[90,75]] as p}
+        <circle cx={p[0]} cy={p[1]} r="7" fill="#b68d48"/>
+      {/each}
+    </svg>
+    **政治的辺境**
+
+    <caption>政府の支配が弱く対抗勢力が存在</caption>
+  </grid-item>
+</grid>
+
+これらの辺境は重複して存在できます。
+
+荒廃した工業都市に難民が流入し、放棄された工場を再利用して独自の経済圏を形成する、といった展開も可能にします。
+
+## 8. 首都と地方の権力逆転
+
+中央政府の衰退によって地方が台頭する仕組みも必要です。
+
+<card gap={2}>
+  <title>中央政府と地方勢力の力関係</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"central","label":"中央政府"},{"dataKey":"local","label":"地方勢力"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"1年","central":85,"local":15},{"year":"20年","central":90,"local":20},{"year":"40年","central":75,"local":35},{"year":"60年","central":45,"local":55},{"year":"80年","central":20,"local":85},{"year":"100年","central":15,"local":90},{"year":"120年","central":35,"local":85},{"year":"140年","central":65,"local":70},{"year":"160年","central":90,"local":45}]}}/>
+  <caption>内戦による中央政府の衰退と地方勢力の台頭、その後の再統一を示す架空の推移。</caption>
+</card>
+
+地方領主は中央政府が衰退した際に、徴税・軍事・外交を独自に行うようになります。
+
+ただし、中央政府の権威が失われても、従来の官位・爵位・王朝の序列は残り得ます。地方勢力が中央の権威を利用して他の地方勢力より優位に立とうとすることも認めます。
+
+この仕組みが後の仕様07「王朝・後継者・官位制度」につながります。
+
+---
+
+## 9. 正式仕様04の選択
+
+{@body const [urban,setUrban]=DIL.useState("dynamic")}
+{@body const [province,setProvince]=DIL.useState("mixed")}
+{@body const [metro,setMetro]=DIL.useState("economic")}
+{@body const [aut,setAut]=DIL.useState("individual")}
+{@body const [frontier,setFrontier]=DIL.useState("overlap")}
+{@body const [local,setLocal]=DIL.useState("independent")}
+{@body const [capital,setCapital]=DIL.useState("flexible")}
+<card gap={3}>
+  <caption>仕様策定 04 / 20</caption>
+  <title size="lg">都市・州・辺境の関係</title>
+  **A. 都市の発展**
+  <radio-group direction="col" value={urban} onChange={setUrban}>
+    <radio value="dynamic">人口・経済による自然発展と衰退（推奨）</radio>
+    <radio value="population">人口規模のみで都市段階を決定</radio>
+    <radio value="planned">国家による計画的な都市建設を中心とする</radio>
+  </radio-group>
+  <divider/>
+  **B. 州の形成**
+  <radio-group direction="col" value={province} onChange={setProvince}>
+    <radio value="historic">統合された旧国家を州とする</radio>
+    <radio value="admin">中央政府が行政効率に応じて設定</radio>
+    <radio value="mixed">旧国家・文化圏・行政上の必要性を併用（推奨）</radio>
+  </radio-group>
+  <divider/>
+  **C. 大都市圏**
+  <radio-group direction="col" value={metro} onChange={setMetro}>
+    <radio value="economic">交易・通勤・物流により自然形成。国境を越えることも可能（推奨）</radio>
+    <radio value="domestic">国内の周辺タイルのみで形成</radio>
+    <radio value="none">大都市圏の概念を設けない</radio>
+  </radio-group>
+  <divider/>
+  **D. 州の自治権**
+  <radio-group direction="col" value={aut} onChange={setAut}>
+    <radio value="single">単一の自治度で管理</radio>
+    <radio value="individual">徴税・立法・軍事・外交・文化政策を個別管理（推奨）</radio>
+  </radio-group>
+  <divider/>
+  **E. 辺境の扱い**
+  <radio-group direction="col" value={frontier} onChange={setFrontier}>
+    <radio value="overlap">自然・開拓・荒廃・政治的辺境を区別し重複を許容（推奨）</radio>
+    <radio value="single">単一の辺境化率で管理</radio>
+  </radio-group>
+  <divider/>
+  **F. 地方の実効支配**
+  <radio-group direction="col" value={local} onChange={setLocal}>
+    <radio value="independent">法的自治権と実際の権力を独立管理（推奨）</radio>
+    <radio value="linked">法的自治権に比例して地方の権力が増加</radio>
+  </radio-group>
+  <divider/>
+  **G. 首都の位置**
+  <radio-group direction="col" value={capital} onChange={setCapital}>
+    <radio value="fixed">建国時の首都を原則維持</radio>
+    <radio value="flexible">政治・経済・軍事・災害などによる遷都を許容（推奨）</radio>
+    <radio value="largest">国内最大都市を首都とする</radio>
+  </radio-group>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様04の選択：都市="+({dynamic:"自然発展と衰退",population:"人口規模のみ",planned:"計画建設中心"}[urban])+"、州="+({historic:"旧国家",admin:"行政効率",mixed:"旧国家・文化圏・行政上の必要性"}[province])+"、大都市圏="+({economic:"自然形成・国境横断可",domestic:"国内限定",none:"なし"}[metro])+"、自治権="+({single:"単一自治度",individual:"5分野個別管理"}[aut])+"、辺境="+({overlap:"4種類区別・重複可",single:"単一辺境化率"}[frontier])+"、地方権力="+({independent:"法的自治権と実効支配を独立管理",linked:"自治権に比例"}[local])+"、首都="+({fixed:"原則固定",flexible:"状況に応じた遷都可",largest:"最大都市"}[capital])+"。仕様04を確定し、05に進みましょう。")}>正式仕様04の選択を確定する</button>
+</card>
+
+今回の仕様の核心は、**地理的領土・行政区画・経済圏・実効支配圏を一致させる必要がない**ということです。
+
+この4つの境界のずれが、国家統合、地方の独立、内戦、経済的衰退、再統一を生み出す原動力になります。
+
+なお、具体的な自治権の計算式や都市発展の閾値は未確定です。GitHubのコードもまだ変更していません。
+
+次は **正式仕様05：政治思想の種類と発生条件** です。

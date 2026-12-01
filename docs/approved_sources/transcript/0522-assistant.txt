@@ -1,0 +1,373 @@
+# CIVITAS — MASTER INTEGRATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle" inline={true}/> 正式仕様 全20分野確定</text>
+  <spacer/>
+  <text color="success"><icon name="check-circle" inline={true}/> 統合原則 13/13採用</text>
+</row>
+
+これでCIVITASの基本設計思想が確定しました。今後の開発では、この20正式仕様と13統合原則を最上位の設計基準とします。
+
+今回は、単なる仕様の連結ではなく、異なるシステムが同じ対象に作用した場合に生じる矛盾を整理し、実装時の判断基準となる統合仕様書を作成する段階です。
+
+## 1. 仕様の優先順位
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"第1階層",t:"統合基本原則13項目",d:"CIVITAS全体の設計上の制約"},{n:"第2階層",t:"正式仕様01〜20",d:"確定済みの機能・世界の構造"},{n:"第3階層",t:"統合仕様・データ構造",d:"仕様間の接続方法と整合性"},{n:"第4階層",t:"数理モデル・計算係数",d:"実験と検証によって調整可能"},{n:"第5階層",t:"プログラム・UI",d:"上位仕様を実現する具体的な実装"}] as x,i}
+    <box border radius="md" padding={3} align="center" gap={1}>
+      <caption>{x.n}</caption>
+      **{x.t}**
+      <caption>{x.d}</caption>
+    </box>
+    {#if i<4}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+例えば、プログラムの処理負荷が高いという理由で宗教数を3種類に制限することは認めません。処理方法を改善するか、計算精度を調整することで対応します。
+
+一方、歴史的事件の発生確率や人口増加率などは、検証結果に応じて変更可能です。
+
+**変更してはいけない設計思想と、調整すべき数値を明確に分離します。**
+
+## 2. 詳細整合性検証
+
+仕様を横断して、特に実装時に競合しやすい20の論点を抽出しました。
+
+<caption>設計上の照合結果。プログラムの動作検証ではありません。</caption>
+
+| 検証対象 | 関連仕様 | 判定 |
+|---|---|---|
+| 原初六都市と国家数 | 02・03・14 | 整合 |
+| 地理と行政区画 | 01・04・13 | 整合 |
+| 思想と政治体制 | 05・06・07 | 整合 |
+| 宗教と世俗化 | 05・09・18 | 整合 |
+| 王朝と国家の継承 | 07・08・13 | 要定義 |
+| 権威と実効支配 | 08・14・17 | 整合 |
+| 外交関係と歴史的怨恨 | 10・14・20 | 整合 |
+| 戦争と領土変更 | 11・13・17 | 要定義 |
+| 連邦・帝国の重複所属 | 12・13・16 | 要定義 |
+| 民族と国民意識 | 12・15 | 整合 |
+| 人口と重要人物 | 06・07・15 | 要定義 |
+| 旅行・移住・疫病 | 15・17・18 | 要定義 |
+| 実物経済と金融経済 | 16・17 | 要定義 |
+| 国家分裂と経済分断 | 13・16 | 整合 |
+| 辺境と抵抗勢力 | 04・11・17 | 要定義 |
+| 知識と生産能力 | 16・18 | 整合 |
+| 文化作品と歴史認識 | 14・15・20 | 整合 |
+| 歴史保存と処理性能 | 19・20 | 要定義 |
+| 神の介入と再現性 | 19・20 | 要定義 |
+| 文明崩壊と世界の継続 | 05・18・20 | 整合 |
+
+<grid columns={3} gap={2}>
+  <grid-item>
+    <card gap={1}>
+      <caption>整合</caption>
+      <title size="2xl" color="success" tabularNums={true}>11</title>
+    </card>
+  </grid-item>
+  <grid-item>
+    <card gap={1}>
+      <caption>接続方法の要定義</caption>
+      <title size="2xl" tabularNums={true}>9</title>
+    </card>
+  </grid-item>
+  <grid-item>
+    <card gap={1}>
+      <caption>明確な仕様矛盾</caption>
+      <title size="2xl" tabularNums={true}>0</title>
+    </card>
+  </grid-item>
+</grid>
+
+確認できた仕様の範囲では、根本的な設計思想の矛盾は見つかっていません。ただし、九つの論点については具体的な接続規則が必要です。
+
+---
+
+# 3. 統合仕様 IR-01〜09
+
+## IR-01　主体の同一性と歴史的継承
+
+国家、王朝、宗教、民族などが変化した際に、同じ主体として扱うか、新しい主体として扱うかを定義します。
+
+| 変化 | IDの処理 |
+|---|---|
+| 国家の改名 | 維持 |
+| 首都の移転 | 維持 |
+| 通常の政権交代 | 維持 |
+| 政治体制の変更 | 原則維持 |
+| 王朝交代 | 国家ID維持・王朝ID変更 |
+| 国家分裂 | 新国家IDを生成 |
+| 新たな統一国家の成立 | 新国家IDを生成 |
+| 既存国家への編入 | 編入先IDを維持 |
+| 国家滅亡 | 休止・滅亡状態として保存 |
+| 国家復興 | 継続性を評価して決定 |
+
+国家復興の場合は、単に同じ名前を名乗っただけで旧国家のIDを継承することは認めません。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 240" width="100%">
+    <path d="M170 50 V80 H80 V110 M170 80 H260 V110 M80 150 V178 H170 V200 M260 150 V178 H170" fill="none" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.5"/>
+    {#each [{x:170,y:30,n:"旧アストリア王国",id:"STATE-001",c:"#b99a54"},{x:80,y:130,n:"北アストリア",id:"STATE-082",c:"#729bc9"},{x:260,y:130,n:"南アストリア",id:"STATE-083",c:"#6fa68e"},{x:170,y:220,n:"統一アストリア",id:"STATE-194",c:"#8e7cae"}] as p}
+      <rect x={p.x-70} y={p.y-19} width="140" height="38" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y-2} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <text x={p.x} y={p.y+12} fontSize="9" textAnchor="middle" fill="currentColor">{p.id}</text>
+    {/each}
+    <text x="180" y="73" fontSize="10" fill="currentColor">分裂</text>
+    <text x="180" y="173" fontSize="10" fill="currentColor">再統一</text>
+  </svg>
+  <caption>新しい国家IDを発行しても、歴史的な継承関係は失われません。</caption>
+</box>
+
+## IR-02　領土と支配権の多層管理
+
+各タイルについて、以下の状態を独立して管理します。
+
+| 管理項目 | 意味 |
+|---|---|
+| 法的領有権 | 条約・法律上の帰属 |
+| 領有権主張 | 複数主体による主張 |
+| 軍事的支配 | 軍事的な占領状況 |
+| 行政的支配 | 行政サービスの提供主体 |
+| 徴税権 | 実際に税を徴収する主体 |
+| 経済的権益 | 資源・企業・施設の権利 |
+| 住民の支持 | 各統治主体への支持 |
+| 外国軍駐留 | 駐留国とその法的根拠 |
+
+これによって、戦争で首都を占領しただけで国家全体が自動的に消滅する問題を防ぎます。
+
+## IR-03　国家統合と主権の配分
+
+連盟、連合、連邦、帝国は、単なる国家の所属先ではなく、主権を分野別に委任する仕組みとして管理します。
+
+<card gap={2}>
+  <title>ある国家の主権配分</title>
+  <caption>架空の連邦加盟国</caption>
+  {#each [["外交",20,80],["軍事",30,70],["財政",75,25],["通貨",0,100],["通商",20,80],["立法",65,35],["司法",80,20],["人事任命",90,10]] as x}
+    <box gap={1}>
+      <row><text size="sm">{x[0]}</text><spacer/><caption>{x[1]} : {x[2]}</caption></row>
+      <row height="12px" gap={0} radius="sm" clip={true}>
+        <box width={`${x[1]}%`} background="#729bc9"/>
+        <box width={`${x[2]}%`} background="#b99a54"/>
+      </row>
+    </box>
+  {/each}
+  <row justify="center" gap={4}>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>加盟国</caption></row>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>連邦政府</caption></row>
+  </row>
+</card>
+
+複数の国際組織への所属は許容しますが、同じ排他的な主権を重複して委任する場合は、条約上の競合として処理します。
+
+## IR-04　人口集団と重要人物の接続
+
+数十億人の住民を全員個別に計算することは現実的ではありません。
+
+一般住民は人口集団として管理し、歴史に影響する人物を個別管理します。
+
+重要人物も世界人口の一部です。人物IDを生成した際に世界人口を増やさず、死亡時にも二重に人口を減少させない構造とします。
+
+人口集団の分割・統合によって民族、宗教、階級などの構成が変化しても、人口収支は維持します。
+
+## IR-05　旅行・移住・感染症の共通管理
+
+旅行者は居住地と現在地を別々に持ちます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 145" width="100%">
+    <rect x="5" y="10" width="135" height="120" rx="8" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+    <rect x="200" y="10" width="135" height="120" rx="8" fill="#b99a54" fillOpacity=".12" stroke="#b99a54"/>
+    <text x="72" y="32" fontSize="12" textAnchor="middle" fill="currentColor">国家A</text>
+    <text x="267" y="32" fontSize="12" textAnchor="middle" fill="currentColor">国家B</text>
+    <text x="72" y="60" fontSize="18" fontWeight="bold" textAnchor="middle" fill="currentColor">100万人</text>
+    <text x="267" y="60" fontSize="18" fontWeight="bold" textAnchor="middle" fill="currentColor">50万人</text>
+    <text x="72" y="80" fontSize="10" textAnchor="middle" fill="currentColor">居住人口</text>
+    <text x="267" y="80" fontSize="10" textAnchor="middle" fill="currentColor">居住人口</text>
+    <path d="M130 96 H210" stroke="#6fa68e" strokeWidth="2" strokeDasharray="4 3"/>
+    <path d="M203 91 L211 96 L203 101" fill="none" stroke="#6fa68e" strokeWidth="2"/>
+    <rect x="135" y="85" width="70" height="20" rx="4" fill="#6fa68e"/>
+    <text x="170" y="99" fontSize="10" textAnchor="middle" fill="#ffffff">旅行1万人</text>
+    <text x="72" y="117" fontSize="11" textAnchor="middle" fill="currentColor">現在地99万人</text>
+    <text x="267" y="117" fontSize="11" textAnchor="middle" fill="currentColor">現在地51万人</text>
+  </svg>
+  <title textAlign="center" size="lg">世界人口：150万人</title>
+  <caption textAlign="center">旅行による世界人口の増減はありません。</caption>
+</box>
+
+感染症の伝播は現在地と移動経路を参照し、国籍や居住地だけでは判定しません。
+
+旅行者への被害は、人口・治安・外交・経済の各システムに同じ事件IDを通じて伝達します。
+
+## IR-06　実物・貨幣・金融の会計整合性
+
+経済には三つの台帳を設けます。
+
+| 台帳 | 管理対象 |
+|---|---|
+| 実物台帳 | 食糧・資源・製品・設備 |
+| 貨幣台帳 | 現金・預金・決済・通貨 |
+| 金融台帳 | 貸付・債券・株式・債務 |
+
+例えば、銀行が企業に融資しても、それだけで工場や鉄鉱石が増えるわけではありません。
+
+融資によって資金調達が可能となり、企業が設備や資源を購入し、労働者を雇用して初めて実物生産が増加します。
+
+なお、資産価格や貨幣量は固定的な保存量ではありません。信用創造、資産価格変動、債務不履行などを許容しつつ、対応する会計記録を維持します。
+
+## IR-07　辺境化と抵抗勢力
+
+辺境化は単一の数値ではなく、複数の統治能力の低下として扱います。
+
+{@body const [control,setControl]=DIL.useState(35)}
+<card gap={3}>
+  <title>中央政府の統治能力と地方勢力</title>
+  <row><label>中央政府の実効支配</label><spacer/><title size="lg">{control}%</title></row>
+  <slider min={0} max={100} step={5} value={control} onChange={setControl}/>
+  {#each [["中央政府",control,"#729bc9"],["地方自治勢力",Math.round((100-control)*.45),"#6fa68e"],["抵抗勢力",Math.round((100-control)*.35),"#b99a54"],["その他・支配空白",100-control-Math.round((100-control)*.45)-Math.round((100-control)*.35),"#92949c"]] as x}
+    <box gap={1}>
+      <row><text size="sm">{x[0]}</text><spacer/>{x[1]}%</row>
+      <box height={9} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background={x[2]}/></box>
+    </box>
+  {/each}
+  <caption>統治能力低下を説明する簡易モデル。実際には各勢力の経済力・組織力・住民支持・外国支援を個別計算します。</caption>
+</card>
+
+中央政府が弱体化しても、地方が必ず無政府状態になるとは限りません。
+
+地方自治政府、宗教共同体、商業都市、旧王朝の支持者などが行政や経済を維持する可能性があります。
+
+## IR-08　歴史保存と現在の世界状態
+
+現在の世界と歴史資料を分離します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={3}>
+        **WORLD STATE**
+        <caption>現在の人口・国家・経済・人物・領土</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={3}>
+        **HISTORICAL ARCHIVE**
+        <caption>過去の事件・人物・統計・文化・史料</caption>
+      </box>
+    </grid-item>
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **CHECKPOINT & EVENT LOG**
+    <caption>世界の復元・歴史閲覧・分岐世界生成</caption>
+  </box>
+</box>
+
+滅亡した国家を毎年計算する必要はありませんが、その国家の歴史は保存します。
+
+休眠主体を通常の計算対象から外すことによって、10000年単位の長期シミュレーションの負荷を抑えます。
+
+## IR-09　乱数・時間・神の介入
+
+乱数生成器を共通管理し、各システムに再現可能な乱数系列を割り当てます。
+
+同じ初期状態、同じエンジン、同じ乱数シード、同じ設定、同じ介入履歴からは、同じ世界史が生成されることを原則とします。
+
+画面を閲覧したり、百科事典を開いたりする操作によって、未来の歴史が変わってはいけません。
+
+また、100年進行を10回実行した場合と、1000年進行を1回実行した場合の結果も、同じ計算精度・条件であれば一致するよう設計します。
+
+---
+
+# 4. 全システム共通のデータ管理
+
+ここで、今後のデータ構造設計のために、主要な管理主体を整理します。
+
+| 分野 | 独立管理する主体 |
+|---|---|
+| 地理 | タイル、地域、都市、州 |
+| 政治 | 国家、政府、国際組織、政党、派閥 |
+| 人物 | 人物、家系、王朝、官職、爵位 |
+| 社会 | 人口集団、民族、言語、帰属意識 |
+| 宗教 | 宗教、宗派、教団、聖地 |
+| 権威 | 原初文明系譜、権威機関、任命権 |
+| 思想 | 思想、学派、教義 |
+| 経済 | 企業、産業施設、資源、商品 |
+| 金融 | 通貨、銀行、金融商品、契約 |
+| 外交 | 条約、外交関係、歴史的主張 |
+| 軍事 | 軍事組織、戦争、占領、抵抗勢力 |
+| 学術 | 研究機関、知識、技術、発明 |
+| 医療 | 感染症、医療施設 |
+| 移動 | 交易路、旅行団、移民集団 |
+| 文化 | 作品、史料、伝承、解釈 |
+| 歴史 | 事件、時代、LEGACY、歴代記録 |
+
+これらの主体は、共通のID体系で関連付けます。
+
+例えば、一冊の書物から著者、著者の王朝、滅亡した国家、現在の所蔵者、翻訳者、観光地、関連する政治運動へと参照できる構造です。
+
+# 5. 統合仕様書の構成
+
+GitHubに保存する正式設計資料は、今後このような構造にすることを推奨します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <row><icon name="folder" color="#b99a54"/> **civitas/**</row>
+  <box padding={{left:4}} gap={2}>
+    <row><icon name="file-code" color="secondary"/> index.html</row>
+    <row><icon name="folder" color="#b99a54"/> docs/</row>
+    <box padding={{left:4}} gap={2}>
+      {#each ["MASTER_SPECIFICATION.md","INTEGRATION_RULES.md","DATA_SCHEMA.md","SIMULATION_MODEL.md","VALIDATION.md","CHANGELOG.md"] as f}
+        <row><icon name="file-text" color="secondary" size="sm"/><text size="sm">{f}</text></row>
+      {/each}
+    </box>
+    <row><icon name="folder" color="#b99a54"/> engine/</row>
+    <row><icon name="folder" color="#b99a54"/> systems/</row>
+    <row><icon name="folder" color="#b99a54"/> geography/</row>
+    <row><icon name="folder" color="#b99a54"/> ui/</row>
+    <row><icon name="folder" color="#b99a54"/> tests/</row>
+    <row><icon name="file-code" color="secondary"/> PARAMETERS.json</row>
+  </box>
+  <caption>将来のリポジトリ構成案。現在のGitHubの実際の構成ではありません。</caption>
+</box>
+
+これまでのように、バージョンアップのたびに単一のHTMLを作り直すのではなく、必要なシステムだけを更新できる構造にします。
+
+---
+
+# 6. 統合規則の最終確認
+
+{@body const rules=[["IR-01","主体の同一性","独立ID・継承・分裂・復興を区別する"],["IR-02","領土管理","法的領有・軍事支配・行政・権益・住民支持を分離する"],["IR-03","主権管理","分野別主権委任と国際組織の重複所属を管理する"],["IR-04","人口管理","人口集団と重要人物の二重計上を防止する"],["IR-05","人口移動","居住地・現在地・旅行・移住・疫病を共通管理する"],["IR-06","経済会計","実物・貨幣・金融の三台帳を接続する"],["IR-07","辺境統治","中央政府と地方・抵抗勢力の統治能力を独立管理する"],["IR-08","歴史管理","現在の世界状態と永久保存する歴史資料を分離する"],["IR-09","再現性","乱数・時間・介入・エンジンバージョンを共通管理する"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 1 — MASTER INTEGRATION</caption>
+  <title size="lg">統合接続規則</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **{r[0]}　{r[1]}**
+
+      <text size="sm" color="secondary">{r[2]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / 9</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS統合接続規則："+rules.map((r,i)=>r[0]+" "+r[1]+"="+(sel[i]?r[2]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全9規則を採用します。統合仕様書を整備し、Phase 2のマスターデータ構造設計に進みましょう。":"未採用規則を再検討しましょう。"))}>統合接続規則を確定する</button>
+</card>
+
+## 7. 開発進捗
+
+<box gap={2}>
+  {#each [["Phase 0","正式仕様策定","完了"],["Phase 1","仕様統合・整合性検証","確認中"],["Phase 2","マスターデータ構造","次工程"],["Phase 3","数理モデル・計算係数","未着手"],["Phase 4","基幹エンジン実装","未着手"],["Phase 5","全システム接続","未着手"],["Phase 6","長期シミュレーション検証","未着手"],["Phase 7","係数最適化","未着手"],["Phase 8","正式版公開","未着手"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i===0?"check-circle":i===1?"circle-dot":"circle"} color={i===0?"success":i===1?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{x[2]}</caption>
+    </row>
+  {/each}
+</box>
+
+今回の統合規則は、確認できた確定仕様と過去の設計記録を基に作成しました。ただし、過去の全条項の原文を完全には取得できていないため、網羅的な条文照合は未完了です。特に仕様17-Aの全23条項については原文確認が残っています。統合仕様書のファイル作成、GitHubへの保存、実行試験もまだ行っていません。
+
+次のPhase 2では、CIVITASの世界を構成する主体について、**何を独立したデータとして持たせ、何を他のデータから計算するのか**を決定します。
+
+ここが今後の拡張性と長期シミュレーション性能を左右する、非常に重要な工程になります。

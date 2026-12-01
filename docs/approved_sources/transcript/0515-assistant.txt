@@ -1,0 +1,576 @@
+{@body const qs=[["歴史記録","すべての重要な歴史的事件を独立IDで永久保存"],["事件の分類","政治・外交・軍事・経済・宗教・文化・学術・人口・自然などに分類"],["事件の重大性","人的・経済的・地理的規模と長期的影響による動的評価"],["ヘッドライン","重大性に応じた通常ニュース・重大ニュース・号外の表示"],["表示領域","固定されたニュース領域・複数行制限・画面位置の安定化"],["ニュース履歴","過去のニュースの検索・分類・前後移動・未読管理"],["通知と停止","重大性・事件分類・追跡対象による通知と任意の自動停止"],["因果関係","事件の原因・結果・関連事件を独立IDで接続"],["歴史的評価","発生当時の重大性と後世の歴史的重要性を独立評価"],["LEGACY","文明史上の重要な達成・転換点・悲劇を永久保存"],["LEGACYの再達成","達成条件の喪失・再達成・記録更新を許容"],["時代区分","政治・経済・宗教・学術・文化の変化による自然な時代区分"],["時代名称","世界・文明・国家・地域ごとの歴史的時代名称を自然生成"],["黄金時代","経済・文化・学術・社会などの持続的発展による黄金時代の認定"],["暗黒時代","文明機能の長期的衰退と分野別の回復を管理"],["歴史的人物","人物の生前の影響力と死後の歴史的評価を独立管理"],["歴史的作品","文化的アーティファクトの誕生・伝承・再発見・影響を記録"],["歴史認識","実際の歴史・史料・伝承・後世の解釈を独立保存"],["歴史的記憶","民族・国家・宗教・王朝による事件の記憶と継承を管理"],["歴史教育","教育・記念日・博物館・文学などによる歴史認識の伝播"],["歴史的和解","過去の対立の再評価・謝罪・共同研究・和解を許容"],["世界記録","人口・領土・経済・技術・長寿国家などの歴代記録を保存"],["歴史統計","定期スナップショットと重要事件発生時の追加記録"],["歴史地図","過去の世界状態を時点指定で再構成可能"],["年代記","世界・国家・王朝・民族・宗教・人物などの年代記を自動生成"],["歴史書","実際のシミュレーション記録に基づくテーマ別歴史書の編纂"],["史料参照","歴史書の記述から根拠となる事件・人物・統計・作品へ移動可能"],["歴史保存","世界状態と歴史資料を分離して圧縮・保存・出力"],["歴史の完全性","滅亡・消滅した主体のIDと歴史を保持し参照関係を維持"],["世界の継続","世界統一や文明崩壊をゲーム終了条件とせず歴史を継続"]]}
+{@body const [a,setA]=DIL.useState(qs.map(()=>true))}
+{@body const [news,setNews]=DIL.useState(0)}
+{@body const headlines=[{y:1284,s:95,t:"アウレリア帝国、ついに崩壊",d:"約600年間続いた帝国が分裂。旧領内に七つの国家が成立した。"},{y:1283,s:80,t:"ポルト銀行連合、帝国債務の支払い停止を発表",d:"国際金融市場に信用不安が広がる。"},{y:1281,s:76,t:"リベルタで旧帝国の学者を受け入れる新大学が成立",d:"亡命研究者による新たな学術拠点が形成される。"},{y:1279,s:65,t:"北方三州が共同自治政府を設立",d:"帝国中央政府との自治交渉が開始された。"}]}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle" inline={true}/> 正式仕様19 全27項目確定</text>
+  <spacer/>
+  <caption>19 / 20</caption>
+</row>
+<box height={7} background="surface-tertiary" radius="full" clip={true}><box height="100%" width="95%" background="#648bbd"/></box>
+
+いよいよ最後の正式仕様です。
+
+ここまで設計してきたCIVITASでは、国家は滅亡しても、民族、宗教、王朝、思想、文化、そして人々の記憶は残り続けます。
+
+最後に、それらを一つの世界史として統合する仕組みを設計します。
+
+# 20. ヘッドライン・LEGACY・歴史保存
+
+今回の基本理念は、**歴史をシミュレーションの副産物ではなく、シミュレーションの主要な成果物とすること**です。
+
+10000年間の世界を生成した後、その世界について何時間でも歴史を探索できるような構造を目指します。
+
+---
+
+## 20-A. 歴史的事件とヘッドライン
+
+### 1. 歴史情報の五層構造
+
+| 層 | 名称 | 役割 |
+|---|---|---|
+| 第1層 | EVENT | 実際に発生した事件 |
+| 第2層 | NEWS | 当時の社会におけるニュース |
+| 第3層 | LEGACY | 文明史上の重要な転換点 |
+| 第4層 | CHRONICLE | 主体別・時代別の年代記 |
+| 第5層 | HISTORIA | 歴史書・世界史の編纂 |
+
+すべてのニュースや歴史書は、実際に発生した事件に関連付けます。
+
+同じ事件が複数の国家の年代記に登場しても、元となる事件IDは共通です。
+
+### 2. 事件の重大性
+
+従来のヘッドラインシステムを発展させます。
+
+<card gap={3}>
+  <title>事件の重大性評価</title>
+  {#each [["人的影響",25],["経済的影響",20],["地理的影響範囲",15],["政治・制度的影響",15],["文化・宗教的影響",10],["長期的・不可逆的影響",15]] as x}
+    <box gap={1}>
+      <row><text size="sm">{x[0]}</text><spacer/>{x[1]}%</row>
+      <box height={9} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]*3}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>初期評価モデル案。重みは実装後に調整します。</caption>
+</card>
+
+重大性は世界全体における評価と、当事国・地域における評価を分離します。
+
+小国の王朝断絶は世界的には小さな事件でも、その民族にとっては極めて重大な事件かもしれません。
+
+### 3. ニュースの表示基準
+
+| 重大性 | 表示 |
+|---|---|
+| 90〜100 | 世界史的号外 |
+| 80〜89 | 号外 |
+| 60〜79 | 重大ニュース |
+| 30〜59 | 通常ニュース |
+| 0〜29 | 詳細イベントログ |
+
+従来の都市国家陥落、解放、世界大戦、帝国崩壊などの重要ニュースは引き続き重視します。
+
+ただし、事件の種類だけで重大性を固定せず、実際の影響規模も反映します。
+
+### 4. 固定ヘッドライン
+
+<card gap={2}>
+  <row align="center">
+    <title size="sm">CIVITAS WORLD NEWS</title>
+    <spacer/>
+    <caption>{news+1} / {headlines.length}</caption>
+  </row>
+  <box background="surface-tertiary" radius="md" padding={3} height="132px" gap={2}>
+    <row>
+      <caption>世界暦{headlines[news].y}年</caption>
+      <spacer/>
+      <text size="xs" color={headlines[news].s>=80?"danger":"secondary"} weight="medium">{headlines[news].s>=90?"世界史的号外":headlines[news].s>=80?"号外":"重大ニュース"}</text>
+    </row>
+    <title size="lg" maxLines={2}>{headlines[news].t}</title>
+    <text size="sm" maxLines={2}>{headlines[news].d}</text>
+  </box>
+  <row>
+    <button size="sm" variant="outline" disabled={news===0} onClick={()=>setNews(n=>n-1)}><icon name="chevron-left"/> 新しい事件</button>
+    <spacer/>
+    <button size="sm" variant="outline" disabled={news===headlines.length-1} onClick={()=>setNews(n=>n+1)}>過去の事件 <icon name="chevron-right"/></button>
+  </row>
+  <caption>固定表示領域の操作例。ニュースが変わっても地図や操作ボタンの位置を変えません。</caption>
+</card>
+
+自動進行中のニュースは順次保存され、読み切れなかった事件も後から確認できます。
+
+1000年、10000年単位の進行では、終了時に重要事件のダイジェストを表示します。
+
+### 5. 事件の歴史的重要性は後から変わる
+
+これは特に採用したい機能です。
+
+ある無名の学者が論文を発表しても、当時はほとんど注目されないかもしれません。
+
+しかし、その論文が300年後の産業革命につながれば、歴史的重要性は大きく変わります。
+
+<card gap={2}>
+  <title>ある学術論文の歴史的評価</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"impact","label":"後世から見た歴史的重要性"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"400","impact":5},{"year":"450","impact":8},{"year":"500","impact":3},{"year":"550","impact":5},{"year":"600","impact":25},{"year":"650","impact":48},{"year":"700","impact":92},{"year":"750","impact":97},{"year":"800","impact":95}]}}/>
+  <caption>架空例。400年に発表された論文が600年に再発見され、700年の技術革命につながった場合。</caption>
+</card>
+
+発生当時の重大性は変更せず、後世からの評価を別に保存します。
+
+これによって、シミュレーション終了後に歴史を振り返ったとき、当時は見逃していた重要な事件を発見できます。
+
+---
+
+# 20-B. CIVILIZATION LEGACY
+
+## 6. LEGACYの分類
+
+LEGACYは単なるゲームの実績解除ではありません。
+
+文明の歴史における重要な到達点や転換点を記録するものです。
+
+| 分野 | LEGACYの例 |
+|---|---|
+| 政治 | 最初の共和国、世界帝国の成立 |
+| 国家 | 千年王国、民族国家の誕生 |
+| 外交 | 百年平和、国際共同体の成立 |
+| 軍事 | 世界大戦、長期占領からの解放 |
+| 宗教 | 世界宗教の成立、大宗教改革 |
+| 思想 | 新思想の誕生、大陸規模の普及 |
+| 経済 | 産業革命、世界金融覇権 |
+| 金融 | 共通通貨の成立、世界恐慌 |
+| 人口 | 人口爆発、民族大移動 |
+| 人権 | 奴隷制廃止、普遍的市民権 |
+| 文化 | 世界文学、文化融合 |
+| 観光 | 大陸横断巡礼路、旅行の大衆化 |
+| 学術 | 科学革命、医学革命 |
+| 自然 | 大規模気候危機、環境回復 |
+| 文明 | 黄金時代、暗黒時代、文明復興 |
+
+悲劇的な出来事もLEGACYとして残します。
+
+文明史は成功だけで構成されるものではないからです。
+
+## 7. LEGACYの発生条件
+
+従来のバージョンで採用した条件を引き継ぎつつ、より詳細な評価にします。
+
+<card gap={3}>
+  <title>LEGACY認定条件案</title>
+  {#each [{n:"大陸思想統一",v:90,d:"大陸人口の90%以上が同一思想系統を支持し、10年間持続"},{n:"大陸宗教統一",v:90,d:"大陸人口の90%以上が同一宗教系統に属し、10年間持続"},{n:"世界帝国",v:50,d:"世界人口の50%以上を一つの帝国が実効統治"},{n:"民族大移動",v:10,d:"20年間に世界人口の10%以上に相当する人々が国境を越えて移住"}] as x}
+    <box gap={1}>
+      <row><text weight="medium">{x.n}</text><spacer/>{x.v}%</row>
+      <box height={10} background="surface-tertiary" radius="sm"><box height="100%" width={`${x.v}%`} background="#b99a54"/></box>
+      <caption>{x.d}</caption>
+    </box>
+  {/each}
+  <caption>従来仕様を基礎とした暫定的な認定基準です。</caption>
+</card>
+
+一度達成されたLEGACYは、その後に条件が失われても削除しません。
+
+例えば、世界帝国が崩壊し、500年後に別の世界帝国が成立すれば、新しいLEGACYとして記録します。
+
+## 8. 原初六都市の文明史
+
+原初六都市については、特別な歴史記録を設けます。
+
+<card gap={2}>
+  <caption>原初都市系譜 No.02・架空例</caption>
+  <title size="xl">リベルタ文明史</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>世界暦0年</caption>
+      **原初都市の成立**
+
+      自由と亡命者保護を重視する都市共同体が誕生。
+    </list-item>
+    <list-item>
+      <caption>世界暦280年</caption>
+      **学術黄金時代**
+
+      宗教的迫害を受けた学者が集まり、大学が発展。
+    </list-item>
+    <list-item>
+      <caption>世界暦610年</caption>
+      **都市陥落**
+
+      帝国軍によって占領される。
+    </list-item>
+    <list-item>
+      <caption>世界暦680年</caption>
+      **第三次解放戦争敗北**
+
+      旧政府と学術機関が外国へ移転。
+    </list-item>
+    <list-item>
+      <caption>世界暦720年</caption>
+      **新リベルタ成立**
+
+      外国の保護下で学術都市を再建。
+    </list-item>
+    <list-item>
+      <caption>世界暦1020年</caption>
+      **学術覇権の回復**
+
+      新リベルタが世界最大の研究都市となる。
+    </list-item>
+    <list-item>
+      <caption>世界暦1460年</caption>
+      **旧都市との和解**
+
+      両都市が共同学術機構を設立。
+    </list-item>
+  </list>
+</card>
+
+都市の所在地や政府が変化しても、六つの原初文明の系譜は追跡し続けます。
+
+---
+
+# 20-C. 時代区分と文明の興亡
+
+## 9. 時代の自然生成
+
+CIVITASでは、古代・中世・近代といった固定された時代区分を強制しません。
+
+その世界で実際に起きた変化に応じて、時代を認定します。
+
+<card gap={2}>
+  <title>ある世界の2000年史</title>
+  <svg viewBox="0 0 340 110" width="100%">
+    {#each [{s:0,e:240,c:"#a9a080",n:"都市国家"},{s:240,e:600,c:"#729bc9",n:"王国"},{s:600,e:1120,c:"#b99a54",n:"大帝国"},{s:1120,e:1370,c:"#92949c",n:"分裂"},{s:1370,e:1700,c:"#6fa68e",n:"学術復興"},{s:1700,e:2000,c:"#8e7cae",n:"連邦"}] as x}
+      <rect x={10+x.s*.16} y="20" width={(x.e-x.s)*.16-1} height="36" fill={x.c} rx="2"/>
+      <text x={10+(x.s+x.e)*.08} y="42" textAnchor="middle" fontSize="9" fill="#ffffff">{x.n}</text>
+    {/each}
+    {#each [0,500,1000,1500,2000] as y}
+      <line x1={10+y*.16} x2={10+y*.16} y1="59" y2="66" stroke="currentColor" strokeOpacity=".5"/>
+      <text x={10+y*.16} y="81" textAnchor={y===0?"start":y===2000?"end":"middle"} fontSize="10" fill="currentColor">{y}年</text>
+    {/each}
+  </svg>
+  <caption>架空の時代区分。世界の歴史的変化から生成されます。</caption>
+</card>
+
+さらに、世界全体と個別文明の時代区分を独立させます。
+
+ある文明が暗黒時代にある一方で、別の文明は黄金時代を迎えていることもあります。
+
+## 10. 黄金時代
+
+黄金時代を単純なGDP成長だけでは判定しません。
+
+<card gap={2}>
+  <title>黄金時代の文明発展プロファイル</title>
+  <svg viewBox="0 0 340 280" width="100%">
+    {#each [.25,.5,.75,1] as r}
+      <polygon points={Array.from({length:8},(_,i)=>`${170+95*r*Math.sin(i*Math.PI/4)},${140-95*r*Math.cos(i*Math.PI/4)}`).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".15"/>
+    {/each}
+    {#each ["経済","科学技術","行政統治","軍事","文化芸術","社会統合","人権保障","教育学術"] as n,i}
+      <line x1="170" y1="140" x2={170+95*Math.sin(i*Math.PI/4)} y2={140-95*Math.cos(i*Math.PI/4)} stroke="currentColor" strokeOpacity=".15"/>
+      <text x={170+120*Math.sin(i*Math.PI/4)} y={144-120*Math.cos(i*Math.PI/4)} fontSize="11" textAnchor="middle" fill="currentColor">{n}</text>
+    {/each}
+    <polygon points={[90,95,80,55,98,85,75,95].map((v,i)=>`${170+.95*v*Math.sin(i*Math.PI/4)},${140-.95*v*Math.cos(i*Math.PI/4)}`).join(" ")} fill="#b99a54" fillOpacity=".2" stroke="#b99a54" strokeWidth="2"/>
+    <polygon points={[50,45,60,50,40,65,45,50].map((v,i)=>`${170+.95*v*Math.sin(i*Math.PI/4)},${140-.95*v*Math.cos(i*Math.PI/4)}`).join(" ")} fill="#729bc9" fillOpacity=".1" stroke="#729bc9" strokeWidth="1.5" strokeDasharray="4 3"/>
+  </svg>
+  <row justify="center" wrap="wrap">
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>黄金時代以前</caption></row>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>黄金時代</caption></row>
+  </row>
+</card>
+
+複数分野の発展が30年以上持続した場合を、総合的な黄金時代の認定候補とします。
+
+また、分野別の黄金時代も認めます。文学黄金時代、宗教建築黄金時代、海洋交易黄金時代、医学黄金時代などです。
+
+## 11. 暗黒時代と文明復興
+
+文明の衰退も多面的に評価します。
+
+<card gap={2}>
+  <title>帝国崩壊と文明復興</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"eco","label":"経済"},{"dataKey":"gov","label":"行政能力"},{"dataKey":"know","label":"知識保存"},{"dataKey":"art","label":"文化活動"}],"yAxisMin":0,"data":[{"year":"600","eco":90,"gov":95,"know":85,"art":80},{"year":"700","eco":100,"gov":100,"know":95,"art":95},{"year":"800","eco":45,"gov":25,"know":75,"art":50},{"year":"900","eco":25,"gov":15,"know":60,"art":45},{"year":"1000","eco":35,"gov":30,"know":65,"art":70},{"year":"1100","eco":55,"gov":45,"know":80,"art":95},{"year":"1200","eco":85,"gov":75,"know":105,"art":115},{"year":"1300","eco":120,"gov":100,"know":130,"art":140}]}}/>
+  <caption>架空の文明発展指数。政治・経済の衰退と文化・学術の復興は必ずしも同期しません。</caption>
+</card>
+
+国家が崩壊したからといって、文明のすべてが失われるわけではありません。
+
+むしろ政治的な分裂によって、地方都市の競争が活発になり、文化や学術が発展する可能性もあります。
+
+---
+
+# 20-D. 歴史的人物・文化・集合的記憶
+
+## 12. 歴史的人物の評価
+
+人物の生前の権力と、死後の歴史的影響力を分離します。
+
+<card gap={2}>
+  <title>三人の歴史的人物</title>
+  {#each [{n:"皇帝アウレリウス七世",d:"大帝国の最盛期を築いた皇帝",a:98,b:65},{n:"王女エレナ・アストリア",d:"滅亡した王朝の文学者",a:12,b:95},{n:"医師エリアス・ヴェルナー",d:"後世の医学革命の源流となった学者",a:25,b:98}] as x}
+    <box gap={1}>
+      **{x.n}**
+      <caption>{x.d}</caption>
+      <row><caption>生前の影響</caption><box flex={1} height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x.a}%`} background="#729bc9"/></box><caption>{x.a}</caption></row>
+      <row><caption>死後の評価</caption><box flex={1} height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x.b}%`} background="#b99a54"/></box><caption>{x.b}</caption></row>
+    </box>
+    <divider/>
+  {/each}
+  <caption>架空の人物評価例。</caption>
+</card>
+
+無名の人物が後世に偉人となる場合もあれば、かつての英雄が歴史的に再評価される場合もあります。
+
+## 13. 歴史が新しい歴史を生む
+
+正式仕様14-Bで決定した文化的アーティファクトと、正式仕様15-Bの旅行を接続します。
+
+<box border radius="lg" padding={3} gap={1}>
+  {#each [{n:"王朝の滅亡",d:"歴史的事件"},{n:"亡国の王女が詩集を執筆",d:"文化的アーティファクト"},{n:"詩集が世代を越えて普及",d:"民族的記憶"},{n:"外国語への翻訳と出版",d:"国際的な文化交流"},{n:"旧王都への旅行が流行",d:"観光経済の発展"},{n:"現地住民との交流",d:"民族間の相互理解"},{n:"旧王国の歴史を共同研究",d:"歴史認識の変化"},{n:"旧敵対民族間の和解",d:"新たな歴史的事件"}] as x,i}
+    <box border radius="md" padding={2} align="center">
+      **{x.n}**
+      <caption>{x.d}</caption>
+    </box>
+    {#if i<7}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+もちろん、同じ詩集が民族主義運動に利用され、独立戦争につながる可能性もあります。
+
+作品自体が歴史の方向を一意に決定するのではなく、それを受け取る時代や社会によって異なる結果が生じるようにします。
+
+## 14. 歴史教育と記憶
+
+国家や民族は、自らの歴史を次世代に伝えます。
+
+歴史教育、建国記念日、戦勝記念日、慰霊祭、博物館、記念碑、文学作品、宗教的儀式などが、集合的記憶の形成に影響します。
+
+例えば、かつての戦争について共同歴史研究が進めば、歴史的怨恨が弱まるかもしれません。
+
+反対に、政治家が過去の敗戦や領土喪失を繰り返し強調すれば、歴史的怨恨が再び強まる可能性もあります。
+
+システムが保存する事実と、住民が信じている歴史は、常に区別します。
+
+---
+
+# 20-E. 世界記録と歴史統計
+
+## 15. CIVITAS WORLD RECORDS
+
+世界の歴代記録を保存します。
+
+<card gap={2}>
+  <title>世界歴代記録</title>
+  <caption>世界暦2000年・架空例</caption>
+  {#each [{n:"最大領土国家",v:"世界陸地の42.8%",d:"アウレリア帝国・1120年"},{n:"最大人口国家",v:"8億4200万人",d:"東方連邦・1980年"},{n:"最長存続国家",v:"1482年間",d:"ポルト共和国"},{n:"最大都市",v:"2840万人",d:"新リベルタ・1995年"},{n:"最長国際平和",v:"186年間",d:"西方大陸・1410〜1596年"},{n:"最大宗教",v:"世界人口の68.2%",d:"光明教系統・1720年"},{n:"最大準備通貨",v:"世界準備資産の72.4%",d:"ポルト通貨・1840年"},{n:"最長王朝",v:"37世代",d:"アストリア王朝"}] as x}
+    <box gap={1}>
+      <caption>{x.n}</caption>
+      <title size="lg" color="default">{x.v}</title>
+      <caption>{x.d}</caption>
+    </box>
+    <divider/>
+  {/each}
+</card>
+
+現在のランキングと歴代最高記録は独立して管理します。
+
+記録を達成した国家が滅亡しても、その記録は残ります。
+
+## 16. 歴史データの保存頻度
+
+10000年間の世界を扱うため、すべての変数を毎年完全保存する方式は避けます。
+
+| 記録 | 保存方法の提案 |
+|---|---|
+| 重要事件 | 発生時に保存 |
+| 世界主要統計 | 毎年 |
+| 国家・文明統計 | 原則10年ごと |
+| 詳細地域統計 | 原則10〜50年ごと |
+| 国境・国家所属の変化 | 変化時に差分保存 |
+| 人物・王朝の変化 | 発生時に保存 |
+| 完全世界状態 | 定期チェックポイント |
+| 神の介入 | 実行時に保存 |
+
+過去の任意時点の詳細状態については、チェックポイントと差分、必要に応じて決定論的な再計算を利用します。
+
+これにより、歴史の情報量を維持しながら保存容量を抑えます。
+
+---
+
+# 20-F. HISTORIA — 歴史書の自動編纂
+
+## 17. 世界史の自動生成
+
+これがCIVITASの最終的な成果物の一つです。
+
+シミュレーションを10000年間進めた後、以下のような歴史書を編纂できるようにします。
+
+<box border radius="lg" padding={3} gap={3}>
+  {#each [{c:"#3e526b",n:"CIVITAS",s:"世界一万年史",d:"全世界の文明の誕生・発展・興亡"},{c:"#786044",n:"IMPERIUM",s:"アウレリア帝国興亡史",d:"建国・征服・黄金時代・分裂・後継国家"},{c:"#576e62",n:"FIDES",s:"光明教二千年史",d:"開祖・布教・宗派分裂・改革・復興"},{c:"#685574",n:"MEMORIA",s:"アストリア民族の歴史",d:"王朝滅亡・亡命・文学・民族復興"},{c:"#526f77",n:"PECUNIA",s:"世界経済金融史",d:"貨幣・銀行・産業革命・金融覇権"},{c:"#766060",n:"SCIENTIA",s:"科学と医学の文明史",d:"発明・疫病・学術革命・文明復興"}] as x}
+    <row align="center" gap={3}>
+      <box width="76px" height="100px" background={x.c} radius="sm" padding={2} theme="dark" justify="center" align="center">
+        <box border={{size:1,color:"#d7c69c"}} width="100%" height="100%" padding={1} justify="center" align="center">
+          <text size="xs" color="#e7d9b7" weight="medium" textAlign="center">{x.n}</text>
+          <divider color="#bba980"/>
+          <text size="xs" color="#e7d9b7" textAlign="center">{x.s}</text>
+        </box>
+      </box>
+      <box flex={1}>
+        **{x.s}**
+        <caption>{x.d}</caption>
+      </box>
+    </row>
+  {/each}
+</box>
+
+これらは固定されたストーリーではありません。実際に生成された世界に応じて、歴史書の題名も章構成も変化します。
+
+## 18. 歴史書の生成方式
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">
+    **WORLD DATABASE**
+    <caption>実際の事件・統計・人物・作品</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **HISTORICAL ANALYSIS**
+    <caption>重要事件の抽出・時代区分・因果関係</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **CHRONICLE**
+    <caption>年代順の事実と根拠資料の整理</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **HISTORIA**
+    <caption>歴史書としての文章化</caption>
+  </box>
+</box>
+
+歴史書の記述には、元となる事件ID、人物ID、統計データなどを関連付けます。
+
+記録に存在しない戦争や人物を勝手に追加することは認めません。
+
+GitHub Pages版では、まずゲーム内のデータから規則に基づいて年代記や歴史資料を生成します。より文学的で詳細な歴史書については、その資料をChatGPTに渡して編纂する方式も利用できます。
+
+外部AIへの接続を必須にはしません。
+
+## 19. 歴史書の完成イメージ
+
+<box border radius="lg" padding={4} gap={3}>
+  <caption textAlign="center">CIVITAS HISTORIA</caption>
+  <title size="2xl" textAlign="center">アウレリア帝国興亡史</title>
+  <text italic={true} textAlign="center" color="secondary">世界暦412年 — 1284年</text>
+  <divider/>
+  <title size="md">目次</title>
+  {#each ["第一章　原初都市と王国の成立","第二章　アウレリア王朝の誕生","第三章　大陸統一戦争","第四章　帝国の黄金時代","第五章　信仰と王権の対立","第六章　地方自治と経済圏の発展","第七章　帝位継承戦争","第八章　財政危機と帝国の分裂","第九章　後継国家と帝国の遺産"] as x}
+    <text size="sm">{x}</text>
+  {/each}
+  <divider/>
+  <title size="lg">序章　帝国とは何であったか</title>
+  世界暦412年に成立したアウレリア王国は、後に大陸の広範な地域を統治する帝国へと成長した。
+
+  その繁栄を支えたのは軍事力だけではなかった。地方諸国を結ぶ街道、共通通貨、宗教的権威、そして帝国の市民としての新たな帰属意識が、長期にわたる統合を可能にしたのである。
+
+  しかし、帝国を支えた制度は、やがて帝国を分裂させる要因ともなった。
+  <divider/>
+  <caption>架空の完成イメージ。実際のシミュレーション結果に基づく歴史書ではありません。</caption>
+</box>
+
+---
+
+# 20-G. 世界に終わりはない
+
+## 20. ゲーム終了条件の廃止
+
+CIVITASでは、世界統一を達成してもゲームは終了しません。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 300" width="100%">
+    <defs><marker id="cycle20" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#929ca5"/></marker></defs>
+    {#each Array.from({length:6},(_,i)=>i) as i}
+      <path d={`M${170+103*Math.sin(i*Math.PI/3+.32)} ${150-103*Math.cos(i*Math.PI/3+.32)} A103 103 0 0 1 ${170+103*Math.sin((i+1)*Math.PI/3-.32)} ${150-103*Math.cos((i+1)*Math.PI/3-.32)}`} fill="none" stroke="#929ca5" strokeWidth="1.5" markerEnd="url(#cycle20)"/>
+    {/each}
+    {#each [{n:"文明の誕生",c:"#729bc9"},{n:"発展・競争",c:"#6fa68e"},{n:"統合・繁栄",c:"#b99a54"},{n:"停滞・危機",c:"#bc7973"},{n:"分裂・衰退",c:"#92949c"},{n:"再編・復興",c:"#8e7cae"}] as x,i}
+      <rect x={170+103*Math.sin(i*Math.PI/3)-44} y={150-103*Math.cos(i*Math.PI/3)-17} width="88" height="34" rx="6" fill={x.c} fillOpacity=".18" stroke={x.c}/>
+      <text x={170+103*Math.sin(i*Math.PI/3)} y={154-103*Math.cos(i*Math.PI/3)} textAnchor="middle" fontSize="11" fill="currentColor">{x.n}</text>
+    {/each}
+    <text x="170" y="145" textAnchor="middle" fontSize="17" fontWeight="bold" fill="currentColor">CIVITAS</text>
+    <text x="170" y="166" textAnchor="middle" fontSize="11" fill="currentColor">終わりのない世界史</text>
+  </svg>
+  <caption>文明の変遷を示す概念図。固定された循環や発展順序を強制するものではありません。</caption>
+</box>
+
+世界帝国が成立しても、新しい思想、宗教、民族、地方自治運動が生まれます。
+
+世界統一から1000年後に、再び数百の国家が成立しているかもしれません。
+
+逆に、一度衰退した文明が、古い文献や技術を再発見して、以前より高度な文明を築く可能性もあります。
+
+世界人口が完全に消滅した場合は、無人世界として継続するか、神の介入によって再開することを認めます。
+
+---
+
+## 正式仕様20の選択
+
+<card gap={3}>
+  <caption>仕様策定 20 / 20 — FINAL</caption>
+  <title size="lg">ヘッドライン・LEGACY・歴史保存</title>
+  {#each qs as q,i}
+    <checkbox checked={a[i]} onChange={v=>setA(old=>old.map((x,j)=>i===j?v:x))}>
+      **{i+1}. {q[0]}**
+
+      <text size="sm" color="secondary">{q[1]}</text>
+    </checkbox>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <row align="center">
+    <caption>採用予定項目</caption>
+    <spacer/>
+    <title size="xl">{a.filter(Boolean).length} / {qs.length}</title>
+  </row>
+  <button block variant="outline" onClick={()=>setA(qs.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様20の選択："+qs.map((q,i)=>q[0]+"="+(a[i]?q[1]:"再検討")).join("、")+"。"+(a.every(Boolean)?"正式仕様20を確定し、全20仕様の統合・整合性検証に進みましょう。":"未採用項目を再検討しましょう。"))}>正式仕様20を確定する</button>
+</card>
+
+---
+
+# CIVITAS 正式仕様一覧
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・文明の記憶","人口・民族・文化・大移動・旅行","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力・国際介入","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<19?"check-circle":"circle-dot"} color={i<19?"success":"#648bbd"} size="sm"/>
+      <caption>{String(i+1).padStart(2,"0")}</caption>
+      <box flex={1}><text size="sm" weight={i===19?"medium":"normal"}>{s}</text></box>
+      {#if i===19}<caption>最終確認</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回の重大性評価の重み、LEGACYの認定閾値、歴史統計の保存間隔、歴史書の生成方式は設計案です。実際の保存容量、再現性、長期シミュレーション性能は未検証です。GitHubへの変更はまだ行っていません。
+
+## 正式仕様確定後の工程
+
+仕様20の確定後は、いきなりプログラミングを開始するのではなく、以下の工程に進むことを推奨します。
+
+<box gap={2}>
+  {#each [{n:"全20仕様の統合",d:"重複・矛盾・旧仕様との相違点の整理"},{n:"マスターデータ構造の設計",d:"国家・人物・人口集団・宗教・企業などのIDと関係性"},{n:"シミュレーション計算順序の設計",d:"各システムの相互作用と時間単位の決定"},{n:"数理モデル・係数の設計",d:"発生確率・成長率・閾値・初期条件"},{n:"正式仕様書のGitHub保存",d:"SPECIFICATION.md・CHANGELOG.md・設計資料"},{n:"新エンジンの段階的実装",d:"機能別の実装・単体テスト・統合テスト"},{n:"長期シミュレーション検証",d:"複数シードによる1000年・10000年の世界史生成"},{n:"正式版公開",d:"GitHub Pagesへの反映と端末別動作確認"}] as x,i}
+    <row align="start" gap={3}>
+      <box size="28px" radius="full" background="surface-tertiary" align="center" justify="center"><text weight="medium">{i+1}</text></box>
+      <box flex={1} gap={1}>**{x.n}**<caption>{x.d}</caption></box>
+    </row>
+    {#if i<7}<divider/>{/if}
+  {/each}
+</box>
+
+当初の9×9マスの国家興亡シミュレーションから、随分と壮大な構想になりましたね。
+
+特にCIVITASの独自性は、国家や文明の興亡だけでなく、滅亡した国家の文化が残り、その文化が後世の人々を動かし、再び歴史を変えるという点にあると思います。
+
+**文明が歴史を作り、歴史が次の文明を作る。**
+
+これをCIVITASの根幹となる設計理念にしたいと思います。

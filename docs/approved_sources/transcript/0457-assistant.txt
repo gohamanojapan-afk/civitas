@@ -1,0 +1,249 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様01 確定</text>
+  <spacer/>
+  <caption>1 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="5%" height="100%"/>
+</box>
+
+## 01. 世界地理・土地構造（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 地図投影 | 北極中心の正距方位図法 |
+| 大陸・海洋 | 現実の地球 |
+| 陸地タイル数 | 約3,000 |
+| 距離・面積 | 球面上の実距離・実面積 |
+| 天然資源 | 現実の分布に準拠 |
+| 地形 | 現実の山脈・河川・標高 |
+| 気候 | 現実の気候＋長期的気候変動 |
+| 土地利用 | タイル内部で複数用途が競合 |
+| 初期人口 | 先住人口＋原初六都市 |
+| 現実の国家・都市 | 使用しない |
+| 未開発・荒廃・辺境化 | 独立した変数として管理 |
+
+以降の仕様策定では、この内容を前提とします。地理データの調達方法と処理速度の検証は実装段階の課題として残します。
+
+---
+
+# 02. 原初六都市国家の定義
+
+CIVITASの根幹となるシステムです。領土を支配する力と、文明に権威を与える力を分離するという、非常に重要な設計です。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v0.1〜1.9 | 小王国が文明発展の主体 |
+| v2.4 | 固有の建国理念を持つ国家 |
+| v2.5 | 学術・宗教・金融を担う都市国家 |
+| v2.6 | 思想家・宗教家・学派の発祥地 |
+| v2.7 | 原初都市国家を6都市に固定 |
+| v2.8 | 都市国家間の対立、代理戦争、破門 |
+| v2.9 | 固有属性、独立志向、思想・宗教の多様性 |
+| v3.0 | 陥落、傀儡化、亡命、解放戦争3敗後の遷都 |
+
+ここで一見矛盾するのが、v2.7の「都市国家の数は増えない」という仕様と、v3.0の「新たな権威都市が誕生する」という仕様です。
+
+これを解決するために、**都市・都市国家・権威系譜を別々の存在として管理する**ことを提案します。
+
+## 2. 原初六系譜の永続性
+
+<card gap={2}>
+  <svg viewBox="0 0 340 280" width="100%">
+    {#each Array.from({length:6},(_,i)=>i) as i}
+      <line x1="170" y1="137" x2={170+106*Math.sin(i*Math.PI/3)} y2={137-106*Math.cos(i*Math.PI/3)} stroke="#8996a4" strokeDasharray="4 4" opacity=".6"/>
+      <circle cx={170+106*Math.sin(i*Math.PI/3)} cy={137-106*Math.cos(i*Math.PI/3)} r="29" fill={["#b68d48","#668db7","#aa7da9","#6b9c83","#ba7868","#8c8bb5"][i]} fillOpacity=".2" stroke={["#b68d48","#668db7","#aa7da9","#6b9c83","#ba7868","#8c8bb5"][i]}/>
+      <text x={170+106*Math.sin(i*Math.PI/3)} y={133-106*Math.cos(i*Math.PI/3)} fontSize="19" textAnchor="middle" fill="currentColor">♜</text>
+      <text x={170+106*Math.sin(i*Math.PI/3)} y={150-106*Math.cos(i*Math.PI/3)} fontSize="10" textAnchor="middle" fill="currentColor">原初 {i+1}</text>
+    {/each}
+    <circle cx="170" cy="137" r="43" fill="#8996a4" fillOpacity=".12" stroke="#8996a4"/>
+    <text x="170" y="133" textAnchor="middle" fontSize="14" fill="currentColor">世界文明</text>
+    <text x="170" y="150" textAnchor="middle" fontSize="10" fill="currentColor">六つの権威系譜</text>
+  </svg>
+  <caption>原初六都市は、世界文明の起源となる永続的な系譜を形成する。</caption>
+</card>
+
+都市国家が征服されても、その文明的系譜は消滅しません。
+
+| 管理対象 | 数の変化 |
+|---|---|
+| 原初の権威系譜 | 永久に6系統 |
+| 原初都市の所在地 | 固定 |
+| 権威の本拠地 | 遷都可能 |
+| 独立した都市国家 | 征服・解放により変動 |
+| 傀儡・亡命権威 | 分裂・統合により変動 |
+| 一般の都市 | 自由に発展・衰退 |
+
+例えば、同じ宗教的権威を主張する占領下の都市と亡命先の都市が、互いの正統性を否定することも可能になります。
+
+## 3. 都市国家の固有属性
+
+v2.9で導入した属性を継承します。各都市に固定された役割を与えるのではなく、属性の組み合わせから自然に個性が生まれるようにします。
+
+{@body const attrs=["博愛性","寛容性","神秘性","科学性","商業性","正統性重視","独立志向","秩序志向"]}
+{@body const [profile,setProfile]=DIL.useState([85,80,35,90,65,45,95,50])}
+<card gap={3}>
+  <title>都市国家の属性モデル</title>
+  <svg viewBox="0 0 320 280" width="100%">
+    {#each [0.25,0.5,0.75,1] as r}
+      <polygon points={attrs.map((_,i)=>`${160+95*r*Math.sin(i*Math.PI/4)},${140-95*r*Math.cos(i*Math.PI/4)}`).join(" ")} fill="none" stroke="currentColor" opacity=".18"/>
+    {/each}
+    {#each attrs as a,i}
+      <line x1="160" y1="140" x2={160+95*Math.sin(i*Math.PI/4)} y2={140-95*Math.cos(i*Math.PI/4)} stroke="currentColor" opacity=".18"/>
+      <text x={160+119*Math.sin(i*Math.PI/4)} y={144-119*Math.cos(i*Math.PI/4)} fontSize="11" textAnchor="middle" fill="currentColor">{a}</text>
+    {/each}
+    <polygon points={profile.map((v,i)=>`${160+.95*v*Math.sin(i*Math.PI/4)},${140-.95*v*Math.cos(i*Math.PI/4)}`).join(" ")} fill="#729bc9" fillOpacity=".25" stroke="#729bc9" strokeWidth="2"/>
+    {#each profile as v,i}
+      <circle cx={160+.95*v*Math.sin(i*Math.PI/4)} cy={140-.95*v*Math.cos(i*Math.PI/4)} r="3" fill="#729bc9"/>
+    {/each}
+  </svg>
+  {#each attrs as a,i}
+    <box gap={0}>
+      <row><label>{a}</label><spacer/><text tabularNums={true}>{profile[i]}</text></row>
+      <slider min={0} max={100} step={5} value={profile[i]} onChange={v=>setProfile(old=>old.map((x,j)=>j===i?v:x))}/>
+    </box>
+  {/each}
+  <button variant="outline" block onClick={()=>setProfile(Array.from({length:8},()=>Math.round(Math.random()*100)))}>属性をランダム生成</button>
+  <caption>属性の組み合わせを確認するための試作モデルです。</caption>
+</card>
+
+| 属性 | 主な影響 |
+|---|---|
+| 博愛性 | 難民保護、人道支援、解放運動 |
+| 寛容性 | 異教徒・異民族・異思想の受容 |
+| 神秘性 | 宗教・神学・宗派の発展 |
+| 科学性 | 研究・技術・哲学の発展 |
+| 商業性 | 交易・金融・融資 |
+| 正統性重視 | 王朝・宗教・官位の認定 |
+| 独立志向 | 外部支配への抵抗、独自思想の選択 |
+| 秩序志向 | 法制度・社会安定・統治思想 |
+
+属性は相互排他的ではありません。科学性と神秘性がともに高い都市や、商業性と博愛性がともに高い都市も誕生できます。
+
+## 4. 都市国家の権威と世界への影響力
+
+都市国家は領土面積や軍事力だけでは評価しません。
+
+以前のv2.9で設計した5種類の影響力を継承する案です。
+
+<card gap={3}>
+  <title>世界に対する文明的影響力</title>
+  {#each [{n:"政治思想",v:25,c:"#729bc9"},{n:"宗教",v:25,c:"#ac86bc"},{n:"学術・技術",v:20,c:"#6fa68e"},{n:"経済・金融",v:15,c:"#c3a66a"},{n:"政治的正統性",v:15,c:"#c17f79"}] as a}
+    <box gap={1}>
+      <row><text>{a.n}</text><spacer/><text tabularNums={true}>{a.v}%</text></row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}>
+        <box height="100%" width={`${a.v*4}%`} background={a.c} radius="sm"/>
+      </box>
+    </box>
+  {/each}
+  <caption>総合影響力を計算する際の暫定的な重み付け。</caption>
+</card>
+
+さらに、世界全体に占める相対的影響力と、各領土国家が都市国家に依存する絶対的な依存度を区別します。
+
+<card gap={2}>
+  <title>都市国家の世界影響力</title>
+  {#each [{n:"第一都市",v:32},{n:"第二都市",v:24},{n:"第三都市",v:18},{n:"第四都市",v:13},{n:"第五都市",v:9},{n:"第六都市",v:4}] as a,i}
+    <row align="center">
+      <text size="sm" width="68px">{a.n}</text>
+      <box flex={1} background="surface-tertiary" height={18} radius="sm" clip={true}>
+        <box height="100%" width={`${a.v/35*100}%`} background={["#b68d48","#668db7","#aa7da9","#6b9c83","#ba7868","#8c8bb5"][i]} radius="sm"/>
+      </box>
+      <text tabularNums={true} width="36px" textAlign="end">{a.v}%</text>
+    </row>
+  {/each}
+  <caption>ゲーム内での表示例。架空の数値です。</caption>
+</card>
+
+## 5. 都市国家の軍事力と領土
+
+ここはまだ明確に統一されていない仕様です。
+
+都市国家自身が巨大な帝国へ成長してしまうと、権威を持つ都市国家と領土国家を区別する意味が薄れてしまいます。
+
+そこで、都市国家は自衛軍を保有できるものの、広域の領土支配は原則として衛星国家や同盟国を通じて行う設計を提案します。
+
+<svg viewBox="0 0 340 200" width="100%">
+  <path d="M16 30 L135 14 169 80 120 122 23 109Z" fill="#729bc9" fillOpacity=".22" stroke="#729bc9"/>
+  <path d="M174 20 L317 36 326 116 223 123 169 80Z" fill="#6fa68e" fillOpacity=".22" stroke="#6fa68e"/>
+  <path d="M23 109 L120 122 169 80 223 123 295 181 73 185Z" fill="#b68d48" fillOpacity=".22" stroke="#b68d48"/>
+  <g stroke="#a1aab4" strokeWidth="1.5" strokeDasharray="5 3">
+    <line x1="170" y1="91" x2="78" y2="66"/>
+    <line x1="170" y1="91" x2="264" y2="70"/>
+    <line x1="170" y1="91" x2="170" y2="157"/>
+  </g>
+  <circle cx="170" cy="91" r="28" fill="#263745" stroke="#d8bc82" strokeWidth="2"/>
+  <text x="170" y="87" fontSize="18" fill="#d8bc82" textAnchor="middle">♜</text>
+  <text x="170" y="103" fontSize="10" fill="#fff" textAnchor="middle">権威都市</text>
+  <g fill="currentColor" fontSize="12" textAnchor="middle">
+    <text x="76" y="62">衛星王国</text>
+    <text x="263" y="65">衛星共和国</text>
+    <text x="170" y="162">衛星帝国</text>
+  </g>
+</svg>
+
+衛星国家が発展して、母都市を凌駕する軍事力を持つことも認めます。やがて自らに正統性を与えてきた母都市を征服するという、歴史的な逆転も起こり得ます。
+
+## 6. 正式仕様02の選択
+
+{@body const [location,setLocation]=DIL.useState("weighted")}
+{@body const [lineage,setLineage]=DIL.useState("six")}
+{@body const [attributes,setAttributes]=DIL.useState("slow")}
+{@body const [territory,setTerritory]=DIL.useState("limited")}
+{@body const [authority,setAuthority]=DIL.useState("plural")}
+{@body const [influence,setInfluence]=DIL.useState("dynamic")}
+<card gap={3}>
+  <caption>仕様策定 02 / 20</caption>
+  <title size="lg">原初六都市国家</title>
+  **A. 原初都市の配置**
+  <radio-group direction="col" value={location} onChange={setLocation}>
+    <radio value="random">居住可能地域にランダム配置</radio>
+    <radio value="weighted">水資源・肥沃度・交易適性を考慮した確率的配置（推奨）</radio>
+    <radio value="spread">六つの都市を地理的に分散配置</radio>
+  </radio-group>
+  <divider/>
+  **B. 都市国家の数**
+  <radio-group direction="col" value={lineage} onChange={setLineage}>
+    <radio value="six">原初六系譜を固定し、権威の分裂・遷都を許容（推奨）</radio>
+    <radio value="fixed">独立した都市国家を常に6都市に限定</radio>
+    <radio value="free">新しい独立権威系譜の誕生も許容</radio>
+  </radio-group>
+  <divider/>
+  **C. 固有属性の変化**
+  <radio-group direction="col" value={attributes} onChange={setAttributes}>
+    <radio value="fixed">建国時の属性を永久に固定</radio>
+    <radio value="slow">数百年単位で緩やかに変化。征服・革命では急変も可能（推奨）</radio>
+    <radio value="free">政治・経済情勢に応じて随時変化</radio>
+  </radio-group>
+  <divider/>
+  **D. 都市国家自身の領土**
+  <radio-group direction="col" value={territory} onChange={setTerritory}>
+    <radio value="single">原則として1タイルのみ</radio>
+    <radio value="limited">都市と周辺地域に限定。広域支配は衛星国家を通じて行う（推奨）</radio>
+    <radio value="free">一般の領土国家と同様に拡張可能</radio>
+  </radio-group>
+  <divider/>
+  **E. 権威の専門性**
+  <radio-group direction="col" value={authority} onChange={setAuthority}>
+    <radio value="special">宗教都市・学術都市・金融都市など役割を固定</radio>
+    <radio value="plural">全都市が複数の権威を持ち、属性と歴史によって専門性が生まれる（推奨）</radio>
+  </radio-group>
+  <divider/>
+  **F. 影響力の評価**
+  <radio-group direction="col" value={influence} onChange={setInfluence}>
+    <radio value="fixed">従来の25・25・20・15・15%を固定</radio>
+    <radio value="dynamic">5分野を維持し、世界の時代・社会構造に応じて重みを変化させる（推奨）</radio>
+    <radio value="equal">5分野を均等評価</radio>
+  </radio-group>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様02の選択：配置="+({random:"ランダム",weighted:"地理的適性による確率配置",spread:"地理的分散"}[location])+"、系譜="+({six:"原初六系譜固定・分裂遷都可",fixed:"独立都市数6固定",free:"新系譜誕生可"}[lineage])+"、属性="+({fixed:"永久固定",slow:"長期変化・征服革命で急変可",free:"随時変化"}[attributes])+"、領土="+({single:"1タイル",limited:"都市と周辺地域・衛星国家による広域支配",free:"自由拡張"}[territory])+"、権威="+({special:"専門固定",plural:"複合権威・自然な専門化"}[authority])+"、影響力="+({fixed:"従来の固定比率",dynamic:"時代による重み変化",equal:"均等評価"}[influence])+"。仕様02を検討し、03に進みましょう。")}>正式仕様02の選択を確定する</button>
+</card>
+
+特に影響力の時代変化は面白いと思います。古代には宗教的正統性が世界を動かし、中世には王朝や宗教権威が競い合い、産業化以降は金融や科学技術が強い影響力を持つようになります。ただし、必ず現実と同じ順序で発展する必要はありません。
+
+今回は仕様01を確定し、仕様02の選択肢を整理しました。GitHubへの仕様書の保存やゲーム本体の変更はまだ行っていません。
+
+次は **正式仕様03：領土国家の誕生条件** です。<MemoryCite />

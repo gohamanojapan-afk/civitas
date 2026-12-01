@@ -1,0 +1,263 @@
+これはぜひ取り入れたいですね。宗教と政治思想を独立して管理しながらも、**思想の系譜として両者を接続する**仕組みです。
+
+宗教が人間の生き方や倫理を定義し、そこから社会のあるべき姿、さらには国家のあるべき姿を考える思想家が誕生する。非常に自然な文明の発展過程だと思います。
+
+## 09-B. 宗教思想と政治思想の相互発展
+
+### 1. 宗教から政治思想への発展
+
+例えば、架空の普遍慈愛教から、以下のような思想が派生することを想定します。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 350 340" width="100%">
+    <g stroke="#929ca5" strokeWidth="1.5" fill="none">
+      <path d="M175 55 V75 H60 V95 M175 75 V95 M175 75 H290 V95"/>
+      <path d="M60 145 V180 M175 145 V180 M290 145 V180"/>
+      <path d="M60 230 V250 H115 V270 M175 230 V250 H115 M175 250 H235 V270 M290 230 V250 H235"/>
+    </g>
+    <rect x="100" y="5" width="150" height="50" rx="6" fill="#b99a54" fillOpacity=".2" stroke="#b99a54"/>
+    <text x="175" y="25" textAnchor="middle" fontSize="13" fill="currentColor">普遍慈愛教</text>
+    <text x="175" y="42" textAnchor="middle" fontSize="10" fill="currentColor">宗教的倫理・救済思想</text>
+    {#each [{x:7,n:"人間の平等",s:"身分を超えた尊厳"},{x:122,n:"隣人への慈愛",s:"相互扶助・救済"},{x:237,n:"良心の尊重",s:"個人の内面的自由"}] as a}
+      <rect x={a.x} y="95" width="106" height="50" rx="5" fill="#b99a54" fillOpacity=".12" stroke="#b99a54"/>
+      <text x={a.x+53} y="115" textAnchor="middle" fontSize="11" fill="currentColor">{a.n}</text>
+      <text x={a.x+53} y="132" textAnchor="middle" fontSize="9" fill="currentColor">{a.s}</text>
+    {/each}
+    {#each [{x:7,n:"平等主義"},{x:122,n:"博愛主義"},{x:237,n:"自由主義"}] as a}
+      <rect x={a.x} y="180" width="106" height="50" rx="5" fill="#6fa68e" fillOpacity=".2" stroke="#6fa68e"/>
+      <text x={a.x+53} y="209" textAnchor="middle" fontSize="13" fill="currentColor">{a.n}</text>
+    {/each}
+    {#each [{x:50,n:"社会民主主義"},{x:175,n:"自由民主主義"}] as a}
+      <rect x={a.x} y="270" width="125" height="45" rx="5" fill="#729bc9" fillOpacity=".2" stroke="#729bc9"/>
+      <text x={a.x+62.5} y="297" textAnchor="middle" fontSize="12" fill="currentColor">{a.n}</text>
+    {/each}
+  </svg>
+  <row justify="center" wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>宗教教義</caption></row>
+    <row gap={1}><box size="10px" background="#6fa68e"/><caption>社会思想</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>政治思想</caption></row>
+  </row>
+</box>
+
+もちろん、これは必然的な発展経路ではありません。現実の民主主義も単一の宗教から生まれたものではなく、複数の思想的・社会的・歴史的要因を持ちます。
+
+CIVITASでも、同じ宗教から全く異なる政治思想が生まれることを許容します。
+
+## 2. 宗教教義から政治思想への変換
+
+正式仕様05の12政治思想軸と、仕様09の12宗教教義軸を接続します。
+
+| 宗教的教義 | 派生し得る政治・社会思想 |
+|---|---|
+| 人間の平等性 | 平等主義・民主主義 |
+| 個人の自由 | 自由主義・個人主義 |
+| 共同体重視 | 博愛主義・共同体主義 |
+| 財産の共有 | 社会主義・共産主義 |
+| 王権神授性 | 王権主義・絶対王政 |
+| 聖職者権威 | 神権政治 |
+| 宗教統治志向 | 宗教的国家主義 |
+| 教義厳格性 | 宗教的保守主義 |
+| 排他性 | 排他的国家主義 |
+| 学術寛容性 | 合理主義・啓蒙思想 |
+| 自然との調和 | 環境主義 |
+| 権威からの解放 | 無政府主義 |
+
+一対一で機械的に変換するのではなく、宗教家自身の性格、社会環境、既存の政治制度、歴史的事件によって解釈が変わるようにします。
+
+## 3. 同じ宗教から対立する政治思想が生まれる
+
+これが特に面白いところです。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3} align="center">
+    <icon name="book-open" size="xl" color="#b99a54"/>
+    **同一の宗教・聖典**
+    <caption>神聖王権と人間の尊厳を説く教義</caption>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box align="center"><icon name="arrow-down" color="secondary"/></box>
+      <box border radius="md" padding={2} gap={2}>
+        **聖職者アウレリウス**
+        <caption>秩序・伝統・権威を重視</caption>
+        神によって認められた君主が社会を守るべきである。
+        <divider/>
+        <text color="#b99a54" weight="medium">神聖王権主義を発明</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box align="center"><icon name="arrow-down" color="secondary"/></box>
+      <box border radius="md" padding={2} gap={2}>
+        **聖職者レオン**
+        <caption>平等・自由・博愛を重視</caption>
+        神の前で平等ならば、政治的権利も平等であるべきだ。
+        <divider/>
+        <text color="#729bc9" weight="medium">博愛民主主義を発明</text>
+      </box>
+    </grid-item>
+  </grid>
+  <caption>同じ信仰を持ちながら、異なる政治思想を提唱する架空の聖職者。</caption>
+</box>
+
+この二人は宗教的には同じ宗派に所属しながら、政治的には対立できます。
+
+さらに政治的対立が深まった結果、宗教組織そのものが分裂することもあります。
+
+## 4. 聖職者から思想家への発展
+
+正式仕様06の複数身分制度と、仕様07の人物管理を活用します。
+
+人物が聖職者でありながら思想家、学者、政治家になることを認めます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>人物史の生成例</title>
+  <row align="center">
+    <box background="surface-tertiary" radius="full" size="48px" align="center" justify="center">
+      <icon name="user-round" size="2xl"/>
+    </box>
+    <box flex={1} gap={0}>
+      **レオン・アルバス**
+      <caption>聖職者・思想家・宗教改革者</caption>
+      <caption>世界暦342〜414年</caption>
+    </box>
+  </row>
+  <divider/>
+  <list connector="solid" marker="number" gap={2}>
+    <list-item>
+      **22歳：聖職者となる**
+
+      <caption>普遍慈愛教の教義を学ぶ。</caption>
+    </list-item>
+    <list-item>
+      **35歳：社会思想を提唱**
+
+      <caption>貧困と身分格差を背景に博愛主義を体系化。</caption>
+    </list-item>
+    <list-item>
+      **43歳：政治思想を発明**
+
+      <caption>人間の尊厳を政治的権利へと拡張し、博愛民主主義を提唱。</caption>
+    </list-item>
+    <list-item>
+      **49歳：宗教組織から非正統認定**
+
+      <caption>従来の王権支持派との対立が激化。</caption>
+    </list-item>
+    <list-item>
+      **52歳：リベルタへ亡命**
+
+      <caption>都市国家の保護を受け、思想の研究と普及を継続。</caption>
+    </list-item>
+    <list-item>
+      **72歳：死去**
+
+      <caption>弟子たちがレオン学派を形成。</caption>
+    </list-item>
+    <list-item>
+      **死後38年：思想が国家制度に採用される**
+
+      <caption>博愛民主主義を基盤とする共和国が成立。</caption>
+    </list-item>
+  </list>
+</box>
+
+思想家本人が生きている間には実現しなかった政治体制が、死後数百年を経て世界を変えることも可能にします。
+
+## 5. 政治思想から宗教への逆方向の影響
+
+逆方向の発展も認めたいと思います。
+
+<svg viewBox="0 0 340 245" width="100%">
+  {#each [{x:100,y:5,n:"宗教教義",s:"倫理・世界観",c:"#b99a54"},{x:195,y:100,n:"社会思想",s:"社会のあるべき姿",c:"#6fa68e"},{x:100,y:195,n:"政治思想",s:"国家のあるべき姿",c:"#729bc9"},{x:5,y:100,n:"宗教改革",s:"教義の再解釈",c:"#a18ac4"}] as a}
+    <rect x={a.x} y={a.y} width="140" height="45" rx="6" fill={a.c} fillOpacity=".2" stroke={a.c}/>
+    <text x={a.x+70} y={a.y+18} textAnchor="middle" fontSize="13" fill="currentColor">{a.n}</text>
+    <text x={a.x+70} y={a.y+34} textAnchor="middle" fontSize="10" fill="currentColor">{a.s}</text>
+  {/each}
+  <g fill="none" stroke="#929ca5" strokeWidth="1.5" strokeLinejoin="round">
+    <path d="M240 28 Q305 28 275 95 M270 88 L275 95 L282 89"/>
+    <path d="M275 145 Q305 215 245 217 M252 212 L245 217 L252 223"/>
+    <path d="M100 217 Q35 215 65 150 M58 156 L65 150 L70 157"/>
+    <path d="M65 100 Q35 28 95 28 M88 22 L95 28 L88 34"/>
+  </g>
+  <text x="170" y="118" textAnchor="middle" fontSize="12" fill="currentColor">相互</text>
+  <text x="170" y="134" textAnchor="middle" fontSize="12" fill="currentColor">発展</text>
+</svg>
+
+例えば、民主主義が普及した国家で、聖職者が法王の選出制度を民主化するよう要求することもあります。
+
+| 政治・社会思想 | 宗教への影響例 |
+|---|---|
+| 民主主義 | 聖職者の選挙制・信徒の参加 |
+| 自由主義 | 信仰の自由・教義解釈の自由 |
+| 社会主義 | 慈善・財産共有の重視 |
+| 国家主義 | 国民宗教・国家独自の宗派 |
+| 合理主義 | 聖典の再解釈・科学との調和 |
+| 無政府主義 | 聖職者の階層を持たない宗教共同体 |
+
+宗教改革が政治革命を生み、政治革命が再び宗教改革を引き起こすという循環が成立します。
+
+## 6. 社会思想という中間層の導入
+
+今回の提案を踏まえると、博愛主義などを直ちに政治体制に結び付けるのではなく、社会思想として独立させた方がよさそうです。
+
+| 思想の分類 | 主な対象 | 例 |
+|---|---|---|
+| 宗教思想 | 信仰・倫理・救済 | 祖先崇拝・普遍救済 |
+| 社会思想 | 人間と社会の関係 | 博愛主義・平等主義 |
+| 経済思想 | 財産・生産・分配 | 自由市場主義・共同所有 |
+| 政治思想 | 国家・権力・統治 | 民主主義・王権主義 |
+| 哲学思想 | 知識・存在・価値 | 合理主義・自然主義 |
+
+これらを排他的な分類にする必要はありません。一つの思想が複数の分野にまたがることも認めます。
+
+例えば、博愛主義が王政国家の福祉政策に採用されても、その国家が民主化するとは限りません。
+
+## 7. 思想の系譜をWikipediaで閲覧する
+
+従来のゲーム内Wikipediaにも、思想の発祥と派生関係を追加します。
+
+<card gap={2}>
+  <title size="xl">博愛民主主義</title>
+  <caption>政治思想・社会思想</caption>
+  <divider/>
+  <table>
+    {#each [["創始者","レオン・アルバス"],["成立年","世界暦385年"],["発祥地","サクラ王国"],["源流宗教","普遍慈愛教"],["源流思想","博愛主義・平等主義"],["主要学派","レオン学派"],["保護都市","リベルタ"],["派生思想","社会民主主義・慈愛共和主義"],["初の採用国家","ノヴァ共和国"]] as a}
+      <table-row>
+        <table-cell><text color="secondary" size="sm">{a[0]}</text></table-cell>
+        <table-cell>{a[1]}</table-cell>
+      </table-row>
+    {/each}
+  </table>
+  <divider/>
+  **世界の支持率（架空例）**
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"support","label":"支持率","valueSuffix":"%"}],"yAxisMin":0,"data":[{"year":"385年","support":0.01},{"year":"400年","support":0.2},{"year":"450年","support":1.8},{"year":"500年","support":5.2},{"year":"550年","support":3.1},{"year":"600年","support":12.5},{"year":"650年","support":24.8},{"year":"700年","support":36.2}]}}/>
+</card>
+
+思想を単なる数値パラメータではなく、創始者と歴史を持つ存在にします。
+
+---
+
+## 8. 正式仕様09-Bの追加選択
+
+{@body const qs=[{n:"宗教からの思想発明",o:["宗教教義から社会・経済・政治思想が自然発生","宗教と政治思想を完全に独立させる"]},{n:"思想の分類",o:["宗教・社会・経済・政治・哲学の5分野・重複可","宗教思想と政治思想の2分野のみ"]},{n:"人物の役割",o:["聖職者・思想家・学者・政治家などの兼任と転身を許容","人物の役割を固定する"]},{n:"思想の派生",o:["同一宗教から対立する思想の発明を許容","宗教ごとに親和性の高い思想を固定する"]},{n:"相互発展",o:["宗教から政治思想・政治思想から宗教改革の双方向","宗教から政治思想への一方向のみ"]},{n:"思想の系譜",o:["創始者・源流宗教・親思想・派生思想・融合関係を保存","思想の属性のみ保存"]},{n:"思想の独立性",o:["源流宗教から離脱・世俗化・異宗教への普及を許容","源流宗教への帰属を維持"]},{n:"思想の歴史",o:["創始者の死後も学派・著作を通じた普及と復興を許容","創始者の活動期間を中心に普及"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 09-B / 20</caption>
+  <title>宗教と思想の相互発展</title>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様09-Bの選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。先ほどの正式仕様09の選択項目と統合して最終確認しましょう。")}>追加仕様09-Bを確定する</button>
+</card>
+
+今回の追加によって、宗教家が思想家となり、その思想家の弟子が政党を形成し、その政党が革命を起こし、革命によって新国家が誕生するという、人物から文明全体に至る歴史的連鎖が生まれます。
+
+なお、思想の5分野への拡張は今回の新規提案です。従来の12政治思想軸は維持しますが、社会・経済・哲学思想の属性については別途整理が必要です。仕様09はまだ最終確定せず、GitHubにも変更を加えていません。

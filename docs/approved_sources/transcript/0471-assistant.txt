@@ -1,0 +1,398 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様06 確定</text>
+  <spacer/>
+  <caption>6 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="30%" height="100%"/>
+</box>
+
+## 06. 社会階級・政党・派閥・議会（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 社会階級 | 11階級 |
+| 階級所属 | 主階級と複数身分を区別 |
+| 階級移動 | 経済・教育・制度・戦争による変化 |
+| 政治的権力 | 人口・財産・軍事・権威などの総合評価 |
+| 政党形成 | 思想・階級・民族文化・宗教 |
+| 政治組織 | 宮廷派閥・貴族連合・宗教組織・軍閥も管理 |
+| 政党の性格 | 独立した10組織属性 |
+| 合併・分裂 | 旧政党を派閥として保存 |
+| 小政党 | 維持能力による自然調整 |
+| 議会 | 政治制度に応じて自然生成 |
+| 外国の影響 | 政党・派閥単位で管理 |
+| 合法性 | 制限・迫害・亡命・再合法化を許容 |
+
+---
+
+# 07. 王朝・後継者・官位制度
+
+今回は、国家の歴史とは別に、**権力を担う一族や人物の歴史**を作ることになります。
+
+国家が滅亡しても王朝が存続し、王朝が断絶しても国家が存続する。また、国家元首が実権を失っても、その人物が持つ官位や任命権には価値が残る。
+
+こうした構造を整備することで、後継者戦争、幕府の成立、亡命王朝、群雄割拠、王政復古などを自然発生させたいと思います。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v0.1〜0.9 | 王朝・王位継承・君主の代数 |
+| v1.0 | 国家元首の処刑・戦争による権威の喪失 |
+| v1.4 | 地方領主・貴族の政治参加 |
+| v1.5 | 政治的名門一族の存続 |
+| v1.15 | 王族・貴族・地方知事・社会階級 |
+| v2.4 | 王統の守護者・亡命者の聖域 |
+| v2.5 | 亡命王朝による国家再建 |
+| v2.7 | 都市国家による統治者の権威付与 |
+| v2.8 | 破門・王権承認の撤回・退位要求 |
+| v2.9 | 後継者戦争・帝国分裂・首都荒廃・官位序列の存続 |
+| v3.0 | 任命権の争奪・傀儡権威・亡命政府 |
+
+特にv2.9で検討した、応仁の乱のような中央権威の衰退と地方勢力の台頭を重視します。
+
+## 2. 国家・王朝・人物・官職の分離
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3} align="center">
+    <icon name="landmark" size="xl"/>
+    **国家**
+    <caption>領土・国民・制度・国家の歴史</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    <icon name="crown" size="xl"/>
+    **王朝・政治的一族**
+    <caption>血統・家名・財産・人脈・歴史的権威</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+  <grid columns={2}>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        <icon name="user" size="xl"/>
+        **人物**
+        <caption>能力・性格・思想・血縁</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        <icon name="scroll-text" size="xl"/>
+        **官職・爵位**
+        <caption>権限・序列・任命権</caption>
+      </box>
+    </grid-item>
+  </grid>
+</box>
+
+この4つに独立したIDを持たせます。
+
+例えば、ある王朝が革命によって追放された場合、国家IDは変わりませんが、統治王朝が変更されます。追放された王朝は外国で存続し、数世代後に復古することもできます。
+
+逆に、一人の君主が複数の国家の元首を兼ねることも可能にします。
+
+## 3. 王朝と家系図
+
+<card gap={2}>
+  <title>アウレリア王朝の家系図</title>
+  <svg viewBox="0 0 350 305" width="100%">
+    <g stroke="#9ba2aa" strokeWidth="1.5" fill="none">
+      <path d="M175 58 V80 H88 V100 M175 80 H262 V100"/>
+      <path d="M88 148 V170 H48 V190 M88 170 H136 V190"/>
+      <path d="M262 148 V170 H262 V190"/>
+    </g>
+    {#each [{x:115,y:8,w:120,n:"アウレリウスⅠ世",s:"初代国王",c:"#b99a54"},{x:28,y:100,w:120,n:"アウレリウスⅡ世",s:"嫡流・第2代国王",c:"#b99a54"},{x:202,y:100,w:120,n:"レオン公",s:"弟・地方領主",c:"#729bc9"},{x:3,y:190,w:90,n:"アウレリウスⅢ世",s:"王位請求者",c:"#b99a54"},{x:96,y:190,w:90,n:"マリア王女",s:"王位請求者",c:"#6fa68e"},{x:202,y:190,w:120,n:"レオンⅡ世",s:"傍系・王位請求者",c:"#729bc9"}] as a}
+      <rect x={a.x} y={a.y} width={a.w} height="48" rx="5" fill={a.c} fillOpacity=".2" stroke={a.c}/>
+      <text x={a.x+a.w/2} y={a.y+19} textAnchor="middle" fontSize="10.5" fill="currentColor">{a.n}</text>
+      <text x={a.x+a.w/2} y={a.y+35} textAnchor="middle" fontSize="9" fill="currentColor">{a.s}</text>
+    {/each}
+    <path d="M48 242 V260 H262 V242 M136 242 V260" stroke="#bc7973" strokeDasharray="4 3" fill="none"/>
+    <text x="155" y="285" textAnchor="middle" fontSize="12" fill="#bc7973">後継者争いの可能性</text>
+  </svg>
+  <caption>架空の王朝における嫡流・傍系の継承権争い。</caption>
+</card>
+
+家系図では、親子関係だけでなく、婚姻、養子、分家、他国王朝との血縁関係も管理します。
+
+これにより、王朝間の婚姻をきっかけとして国家同士が接近し、数世代後に継承権をめぐって対立することもあります。
+
+王朝の仕組みは君主制国家に限定しません。共和制国家における政治家一族、商業都市の名門財閥、宗教的名門、軍人一族なども同じ家系システムで管理します。
+
+## 4. 後継者の選出制度
+
+政治体制に応じて、異なる継承制度を採用します。
+
+| 継承制度 | 特徴 |
+|---|---|
+| 長子相続 | 長子を優先 |
+| 男系・父系相続 | 父系血統などを優先 |
+| 分割相続 | 複数の後継者に領土を分配 |
+| 年長者相続 | 一族の年長者を優先 |
+| 指名相続 | 現統治者が後継者を指定 |
+| 選挙君主制 | 貴族・諸侯などが君主を選出 |
+| 宗教的認定 | 宗教権威による承認 |
+| 議会選出 | 議会・評議会による選出 |
+| 人民選挙 | 国民による選出 |
+| 党内選出 | 政党・党内組織による選出 |
+
+複数の制度を併用できます。
+
+例えば、血統上の継承資格を持つ人物の中から諸侯が皇帝を選出し、さらに都市国家の宗教的承認を必要とする制度も成立可能です。
+
+## 5. 後継者の正統性と実力
+
+後継者としての正統性と、実際に権力を獲得する能力を区別します。
+
+{@body const factors=[{n:"血統上の継承権",v:[95,45,10]},{n:"先代による指名",v:[90,20,10]},{n:"宗教・都市国家の承認",v:[80,40,25]},{n:"諸侯・議会の支持",v:[45,80,35]},{n:"国民の支持",v:[40,55,85]},{n:"軍事的支持",v:[20,90,75]},{n:"経済的基盤",v:[35,85,50]},{n:"外国からの支援",v:[15,45,80]}]}
+{@body const [candidate,setCandidate]=DIL.useState(0)}
+<card gap={3}>
+  <title>後継者候補の比較</title>
+  <segmented-control options={[{label:"王太子",value:"0"},{label:"地方公爵",value:"1"},{label:"軍司令官",value:"2"}]} value={String(candidate)} onChange={v=>setCandidate(Number(v))}/>
+  <svg viewBox="0 0 340 295" width="100%">
+    {#each [.25,.5,.75,1] as r}
+      <polygon points={factors.map((_,i)=>`${170+95*r*Math.sin(i*Math.PI/4)},${145-95*r*Math.cos(i*Math.PI/4)}`).join(" ")} fill="none" stroke="currentColor" opacity=".2"/>
+    {/each}
+    {#each factors as a,i}
+      <line x1="170" y1="145" x2={170+95*Math.sin(i*Math.PI/4)} y2={145-95*Math.cos(i*Math.PI/4)} stroke="currentColor" opacity=".15"/>
+      <text x={170+123*Math.sin(i*Math.PI/4)} y={149-123*Math.cos(i*Math.PI/4)} fontSize="10" textAnchor="middle" fill="currentColor">{["血統","先代指名","権威承認","議会・諸侯","民意","軍事","経済","外国支援"][i]}</text>
+    {/each}
+    <polygon points={factors.map((a,i)=>`${170+.95*a.v[candidate]*Math.sin(i*Math.PI/4)},${145-.95*a.v[candidate]*Math.cos(i*Math.PI/4)}`).join(" ")} fill={["#b99a54","#729bc9","#bc7973"][candidate]} fillOpacity=".25" stroke={["#b99a54","#729bc9","#bc7973"][candidate]} strokeWidth="2"/>
+  </svg>
+  {#each factors as a}
+    <row align="center">
+      <text size="sm" width="125px">{a.n}</text>
+      <box flex={1} height={9} background="surface-tertiary" radius="full" clip={true}>
+        <box height="100%" width={`${a.v[candidate]}%`} background={["#b99a54","#729bc9","#bc7973"][candidate]}/>
+      </box>
+      <text tabularNums={true} width="24px">{a.v[candidate]}</text>
+    </row>
+  {/each}
+  <caption>架空の後継者候補。継承制度によって各項目の重要性が異なります。</caption>
+</card>
+
+王太子は血統上の正統性が高い一方、地方公爵は軍事力と経済力を持っています。軍司令官は血統上の権利を持たなくても、国民や外国からの支持を得ています。
+
+このような状況で君主が死亡すると、後継者問題が発生する可能性があります。
+
+## 6. 同君連合と王朝による国家統合
+
+婚姻や相続によって、一人の君主が複数の国家を統治する仕組みを導入します。
+
+<svg viewBox="0 0 340 230" width="100%">
+  <rect x="105" y="5" width="130" height="45" rx="6" fill="#b99a54" fillOpacity=".25" stroke="#b99a54"/>
+  <text x="170" y="23" textAnchor="middle" fontSize="12" fill="currentColor">共通の君主</text>
+  <text x="170" y="39" textAnchor="middle" fontSize="10" fill="currentColor">アウレリウスⅣ世</text>
+  <path d="M170 50 V70 H85 V90 M170 70 H255 V90" stroke="#9ba2aa" fill="none" strokeWidth="1.5"/>
+  {#each [{x:5,n:"北方王国",c:"#729bc9"},{x:175,n:"南方王国",c:"#6fa68e"}] as a}
+    <rect x={a.x} y="90" width="160" height="100" rx="7" fill={a.c} fillOpacity=".15" stroke={a.c}/>
+    <text x={a.x+80} y="110" textAnchor="middle" fontSize="13" fill="currentColor">{a.n}</text>
+    {#each ["独自の議会","独自の法律","独自の財政・軍隊"] as t,i}
+      <text x={a.x+80} y={132+i*19} textAnchor="middle" fontSize="11" fill="currentColor">{t}</text>
+    {/each}
+  {/each}
+  <text x="170" y="215" textAnchor="middle" fontSize="12" fill="currentColor">国家は別々・君主のみ共通</text>
+</svg>
+
+同君連合は、直ちに国家統一を意味しません。
+
+後継者の違いによって再分離する場合もあれば、共通の行政機構が発達し、連合・連邦・統一王国へ発展する場合もあります。
+
+これは後の仕様12「連盟・連合・連邦・帝国」に接続します。
+
+---
+
+## 7. 官位・爵位・官職の制度
+
+官位制度は、世界共通の固定序列ではなく、それぞれの文明圏が独自に発展させるものとします。
+
+<card gap={2}>
+  <title>ある帝国の権威序列</title>
+  {#each [{n:"皇帝",d:"最高統治権・諸侯の任命",w:45,c:"#b99a54"},{n:"国王・大公",d:"広域領土の統治",w:58,c:"#b99a54"},{n:"公爵・総督",d:"複数の州の統治",w:72,c:"#729bc9"},{n:"伯爵・地方長官",d:"州・地方行政",w:85,c:"#729bc9"},{n:"男爵・地方領主",d:"地域・土地の管理",w:100,c:"#6fa68e"}] as a}
+    <row justify="center">
+      <box width={`${a.w}%`} background={a.c+"20"} border radius="sm" padding={2} align="center" gap={0}>
+        **{a.n}**
+        <caption>{a.d}</caption>
+      </box>
+    </row>
+  {/each}
+  <caption>官位序列の一例。文化圏ごとに異なる制度が生成されます。</caption>
+</card>
+
+ここでは、次の4つを区別します。
+
+| 種類 | 意味 |
+|---|---|
+| 官位 | 人物の儀礼的・社会的序列 |
+| 官職 | 実際に担当する行政・軍事上の役割 |
+| 爵位 | 世襲または授与された身分 |
+| 領地 | 実際に統治する土地・人口・財産 |
+
+例えば、ある人物は高い官位を持っていても領地がなく、別の人物は低い官位ながら巨大な軍事力と経済力を保有している、という状態が成立します。
+
+## 8. 任命権そのものが政治的資源になる
+
+これまでの都市国家の権威システムと接続する部分です。
+
+官位や爵位を授与する権限を持つ人物・組織は、直接的な軍事力がなくても政治的な影響力を行使できます。
+
+例えば、皇帝が軍事力を失った後も、地方領主が皇帝から高い官位を授与されることを望む場合があります。
+
+官位を授与することで、地方領主は他の領主に対する優位性や統治の正統性を主張できます。
+
+一方、任命権を濫用して多数の人物に同じ高位の爵位を授与すると、その官位の価値や任命者の権威が低下する仕組みを導入します。
+
+## 9. 名目的権威と実際の権力
+
+{@body const [decline,setDecline]=DIL.useState(65)}
+{@body const actors=[{n:"皇帝",a:95-decline*.35,p:95-decline*.9},{n:"軍事政権",a:20+decline*.45,p:10+decline*.9},{n:"地方諸侯",a:35+decline*.35,p:25+decline*.7},{n:"宗教権威",a:80-decline*.1,p:35+decline*.1}]}
+<card gap={3}>
+  <title>中央政府の衰退と権力の逆転</title>
+  <row>
+    <label>中央統治機構の衰退度</label>
+    <spacer/>
+    **{decline}%**
+  </row>
+  <slider min={0} max={100} step={5} value={decline} onChange={setDecline}/>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>名目的権威</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>実際の権力</caption></row>
+  </row>
+  {#each actors as a}
+    <box gap={1}>
+      **{a.n}**
+      {#each [a.a,a.p] as v,i}
+        <row align="center">
+          <box flex={1} height={12} background="surface-tertiary" radius="sm" clip={true}>
+            <box height="100%" width={`${v}%`} background={i===0?"#b99a54":"#729bc9"}/>
+          </box>
+          <text tabularNums={true} width="28px">{Math.round(v)}</text>
+        </row>
+      {/each}
+    </box>
+  {/each}
+  <caption>各勢力の独立した能力指数を示す仮想モデルです。</caption>
+</card>
+
+この構造であれば、皇帝を廃止することなく、軍事政権が実際の統治を担う体制が自然に成立できます。
+
+また、地方領主が皇帝の権威を利用しながら、実質的には独立国家として行動することも可能です。
+
+## 10. 後継者戦争と群雄割拠
+
+以前検討した応仁の乱型の文明変化を継承します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"統治者の死亡・退位",d:"後継者の選定に失敗"},{n:"複数の後継者が権利を主張",d:"貴族・政党・宗教・外国がそれぞれを支持"},{n:"首都での内戦",d:"人口流出・行政機構の破壊・経済荒廃"},{n:"中央政府の統治能力低下",d:"徴税・軍事指揮・地方行政が機能不全"},{n:"地方勢力の自立",d:"独自の軍隊・財政・外交を確立"},{n:"群雄割拠の時代",d:"旧帝国の官位・文化・権威序列は部分的に存続"}] as a,i}
+    <box border radius="md" padding={2} align="center">
+      **{a.n}**
+      <caption>{a.d}</caption>
+    </box>
+    {#if i<5}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+群雄割拠になった後も、すべての地方領主が新国家を建国する必要はありません。
+
+旧国家の官位を維持したまま実質的な自治を行う勢力、正式に独立を宣言する勢力、中央政府の復興を目指す勢力が混在します。
+
+<card gap={2}>
+  <title>帝国の崩壊と再統一</title>
+  <svg viewBox="0 0 340 150" width="100%">
+    {#each [0,1,2] as i}
+      <rect x={5+i*115} y="8" width="100" height="108" rx="5" fill="#829b6b" fillOpacity=".12" stroke="#829b6b"/>
+      {#each Array.from({length:25},(_,j)=>j) as j}
+        <rect x={10+i*115+j%5*18} y={17+Math.floor(j/5)*18} width="17" height="17" rx="1" fill={i===0?"#b99a54":i===1?["#729bc9","#6fa68e","#bc7973","#a18ac4","#b99a54"][Math.floor(j/10)*2+(j%5>2?1:0)]:j===0||j===1||j===5?"#6fa68e":"#729bc9"} fillOpacity=".65"/>
+      {/each}
+      <circle cx={55+i*115} cy="60" r={i===1?4:7} fill={i===1?"#92959e":"#e0c384"} stroke="#5f5849"/>
+      <text x={55+i*115} y="136" textAnchor="middle" fontSize="11" fill="currentColor">{["統一帝国","群雄割拠","新王朝による統一"][i]}</text>
+    {/each}
+  </svg>
+  <caption>旧帝国が崩壊し、地方勢力が新たな統一政権を形成する模式図。</caption>
+</card>
+
+再統一の方法も一つではありません。旧王朝の復興、新王朝の成立、軍事政権による統一、諸侯の連邦化、革命による共和制成立などを認めます。
+
+## 11. 人物の能力と性格
+
+重要人物には、思想や所属政党とは別に、個人としての能力・性格を持たせます。
+
+| 能力属性 | 性格属性 |
+|---|---|
+| 行政能力 | 野心 |
+| 軍事能力 | 忠誠心 |
+| 外交能力 | 清廉性 |
+| 経済能力 | 寛容性 |
+| 学術能力 | 慎重さ |
+| 組織能力 | 妥協性 |
+| 求心力 | 権威への敬意 |
+| 政治判断力 | 権力への執着 |
+
+これによって、優秀な君主の死後に無能な後継者が即位し、国家が急速に衰退することもあります。
+
+逆に、辺境出身の人物が能力を認められ、軍司令官、地方総督、国家元首へと昇進し、新王朝を築くこともできます。
+
+人物の能力は遺伝だけで決めず、教育、経験、生活環境、偶然性も反映します。
+
+## 12. 亡命王朝と王政復古
+
+王朝が領土を失った後も、家系と継承権を保持できるようにします。
+
+| 状態 | 王朝の活動 |
+|---|---|
+| 統治王朝 | 国家元首を輩出 |
+| 傍系王朝 | 地方領主・貴族として存続 |
+| 廃位王朝 | 国内で政治的影響を保持 |
+| 亡命王朝 | 外国で活動・継承権を主張 |
+| 潜伏王朝 | 身分を失い一般住民として存続 |
+| 復古王朝 | 旧領土への復帰・再即位 |
+| 断絶王朝 | 生存する継承資格者が不在 |
+
+断絶した王朝についても、歴史資料は保存します。
+
+また、血縁が証明されていない人物が旧王朝の後継者を自称し、支持を集めることも可能とします。血統の事実と、社会が信じている血統を別々に管理する仕組みです。
+
+---
+
+## 13. 正式仕様07の選択
+
+{@body const qs=[{n:"管理構造",o:["国家・王朝・人物・官職を独立管理","国家と統治者を中心に管理"]},{n:"家系の対象",o:["王族・貴族・政治家・財閥・宗教・軍人などの名門一族","王族・貴族のみ"]},{n:"家系関係",o:["血縁・婚姻・養子・分家・他国王朝との関係","親子関係のみ"]},{n:"継承制度",o:["複数の継承制度を組み合わせて自然生成","長子相続を基本とする"]},{n:"後継者判定",o:["法的継承権・権威・民意・実力・外国支援を独立評価","血統と継承順位を優先"]},{n:"同君連合",o:["複数国家の元首兼任・統合・再分離を許容","一人につき一国家のみ"]},{n:"官位制度",o:["文明圏ごとに独自生成","世界共通の固定序列"]},{n:"官位と権力",o:["官位・官職・爵位・領地・実効権力を独立管理","官位に応じて権力を付与"]},{n:"任命権",o:["独立した政治的資源・濫用による権威低下あり","固定された制度上の権限"]},{n:"後継者戦争",o:["首都荒廃・中央衰退・群雄割拠・旧官位の存続を許容","後継者の交代のみ"]},{n:"人物属性",o:["8能力・8性格を個別管理し教育・経験・加齢で変化","簡易的な総合能力のみ"]},{n:"亡命王朝",o:["継承権・家系を保存し復古・自称後継者も許容","廃位・亡命後は政治的影響を消去"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 07 / 20</caption>
+  <title size="lg">王朝・後継者・官位制度</title>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様07の選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様07を確定し、08に進みましょう。")}>正式仕様07を確定する</button>
+</card>
+
+---
+
+今回の設計によって、CIVITASには複数の時間軸が生まれます。
+
+| 歴史の主体 | 想定される存続期間 |
+|---|---|
+| 人物 | 数十年 |
+| 政権 | 数年〜数十年 |
+| 政党・派閥 | 数十年〜数百年 |
+| 王朝・名門一族 | 数十年〜千年以上 |
+| 国家 | 数十年〜千年以上 |
+| 官位制度 | 数百年〜数千年 |
+| 政治思想・宗教 | 数百年〜数千年 |
+| 原初六都市の権威系譜 | 世界の歴史全体 |
+
+国家が何度滅亡しても、その国家を構成していた権威・家系・思想・文化が別の形で存続する。これがCIVITASの歴史シミュレーションの大きな特徴になりそうです。
+
+なお、同君連合、官位の価値の変動、自称後継者、16種類の人物属性は今回の追加提案です。処理負荷を考慮し、歴史上重要な人物を個別管理する方式を想定しています。具体的な計算係数は未確定で、GitHubへの変更もまだ行っていません。
+
+次は **正式仕様08：都市国家の権威と任命権** です。

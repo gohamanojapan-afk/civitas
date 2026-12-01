@@ -1,0 +1,373 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様05 確定</text>
+  <spacer/>
+  <caption>5 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="25%" height="100%"/>
+</box>
+
+## 05. 政治思想・政治体制・文明崩壊（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 思想構造 | 4分野・12思想軸による自然生成 |
+| 思想名称 | 属性・思想家・発祥都市から生成 |
+| 政治構造 | 思想・法的制度・政治実態の三層管理 |
+| 政治制度 | 10制度要素の組み合わせ |
+| 思想発明 | 修正・融合・独立発明 |
+| 思想家 | 世界各地で誕生・都市国家に学術的優位 |
+| 思想変化 | 原典保存・後継学派による発展 |
+| 思想間関係 | 類似度・正統性競争・怨恨・外交を独立管理 |
+| 支持率 | 社会環境・政治的成果・階級・歴史による変化 |
+| 体制転換 | 合法的転換と革命を別判定 |
+| 無政府主義 | 独立した政治思想 |
+| 無政府状態 | 統治機構の崩壊として独立管理 |
+| 蛮族化 | 文明崩壊から自然発生・建国可能 |
+| 無政府地帯 | 複数の政治主体による競争・統合 |
+| 文明水準 | 8分野の能力を独立管理 |
+| 技術喪失 | 知識・実用技術ともに喪失可能 |
+| 暗黒時代 | LEGACYとして記録 |
+
+従来の固定6思想モデルは、今回の12軸モデルによって置き換えます。従来の思想名称は、自然生成された思想を分類・命名する際に利用できます。
+
+---
+
+# 06. 社会階級・政党・派閥・議会
+
+仕様05で政治思想を定義しましたが、思想そのものが国家を動かすわけではありません。
+
+思想を支持する人々が社会階級を形成し、政党を組織し、権力を獲得することで、初めて政治が動きます。
+
+今回は、**人口の多数派と権力の多数派が必ずしも一致しない社会**を設計します。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v0.1〜0.9 | 政党の支持率・革命 |
+| v1.2 | 政党の合併・分裂 |
+| v1.4 | 地方領主・貴族・人口比例の議会 |
+| v1.15 | 8社会階級・実際の権力・派閥 |
+| v1.16 | 都市代表と周辺地方領主による共同議会 |
+| v1.16 | 宗教・民族文化と政治思想を組み合わせた政党名 |
+| v1.16 | 国境を越えた政党支援・外国による議会への影響 |
+| v2.2 | 政党・思想の非合法化・迫害・再合法化 |
+| v2.3 | 政党の倫理観・組織的性格 |
+| v2.4 | 思想を超えた抵抗勢力の連携 |
+| v2.9〜3.0 | 地方勢力・亡命政府・辺境の抵抗勢力 |
+
+これらを統合し、仕様05の新しい思想モデルに接続します。
+
+## 2. 社会階級の再整理
+
+従来の8階級を維持しながら、商人・職人・失業者なども表現できるように拡張する案です。
+
+| 社会階級 | 主な経済・政治的基盤 |
+|---|---|
+| 王族 | 血統・国家元首・王室財産 |
+| 貴族・領主 | 土地・地方統治・爵位 |
+| 資本家 | 企業・工業・金融資産 |
+| 商人 | 交易・流通・商業ネットワーク |
+| 労働者・職人 | 工業・手工業・賃金労働 |
+| 農民 | 農業・土地・食糧生産 |
+| 軍人 | 軍事組織・治安維持 |
+| 聖職者 | 宗教的権威・宗教組織 |
+| 知識人 | 教育・学術・専門知識 |
+| 官僚 | 行政・徴税・法制度 |
+| 無産・困窮層 | 失業・土地喪失・経済的困窮 |
+
+ただし、軍人であり貴族でもある人物や、聖職者であり知識人でもある人物が存在します。
+
+そのため、人口集計上の主たる社会階級と、人物が持つ複数の身分・職業・所属を区別します。
+
+## 3. 人口比率と政治的権力
+
+<card gap={3}>
+  <title>ある封建王国の社会構造</title>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>人口比率</caption></row>
+    <row gap={1}><box size="10px" background="#b68d48"/><caption>政治的権力</caption></row>
+  </row>
+  {#each [{n:"王族",p:.1,w:20},{n:"貴族・領主",p:1.9,w:30},{n:"資本家",p:1,w:3},{n:"商人",p:5,w:8},{n:"労働者・職人",p:12,w:3},{n:"農民",p:65,w:5},{n:"軍人",p:5,w:15},{n:"聖職者",p:2,w:10},{n:"知識人",p:2,w:2},{n:"官僚",p:2,w:4},{n:"無産・困窮層",p:4,w:0}] as a}
+    <box gap={1}>
+      <text size="sm" weight="medium">{a.n}</text>
+      {#each [a.p,a.w] as v,i}
+        <row align="center">
+          <box flex={1} height={9} background="surface-tertiary" radius="sm" clip={true}>
+            <box height="100%" width={`${v}%`} background={i===0?"#729bc9":"#b68d48"}/>
+          </box>
+          <text size="xs" width="36px" textAlign="end">{v}%</text>
+        </row>
+      {/each}
+    </box>
+  {/each}
+  <caption>架空の封建王国。人口の2%を占める王族・貴族が、政治的権力の50%を保有しています。</caption>
+</card>
+
+政治的権力は人口だけでなく、財産、土地、軍事力、宗教的権威、教育、官位、制度上の権限などによって決まります。
+
+これによって、少数の支配階級が多数の住民を統治する体制も表現できます。
+
+## 4. 社会階級間の移動
+
+社会階級の構成は、経済や技術の発展によって自然に変化します。
+
+<card gap={2}>
+  <title>産業化による社会構造の変化</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"farm","label":"農民","valueSuffix":"%"},{"dataKey":"worker","label":"労働者・職人","valueSuffix":"%"},{"dataKey":"capital","label":"資本家・商人","valueSuffix":"%"},{"dataKey":"other","label":"その他","valueSuffix":"%"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"0年","farm":80,"worker":8,"capital":3,"other":9},{"year":"50年","farm":72,"worker":13,"capital":5,"other":10},{"year":"100年","farm":58,"worker":23,"capital":8,"other":11},{"year":"150年","farm":38,"worker":39,"capital":12,"other":11},{"year":"200年","farm":20,"worker":50,"capital":17,"other":13},{"year":"250年","farm":12,"worker":52,"capital":20,"other":16}]}}/>
+  <caption>産業化に伴う架空の人口構成の変化。</caption>
+</card>
+
+農民が都市に移住して労働者になり、商人が資本家に成長し、教育を受けた労働者が知識人や官僚になることを認めます。
+
+反対に、経済恐慌によって資本家が没落し、工業の衰退によって大量の失業者が発生することもあります。
+
+階級移動のしやすさ自体も、社会制度の特徴とします。
+
+## 5. 政党の自然発生
+
+政党は、次の4要素を組み合わせて形成することを提案します。
+
+<svg viewBox="0 0 340 220" width="100%">
+  {#each [{x:5,y:10,n:"政治思想",s:"12思想軸",c:"#729bc9"},{x:180,y:10,n:"社会階級",s:"経済的利害",c:"#b68d48"},{x:5,y:75,n:"民族・文化",s:"共同体の帰属",c:"#6fa68e"},{x:180,y:75,n:"宗教・宗派",s:"信仰と教義",c:"#a18ac4"}] as a}
+    <rect x={a.x} y={a.y} width="155" height="48" rx="6" fill={a.c} fillOpacity=".2" stroke={a.c}/>
+    <text x={a.x+77.5} y={a.y+19} textAnchor="middle" fontSize="12" fill="currentColor">{a.n}</text>
+    <text x={a.x+77.5} y={a.y+35} textAnchor="middle" fontSize="10" fill="currentColor">{a.s}</text>
+  {/each}
+  <path d="M82 58 V65 H170 M257 58 V65 H170 V145 M82 123 V135 H257 V123 M170 135 V145" fill="none" stroke="#929ca5" strokeWidth="1.5"/>
+  <rect x="70" y="145" width="200" height="58" rx="7" fill="#729bc9" fillOpacity=".12" stroke="#929ca5"/>
+  <text x="170" y="167" textAnchor="middle" fontSize="15" fill="currentColor">政党・政治組織</text>
+  <text x="170" y="185" textAnchor="middle" fontSize="10" fill="currentColor">支持者・指導者・資金・組織力</text>
+</svg>
+
+例えば、同じ立憲思想を支持していても、貴族の利益を守る政党と、都市労働者の利益を守る政党は別々に成立できます。
+
+| 政党名の生成例 | 支持基盤 |
+|---|---|
+| アウレリア王権党 | 特定文化・王族・貴族 |
+| リベルタ自由商業党 | 商人・資本家・自由主義学派 |
+| 聖光社会同盟 | 宗教共同体・社会的平等 |
+| 農民自治連盟 | 農民・地方分権 |
+| 共同所有労働党 | 労働者・共同所有思想 |
+| 帝国再建党 | 旧帝国支持者・軍人 |
+| 無政府自治同盟 | 国家権力を否定する自治共同体 |
+
+政党が存在しない時代にも、宮廷派閥、貴族連合、宗教組織、軍閥などの政治組織は存在できるようにします。
+
+## 6. 政党の思想と組織的性格
+
+以前のv2.3で導入した10種類の組織的性格を継承します。
+
+| 組織属性 | 主な影響 |
+|---|---|
+| 清廉性 | 汚職・資金流用への抵抗 |
+| 正統性重視 | 原典・党綱領への忠実さ |
+| 目的至上性 | 目的のために手段を正当化する傾向 |
+| 暴力許容性 | 政治的暴力への態度 |
+| 寛容性 | 異なる思想・派閥の受容 |
+| 妥協性 | 連立・政策協議への姿勢 |
+| 秘密主義 | 非公開の政治活動への傾向 |
+| 権力志向 | 政権獲得・維持への執着 |
+| 組織忠誠心 | 党内結束・離党への抵抗 |
+| 法治尊重 | 法的手続きの尊重 |
+
+この10属性は、12思想軸とは独立させます。
+
+例えば、同じ政治思想を掲げる政党でも、一方は清廉で妥協的、もう一方は権力志向が強く排他的な組織になることがあります。
+
+## 7. 政党の合併・分裂と派閥
+
+<svg viewBox="0 0 340 270" width="100%">
+  <g stroke="#929ca5" strokeWidth="1.5" fill="none">
+    <path d="M85 55 V75 H170 M255 55 V75 H170 V95"/>
+    <path d="M170 165 V190 H85 V210 M170 190 H255 V210"/>
+  </g>
+  <rect x="10" y="10" width="150" height="45" rx="5" fill="#729bc9" fillOpacity=".25" stroke="#729bc9"/>
+  <rect x="180" y="10" width="150" height="45" rx="5" fill="#6fa68e" fillOpacity=".25" stroke="#6fa68e"/>
+  <text x="85" y="28" fontSize="12" textAnchor="middle" fill="currentColor">自由党</text>
+  <text x="85" y="44" fontSize="10" textAnchor="middle" fill="currentColor">支持率 28%</text>
+  <text x="255" y="28" fontSize="12" textAnchor="middle" fill="currentColor">自治党</text>
+  <text x="255" y="44" fontSize="10" textAnchor="middle" fill="currentColor">支持率 17%</text>
+  <rect x="65" y="95" width="210" height="70" rx="6" fill="#929ca5" fillOpacity=".12" stroke="#929ca5"/>
+  <text x="170" y="114" fontSize="13" textAnchor="middle" fill="currentColor">自由自治連合党</text>
+  <rect x="75" y="126" width="118" height="27" rx="3" fill="#729bc9" fillOpacity=".65"/>
+  <rect x="193" y="126" width="72" height="27" rx="3" fill="#6fa68e" fillOpacity=".65"/>
+  <text x="134" y="143" fontSize="10" textAnchor="middle" fill="currentColor">旧自由党派閥</text>
+  <text x="229" y="143" fontSize="10" textAnchor="middle" fill="currentColor">自治派閥</text>
+  <rect x="10" y="210" width="150" height="45" rx="5" fill="#729bc9" fillOpacity=".2" stroke="#729bc9"/>
+  <rect x="180" y="210" width="150" height="45" rx="5" fill="#6fa68e" fillOpacity=".2" stroke="#6fa68e"/>
+  <text x="85" y="237" fontSize="12" textAnchor="middle" fill="currentColor">自由改革党</text>
+  <text x="255" y="237" fontSize="12" textAnchor="middle" fill="currentColor">地方自治党</text>
+</svg>
+<caption>合併後も旧政党の派閥が存続し、後に再分裂する例。</caption>
+
+政党が合併しても、旧政党の思想・人脈・資金・歴史は消滅しません。
+
+派閥は独自の指導者、支持階級、外国との関係を保持できます。政権獲得後に政策をめぐって対立し、再分裂することも可能です。
+
+以前の仕様にあった「支持率5%未満が3年間続くと解散・吸収」という条件は、固定ルールではなく、組織の維持能力を判定する方式に変更することを提案します。
+
+## 8. 議会の構成
+
+議会はすべての国家で同じ形式にするのではなく、仕様05で確定した政治制度に応じて形成します。
+
+{@body const [mode,setMode]=DIL.useState("mixed")}
+{@body const parties=[{n:"王権党",c:"#b99a54"},{n:"立憲党",c:"#648fb8"},{n:"自由自治党",c:"#6fa68e"},{n:"労働党",c:"#c47878"},{n:"宗教同盟",c:"#a18ac4"},{n:"無所属",c:"#969da6"}]}
+{@body const seats=({popular:[12,22,30,25,8,3],estate:[35,25,8,4,20,8],mixed:[24,25,20,15,12,4]})[mode]}
+<card gap={3}>
+  <title>議会構成シミュレーター</title>
+  <radio-group direction="col" value={mode} onChange={setMode}>
+    <radio value="popular">人口比例型議会</radio>
+    <radio value="estate">身分制・貴族中心の議会</radio>
+    <radio value="mixed">都市代表・地方領主の混合議会</radio>
+  </radio-group>
+  <svg viewBox="0 0 340 190" width="100%">
+    {#each Array.from({length:100},(_,i)=>i) as i}
+      <circle cx={170+(48+Math.floor(i/20)*24)*Math.cos(Math.PI-(i%20)*Math.PI/19)} cy={168-(48+Math.floor(i/20)*24)*Math.sin(Math.PI-(i%20)*Math.PI/19)} r="4.6" fill={parties[seats.findIndex((_,j)=>i<seats.slice(0,j+1).reduce((a,b)=>a+b,0))].c}/>
+    {/each}
+    <text x="170" y="150" textAnchor="middle" fontSize="23" fontWeight="bold" fill="currentColor">100</text>
+    <text x="170" y="165" textAnchor="middle" fontSize="10" fill="currentColor">議席</text>
+  </svg>
+  {#each parties as p,i}
+    <row align="center">
+      <box size="10px" radius="sm" background={p.c}/>
+      <text>{p.n}</text>
+      <spacer/>
+      <text tabularNums={true}>{seats[i]}議席</text>
+    </row>
+  {/each}
+  <caption>制度によって議席配分が変化する架空の例です。</caption>
+</card>
+
+v1.16の仕様を継承し、都市代表と地方領主が同じ議会に参加する制度も採用します。
+
+ただし、二院制が発明された場合には、人民議会と貴族院に分離することも可能です。
+
+議会制度そのものが、社会の発展と政治改革によって変化します。
+
+## 9. 外国による政治的影響
+
+ここはCIVITASならではの面白い部分です。
+
+外国や都市国家が、他国の政党や派閥を支援できるようにします。
+
+<svg viewBox="0 0 340 200" width="100%">
+  <rect x="5" y="5" width="100" height="65" rx="6" fill="#a18ac4" fillOpacity=".2" stroke="#a18ac4"/>
+  <text x="55" y="30" textAnchor="middle" fontSize="12" fill="currentColor">権威都市A</text>
+  <text x="55" y="48" textAnchor="middle" fontSize="10" fill="currentColor">思想・資金支援</text>
+  <rect x="235" y="5" width="100" height="65" rx="6" fill="#b68d48" fillOpacity=".2" stroke="#b68d48"/>
+  <text x="285" y="30" textAnchor="middle" fontSize="12" fill="currentColor">外国B</text>
+  <text x="285" y="48" textAnchor="middle" fontSize="10" fill="currentColor">政治的支援</text>
+  <rect x="60" y="100" width="220" height="90" rx="7" fill="#929ca5" fillOpacity=".1" stroke="#929ca5"/>
+  <text x="170" y="117" textAnchor="middle" fontSize="12" fill="currentColor">領土国家の議会</text>
+  {#each [{x:70,c:"#a18ac4",w:55,n:"A系"},{x:125,c:"#729bc9",w:100,n:"国内独立系"},{x:225,c:"#b68d48",w:45,n:"B系"}] as a}
+    <rect x={a.x} y="135" width={a.w} height="35" fill={a.c} fillOpacity=".6"/>
+    <text x={a.x+a.w/2} y="156" textAnchor="middle" fontSize="10" fill="currentColor">{a.n}</text>
+  {/each}
+  <path d="M55 70 Q55 95 97 135" stroke="#a18ac4" strokeWidth="2" strokeDasharray="5 3" fill="none"/>
+  <path d="M285 70 Q285 95 247 135" stroke="#b68d48" strokeWidth="2" strokeDasharray="5 3" fill="none"/>
+</svg>
+
+外国への依存度は国家全体だけでなく、政党・派閥単位でも管理します。
+
+外国の支援を受ける政党が政権を獲得すると、外交方針が変化する可能性があります。ただし、外国から支援を受けていることと、完全な傀儡であることは区別します。
+
+政党が外国の意向に反発して支援関係を解消することも認めます。
+
+## 10. 合法的な政権交代と革命
+
+仕様05で確定した、合法的転換と革命の別判定を具体化します。
+
+{@body const [support,setSupport]=DIL.useState(65)}
+{@body const [parliament,setParliament]=DIL.useState(35)}
+{@body const [military,setMilitary]=DIL.useState(20)}
+{@body const [org,setOrg]=DIL.useState(60)}
+{@body const [crisis,setCrisis]=DIL.useState(40)}
+{@body const legal=parliament*.65+support*.35}
+{@body const revolutionary=support*.25+military*.25+org*.25+crisis*.25}
+<card gap={3}>
+  <title>改革勢力の権力獲得モデル</title>
+  {#each [{n:"国民の支持率",v:support,s:setSupport},{n:"議会の議席率",v:parliament,s:setParliament},{n:"軍部からの支持",v:military,s:setMilitary},{n:"政治組織力",v:org,s:setOrg},{n:"現政権の危機",v:crisis,s:setCrisis}] as a}
+    <box gap={1}>
+      <row><label>{a.n}</label><spacer/><text tabularNums={true}>{a.v}%</text></row>
+      <slider min={0} max={100} step={5} value={a.v} onChange={a.s}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>合法的転換能力</caption>
+      <title size="2xl" tabularNums={true}>{legal.toFixed(1)}</title>
+      <box height={9} background="surface-tertiary" radius="full" clip={true}><box background="#729bc9" height="100%" width={`${legal}%`}/></box>
+    </grid-item>
+    <grid-item>
+      <caption>革命勢力の強さ</caption>
+      <title size="2xl" tabularNums={true}>{revolutionary.toFixed(1)}</title>
+      <box height={9} background="surface-tertiary" radius="full" clip={true}><box background="#b68d48" height="100%" width={`${revolutionary}%`}/></box>
+    </grid-item>
+  </grid>
+  <caption>架空のゲーム用評価指数です。実際の発生確率ではなく、正式な計算式も未確定です。</caption>
+</card>
+
+国民の支持率が高くても、議会で少数派であり、軍部や貴族が政権を支持していれば、体制転換は容易ではありません。
+
+一方、支持人口が少なくても、軍部や官僚機構の支持を得た勢力が政権を掌握することは可能です。
+
+その場合、政権獲得後の正統性不足が新たな政治危機を引き起こすことになります。
+
+## 11. 政党の合法性と迫害
+
+v2.2の段階的な合法性管理を継承します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"合法",d:"選挙・議会・政治活動が可能",c:"#6fa68e"},{n:"差別・制限",d:"政治参加や活動に制限",c:"#9da77b"},{n:"非合法",d:"公式の政党活動が禁止",c:"#b68d48"},{n:"迫害",d:"構成員の拘束・追放など",c:"#bc7973"},{n:"地下組織・亡命組織",d:"非公然の存続・外国での活動",c:"#92959e"}] as a,i}
+    <row align="center">
+      <box width="5px" height="36px" background={a.c} radius="sm"/>
+      <box flex={1} gap={0}>
+        **{a.n}**
+        <caption>{a.d}</caption>
+      </box>
+    </row>
+    {#if i<4}<row justify="center"><icon name="arrow-down-up" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+この変化は一方向ではありません。政権交代や政治改革によって再合法化されることもあります。
+
+迫害された政党は消滅する場合もあれば、亡命者を受け入れた都市国家の支援によって復活する場合もあります。
+
+---
+
+## 12. 正式仕様06の選択
+
+{@body const qs=[{n:"社会階級",o:["従来8階級を拡張した11階級","従来の8階級を維持","社会階級も社会発展に応じて新規生成"]},{n:"階級所属",o:["人口集計上の主階級と人物の複数身分を区別","一人につき単一階級のみ"]},{n:"階級移動",o:["経済・教育・制度・戦争による動的移動","原則として世襲・固定"]},{n:"政治的権力",o:["人口・財産・土地・軍事・宗教・官位・制度を総合評価","人口比率を中心に評価"]},{n:"政党の形成",o:["思想・階級・民族文化・宗教の組み合わせ","政治思想のみで形成"]},{n:"政党以前の政治組織",o:["宮廷派閥・貴族連合・宗教組織・軍閥も管理","政党のみ管理"]},{n:"政党の性格",o:["従来の10組織属性を思想軸と独立管理","思想軸に統合"]},{n:"政党の合併・分裂",o:["旧政党を派閥として保存し再分裂可能","合併時に旧政党を消去"]},{n:"小政党の存続",o:["資金・組織力・支援・支持基盤による自然調整","支持率5%未満が3年で解散・吸収"]},{n:"議会制度",o:["政治制度に応じて人口比例・身分制・混合・二院制などを生成","人口比例議会に統一"]},{n:"外国の政治的影響",o:["政党・派閥単位で支援と依存度を管理","国家単位でのみ管理"]},{n:"政治的合法性",o:["合法・制限・非合法・迫害・地下亡命・再合法化を管理","合法と非合法のみ"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 06 / 20</caption>
+  <title size="lg">社会階級・政党・派閥・議会</title>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様06の選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様06を確定し、07に進みましょう。")}>正式仕様06を確定する</button>
+</card>
+
+今回の仕様の核心は、次の5つを独立して管理することです。
+
+**人口 → 思想的支持 → 政治組織 → 制度上の権限 → 実際の権力**
+
+この5つの間に生じる不均衡が、政治改革、政権交代、革命、内戦、国家分裂の原動力になります。
+
+なお、11階級への拡張と小政党の存続条件の変更は今回の新規提案です。約3,000タイルでの処理負荷を抑えるため、一般住民は集団単位、重要人物は個人単位で管理する実装を想定しています。計算係数は未確定で、GitHubへの変更もまだ行っていません。
+
+次は **正式仕様07：王朝・後継者・官位制度** です。

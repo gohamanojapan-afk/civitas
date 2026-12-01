@@ -1,0 +1,661 @@
+{@body const qs=[{n:"原初六都市の永続性",o:["六つの歴史的系譜を永久保存し権威機関の消滅・分裂・移転を許容","六都市の独立と権威を永久保証"]},{n:"都市国家への開戦",o:["異なる思想・宗教だけでなく同一思想・宗教内の任命権争いも許容","異なる権威圏からの攻撃のみ許容"]},{n:"都市国家の陥落",o:["領土・政府・権威・学術・金融・宗教組織の状態を独立管理","占領時にすべての権威を占領国へ移転"]},{n:"占領政策",o:["自治尊重・保護国化・傀儡化・制度改変・直接統治などを許容","占領国による直接統治"]},{n:"権威の分裂",o:["占領地の権威・亡命権威・中立的権威などの並立を許容","一つの正統権威のみ存続"]},{n:"亡命政府",o:["人物・組織・資産・知識・歴史的正統性の一部を継承","亡命元首のみ保存"]},{n:"亡命先",o:["思想・宗教・外交・安全性・支援能力から自然選択","同一宗教の国家に限定"]},{n:"傀儡権威",o:["支援国への依存度・独立性・正統性を独立管理し自立も許容","占領国の完全な従属機関"]},{n:"任命権の濫用",o:["任命による短期的利益と権威・称号価値の長期的低下を反映","占領による任命権の無条件獲得"]},{n:"解放運動",o:["亡命政府・国内抵抗勢力・外国・宗教組織などの多様な主体を許容","外国による解放戦争のみ"]},{n:"解放戦争の失敗",o:["同一解放運動の3回の失敗で旧都市奪還を主目的とする戦争を収束","回数制限なしで解放戦争を継続"]},{n:"権威都市の移転",o:["3回失敗後に支援国内の都市を新たな権威拠点として選択","亡命権威を消滅させる"]},{n:"移転後の権威",o:["歴史的系譜を保存し実務機能と権威を大幅に失った状態から再建","旧都市の全機能をそのまま継承"]},{n:"新権威都市の独立",o:["支援国への従属から自治・独立・再従属への変化を許容","支援国への恒久的従属"]},{n:"旧都市との関係",o:["旧都市と新都市の競合・和解・統合・将来的な復帰を許容","移転後は旧都市との関係を消滅"]},{n:"辺境の抵抗勢力",o:["辺境経済・住民支持・自治組織を基盤とする抵抗勢力を管理","抵抗勢力を一時的な反乱イベントとして処理"]},{n:"権威の再建",o:["学術・宗教・経済・政治・思想・歴史の6分野を個別に再建","経過年数に応じて自動回復"]},{n:"権威の承認",o:["国家・人物・政党・宗教組織ごとに複数権威への承認を管理","国家単位で一つの権威を選択"]},{n:"解放後の都市国家",o:["独立回復・保護国化・新たな傀儡化・政治改革を許容","解放時に旧体制へ完全復元"]},{n:"権威史",o:["陥落・亡命・解放・遷都・権威分裂・復興・権威交代をLEGACYとして保存","都市国家の陥落と復興のみ保存"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様13 確定</text>
+  <spacer/>
+  <caption>13 / 20項目</caption>
+</row>
+<box height={7} background="surface-tertiary" radius="full" clip={true}>
+  <box height="100%" width="65%" background="#648bbd"/>
+</box>
+
+正式仕様13の全18項目を採用します。
+
+国家分裂、独立による経済的荒廃、国際的分断、王朝的分裂、国民意識の存続、再統一までの一連の仕組みが確定しました。
+
+---
+
+# 14. 都市国家陥落・亡命・解放戦争
+
+今回はCIVITASの世界観を特徴づける、**領土と権威の分離**を中心に設計します。
+
+都市国家を征服したからといって、その都市が数百年間培ってきた権威まで獲得できるとは限りません。逆に、領土を完全に失った亡命政府が、世界各国から正統な権威として認められ続けることもあります。
+
+さらに、その亡命政府が新たな土地で権威を再建し、文明の中心地そのものが移動していく歴史を表現します。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 関連する仕様 |
+|---|---|
+| v0.1〜0.9 | 亡命政府・外国支援・王政復古 |
+| v2.4 | 亡命者の聖域・国際解放戦線 |
+| v2.5 | 都市国家の征服・再独立 |
+| v2.7 | 原初六都市・権威・征服後の制度変更 |
+| v2.8 | 同一宗教内の対立・対立教皇・解放戦争 |
+| v2.9 | 都市国家の世界的影響力・亡命知識人 |
+| v3.0 | 解放戦争3回失敗による遷都・任命権濫用・辺境抵抗 |
+| 正式仕様02 | 原初六系譜の固定 |
+| 正式仕様08 | 権威の6分野・任命権・競合する正統性 |
+
+今回はこれらを統合し、原初六都市の歴史的な特別性を維持しながら、権威そのものの永続を保証しない仕様とします。
+
+## 2. 原初六都市の何が永続するのか
+
+以下の四つを明確に区別します。
+
+| 管理対象 | 永続性 |
+|---|---|
+| 原初六系譜 | 歴史データとして永久保存 |
+| 原初都市の所在地 | 地理的な起源として保存 |
+| 都市国家 | 征服・滅亡・復興が可能 |
+| 権威機関 | 分裂・移転・統合・消滅が可能 |
+
+つまり、原初六系譜は固定ですが、権威都市の実数は6を超えることも、6を下回ることもあります。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">
+    **サクラ系譜**
+    <caption>世界暦1年に成立・歴史的起源は不変</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **原初サクラ都市国家**
+    <caption>世界暦520年に帝国軍によって征服</caption>
+  </box>
+  <row justify="center"><icon name="git-fork" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={2}>
+        **旧サクラ権威**
+        <caption>原初都市に残る占領国の傀儡機関</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2}>
+        **亡命サクラ権威**
+        <caption>国外で正統性を主張する機関</caption>
+      </box>
+    </grid-item>
+  </grid>
+  <row justify="end"><icon name="arrow-down" color="secondary"/></row>
+  <row>
+    <spacer/>
+    <box width="49%" border radius="md" padding={2}>
+      **新サクラ権威都市**
+      <caption>解放戦争3回失敗後に移転・再建</caption>
+    </box>
+  </row>
+</box>
+
+原初六系譜を管理するIDと、個別の権威機関IDを分離することで、このような歴史を保存します。
+
+## 3. 都市国家を征服する動機
+
+都市国家への攻撃は、思想や宗教の対立だけでは発生しません。
+
+| 征服動機 | 目的 |
+|---|---|
+| 宗教的対立 | 異なる宗教・宗派の抑圧 |
+| 思想的対立 | 対立思想の発祥地の支配 |
+| 王権承認 | 自らの王位・帝位の正統化 |
+| 任命権の独占 | 官位・宗教職・称号の支配 |
+| 学術的利益 | 大学・研究機関・知識の獲得 |
+| 経済的利益 | 金融・交易・商業網の支配 |
+| 地理的利益 | 港湾・交通の要衝の獲得 |
+| 覇権競争 | 他国への権威供給の制限 |
+| 歴史的領有権 | 旧領土の回復・歴史的主張 |
+| 安全保障 | 敵対勢力への支援の阻止 |
+
+特に重要なのは、**同じ宗教を信仰しているからこそ、その宗教の最高権威を支配したくなる**という構造です。
+
+ある皇帝が宗教的権威を必要とするあまり、その宗教の中心都市を征服するという矛盾も発生します。
+
+## 4. 都市国家陥落後の占領政策
+
+占領国は、都市国家をどのように扱うかを選択します。
+
+| 占領政策 | 自治 | 権威への干渉 |
+|---|---|---|
+| 保護国化 | 高い | 小さい |
+| 軍事占領 | 中程度 | 状況次第 |
+| 傀儡元首の任命 | 形式的 | 大きい |
+| 権威機関の接収 | 低い | 非常に大きい |
+| 宗教・思想制度の改変 | 低い | 非常に大きい |
+| 直接併合 | 原則なし | 全面的 |
+| 都市の破壊・廃絶 | 消失 | 機能そのものが喪失 |
+
+自治や伝統を尊重すれば、権威の一部を維持できる可能性があります。
+
+一方、占領国が強引に制度を変更すれば、学者や聖職者、商人、金融資産が国外へ流出し、征服によって得ようとした権威そのものが失われることもあります。
+
+## 5. 都市国家陥落による権威の変化
+
+<card gap={3}>
+  <title>サクラ都市国家の陥落</title>
+  <caption>強制的な制度改変が行われた場合の架空の例</caption>
+  {#each [{n:"思想的権威",a:90,b:45},{n:"宗教的権威",a:95,b:30},{n:"学術的権威",a:85,b:35},{n:"経済的権威",a:80,b:40},{n:"政治的権威",a:90,b:25},{n:"歴史的権威",a:98,b:85}] as a}
+    <box gap={1}>
+      <row><text size="sm">{a.n}</text><spacer/><text size="sm">{a.a} → {a.b}</text></row>
+      <box height={9} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.a}%`} background="#729bc9"/></box>
+      <box height={9} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.b}%`} background="#bc7973"/></box>
+    </box>
+  {/each}
+  <row gap={4}>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>陥落前</caption></row>
+    <row gap={1}><box size="10px" background="#bc7973"/><caption>陥落後</caption></row>
+  </row>
+</card>
+
+歴史的権威は比較的残りやすいものの、現在の政治的影響力や経済力が大幅に失われる場合があります。
+
+また、失われた権威がすべて亡命政府へ移転するわけではありません。権威を支えていた社会的ネットワークそのものが消滅する可能性もあります。
+
+## 6. 傀儡権威と亡命権威の競合
+
+都市国家の陥落後、複数の正統性が並立します。
+
+<grid columns={2} gap={2}>
+  <grid-item>
+    <box border radius="lg" padding={3} gap={2}>
+      <title>占領地の権威</title>
+      <caption>原初都市に残留</caption>
+      {#each [{n:"歴史的正統性",v:75},{n:"実務機能",v:80},{n:"独立性",v:15},{n:"国際承認",v:40},{n:"占領国依存",v:95}] as a}
+        <box gap={1}>
+          <row><caption>{a.n}</caption><spacer/>{a.v}</row>
+          <box height={7} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background="#bc7973"/></box>
+        </box>
+      {/each}
+    </box>
+  </grid-item>
+  <grid-item>
+    <box border radius="lg" padding={3} gap={2}>
+      <title>亡命権威</title>
+      <caption>外国に政府を設置</caption>
+      {#each [{n:"歴史的正統性",v:90},{n:"実務機能",v:20},{n:"独立性",v:45},{n:"国際承認",v:70},{n:"支援国依存",v:80}] as a}
+        <box gap={1}>
+          <row><caption>{a.n}</caption><spacer/>{a.v}</row>
+          <box height={7} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background="#729bc9"/></box>
+        </box>
+      {/each}
+    </box>
+  </grid-item>
+</grid>
+<caption>数値は競合する権威の性質を示す架空の例です。</caption>
+
+占領地の元首は亡命政府を反乱勢力と認定し、亡命政府は占領地の元首を非正統な傀儡と認定することができます。
+
+双方が破門や王権承認の撤回、対抗する王位継承者の承認を行うことで、同一宗教圏や思想圏が分裂することもあります。
+
+## 7. 任命権の濫用と権威のインフレーション
+
+これは経済における通貨のインフレーションと似た構造にできます。
+
+皇帝や占領国が、自らに忠実な人物へ大量に官位や称号を授与すると、短期的には支持者を増やせます。しかし、称号の希少性や授与基準への信頼が失われていきます。
+
+{@body const [appointments,setAppointments]=DIL.useState(25)}
+{@body const [qualification,setQualification]=DIL.useState(70)}
+{@body const [interference,setInterference]=DIL.useState(60)}
+{@body const titleValue=Math.max(0,Math.min(100,100-appointments*.45-(100-qualification)*.4-interference*.25))}
+{@body const benefit=Math.min(100,appointments*.65+interference*.25)}
+<card gap={3}>
+  <title>任命権濫用シミュレーター</title>
+  {#each [{n:"任命・称号授与の過剰度",v:appointments,f:setAppointments},{n:"被任命者の適格性",v:qualification,f:setQualification},{n:"占領国の政治的干渉",v:interference,f:setInterference}] as a}
+    <box gap={1}>
+      <row><label>{a.n}</label><spacer/>**{a.v}**</row>
+      <slider min={0} max={100} step={5} value={a.v} onChange={a.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>短期的な政治利益</caption>
+      <title size="2xl" color="success">{benefit.toFixed(0)}</title>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${benefit}%`} background="#6fa68e"/></box>
+    </grid-item>
+    <grid-item>
+      <caption>称号・任命権の価値</caption>
+      <title size="2xl">{titleValue.toFixed(0)}</title>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${titleValue}%`} background="#729bc9"/></box>
+    </grid-item>
+  </grid>
+  <caption>説明用の暫定計算モデル。正式な係数は未確定です。</caption>
+</card>
+
+この仕組みによって、かつては都市国家から皇帝の称号を授与されることが非常に名誉なことだったのに、数百年後には誰もその称号を重視しなくなる、という歴史を表現できます。
+
+逆に、厳格な任命基準を維持する亡命権威の方が、次第に高い評価を受ける可能性もあります。
+
+## 8. 亡命政府が持ち出せるもの
+
+亡命は単なる元首の移動ではなく、文明機能の一部の移転として扱います。
+
+| 移転対象 | 移転可能性 |
+|---|---|
+| 王族・元首 | 高い |
+| 聖職者・思想家 | 高い |
+| 学者・芸術家 | 高い |
+| 聖典・書籍・公文書 | 状況による |
+| 金融資産 | 状況による |
+| 商業ネットワーク | 一部継承可能 |
+| 宗教組織 | 一部分裂・移転可能 |
+| 大学・研究組織 | 人員・知識を移転可能 |
+| 建築物・工場 | 原則移転不可 |
+| 聖地・歴史的遺跡 | 所在地に残る |
+
+この結果、亡命者を受け入れた国家で学術や金融、文化が急速に発展することもあります。
+
+仕様12-Cで確定した文化融合とも連動させます。
+
+## 9. 亡命先となる国家
+
+亡命政府の受け入れは、国家にとって利益と負担の両方をもたらします。
+
+| 期待される利益 | 想定される負担 |
+|---|---|
+| 宗教的・思想的権威 | 占領国との外交悪化 |
+| 学術・技術の発展 | 亡命政府の維持費 |
+| 金融資産の流入 | 解放戦争への関与 |
+| 国際的な名声 | 国内の宗教・思想対立 |
+| 王権・官位の承認 | 亡命勢力の政治的自立 |
+
+かつて設定した「亡命者の聖域」「信仰の自由」「革命の守護者」「王統の守護者」といった都市国家の建国理念も、亡命者の受け入れ判断に反映します。
+
+受け入れた亡命政府が、将来的に支援国の政治を左右するほどの権威を持つ可能性もあります。
+
+## 10. 解放運動の構造
+
+解放運動には複数の主体が参加できます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <grid columns={2} gap={2}>
+    {#each ["亡命政府","占領地の住民組織","外国の支援国","宗教・思想組織","旧王朝・貴族","辺境の自治勢力"] as a}
+      <grid-item><box border radius="md" padding={2} align="center"><text size="sm">{a}</text></box></grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **国際解放戦線**
+    <caption>共通目的を持つ政治・外交・軍事的共同体</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    <grid-item><box border radius="md" padding={2} align="center">外交交渉・和平</box></grid-item>
+    <grid-item><box border radius="md" padding={2} align="center">解放戦争</box></grid-item>
+  </grid>
+</box>
+
+解放運動は、必ずしも同じ思想や宗教を持つ国家だけで構成されません。
+
+都市国家を征服した巨大帝国への対抗という共通目的から、異なる権威圏の国家が協力することも可能です。
+
+解放後もこの共同体が残り、仕様12の連盟・連合・連邦へ発展する場合があります。
+
+## 11. 解放戦争3回失敗ルール
+
+これは従来のv3.0で採用した重要な仕様を継承します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"都市国家陥落",d:"亡命政府の成立・解放運動開始",c:"#929ca5"},{n:"第1次解放戦争失敗",d:"財政・軍事力・支援国の信頼を消耗",c:"#b99a54"},{n:"第2次解放戦争失敗",d:"解放戦線の弱体化・戦争疲弊",c:"#b99a54"},{n:"第3次解放戦争失敗",d:"旧都市の軍事的奪還を主目的とする運動を収束",c:"#bc7973"},{n:"新たな権威都市の選定",d:"支援国内で文明機能を再建",c:"#729bc9"},{n:"新権威都市の発展",d:"新しい歴史と権威の蓄積",c:"#6fa68e"}] as a,i}
+    <row align="stretch" gap={2}>
+      <box width="4px" background={a.c} radius="full"/>
+      <box flex={1} border radius="md" padding={2}>
+        **{a.n}**
+        <caption>{a.d}</caption>
+      </box>
+    </row>
+    {#if i<5}<row justify="center"><icon name="arrow-down" size="sm" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+ただし、失敗回数の判定には以下の区別を設けます。
+
+- 一つの戦争における複数の敗戦は、1回の解放戦争として扱う。
+- 解放目的を達成できず講和・終戦した場合に失敗と判定する。
+- 一時的な停戦は、直ちに失敗とは判定しない。
+- 支援国や亡命元首が交代しても、失敗回数は引き継ぐ。
+- 新たな権威都市へ移転しても、旧都市との歴史的関係や領有権の主張は保存する。
+
+将来、占領国の崩壊や和平交渉によって旧都市へ帰還する可能性は残します。
+
+ただし、単に時間が経過しただけで失敗回数をリセットし、同じ解放戦争を繰り返すことはしません。
+
+## 12. 新たな権威都市の選定
+
+支援国内の既存都市から、権威の再建に適した都市を選択します。
+
+| 選定要因 | 内容 |
+|---|---|
+| 安全性 | 占領国からの脅威 |
+| 支援国の安定性 | 政治・経済・軍事的な持続力 |
+| 宗教・思想 | 亡命権威との親和性 |
+| 学術基盤 | 大学・知識人・教育施設 |
+| 経済基盤 | 財政・商業・金融 |
+| 交通網 | 他国との交流可能性 |
+| 住民の受容性 | 亡命者への支持・寛容性 |
+| 自治の可能性 | 支援国からの独立性 |
+
+支援国の首都が選ばれるとは限りません。
+
+地方都市や港湾都市が、新たな宗教・思想・学術の中心地として急成長する可能性もあります。
+
+適切な支援国や都市が存在しない場合は、権威機関が休眠・消滅することも許容します。
+
+## 13. 遷都直後の新権威都市
+
+以前の仕様では、移転直後の権威が大幅に低下し、支援国への依存度が高い状態を想定していました。
+
+<card gap={3}>
+  <title>新サクラ権威都市</title>
+  <caption>世界暦580年・遷都直後の架空の状態</caption>
+  <grid columns={2} gap={3}>
+    <grid-item>
+      <caption>歴史的正統性</caption>
+      <title size="2xl">65</title>
+    </grid-item>
+    <grid-item>
+      <caption>支援国への依存度</caption>
+      <title size="2xl">90%</title>
+    </grid-item>
+  </grid>
+  <divider/>
+  {#each [{n:"思想的影響力",v:40},{n:"宗教的権威",v:35},{n:"学術機能",v:15},{n:"金融機能",v:5},{n:"外交的自立性",v:10}] as a}
+    <box gap={1}>
+      <row><caption>{a.n}</caption><spacer/>{a.v}</row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>旧仕様の移転イメージを継承した例。実際の初期値は亡命時に保存できた資産・人員・承認などから決定します。</caption>
+</card>
+
+歴史的な正統性を持っていても、実際の大学、金融機関、宗教施設、外交機能はほぼ一から構築する必要があります。
+
+新都市が発展するには数十年から数百年かかるかもしれません。
+
+## 14. 新権威都市と支援国の関係
+
+遷都した都市国家が、永遠に支援国の傀儡である必要はありません。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"亡命政府の受け入れ",d:"支援国の保護下に置かれる"},{n:"権威都市の建設",d:"宗教・学術・金融施設を再建"},{n:"自治権の獲得",d:"独自の行政・財政・宗教制度"},{n:"権威の回復",d:"外国からの承認・資産流入"},{n:"政治的独立",d:"支援国から独立した都市国家へ"}] as a,i}
+    <box border radius="md" padding={2}>
+      **{a.n}**
+      <caption>{a.d}</caption>
+    </box>
+    {#if i<4}<row justify="center"><icon name="arrow-down-up" color="secondary" size="sm"/></row>{/if}
+  {/each}
+</box>
+
+支援国の国王が新権威都市から王権を承認されることで、かつての保護者が、逆にその都市の権威へ依存するようになることもあります。
+
+## 15. 辺境と抵抗勢力
+
+都市国家を征服した国家が、領土全域を完全に統治できるとは限りません。
+
+以前提案された辺境エリアを活用します。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 270" width="100%">
+    {#each Array.from({length:63},(_,i)=>i) as i}
+      <rect x={14+(i%9)*35} y={10+Math.floor(i/9)*35} width="33" height="33" rx="2" fill={i===31?"#bc7973":[0,1,9,18,26,35,44,52,53,60,61,62,46,47].includes(i)?"#b99a54":[10,19,27,36,45,54,55].includes(i)?"#6fa68e":"#729bc9"} fillOpacity={i===31?1:.5}/>
+    {/each}
+    <circle cx="170" cy="132" r="10" fill="#bc7973" stroke="currentColor"/>
+    <text x="170" y="136" fontSize="10" textAnchor="middle" fill="white">都</text>
+    {#each [{x:66,y:97},{x:31,y:167},{x:66,y:202}] as p}
+      <circle cx={p.x} cy={p.y} r="7" fill="#6fa68e" stroke="currentColor"/>
+    {/each}
+  </svg>
+  <grid columns={2} gap={2}>
+    {#each [{n:"中央政府の支配地域",c:"#729bc9"},{n:"荒廃・辺境化地域",c:"#b99a54"},{n:"抵抗勢力の影響地域",c:"#6fa68e"},{n:"占領された権威都市",c:"#bc7973"}] as a}
+      <grid-item><row gap={1}><box size="10px" background={a.c}/><caption>{a.n}</caption></row></grid-item>
+    {/each}
+  </grid>
+</box>
+
+辺境地域では、中央政府以外の自治共同体や政治組織が形成され、独自の経済活動や住民保護を行う場合があります。
+
+抵抗勢力については、住民支持、財政、地域経済、組織力、政治的正統性を抽象的に管理します。
+
+中央政府は国内の安定化に財政や行政能力を費やすため、外国への介入や領土拡張が困難になります。
+
+詳細な辺境経済は正式仕様17で確定します。
+
+## 16. 権威の承認は誰が行うのか
+
+国家単位で権威を一つだけ選択する方式にはしません。
+
+<card gap={2}>
+  <title>分裂したサクラ権威への承認</title>
+  <caption>ある王国内の架空の支持構造</caption>
+  {#each [{n:"国王・宮廷",v:[80,15,5]},{n:"貴族・領主",v:[55,35,10]},{n:"聖職者",v:[20,75,5]},{n:"商人・資本家",v:[40,40,20]},{n:"知識人",v:[15,65,20]},{n:"一般住民",v:[35,45,20]}] as a}
+    <box gap={1}>
+      <caption>{a.n}</caption>
+      <row height="20px" gap={1} radius="sm" clip={true}>
+        {#each a.v as v,i}
+          <box width={`${v}%`} background={["#bc7973","#729bc9","#929ca5"][i]} justify="center" align="center">
+            {#if v>=15}<text size="xs" color="#ffffff">{v}%</text>{/if}
+          </box>
+        {/each}
+      </row>
+    </box>
+  {/each}
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#bc7973"/><caption>占領地の権威</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>亡命権威</caption></row>
+    <row gap={1}><box size="10px" background="#929ca5"/><caption>中立・その他</caption></row>
+  </row>
+</card>
+
+国王が占領地の権威を承認していても、国内の聖職者の大多数は亡命権威を支持しているかもしれません。
+
+これが宗教改革、政党の分裂、王権への反発、さらには内戦につながる可能性があります。
+
+また、同一人物が宗教分野では亡命権威を、学術分野では占領地の権威を認めることも可能とします。
+
+## 17. 旧都市と新都市の長期的な競争
+
+<card gap={2}>
+  <title>権威都市の陥落と文明中心地の移動</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"old","label":"旧サクラ権威"},{"dataKey":"new","label":"新サクラ権威"},{"dataKey":"other","label":"第三の新興権威"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"500年","old":95,"new":0,"other":10},{"year":"520年","old":65,"new":35,"other":15},{"year":"550年","old":55,"new":25,"other":25},{"year":"580年","old":45,"new":15,"other":30},{"year":"650年","old":35,"new":40,"other":40},{"year":"750年","old":25,"new":70,"other":50},{"year":"850年","old":20,"new":90,"other":60},{"year":"950年","old":35,"new":85,"other":80}]}}/>
+  <caption>権威の絶対的な影響力指数を示す架空の歴史。各指数の合計は100に限定しません。</caption>
+</card>
+
+旧都市は占領国による任命権の濫用で衰退し、新都市は厳格な制度と学術的な成果によって権威を回復しています。
+
+一方、その競争とは無関係な第三の領土国家が、独自の思想や技術を発展させ、両都市を凌駕することも可能です。
+
+## 18. 解放後の都市国家
+
+解放戦争に勝利しても、必ずしも元の独立都市国家に戻るわけではありません。
+
+| 解放後の状態 | 内容 |
+|---|---|
+| 完全独立 | 旧都市国家の主権回復 |
+| 保護国 | 解放国の軍事的保護 |
+| 新たな傀儡国家 | 解放国による政治支配 |
+| 旧体制の復古 | 亡命元首・旧制度の復帰 |
+| 政治改革 | 新しい政治制度の成立 |
+| 国際管理都市 | 複数国家による共同管理 |
+| 権威の再統合 | 競合する権威機関の和解 |
+| 二重権威体制 | 解放後も複数の権威が存続 |
+
+解放国が新たな支配者となることで、住民が再び独立運動を開始する可能性もあります。
+
+「解放」という公式の戦争目的と、支援国の実際の政治目的は、仕様11に従って区別します。
+
+## 19. 権威都市の歴史シミュレーション
+
+<card gap={3}>
+  <title size="lg">サクラ権威の千年史</title>
+  <caption>仕様の相互作用から生まれ得る架空の歴史</caption>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>世界暦1年</caption>
+      **原初サクラ都市国家成立**
+
+      宗教・学術の中心として発展を始める。
+    </list-item>
+    <list-item>
+      <caption>世界暦280年</caption>
+      **皇帝任命権の確立**
+
+      周辺王国がサクラによる王権承認を重視するようになる。
+    </list-item>
+    <list-item>
+      <caption>世界暦520年</caption>
+      **サクラ陥落**
+
+      同一宗教を信仰するアウレリア帝国が、任命権の独占を目的に都市を征服。
+    </list-item>
+    <list-item>
+      <caption>世界暦525年</caption>
+      **二重権威時代の始まり**
+
+      帝国が傀儡元首を任命。旧元首はリベルタ王国へ亡命する。
+    </list-item>
+    <list-item>
+      <caption>世界暦535〜580年</caption>
+      **三度の解放戦争**
+
+      国際解放戦線が結成されるが、いずれも旧都市の奪還に失敗する。
+    </list-item>
+    <list-item>
+      <caption>世界暦582年</caption>
+      **新サクラへの遷都**
+
+      リベルタ王国の地方都市を新たな権威拠点とする。
+    </list-item>
+    <list-item>
+      <caption>世界暦650年</caption>
+      **新サクラ学術復興**
+
+      亡命学者と現地の知識人が新しい学術機関を設立。
+    </list-item>
+    <list-item>
+      <caption>世界暦740年</caption>
+      **旧サクラ権威の衰退**
+
+      帝国による称号の乱発により、旧サクラの任命権が価値を失う。
+    </list-item>
+    <list-item>
+      <caption>世界暦810年</caption>
+      **新サクラ都市国家の独立**
+
+      リベルタ王国から自治権と主権を獲得。
+    </list-item>
+    <list-item>
+      <caption>世界暦940年</caption>
+      **旧サクラ解放**
+
+      アウレリア帝国の分裂により、原初都市が独立を回復する。
+    </list-item>
+    <list-item>
+      <caption>世界暦1000年</caption>
+      **二つのサクラの歴史的和解**
+
+      旧都市は聖地として、新都市は宗教・学術の中心地として共存する。
+    </list-item>
+  </list>
+</card>
+
+この場合、原初都市を奪還しても新都市から権威を戻す必要はありません。
+
+旧都市は歴史的・宗教的な聖地、新都市は現在の政治・学術的中心地という、機能の分化が起こります。
+
+## 20. 地図モードの追加
+
+| 地図モード | 表示内容 |
+|---|---|
+| 原初都市系譜 | 六系譜とその派生機関 |
+| 権威圏 | 現在の権威への承認 |
+| 権威依存度 | 各国家の権威への依存 |
+| 正統性競合 | 複数の権威が競合する地域 |
+| 傀儡依存度 | 占領国・支援国への従属 |
+| 亡命勢力 | 亡命政府・亡命組織の所在地 |
+| 解放運動 | 解放運動への参加・支持 |
+| 抵抗勢力 | 中央政府以外の政治主体 |
+| 権威都市の移転史 | 歴代の権威拠点 |
+| 任命権の系統 | 権威委任・官位授与の関係 |
+
+仕様19で、これらを既存の地図モードと整理・統合します。
+
+## 21. 新しいLEGACYとヘッドライン
+
+| LEGACY | 記録内容 |
+|---|---|
+| 原初都市陥落 | 原初都市国家の征服 |
+| 大権威分裂 | 競合する権威機関の成立 |
+| 大亡命 | 学者・聖職者・政治家の大量亡命 |
+| 国際解放戦線 | 多国間解放共同体の成立 |
+| 解放運動の終焉 | 3回の解放戦争失敗 |
+| 権威都市遷都 | 新たな権威拠点の成立 |
+| 権威の失墜 | 任命権濫用などによる権威喪失 |
+| 権威の復興 | 亡命・移転後の影響力回復 |
+| 新権威都市独立 | 支援国からの独立 |
+| 文明中心地の移動 | 世界的な権威の交代 |
+| 原初都市解放 | 旧都市の独立回復 |
+| 権威の歴史的和解 | 長期対立した権威の和解 |
+
+ヘッドラインの表示例です。
+
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦520年　重大ニュース</caption>
+  **原初サクラ都市国家、帝国軍に降伏**
+  <text size="sm" color="secondary">元首と多数の聖職者が国外へ亡命。帝国は新たな宗教元首を任命。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦580年　歴史的事件</caption>
+  **第3次サクラ解放戦争終結、奪還を断念**
+  <text size="sm" color="secondary">亡命政府は支援国内で新たな権威都市の建設を決定。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦810年　LEGACY</caption>
+  **新サクラ、世界最大の宗教的権威へ**
+  <text size="sm" color="secondary">原初都市陥落から290年。世界の宗教的中心地が移動。</text>
+</box>
+
+---
+
+## 22. 正式仕様14の選択
+
+<card gap={3}>
+  <caption>仕様策定 14 / 20</caption>
+  <title size="lg">都市国家陥落・亡命・解放戦争</title>
+  <caption>従来の仕様を継承した推奨案を初期選択しています。</caption>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様14の選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様14を確定し、15に進みましょう。")}>正式仕様14を確定する</button>
+</card>
+
+---
+
+## 現在の仕様策定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・解放戦争","人口・民族・文化・大移動","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<13?"check-circle-filled":i===13?"circle-dot":"circle"} color={i<13?"success":i===13?"#648bbd":"tertiary"} size="sm"/>
+      <text size="sm" color="secondary" tabularNums={true}>{String(i+1).padStart(2,"0")}</text>
+      <box flex={1}><text size="sm" color={i>13?"secondary":"default"} weight={i===13?"medium":"normal"}>{s}</text></box>
+      {#if i===13}<caption>検討中</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回の新規提案は、解放戦争の失敗判定の厳密化、遷都先が存在しない場合の権威の休眠・消滅、分野別の権威承認、旧都市と新都市の機能分化です。計算係数やLEGACYの発生閾値は未確定であり、GitHubへの変更もまだ行っていません。
+
+次は **正式仕様15：人口・民族・文化・大移動** です。
+
+人口増減だけでなく、世代交代、出生率、死亡率、婚姻、民族融合、難民、強制移民、移民先での新しい国民意識の形成、民族大移動による連鎖的な人口移動を統合します。
+
+国家の歴史が人々の歴史を変え、今度は人々の移動が国家の歴史を変える。そうした双方向の仕組みを完成させたいと思います。

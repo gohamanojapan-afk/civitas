@@ -1,0 +1,268 @@
+これはかなり重要な変更だと思います。従来の6思想を独立したカテゴリーとして扱うよりも、**政治思想を構成する基本要素を定義し、その組み合わせから政治思想や政治体制が生まれる**仕組みにした方が、文明の多様性を表現できます。
+
+また、無政府主義の発生と、戦争による統治機構の崩壊を導入することで、文明の発展だけでなく、文明の退行と再生も表現できるようになります。
+
+# 正式仕様05 改訂案
+
+## 1. 従来の6思想を分解する
+
+例えば、王政と帝政の違いは、必ずしも統治者が王か皇帝かという違いだけではありません。
+
+政治的正統性、権力の集中度、領土拡張への志向、異民族の統合など、複数の要素によって特徴づけられます。
+
+そこで、以下の12の政治思想軸を提案します。
+
+| 思想軸 | 0 | 100 |
+|---|---|---|
+| 世襲性 | 非世襲 | 血統・世襲重視 |
+| 民意重視 | 民意を重視しない | 人民主権 |
+| 法治性 | 統治者の裁量 | 法による権力制限 |
+| 中央集権性 | 地方分権 | 中央集権 |
+| 国家必要性 | 国家の否定 | 国家の絶対視 |
+| 個人主義 | 集団優先 | 個人の自由 |
+| 経済的平等性 | 格差容認 | 経済的平等 |
+| 財産共有性 | 私有財産 | 共同所有 |
+| 宗教依存性 | 政教分離 | 宗教的権威 |
+| 伝統重視 | 革新志向 | 伝統維持 |
+| 排他性 | 多元的共存 | 単一価値への統合 |
+| 拡張志向 | 自治・現状維持 | 広域的支配・統合 |
+
+それぞれを独立した変数として管理します。
+
+例えば、経済的平等を求めながら私有財産を認める思想や、宗教的権威を尊重しながら人民主権を掲げる思想も成立できます。
+
+## 2. 思想の組み合わせ
+
+以下は、従来の6思想と新たな無政府主義を、12軸で表現した場合のゲーム内モデルです。
+
+{@body const axes=["世襲性","民意重視","法治性","中央集権性","国家必要性","個人主義","経済的平等性","財産共有性","宗教依存性","伝統重視","排他性","拡張志向"]}
+{@body const presets=[{n:"王権主義",v:[95,15,35,70,85,30,25,15,85,90,45,50]},{n:"立憲主義",v:[55,75,95,45,80,80,55,20,40,60,25,30]},{n:"民主主義",v:[5,95,90,40,75,90,70,30,20,35,15,25]},{n:"共産主義",v:[5,75,65,65,70,40,95,95,10,20,40,45]},{n:"全体主義",v:[20,10,15,98,98,5,40,45,40,65,95,85]},{n:"帝国主義",v:[75,25,45,85,90,30,30,20,65,75,45,98]},{n:"無政府主義",v:[0,90,35,5,0,90,80,70,10,20,10,5]}]}
+{@body const [selected,setSelected]=DIL.useState("立憲主義")}
+{@body const [vals,setVals]=DIL.useState(presets[1].v)}
+<card gap={3}>
+  <title>政治思想設計シミュレーター</title>
+  <select value={selected} options={[...presets.map(p=>({label:p.n,value:p.n})),{label:"独自思想",value:"独自思想"}]} onChange={v=>{setSelected(v);if(v!=="独自思想")setVals([...presets.find(p=>p.n===v).v])}}/>
+  <svg viewBox="0 0 350 330" width="100%">
+    {#each [.25,.5,.75,1] as r}
+      <polygon points={axes.map((_,i)=>`${175+106*r*Math.sin(i*Math.PI/6)},${165-106*r*Math.cos(i*Math.PI/6)}`).join(" ")} fill="none" stroke="currentColor" opacity=".18"/>
+    {/each}
+    {#each axes as a,i}
+      <line x1="175" y1="165" x2={175+106*Math.sin(i*Math.PI/6)} y2={165-106*Math.cos(i*Math.PI/6)} stroke="currentColor" opacity=".18"/>
+      <text x={175+137*Math.sin(i*Math.PI/6)} y={169-137*Math.cos(i*Math.PI/6)} textAnchor="middle" fontSize="10" fill="currentColor">{a}</text>
+    {/each}
+    <polygon points={vals.map((v,i)=>`${175+1.06*v*Math.sin(i*Math.PI/6)},${165-1.06*v*Math.cos(i*Math.PI/6)}`).join(" ")} fill="#729bc9" fillOpacity=".24" stroke="#729bc9" strokeWidth="2"/>
+    {#each vals as v,i}
+      <circle cx={175+1.06*v*Math.sin(i*Math.PI/6)} cy={165-1.06*v*Math.cos(i*Math.PI/6)} r="3" fill="#729bc9"/>
+    {/each}
+  </svg>
+  {#each axes as a,i}
+    <box gap={0}>
+      <row>
+        <label>{a}</label>
+        <spacer/>
+        <text tabularNums={true}>{vals[i]}</text>
+      </row>
+      <slider min={0} max={100} step={5} value={vals[i]} onChange={v=>{setSelected("独自思想");setVals(old=>old.map((x,j)=>i===j?v:x))}}/>
+    </box>
+  {/each}
+  <button block variant="outline" onClick={()=>GenUI.issueNewTurn("政治思想モデルとして次の組み合わせを検討したいです："+axes.map((a,i)=>a+"="+vals[i]).join("、"))}>この思想の組み合わせを検討する</button>
+  <caption>各思想の数値はゲーム設計用の暫定的な例であり、現実の政治思想の客観的評価ではありません。</caption>
+</card>
+
+## 3. 組み合わせから新しい政治思想が誕生する
+
+基本6思想を固定する必要すらなくなるかもしれません。
+
+思想家が社会問題を解決するために既存思想のパラメータを変更し、新しい思想を提唱する仕組みです。
+
+| 誕生する思想の例 | 特徴的な組み合わせ |
+|---|---|
+| 立憲君主主義 | 世襲性＋法治性＋民意重視 |
+| 神権主義 | 宗教依存性＋国家必要性 |
+| 自由主義 | 個人主義＋法治性 |
+| 社会民主主義 | 民意重視＋経済的平等性＋法治性 |
+| 連邦主義 | 地方分権＋法治性＋多元的共存 |
+| 絶対王権主義 | 世襲性＋中央集権性＋国家必要性 |
+| 革命的共産主義 | 財産共有性＋経済的平等性＋革新志向 |
+| 無政府共産主義 | 国家の否定＋地方分権＋共同所有 |
+| 個人主義的無政府主義 | 国家の否定＋個人の自由 |
+
+思想の名称も、その思想を発明した人物や都市に由来する形にできます。
+
+例えば「リベルタ自由主義」「アウレリア連邦主義」「サクラ神権主義」といった、CIVITAS独自の思想史が形成されます。
+
+---
+
+# 4. 無政府主義と無政府状態
+
+ここは明確に区別した方が面白くなります。
+
+| | 無政府主義 | 無政府状態 |
+|---|---|---|
+| 性質 | 政治思想 | 社会・統治の状態 |
+| 発生原因 | 国家権力への思想的反発 | 戦争・飢饉・経済崩壊など |
+| 社会秩序 | 維持される場合もある | 統治機構が機能不全 |
+| 経済 | 自治共同体による運営も可能 | 交易・生産が不安定化 |
+| 武装勢力 | 必須ではない | 発生しやすい |
+| 国家再建 | 思想的に反対する場合がある | 秩序回復を求める場合がある |
+
+つまり、無政府主義者が多数を占める平和な自治共同体と、大戦によって荒廃した無政府地帯の両方を作れるようにします。
+
+## 5. 文明の崩壊と蛮族化
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">
+    **繁栄した国家**
+    <caption>都市・産業・交易・行政機構</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **大戦・内戦・経済崩壊**
+    <caption>人口流出・食糧不足・インフラ破壊</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **国家機能の崩壊**
+    <caption>徴税不能・軍隊の分裂・行政の消滅</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **無政府地帯**
+    <caption>旧国家の名目上の領土と歴史は残る</caption>
+  </box>
+  <svg viewBox="0 0 300 30" width="100%" height="30px">
+    <path d="M150 0 V12 H50 V28 M150 12 V28 M150 12 H250 V28" fill="none" stroke="currentColor" opacity=".5"/>
+  </svg>
+  <grid columns={3} gap={1}>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        <icon name="swords" size="xl"/>
+        **略奪勢力**
+        <caption>周辺都市を襲撃</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        <icon name="users" size="xl"/>
+        **自治共同体**
+        <caption>自給・相互扶助</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        <icon name="shield" size="xl"/>
+        **地方軍閥**
+        <caption>独自の秩序形成</caption>
+      </box>
+    </grid-item>
+  </grid>
+</box>
+
+蛮族化は民族固有の性質ではなく、文明社会が崩壊した結果として発生する社会的な状態とします。
+
+かつて世界で最も繁栄していた帝国の住民が、数十年後には周辺都市を襲う略奪集団になっている、という展開も可能です。
+
+## 6. 文明崩壊の進行モデル
+
+{@body const [year,setYear]=DIL.useState(40)}
+{@body const points=[{y:0,p:100,e:100,g:95,r:2},{y:20,p:85,e:65,g:65,r:15},{y:40,p:60,e:30,g:20,r:55},{y:60,p:40,e:12,g:5,r:85},{y:80,p:32,e:18,g:12,r:75},{y:100,p:38,e:30,g:30,r:50},{y:120,p:50,e:50,g:55,r:25}]}
+{@body const pt=points.find(p=>p.y===year)}
+<card gap={3}>
+  <title>大戦後の文明崩壊と再生</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"p","label":"人口"},{"dataKey":"e","label":"経済活動"},{"dataKey":"g","label":"政府統治能力"},{"dataKey":"r","label":"略奪勢力の活動"}],"yAxisMin":0,"yAxisMax":100,"data":points.map(p=>({year:p.y+"年",p:p.p,e:p.e,g:p.g,r:p.r}))}}/>
+  <row>
+    <label>大戦開始からの経過</label>
+    <spacer/>
+    **{year}年**
+  </row>
+  <slider min={0} max={120} step={20} value={year} onChange={setYear}/>
+  <grid columns={2}>
+    {#each [{n:"人口指数",v:pt.p},{n:"経済指数",v:pt.e},{n:"政府統治能力",v:pt.g},{n:"略奪勢力の活動",v:pt.r}] as a}
+      <grid-item>
+        <caption>{a.n}</caption>
+        <title size="xl" tabularNums={true}>{a.v}</title>
+      </grid-item>
+    {/each}
+  </grid>
+  **{pt.g>=80?"安定した文明社会":pt.g>=50?"国家機能の低下":pt.g>=25?"地方勢力による秩序再建":pt.g>=10?"国家機能の崩壊":"無政府地帯の拡大"}**
+  <caption>架空の推移例です。実際には再建に失敗し、荒廃が数百年続く可能性も認めます。</caption>
+</card>
+
+## 7. 略奪勢力と周辺国家
+
+略奪勢力は正式な国家とは異なる政治主体として管理します。
+
+その活動は周辺地域の治安、人口、交易、経済に影響します。
+
+周辺国家は、防衛、難民の受け入れ、経済援助、自治共同体の保護、領土編入などを選択できます。
+
+さらに、略奪勢力自身が次第に定住し、交易や徴税によって安定した経済を獲得し、新たな王国を建国することも認めたいです。
+
+これは正式仕様03で確定した建国経路にも接続できます。
+
+## 8. 文明の暗黒時代
+
+世界規模の大戦によって複数の国家が同時に崩壊した場合には、新たな歴史的イベントを導入します。
+
+<card gap={2}>
+  <caption>WORLD CHRONICLE — ヘッドライン表示例</caption>
+  <divider/>
+  <text color="secondary" size="xs">1842年　重要度 95 / 100</text>
+  <title size="lg">大陸文明の崩壊、暗黒時代へ</title>
+  三大帝国の相次ぐ崩壊により、広域交易網が消滅。旧帝国領では無政府地帯が拡大し、周辺諸国への人口流出が続いている。
+  <divider/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>大陸の人口減少</caption>
+      <title size="xl">−42%</title>
+    </grid-item>
+    <grid-item>
+      <caption>交易量の減少</caption>
+      <title size="xl">−78%</title>
+    </grid-item>
+    <grid-item>
+      <caption>無政府地帯</caption>
+      <title size="xl">36%</title>
+    </grid-item>
+    <grid-item>
+      <caption>崩壊した国家</caption>
+      <title size="xl">12</title>
+    </grid-item>
+  </grid>
+  <caption>架空のゲーム内ニュース</caption>
+</card>
+
+暗黒時代には、技術そのものが忘れられることも許容したいです。
+
+学術都市の陥落、研究者の死亡・離散、書物の消失、教育機関の崩壊によって、かつて利用できた技術が利用できなくなる仕組みです。
+
+ただし、他の都市国家に知識が保存されていれば、後世の文明がそれを再発見し、復興することができます。
+
+---
+
+## 9. 正式仕様05の再検討
+
+{@body const questions=[{n:"思想の基本構造",o:["12軸の組み合わせから思想を自然生成","基本7思想を維持し12軸で個性化","基本思想を廃止し完全自由生成"]},{n:"思想の名称",o:["属性・思想家・発祥都市から自動命名","既存の政治思想名を中心に命名"]},{n:"無政府主義",o:["独立した思想として発生可能","国家必要性の低い思想としてのみ表現"]},{n:"無政府状態",o:["思想とは独立した統治崩壊状態","無政府主義と統合して管理"]},{n:"蛮族化・略奪勢力",o:["文明崩壊から自然発生し建国も可能","略奪勢力としてのみ存在","導入しない"]},{n:"技術の喪失",o:["知識と実用技術の両方が失われ得る","知識は残るが実用能力のみ失われる","技術水準は低下しない"]},{n:"暗黒時代",o:["大規模な文明崩壊をLEGACYとして記録","通常の歴史イベントとして記録"]}]}
+{@body const [answers,setAnswers]=DIL.useState(questions.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 05 / 20 — 改訂版</caption>
+  <title>政治思想・無政府状態・文明崩壊</title>
+  {#each questions as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={answers[i]} onChange={v=>setAnswers(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<questions.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様05改訂版の選択："+questions.map((q,i)=>q.n+"="+answers[i]).join("、")+"。思想の基本要素と残りの詳細仕様を検討しましょう。")}>改訂仕様05を検討する</button>
+</card>
+
+今回の変更によって、CIVITASは文明が一方向に発展するゲームではなくなります。
+
+文明の誕生、繁栄、統一、腐敗、分裂、崩壊、蛮族化、暗黒時代、再建、文芸復興という、長期的な文明循環を表現できるようになります。
+
+なお、12思想軸は今回新たに提案したもので、まだ正式確定ではありません。思想の発明条件、政治制度の分類、思想間の親和性、革命条件についても引き続き検討します。GitHubのコードは変更していません。

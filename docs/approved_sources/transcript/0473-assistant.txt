@@ -1,0 +1,437 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様07 確定</text>
+  <spacer/>
+  <caption>7 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="35%" height="100%"/>
+</box>
+
+## 07. 王朝・後継者・官位制度（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 管理構造 | 国家・王朝・人物・官職を独立管理 |
+| 家系の対象 | 王族・貴族・政治家・財閥・宗教・軍人など |
+| 家系関係 | 血縁・婚姻・養子・分家・外国王朝 |
+| 継承制度 | 複数制度の組み合わせ |
+| 後継者判定 | 法的権利・権威・民意・実力・外国支援 |
+| 同君連合 | 元首兼任・統合・再分離を許容 |
+| 官位制度 | 文明圏ごとに独自生成 |
+| 官位と権力 | 官位・官職・爵位・領地・実効権力を分離 |
+| 任命権 | 独立した政治的資源・濫用による価値低下 |
+| 後継者戦争 | 首都荒廃・群雄割拠・旧官位の存続 |
+| 人物属性 | 8能力・8性格・教育・経験・加齢 |
+| 亡命王朝 | 継承権保存・復古・自称後継者 |
+
+---
+
+# 08. 都市国家の権威と任命権
+
+今回の仕様は、CIVITASの世界観を決定する非常に重要な部分です。
+
+領土国家が土地・人口・経済・軍事力を支配する一方で、原初六都市国家は、**その支配が正当であると認める権威を持つ存在**として発展します。
+
+軍事的には小国でありながら、巨大な帝国の皇帝を退位の危機に追い込むことができる。反対に、巨大な帝国が都市国家を占領し、その権威を自らの支配に利用することもできる。
+
+軍事力と権威が異なる主体に帰属する世界を設計します。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v2.4 | 都市国家の建国理念・亡命者の聖域 |
+| v2.5 | 学術・宗教・金融・亡命王朝の支援 |
+| v2.6 | 思想家・学派・技術の発祥地 |
+| v2.7 | 原初六都市の固定・衛星国家への権威付与 |
+| v2.8 | 王権承認撤回・破門・対立宗教権威 |
+| v2.9 | 都市属性・自然な専門化・影響力の可視化 |
+| v3.0 | 任命権をめぐる戦争・傀儡権威・亡命権威・濫用 |
+| 正式仕様02 | 六系譜固定・分裂遷都・複合権威 |
+| 正式仕様07 | 官位と実権の分離・任命権の独立管理 |
+
+今回はこれらを統合し、権威そのものの発生・成長・競争・衰退を定義します。
+
+## 2. 権威を構成する6つの分野
+
+従来の5分野を再整理し、歴史的権威を独立させることを提案します。
+
+| 権威 | 権威の源泉 | 主な影響 |
+|---|---|---|
+| 思想的権威 | 思想家・学派・原典 | 政党・政治体制 |
+| 宗教的権威 | 聖地・教義・聖職者 | 信仰・宗派・破門 |
+| 学術的権威 | 大学・研究・知識 | 技術・教育 |
+| 経済的権威 | 金融・商業・信用 | 貿易・融資・通貨 |
+| 政治的権威 | 任命権・国家承認 | 王位・官位・統治 |
+| 歴史的権威 | 伝統・功績・継続性 | 王朝・文明の正統性 |
+
+都市国家の8属性は権威の成長傾向に影響しますが、権威の種類を固定するものではありません。
+
+例えば、学術都市として発展した都市が、数百年後には宗教的権威の中心になることもあります。
+
+<card gap={3}>
+  <title>原初六都市の権威構成</title>
+  <caption>架空の世界・建国から800年後</caption>
+  {@body const cities=[{n:"サクラ",v:[45,95,35,30,85,90],c:"#b99a54"},{n:"リベルタ",v:[95,25,75,65,50,55],c:"#729bc9"},{n:"アカデミア",v:[80,20,98,40,30,65],c:"#6fa68e"},{n:"ポルト",v:[35,30,55,98,60,50],c:"#c18b63"},{n:"フォルム",v:[65,50,45,70,95,85],c:"#a18ac4"},{n:"コンコルディア",v:[70,65,60,45,55,75],c:"#bc7973"}]}
+  {@body const [city,setCity]=DIL.useState("サクラ")}
+  {@body const ct=cities.find(c=>c.n===city)}
+  {@body const axes=["思想","宗教","学術","経済","政治","歴史"]}
+  <select value={city} onChange={setCity} options={cities.map(c=>({label:c.n,value:c.n}))}/>
+  <svg viewBox="0 0 340 280" width="100%">
+    {#each [.25,.5,.75,1] as r}
+      <polygon points={axes.map((_,i)=>`${170+100*r*Math.sin(i*Math.PI/3)},${140-100*r*Math.cos(i*Math.PI/3)}`).join(" ")} fill="none" stroke="currentColor" opacity=".2"/>
+    {/each}
+    {#each axes as a,i}
+      <line x1="170" y1="140" x2={170+100*Math.sin(i*Math.PI/3)} y2={140-100*Math.cos(i*Math.PI/3)} stroke="currentColor" opacity=".2"/>
+      <text x={170+124*Math.sin(i*Math.PI/3)} y={144-124*Math.cos(i*Math.PI/3)} fontSize="12" textAnchor="middle" fill="currentColor">{a}</text>
+    {/each}
+    <polygon points={ct.v.map((v,i)=>`${170+v*Math.sin(i*Math.PI/3)},${140-v*Math.cos(i*Math.PI/3)}`).join(" ")} fill={ct.c} fillOpacity=".25" stroke={ct.c} strokeWidth="2"/>
+  </svg>
+  {#each axes as a,i}
+    <row align="center">
+      <text size="sm" width="48px">{a}</text>
+      <box flex={1} height={10} background="surface-tertiary" radius="sm" clip={true}>
+        <box height="100%" width={`${ct.v[i]}%`} background={ct.c}/>
+      </box>
+      <text tabularNums={true} width="25px">{ct.v[i]}</text>
+    </row>
+  {/each}
+  <caption>各都市の専門性は固定せず、歴史の中で形成されます。</caption>
+</card>
+
+## 3. 権威の発生と蓄積
+
+権威は、都市国家に最初から与えられる絶対的な能力ではなく、歴史的な実績によって蓄積されるものとします。
+
+| 出来事 | 成長する権威 |
+|---|---|
+| 新しい政治思想の発明 | 思想 |
+| 新宗教の誕生・布教 | 宗教 |
+| 画期的な技術の発明 | 学術 |
+| 国際交易網の形成 | 経済 |
+| 国家間紛争の仲裁 | 政治 |
+| 王朝の復興を支援 | 政治・歴史 |
+| 暗黒時代に知識を保存 | 学術・歴史 |
+| 亡命者を長期間保護 | 思想・歴史 |
+| 国際的な平和秩序の維持 | 政治・歴史 |
+
+一方、学者の流出、宗教的分裂、金融危機、任命権の濫用、都市の占領などによって権威は低下します。
+
+歴史的権威は比較的ゆっくり変化し、経済的権威は短期間でも大きく変動するようにします。
+
+## 4. 権威の保有者と承認者
+
+重要なのは、権威は保有者が一方的に主張するだけでは成立しないという点です。
+
+<svg viewBox="0 0 340 260" width="100%">
+  <g stroke="#929ca5" strokeWidth="1.5" fill="none">
+    <path d="M170 70 V95 H55 V120 M170 95 V120 M170 95 H285 V120"/>
+    <path d="M55 175 V205 H170 M170 175 V205 M285 175 V205 H170 V225" strokeDasharray="4 3"/>
+  </g>
+  <rect x="95" y="10" width="150" height="60" rx="7" fill="#b99a54" fillOpacity=".2" stroke="#b99a54"/>
+  <text x="170" y="34" fontSize="14" textAnchor="middle" fill="currentColor">権威都市</text>
+  <text x="170" y="53" fontSize="11" textAnchor="middle" fill="currentColor">王位・官位・思想・教義</text>
+  {#each [{x:5,n:"王国A",s:"全面承認",c:"#6fa68e"},{x:120,n:"王国B",s:"部分承認",c:"#729bc9"},{x:235,n:"帝国C",s:"承認拒否",c:"#bc7973"}] as a}
+    <rect x={a.x} y="120" width="100" height="55" rx="5" fill={a.c} fillOpacity=".2" stroke={a.c}/>
+    <text x={a.x+50} y="142" fontSize="13" textAnchor="middle" fill="currentColor">{a.n}</text>
+    <text x={a.x+50} y="160" fontSize="11" textAnchor="middle" fill="currentColor">{a.s}</text>
+  {/each}
+  <text x="170" y="245" textAnchor="middle" fontSize="12" fill="currentColor">承認の蓄積が権威を形成する</text>
+</svg>
+
+都市国家が持つ権威の強さと、各国家がその権威を承認する程度を独立管理します。
+
+さらに、同じ国家が複数の都市国家から異なる分野の権威を受けることを認めます。
+
+例えば、ある帝国はサクラから宗教的承認を受け、アカデミアから技術を導入し、ポルトから融資を受けることができます。
+
+## 5. 任命権の種類
+
+正式仕様07の官位制度と接続します。
+
+| 任命・承認権 | 対象 |
+|---|---|
+| 王権承認 | 国王・皇帝・王朝 |
+| 国家承認 | 新国家・独立国家 |
+| 官位授与 | 貴族・諸侯・地方領主 |
+| 宗教職任命 | 法王・司教・高位聖職者 |
+| 学術認定 | 学者・大学・研究機関 |
+| 思想的認定 | 正統学派・思想的後継者 |
+| 統治委任 | 総督・保護者・代理統治者 |
+| 権威継承認定 | 都市国家・権威機関の後継者 |
+
+任命権は都市国家だけが独占するものではありません。
+
+都市国家から認められた皇帝が、さらに諸侯や地方領主を任命するという、権威の階層構造を作ります。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box align="center" border radius="md" padding={2}>
+    **宗教・政治的権威都市**
+    <caption>皇帝の正統性を承認</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box align="center" border radius="md" padding={2}>
+    **皇帝**
+    <caption>王位・爵位・広域統治権を授与</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={3} gap={1}>
+    {#each ["北方国王","東方大公","南方総督"] as n}
+      <grid-item>
+        <box align="center" border radius="md" padding={2}>
+          **{n}**
+        </box>
+      </grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box align="center" border radius="md" padding={2}>
+    **地方領主・都市長官・官僚**
+    <caption>地域の行政・徴税・治安維持</caption>
+  </box>
+</box>
+
+ただし、皇帝が都市国家の承認を拒絶し、自らを最高権威と宣言することも可能にします。
+
+## 6. 権威の濫用とインフレーション
+
+官位や王位を無制限に授与すれば、短期的には多くの支持者を獲得できます。
+
+しかし、長期的には授与される称号そのものの価値が低下します。
+
+{@body const [grant,setGrant]=DIL.useState(15)}
+{@body const [quality,setQuality]=DIL.useState(80)}
+{@body const inflation=Math.min(95,Math.max(0,(grant-5)*1.5)*(1-quality/150))}
+{@body const value=100-inflation}
+<card gap={3}>
+  <title>任命権の濫用シミュレーター</title>
+  <row><label>10年間の高位称号授与数</label><spacer/>**{grant}件**</row>
+  <slider min={0} max={100} step={1} value={grant} onChange={setGrant}/>
+  <row><label>任命の適格性・正当性</label><spacer/>**{quality}%**</row>
+  <slider min={0} max={100} step={5} value={quality} onChange={setQuality}/>
+  <divider/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>称号の価値指数</caption>
+      <title size="2xl" tabularNums={true}>{value.toFixed(1)}</title>
+      <box height={10} background="surface-tertiary" radius="full" clip={true}><box height="100%" width={`${value}%`} background="#729bc9"/></box>
+    </grid-item>
+    <grid-item>
+      <caption>権威の希薄化</caption>
+      <title size="2xl" tabularNums={true}>{inflation.toFixed(1)}%</title>
+      <box height={10} background="surface-tertiary" radius="full" clip={true}><box height="100%" width={`${inflation}%`} background="#bc7973"/></box>
+    </grid-item>
+  </grid>
+  <caption>概念検討用の暫定モデル。正式実装では人口・国家数・官位の希少性も考慮します。</caption>
+</card>
+
+これは通貨のインフレーションに近い仕組みです。
+
+権威を乱発した都市国家は、かえって自らの影響力を失い、より厳格な任命基準を持つ別の権威機関に取って代わられる可能性があります。
+
+## 7. 権威の競合と正統性争い
+
+同じ宗教や思想を支持する国家同士でも、権威の独占をめぐって対立できるようにします。
+
+| 対立の種類 | 発生する問題 |
+|---|---|
+| 王権の競合 | 同一王位に複数の請求者 |
+| 宗教的競合 | 複数の法王・正統宗派 |
+| 思想的競合 | 原典の正統な解釈を争う |
+| 官位の競合 | 異なる任命者から同一官職を授与 |
+| 学術的競合 | 学派・研究機関の権威争い |
+| 歴史的競合 | 旧帝国の正統な後継国家を自称 |
+
+例えば、同じ宗教を信仰する二つの帝国が、それぞれ異なる法王を支持し、互いを非正統と認定する状況です。
+
+思想や宗教の一致が、むしろ権威争いを激化させる場合もあります。
+
+## 8. 権威の分裂・傀儡化・亡命
+
+仕様02で確定した「原初六系譜固定」と矛盾しないよう、権威系譜と実際の権威機関を区別します。
+
+<svg viewBox="0 0 350 280" width="100%">
+  <rect x="95" y="8" width="160" height="48" rx="6" fill="#b99a54" fillOpacity=".25" stroke="#b99a54"/>
+  <text x="175" y="28" fontSize="13" textAnchor="middle" fill="currentColor">サクラ権威系譜</text>
+  <text x="175" y="44" fontSize="10" textAnchor="middle" fill="currentColor">原初六系譜の一つ</text>
+  <path d="M175 56 V75 H85 V100 M175 75 H265 V100" stroke="#929ca5" fill="none" strokeWidth="1.5"/>
+  {#each [{x:5,n:"占領下の権威機関",s:"帝国が元首を任命",c:"#bc7973"},{x:185,n:"亡命権威機関",s:"旧元首・聖職者が逃亡",c:"#729bc9"}] as a}
+    <rect x={a.x} y="100" width="160" height="65" rx="6" fill={a.c} fillOpacity=".2" stroke={a.c}/>
+    <text x={a.x+80} y="121" textAnchor="middle" fontSize="12" fill="currentColor">{a.n}</text>
+    <text x={a.x+80} y="141" textAnchor="middle" fontSize="10" fill="currentColor">{a.s}</text>
+    <text x={a.x+80} y="155" textAnchor="middle" fontSize="10" fill="currentColor">正統性を主張</text>
+  {/each}
+  <path d="M165 132 H185" stroke="#bc7973" strokeWidth="2" strokeDasharray="3 3"/>
+  <path d="M85 165 V185 H175 M265 165 V185 H175 V205" stroke="#929ca5" fill="none" strokeDasharray="4 3"/>
+  <rect x="75" y="205" width="200" height="60" rx="6" fill="#929ca5" fillOpacity=".12" stroke="#929ca5"/>
+  <text x="175" y="225" textAnchor="middle" fontSize="12" fill="currentColor">将来の展開</text>
+  <text x="175" y="242" textAnchor="middle" fontSize="11" fill="currentColor">復興・統合・恒久分裂</text>
+  <text x="175" y="256" textAnchor="middle" fontSize="10" fill="currentColor">権威の逆転・新たな中心地</text>
+</svg>
+
+原初六系譜は増えませんが、一つの系譜から複数の権威機関が生まれることは認めます。
+
+以前確定した、解放戦争に3回失敗した後の支援国への遷都も維持します。具体的な解放戦争の条件は仕様14で扱います。
+
+## 9. 権威の独立性と傀儡度
+
+権威機関が高い影響力を持っていても、必ずしも独立しているとは限りません。
+
+<card gap={3}>
+  <title>サクラ権威分裂後の比較</title>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>占領下の権威</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>亡命権威</caption></row>
+  </row>
+  {#each [{n:"歴史的正統性",v:[55,85]},{n:"宗教的権威",v:[65,70]},{n:"政治的影響力",v:[80,35]},{n:"経済的基盤",v:[90,15]},{n:"独立性",v:[10,40]},{n:"支援国への依存",v:[95,85]},{n:"国際的承認",v:[45,60]}] as a}
+    <box gap={1}>
+      **{a.n}**
+      {#each a.v as v,i}
+        <row align="center">
+          <box flex={1} height={10} background="surface-tertiary" radius="sm" clip={true}>
+            <box height="100%" width={`${v}%`} background={i===0?"#b99a54":"#729bc9"}/>
+          </box>
+          <text tabularNums={true} width="25px">{v}</text>
+        </row>
+      {/each}
+    </box>
+  {/each}
+  <caption>架空の分裂例。亡命側も支援国家に依存するため、必ずしも自由ではありません。</caption>
+</card>
+
+亡命政府が常に正統であるという固定ルールは設けません。
+
+数世代にわたって占領側の権威機関が安定した運営を続け、住民や諸外国から支持されるようになれば、亡命側よりも高い正統性を獲得することも可能です。
+
+## 10. 権威都市による段階的な制裁
+
+v2.8の制裁システムを継承し、宗教以外の権威にも拡張します。
+
+| 段階 | 制裁 |
+|---|---|
+| 1 | 警告・勧告 |
+| 2 | 公的非難 |
+| 3 | 学術・経済・宗教的交流の制限 |
+| 4 | 官位・王権承認の撤回 |
+| 5 | 破門・非正統認定 |
+| 6 | 対抗する統治者の承認 |
+| 7 | 退位要求・解放運動への支持 |
+| 8 | 聖戦・国際的な介入の要請 |
+
+ただし、これらの命令に従うかどうかは各国家が判断します。
+
+都市国家が聖戦を宣言しても、領土国家が経済的損失や軍事的負担を理由に参加を拒否することができます。
+
+権威都市が制裁を繰り返しても誰も従わなくなれば、その権威自体が低下します。
+
+## 11. 権威圏の重複と世界への影響力
+
+従来のように一つの国家を一つの都市国家の影響下に固定するのではなく、複数の権威圏が重なる構造にします。
+
+{@body const [period,setPeriod]=DIL.useState("medieval")}
+{@body const weights=period==="ancient"?[15,25,10,10,20,20]:period==="medieval"?[15,30,10,10,25,10]:period==="industrial"?[20,10,30,25,10,5]:[25,10,25,25,10,5]}
+{@body const cs=[{n:"サクラ",v:[45,95,35,30,85,90],c:"#b99a54"},{n:"リベルタ",v:[95,25,75,65,50,55],c:"#729bc9"},{n:"アカデミア",v:[80,20,98,40,30,65],c:"#6fa68e"},{n:"ポルト",v:[35,30,55,98,60,50],c:"#c18b63"},{n:"フォルム",v:[65,50,45,70,95,85],c:"#a18ac4"},{n:"コンコルディア",v:[70,65,60,45,55,75],c:"#bc7973"}]}
+{@body const scores=cs.map(c=>({...c,s:c.v.reduce((s,v,i)=>s+v*weights[i]/100,0)})).sort((a,b)=>b.s-a.s)}
+{@body const total=scores.reduce((s,c)=>s+c.s,0)}
+<card gap={3}>
+  <title>世界の権威勢力図</title>
+  <segmented-control value={period} onChange={setPeriod} options={[{label:"古代",value:"ancient"},{label:"中世",value:"medieval"},{label:"産業化",value:"industrial"},{label:"近代",value:"modern"}]}/>
+  <caption>原初六系譜の相対的影響力</caption>
+  <row height="25px" gap={1} radius="sm" clip={true}>
+    {#each scores as c}
+      <box background={c.c} width={`${100*c.s/total}%`}/>
+    {/each}
+  </row>
+  {#each scores as c,i}
+    <box gap={1}>
+      <row>
+        <text color="secondary" size="sm">{i+1}</text>
+        **{c.n}**
+        <spacer/>
+        <text tabularNums={true}>{(100*c.s/total).toFixed(1)}%</text>
+      </row>
+      <box height={12} background="surface-tertiary" radius="sm" clip={true}>
+        <box background={c.c} height="100%" width={`${100*c.s/total}%`}/>
+      </box>
+    </box>
+  {/each}
+  <divider/>
+  <caption>時代による権威の重要度</caption>
+  {#each ["思想","宗教","学術","経済","政治","歴史"] as a,i}
+    <row align="center">
+      <text size="sm" width="45px">{a}</text>
+      <box flex={1} height={8} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${weights[i]}%`} background="#929ca5"/></box>
+      <text size="sm" width="32px">{weights[i]}%</text>
+    </row>
+  {/each}
+  <caption>表示・計算の試作例。実際の時代区分や重みは世界の発展状況から動的に決定します。</caption>
+</card>
+
+正式仕様02で決定した時代による重みの変化を継承します。
+
+ただし、相対的な影響力だけでは、六都市すべての権威が衰退している状態を表現できません。
+
+そのため、次の3種類の指標を持たせます。
+
+- 相対的影響力：六系譜間の世界シェア
+- 絶対的影響力：実際に世界へ影響を及ぼす能力
+- 国家依存度：各領土国家が外部権威に依存する程度
+
+## 12. 権威都市からの自立
+
+領土国家が発展し続ければ、都市国家の権威を必要としなくなる可能性もあります。
+
+<card gap={2}>
+  <title>ある帝国の権威からの自立</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"external","label":"外部権威への依存"},{"dataKey":"domestic","label":"国内の正統性"},{"dataKey":"power","label":"国家の実力"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"建国","external":90,"domestic":10,"power":15},{"year":"50年","external":85,"domestic":25,"power":35},{"year":"100年","external":70,"domestic":45,"power":55},{"year":"150年","external":50,"domestic":65,"power":75},{"year":"200年","external":25,"domestic":85,"power":90},{"year":"250年","external":10,"domestic":95,"power":95}]}}/>
+  <caption>領土国家が独自の正統性を確立する架空の過程。</caption>
+</card>
+
+領土国家は、自国の大学、宗教機関、金融市場、思想家、歴史的功績などによって独自の権威を蓄積できます。
+
+これによって、原初六都市以外にも世界的な権威機関が生まれます。ただし、それらを原初六系譜に追加することはありません。
+
+長い歴史の末に、原初六都市が世界政治の中心から退き、巨大な領土国家が新たな権威の中心になる展開も認めたいところです。
+
+---
+
+## 13. 正式仕様08の選択
+
+{@body const qs=[{n:"権威の構成",o:["思想・宗教・学術・経済・政治・歴史の6分野","従来の5分野を維持"]},{n:"権威の成長",o:["歴史的実績と承認によって蓄積・衰退","都市属性による固定的な成長"]},{n:"権威の承認",o:["国家・政党・人物・宗教組織ごとに管理","国家単位のみで管理"]},{n:"任命権",o:["8種類の任命・承認権を独立管理","政治的任命権に統合"]},{n:"権威の階層",o:["都市国家・皇帝・諸侯などへの権威委任を許容","都市国家による直接任命のみ"]},{n:"任命権の濫用",o:["称号の希少性・適格性・承認に応じて価値低下","授与者の権威のみ低下"]},{n:"権威の競合",o:["同一思想・宗教内でも複数の正統性を許容","思想・宗教ごとに単一の最高権威"]},{n:"権威の分裂",o:["原初六系譜を維持し複数の権威機関を許容","系譜ごとに単一機関のみ"]},{n:"傀儡・亡命権威",o:["独立性・依存度・正統性を別管理し逆転も可能","亡命側の正統性を常に優先"]},{n:"権威による制裁",o:["8段階の制裁・各国家による拒否・権威低下を許容","承認国には制裁への服従を義務付ける"]},{n:"権威圏",o:["複数権威圏の重複・分野別依存を許容","一国家につき一権威圏"]},{n:"影響力の可視化",o:["相対的影響力・絶対的影響力・国家依存度を表示","六系譜の相対的影響力のみ表示"]},{n:"新興権威",o:["領土国家も独自権威を形成し原初六都市を凌駕可能","原初六都市が常に最高権威を保持"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 08 / 20</caption>
+  <title size="lg">都市国家の権威と任命権</title>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様08の選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様08を確定し、09に進みましょう。")}>正式仕様08を確定する</button>
+</card>
+
+---
+
+今回の設計では、文明の支配力を大きく5種類に分けられるようになります。
+
+| 支配力 | 源泉 |
+|---|---|
+| 軍事力 | 軍隊・兵站・領土 |
+| 経済力 | 生産・交易・金融 |
+| 政治力 | 制度・組織・行政 |
+| 権威 | 正統性・承認・任命権 |
+| 文化力 | 思想・宗教・学術・伝統 |
+
+これらの力が異なる国家や機関に分散しているからこそ、単純な軍事力による世界統一では終わらない歴史が生まれます。
+
+なお、歴史的権威の独立、8種類の任命権、新興権威機関の形成は今回の追加提案です。数値モデルは暫定的で、GitHubへの変更はまだ行っていません。
+
+次は **正式仕様09：宗教・宗派・教義・世俗化** です。

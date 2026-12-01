@@ -1,0 +1,693 @@
+{@body const qs=[["辺境の定義","地理的辺境・開拓辺境・経済荒廃・政治的辺境を独立管理"],["辺境化の進行","食糧不足・産業衰退・人口流出・戦乱・財政悪化による動的な辺境化"],["タイル内部の構造","政府支配地域・自治地域・対抗勢力支配地域・無統治地域の併存を許容"],["実効支配","行政・徴税・治安・司法・公共サービス・住民の支持を独立管理"],["辺境経済","農業・商業・工業・金融・非公式経済を独立管理"],["経済資産","放棄された農地・工場・住宅・道路・公共施設の再利用を許容"],["地方共同体","住民による自治・相互扶助・公共サービスの自然発生"],["対抗勢力","12種類の対抗勢力属性と複数属性の重複を許容"],["組織の独立管理","対抗勢力にID・指導者・思想・財政・支持基盤・歴史を付与"],["住民の支持","政府支持・対抗勢力支持・中立・政治的無関心を独立管理"],["対抗勢力の経済","生産・交易・寄付・徴税・外国援助による独自経済を管理"],["地方通貨","辺境共同体・地方政府・対抗勢力による通貨発行を許容"],["対抗勢力間の関係","協力・競争・統合・分裂・敵対を許容"],["外国との関係","外国政府・都市国家・宗教組織・国外民族共同体との関係を管理"],["亡命政府","辺境を基盤とした亡命政府の行政機能・正統性の回復を許容"],["統治能力の発展","共同体から地方政府・事実上の国家への自然発展を許容"],["政府の対応","復興投資・自治承認・政治参加・交渉・強制統治などを許容"],["国内統治負担","国内危機による外交・軍事・財政・行政能力の低下を反映"],["辺境の再統合","経済復興・自治・和平・政治改革・国家統合による再統合を許容"],["無政府状態","秩序ある自治共同体と暴力的な統治崩壊を区別"],["文明の保存","辺境における知識・宗教・文化・旧制度・アーティファクトの保存を許容"],["辺境の発展","辺境から新都市・新産業・新思想・新文明が生まれることを許容"],["歴史記録","辺境化・抵抗運動・自治共同体・国家復興・文明再生をLEGACYとして保存"]]}
+{@body const [a,setA]=DIL.useState(qs.map(()=>true))}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様16 全27項目確定</text>
+  <spacer/>
+  <caption>16 / 20項目</caption>
+</row>
+<box height={7} background="surface-tertiary" radius="full" clip={true}><box height="100%" width="80%" background="#648bbd"/></box>
+
+正式仕様16をすべて採用します。実物経済、貨幣経済、金融経済、企業、中央銀行、国際経済、サプライチェーンまでが確定しました。
+
+いよいよ仕様策定も終盤に入ります。
+
+# 17. 辺境経済・抵抗勢力
+
+今回の仕様では、国家の統治が及ばなくなった土地で、住民がどのように生活を維持し、新しい政治的・経済的秩序を形成していくのかを設計します。
+
+**辺境を文明の終着点ではなく、次の文明が誕生する可能性を秘めた場所として扱います。**
+
+首都が荒廃しても地方の商人は交易を続け、王朝が滅亡しても地方の貴族は官位を保持し、宗教が迫害されても辺境の修道院には聖典が残される。
+
+そして、数百年後には、その辺境が新しい文明の中心になっているかもしれません。
+
+## 1. 過去の仕様との統合
+
+| バージョン | 関連する仕様 |
+|---|---|
+| v1.5 | 食糧不足・都市の衰退 |
+| v1.6 | 辺境・未開拓地 |
+| v2.4 | 亡命者の聖域 |
+| v2.5 | 亡命王朝・傀儡国家 |
+| v2.9 | 帝国分裂・群雄割拠 |
+| v3.0 | タイル内部の辺境化・抵抗勢力 |
+| 正式仕様04 | 四種類の辺境・地方自治 |
+| 正式仕様13 | 国家分裂・経済的荒廃 |
+| 正式仕様14 | 亡命政府・権威の再建 |
+| 正式仕様16 | 独立した経済・通貨・金融 |
+
+従来の辺境化率を残しながら、辺境内部の人口、経済、政治組織、文化を実体化します。
+
+## 2. 辺境の四種類
+
+辺境は必ずしも国境付近に存在するものではありません。
+
+<grid columns={2} gap={3}>
+  <grid-item>
+    <box gap={1}>
+      <AsyncImage query="remote mountainous wilderness forest valley undeveloped landscape" aspectRatio="16:9"/>
+      **地理的辺境**
+      <text size="sm">山岳・砂漠・森林など、地理的に開発や統治が難しい土地。</text>
+    </box>
+  </grid-item>
+  <grid-item>
+    <box gap={1}>
+      <AsyncImage query="historical frontier agricultural settlement small village cleared forest" aspectRatio="16:9"/>
+      **開拓辺境**
+      <text size="sm">移民や開拓者が新しい生活基盤を形成している土地。</text>
+    </box>
+  </grid-item>
+  <grid-item>
+    <box gap={1}>
+      <AsyncImage query="abandoned industrial town empty factory buildings economic decline" aspectRatio="16:9"/>
+      **経済的辺境**
+      <text size="sm">産業衰退・人口流出・経済危機によって荒廃した土地。</text>
+    </box>
+  </grid-item>
+  <grid-item>
+    <box gap={1}>
+      <AsyncImage query="historical medieval isolated fortified hill town rural landscape" aspectRatio="16:9"/>
+      **政治的辺境**
+      <text size="sm">中央政府の行政や徴税、司法が十分に及ばない土地。</text>
+    </box>
+  </grid-item>
+</grid>
+
+これらは重複して存在できます。
+
+首都の中心部であっても、内戦や財政破綻によって政府の統治能力が失われれば、政治的・経済的辺境が生まれます。
+
+逆に、遠く離れた山岳地域であっても、豊かな自治共同体が成立している場合には、荒廃しているとは限りません。
+
+## 3. 一つのタイルに複数の統治主体
+
+これまでのように、一つのタイルを一つの国家が完全に支配するモデルでは、内戦や群雄割拠を十分に表現できません。
+
+<card gap={2}>
+  <title>ある帝国の地方タイル</title>
+  <caption>法的領有国：アウレリア帝国</caption>
+  <svg viewBox="0 0 340 225" width="100%">
+    <defs>
+      <clipPath id="tile17"><rect x="15" y="10" width="310" height="205" rx="8"/></clipPath>
+    </defs>
+    <g clipPath="url(#tile17)">
+      <rect x="15" y="10" width="310" height="205" fill="#729bc9" fillOpacity=".65"/>
+      <path d="M15 125 L100 105 L165 150 L150 215 H15Z" fill="#6fa68e"/>
+      <path d="M205 10 H325 V145 L265 110 L220 75Z" fill="#b99a54"/>
+      <path d="M150 215 L165 150 L235 130 L265 110 L325 145 V215Z" fill="#929ca5"/>
+      <path d="M25 65 Q130 40 165 100 T315 175" fill="none" stroke="#ffffff" strokeWidth="4" strokeDasharray="7 4" strokeOpacity=".7"/>
+      <circle cx="115" cy="65" r="8" fill="#ffffff"/>
+      <circle cx="75" cy="170" r="5" fill="#ffffff"/>
+      <circle cx="275" cy="50" r="5" fill="#ffffff"/>
+      <text x="110" y="95" textAnchor="middle" fontSize="13" fill="#ffffff">政府支配地域</text>
+      <text x="80" y="194" textAnchor="middle" fontSize="12" fill="#ffffff">自治共同体</text>
+      <text x="270" y="78" textAnchor="middle" fontSize="11" fill="#ffffff">対抗勢力</text>
+      <text x="255" y="192" textAnchor="middle" fontSize="12" fill="#ffffff">無統治地域</text>
+    </g>
+    <rect x="15" y="10" width="310" height="205" rx="8" fill="none" stroke="currentColor" strokeOpacity=".5" strokeWidth="2"/>
+  </svg>
+  {#each [{n:"中央政府の実効支配",v:45,c:"#729bc9"},{n:"地方自治共同体",v:25,c:"#6fa68e"},{n:"対抗勢力の実効支配",v:20,c:"#b99a54"},{n:"無統治地域",v:10,c:"#929ca5"}] as x}
+    <row gap={2}><box size="12px" background={x.c} radius="sm"/><text size="sm">{x.n}</text><spacer/>{x.v}%</row>
+  {/each}
+  <caption>架空の地域構成。面積比率と人口比率は別々に管理します。</caption>
+</card>
+
+国際的には帝国領であっても、実際には政府が支配している土地は半分以下という状況が発生します。
+
+なお、正式に自治権を認められた地域は、中央政府の直接支配が弱くても、国家全体の統治秩序が崩壊しているとは判定しません。
+
+## 4. 辺境化の発生
+
+辺境化を戦争だけで発生させるのではなく、日常的な経済変動からも発生させます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <grid columns={2} gap={2}>
+    {#each ["食糧不足・飢饉","工場閉鎖・失業","戦争・内戦","国家財政の悪化","人口流出・過疎化","交通網の衰退"] as n}
+      <grid-item><box border radius="md" padding={2} align="center"><text size="sm">{n}</text></box></grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **地方経済の縮小**
+    <caption>税収・雇用・資本・公共サービスの減少</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **政府の実効支配低下**
+    <caption>行政・治安・司法・交通維持能力の低下</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **辺境化の進行**
+    <caption>自治共同体・対抗勢力・無統治地域の拡大</caption>
+  </box>
+</box>
+
+正式仕様16で決定した金融恐慌やサプライチェーンの分断が、戦争を伴わずに国内の辺境化を引き起こすようになります。
+
+## 5. 政府の実効支配を構成する六つの能力
+
+<card gap={2}>
+  <title>旧帝国北部州の統治能力</title>
+  {#each [{n:"行政能力",v:35},{n:"徴税能力",v:25},{n:"治安維持",v:40},{n:"司法・法の執行",v:30},{n:"公共サービス",v:20},{n:"住民からの支持",v:45}] as x}
+    <box gap={1}>
+      <row><text size="sm">{x.n}</text><spacer/>{x.v}</row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>架空の評価値。各能力を0〜100で独立管理。</caption>
+</card>
+
+軍隊が駐留しているだけでは、完全な統治とはみなしません。
+
+軍事的には支配していても徴税ができない、行政官がいても住民が政府の司法を利用しない、という状況も許容します。
+
+## 6. 辺境独自の経済
+
+中央政府が機能しなくなっても、そこに住む人々の経済活動がすべて停止するわけではありません。
+
+| 経済活動 | 内容 |
+|---|---|
+| 農業 | 地域内の食糧生産 |
+| 手工業 | 生活用品・工具の生産 |
+| 商業 | 地域内外の交易 |
+| 工業 | 残存する生産設備の利用 |
+| 金融 | 地方信用組合・商人による融資 |
+| 宗教経済 | 寄付・宗教施設・慈善事業 |
+| 非公式経済 | 公的制度外での経済活動 |
+| 国外援助 | 人道援助・国外共同体からの送金 |
+
+辺境の経済も正式仕様16と同じ経済法則に従います。
+
+食糧や資源、労働力、資本が存在しなければ、対抗勢力も長期的には存続できません。
+
+## 7. 放棄された経済資産の再利用
+
+<row align="start">
+  <AsyncImage query="abandoned old industrial brick factory interior machinery" aspectRatio="4:3" maxWidth="112px"/>
+  <box flex={1}>
+    **放棄された工場**
+
+    政府や企業が撤退しても、建物や機械設備の一部は残存する。
+  </box>
+</row>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<row align="start">
+  <AsyncImage query="historic small industrial workshop workers machinery restored brick factory" aspectRatio="4:3" maxWidth="112px"/>
+  <box flex={1}>
+    **地方共同体による再利用**
+
+    技術者や労働者が協同組合などを設立し、残存設備を利用して生産を再開する。
+  </box>
+</row>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<row align="start">
+  <AsyncImage query="historic prosperous industrial town railway factories river nineteenth century" aspectRatio="4:3" maxWidth="112px"/>
+  <box flex={1}>
+    **新しい地方産業の成立**
+
+    地方経済が復興し、周辺地域との交易が再開される。
+  </box>
+</row>
+
+土地や設備の所有権、実際の利用者、残存価値は独立管理します。
+
+戦争によって所有者が亡命しても、工場そのものが消滅するわけではありません。
+
+ただし、設備が残っていても、電力、原材料、技術者、交換部品が不足すれば生産能力は低下します。
+
+## 8. 対抗勢力の12種類
+
+対抗勢力を一律に反乱軍として扱わないようにします。
+
+| 属性 | 主な目的 |
+|---|---|
+| 王朝復古勢力 | 旧王朝の復権 |
+| 亡命政府 | 旧国家の復興 |
+| 解放運動 | 占領・従属状態からの解放 |
+| 民族独立運動 | 民族的自治・独立 |
+| 地方自治勢力 | 地方の権限拡大 |
+| 宗教共同体 | 信仰・宗教施設の保護 |
+| 革命勢力 | 政治・社会制度の変革 |
+| 再統一運動 | 分裂国家の再統一 |
+| 地方軍閥 | 地方権力の維持・拡大 |
+| 商業共同体 | 交易・財産・経済秩序の維持 |
+| 市民自治共同体 | 住民の生活・公共サービスの維持 |
+| 略奪勢力 | 他者の財産や資源の強制的取得 |
+
+複数属性を持つことを認めます。
+
+例えば、旧王朝の復古を目指す宗教共同体が、外国の都市国家から承認を受け、地方自治政府として発展することも可能です。
+
+## 9. 対抗勢力の独立ID
+
+<card gap={2}>
+  <caption>政治組織 No.00382・架空例</caption>
+  <title size="xl">北方復興評議会</title>
+  <text color="secondary" size="sm">王朝復古・地方自治・亡命政府</text>
+  <divider/>
+  <grid columns={2} gap={3}>
+    <grid-item><caption>支配地域の人口</caption><title size="xl">28.4万人</title></grid-item>
+    <grid-item><caption>地域住民の支持率</caption><title size="xl">64%</title></grid-item>
+    <grid-item><caption>年間経済規模</caption><title size="xl">4,200万</title></grid-item>
+    <grid-item><caption>食糧充足率</caption><title size="xl">88%</title></grid-item>
+  </grid>
+  <divider/>
+  {#each [["指導者","旧北方王家のレオン公"],["政治思想","立憲王政"],["宗教","普遍慈愛教・北方派"],["支援組織","リベルタ都市国家"],["国際承認","3か国"],["独自通貨","北方復興券"],["歴史的正統性","旧北方王国の継承を主張"]] as x}
+    <row align="start"><caption>{x[0]}</caption><spacer/><text size="sm" textAlign="end">{x[1]}</text></row>
+  {/each}
+  <divider/>
+  {#each [{n:"行政能力",v:65},{n:"経済的自立性",v:45},{n:"歴史的正統性",v:85},{n:"外交的承認",v:30},{n:"支援国からの自立性",v:40}] as x}
+    <box gap={1}>
+      <row><caption>{x.n}</caption><spacer/>{x.v}</row>
+      <box height={8} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+</card>
+
+この段階では正式な国家ではありませんが、すでに国家に近い機能を持っています。
+
+正式仕様03の国家成立条件を満たすことで、独立国家や自治政府に発展できます。
+
+## 10. 住民の支持と領土支配の分離
+
+<card gap={2}>
+  <title>辺境地域の住民の政治的立場</title>
+  <Chart content={{"chartType":"pie","nameKey":"name","valueKey":"value","data":[{"name":"中央政府支持","value":25},{"name":"王朝復古支持","value":30},{"name":"地方自治支持","value":20},{"name":"革命勢力支持","value":10},{"name":"中立・無関心","value":15}]}}/>
+  <caption>主要な政治的立場による人口分類・架空例</caption>
+</card>
+
+対抗勢力がある土地を支配していても、その土地の住民全員が対抗勢力を支持しているとは限りません。
+
+住民が複数の政治的立場に共感する場合も認め、上記の主要支持先とは別に支持強度を保存します。
+
+対抗勢力が行政能力を高め、住民の生活を改善すれば支持を獲得する可能性があります。反対に、住民の権利を侵害すれば支持を失います。
+
+## 11. 対抗勢力の財政と経済的自立
+
+<card gap={2}>
+  <title>北方復興評議会の年間歳入</title>
+  <caption>架空の財政構成</caption>
+  {#each [{n:"地域内の税収",v:35},{n:"交易・公営事業",v:20},{n:"外国からの援助",v:25},{n:"国外民族共同体の寄付",v:15},{n:"その他",v:5}] as x}
+    <box gap={1}>
+      <row><text size="sm">{x.n}</text><spacer/>{x.v}%</row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+</card>
+
+外国の援助に大きく依存する勢力は、支援国の外交方針に影響されやすくなります。
+
+一方、地方経済が成長して独自の税収を得られるようになると、支援国からの政治的自立性が高まることもあります。
+
+正式仕様14の亡命政府や新しい権威都市についても、この経済モデルを適用します。
+
+## 12. 辺境における独自通貨の発生
+
+中央政府の通貨が信用を失った地域では、新しい決済手段が自然発生します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"帝国通貨の信用低下",d:"インフレ・銀行破綻・決済網の断絶"},{n:"地域内の物々交換",d:"食糧や生活用品による直接取引"},{n:"地方商会の信用証書",d:"地域内で受け入れられる決済手段"},{n:"地方政府の通貨発行",d:"徴税・給与・公共事業に利用"},{n:"独立した通貨圏の成立",d:"周辺地域にも通貨が流通"}] as x,i}
+    <box border radius="md" padding={2}>
+      **{x.n}**
+      <caption>{x.d}</caption>
+    </box>
+    {#if i<4}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+政治的な独立に先行して、経済的な独立が進むこともあります。
+
+中央政府が再統合を希望した際には、地方通貨の交換比率や債務の承継が交渉事項になります。
+
+## 13. 辺境勢力間の関係
+
+辺境に複数の勢力が存在する場合、それぞれが独自の外交関係を持ちます。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 250" width="100%">
+    <line x1="170" y1="45" x2="75" y2="125" stroke="#bc7973" strokeWidth="2.5" strokeDasharray="5 3"/>
+    <line x1="170" y1="45" x2="265" y2="125" stroke="#6fa68e" strokeWidth="2.5"/>
+    <line x1="75" y1="125" x2="265" y2="125" stroke="#bc7973" strokeWidth="2.5" strokeDasharray="5 3"/>
+    <line x1="75" y1="125" x2="170" y2="210" stroke="#6fa68e" strokeWidth="2.5"/>
+    <line x1="265" y1="125" x2="170" y2="210" stroke="#6fa68e" strokeWidth="2.5"/>
+    {#each [{x:170,y:45,n:"中央政府",c:"#729bc9"},{x:75,y:125,n:"王朝復古派",c:"#b99a54"},{x:265,y:125,n:"地方自治派",c:"#6fa68e"},{x:170,y:210,n:"商業共同体",c:"#a18ac4"}] as p}
+      <rect x={p.x-57} y={p.y-22} width="114" height="44" rx="7" fill={p.c} fillOpacity=".95"/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="#ffffff">{p.n}</text>
+    {/each}
+  </svg>
+  <row justify="center" gap={4}>
+    <row gap={1}><box width="20px" height="3px" background="#6fa68e"/><caption>協力関係</caption></row>
+    <row gap={1}><box width="20px" height="3px" background="#bc7973"/><caption>敵対関係</caption></row>
+  </row>
+  <caption>架空の国内政治関係。</caption>
+</box>
+
+中央政府と地方自治派が協力し、王朝復古派と対立している一方、商業共同体は双方と交易を続けることもあります。
+
+対抗勢力同士が連盟を結成したり、思想の違いから分裂したりすることも認めます。
+
+## 14. 国内危機による外交能力の低下
+
+以前希望されていた「国内の安定化が優先され、外交どころではない国家」をここで実現します。
+
+{@body const [f,setF]=DIL.useState(35)}
+{@body const [e,setE]=DIL.useState(30)}
+{@body const [r,setR]=DIL.useState(25)}
+{@body const [d,setD]=DIL.useState(40)}
+{@body const burden=f*.25+e*.25+r*.3+d*.2}
+{@body const domestic=Math.min(95,20+burden*.8)}
+<card gap={3}>
+  <title>国家の国内統治負担シミュレーター</title>
+  {#each [{n:"食糧危機",v:f,s:setF},{n:"経済荒廃",v:e,s:setE},{n:"国内政治・治安危機",v:r,s:setR},{n:"財政危機",v:d,s:setD}] as x}
+    <box gap={1}>
+      <row><label>{x.n}</label><spacer/>{x.v}</row>
+      <slider min={0} max={100} step={5} value={x.v} onChange={x.s}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>政府の利用可能な統治資源の配分</caption>
+  <row height="30px" radius="sm" clip={true} gap={1}>
+    <box width={`${domestic}%`} background="#b99a54" align="center" justify="center"><text color="#ffffff" size="sm">{domestic.toFixed(0)}%</text></box>
+    <box width={`${100-domestic}%`} background="#729bc9" align="center" justify="center"><text color="#ffffff" size="sm">{(100-domestic).toFixed(0)}%</text></box>
+  </row>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>国内対応</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>対外活動などの余力</caption></row>
+  </row>
+  <grid columns={2}>
+    <grid-item><caption>国内危機指数</caption><title size="2xl">{burden.toFixed(1)}</title></grid-item>
+    <grid-item><caption>対外活動余力</caption><title size="2xl">{(100-domestic).toFixed(1)}%</title></grid-item>
+  </grid>
+  <caption>説明用の暫定モデル。実際には国家の制度・財政・行政能力・政策判断も反映します。</caption>
+</card>
+
+強大な帝国であっても、国内の食糧不足、地方の独立運動、金融危機が重なれば、外国への軍事介入や権威都市の支援が困難になります。
+
+その結果、同盟国が見捨てられたり、国際的な勢力均衡が変化したりすることもあります。
+
+## 15. 中央政府による辺境への対応
+
+辺境化を解消する方法を軍事的な再征服に限定しません。
+
+| 政策 | 主な効果・負担 |
+|---|---|
+| 食糧・生活支援 | 住民の生活改善・財政負担 |
+| インフラ復興 | 物流・産業・行政能力の回復 |
+| 地方産業支援 | 雇用・税収の回復 |
+| 地方自治承認 | 政治的緊張の緩和・権限委譲 |
+| 政治参加の拡大 | 対抗勢力の合法化・議会参加 |
+| 和平交渉 | 内戦終結・制度調整 |
+| 権威の再承認 | 旧王朝・宗教・官位との和解 |
+| 強制統治 | 短期的支配の強化と長期的反発の可能性 |
+| 独立承認 | 統治負担の軽減・領土の縮小 |
+
+国家の思想、制度、指導者の性格、財政余力によって選択される政策が変化します。
+
+同じ民主主義国家でも、ある政府は自治を認め、別の政府は国家の統一を優先するかもしれません。
+
+## 16. 辺境の発展経路
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={3} align="center">
+    **中央政府の統治能力低下**
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **辺境化・地方共同体の形成**
+  </box>
+  <row justify="center"><icon name="git-fork" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each [{n:"経済復興",d:"中央政府との再統合"},{n:"自治の確立",d:"連邦・自治州への発展"},{n:"国家形成",d:"独立・新王朝の成立"},{n:"統治崩壊",d:"人口流出・文明衰退"}] as x}
+      <grid-item><box border radius="md" padding={3}>**{x.n}**<caption>{x.d}</caption></box></grid-item>
+    {/each}
+  </grid>
+</box>
+
+どの経路に進むかは固定しません。
+
+辺境が独立国家になることもあれば、自治を認められたことで中央政府への帰属意識を強めることもあります。
+
+## 17. 無政府状態と文明の存続
+
+無政府状態についても、国家の不在と社会秩序の不在を区別します。
+
+<grid columns={2} gap={2}>
+  <grid-item>
+    <box border radius="md" padding={3} gap={2}>
+      **自治による秩序**
+      <caption>中央政府なし</caption>
+      {#each [{n:"食糧供給",v:85},{n:"社会秩序",v:80},{n:"教育・文化",v:75},{n:"国家行政",v:5}] as x}
+        <box gap={1}><caption>{x.n}　{x.v}</caption><box height={7} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#6fa68e"/></box></box>
+      {/each}
+    </box>
+  </grid-item>
+  <grid-item>
+    <box border radius="md" padding={3} gap={2}>
+      **暴力的な統治崩壊**
+      <caption>中央政府なし</caption>
+      {#each [{n:"食糧供給",v:25},{n:"社会秩序",v:10},{n:"教育・文化",v:20},{n:"国家行政",v:5}] as x}
+        <box gap={1}><caption>{x.n}　{x.v}</caption><box height={7} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#bc7973"/></box></box>
+      {/each}
+    </box>
+  </grid-item>
+</grid>
+<caption>架空の比較例。</caption>
+
+国家が消滅しても、商業共同体や宗教共同体、市民自治組織によって社会秩序が維持されることがあります。
+
+正式仕様05で決定した無政府主義と無秩序の区別を、実際の経済や社会制度に反映します。
+
+## 18. 辺境による文明の保存
+
+ここで正式仕様14-Bのアーティファクトが再び重要になります。
+
+<row align="start">
+  <AsyncImage query="ancient remote mountain monastery manuscript library historical interior" aspectRatio="4:5" maxWidth="110px"/>
+  <box flex={1}>
+    **宗教共同体**
+
+    首都で禁書とされた聖典や哲学書が、辺境の宗教施設で保存される。
+  </box>
+</row>
+<divider/>
+<row align="start">
+  <AsyncImage query="medieval scholar writing manuscripts candlelight study historical painting" aspectRatio="4:5" maxWidth="110px"/>
+  <box flex={1}>
+    **亡命知識人**
+
+    迫害された学者が地方に逃れ、新しい学派や政治思想を形成する。
+  </box>
+</row>
+<divider/>
+<row align="start">
+  <AsyncImage query="historic mountain castle remote noble residence medieval landscape" aspectRatio="4:5" maxWidth="110px"/>
+  <box flex={1}>
+    **旧王朝・貴族**
+
+    王朝滅亡後も、系譜、官位、古い法制度、宮廷文化を継承する。
+  </box>
+</row>
+<divider/>
+<row align="start">
+  <AsyncImage query="traditional artisan pottery weaving workshop historical village" aspectRatio="4:5" maxWidth="110px"/>
+  <box flex={1}>
+    **職人共同体**
+
+    大都市で失われた工芸技術や製造方法を地方で継承する。
+  </box>
+</row>
+
+文明全体が衰退しても、すべての知識が均等に失われるわけではありません。
+
+数百年後に辺境で保存されていた古文書や技術が再発見され、文明復興のきっかけになることもあります。
+
+## 19. 辺境から中心への変化
+
+かつて辺境だった地域が、新しい交易路や技術、資源の発見によって繁栄することもあります。
+
+<card gap={2}>
+  <title>旧帝国西部の400年間</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"capital","label":"旧帝国首都の経済力"},{"dataKey":"frontier","label":"西部辺境の経済力"}],"yAxisMin":0,"data":[{"year":"600","capital":95,"frontier":15},{"year":"650","capital":85,"frontier":20},{"year":"700","capital":45,"frontier":25},{"year":"750","capital":30,"frontier":40},{"year":"800","capital":25,"frontier":55},{"year":"850","capital":35,"frontier":75},{"year":"900","capital":40,"frontier":90},{"year":"950","capital":50,"frontier":110},{"year":"1000","capital":60,"frontier":135}]}}/>
+  <caption>架空の相対経済指数。辺境から文明の中心への移行例。</caption>
+</card>
+
+新しい港湾、鉱山、産業、観光地、大学などの成立によって、世界の経済的中心地そのものが移動していきます。
+
+原初六都市国家の系譜は維持しますが、世界の中心都市が永遠に原初六都市のいずれかである必要はありません。
+
+## 20. 統合シミュレーション例
+
+### 『滅びた帝国と西方辺境の500年』
+
+<box border radius="lg" padding={3}>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>世界暦620年</caption>
+      **帝国の黄金時代**
+
+      西方地方は帝国の食糧供給地として機能。政治的影響力は小さい。
+    </list-item>
+    <list-item>
+      <caption>世界暦670年</caption>
+      **帝国金融恐慌**
+
+      銀行破綻と税収減少によって、地方への財政移転が停止する。
+    </list-item>
+    <list-item>
+      <caption>世界暦690年</caption>
+      **西方地方の辺境化**
+
+      失業、交通網の衰退、行政官の撤退が進行する。
+    </list-item>
+    <list-item>
+      <caption>世界暦720年</caption>
+      **西方自治評議会の成立**
+
+      地方商人、農民、旧貴族、聖職者が共同で地域行政を維持する。
+    </list-item>
+    <list-item>
+      <caption>世界暦750年</caption>
+      **亡命学者の流入**
+
+      帝国で迫害された知識人が西方へ移住し、古い文献を保存する。
+    </list-item>
+    <list-item>
+      <caption>世界暦780年</caption>
+      **西方信用券の流通**
+
+      地方商会が発行した信用証書が地域通貨へ発展する。
+    </list-item>
+    <list-item>
+      <caption>世界暦830年</caption>
+      **西方自治連盟の成立**
+
+      複数の地方共同体が共通市場と共同議会を形成する。
+    </list-item>
+    <list-item>
+      <caption>世界暦900年</caption>
+      **西方連邦の独立承認**
+
+      帝国政府は統治能力の回復が困難と判断し、独立を承認する。
+    </list-item>
+    <list-item>
+      <caption>世界暦980年</caption>
+      **古典文化の復興**
+
+      辺境の宗教施設で保存されていた古代文献が翻訳され、学術革命が始まる。
+    </list-item>
+    <list-item>
+      <caption>世界暦1120年</caption>
+      **西方文明の黄金時代**
+
+      金融、学術、工業、観光が発展。旧帝国から多数の旅行者が訪れる。
+    </list-item>
+  </list>
+  <caption>仕様を組み合わせた架空の歴史であり、実際のシミュレーション結果ではありません。</caption>
+</box>
+
+かつて中央政府から見捨てられた辺境が、500年後には旧帝国の経済や学術を支える存在になっています。
+
+もちろん、復興に失敗して数百年間荒廃し続ける歴史も発生し得ます。
+
+## 21. 地図モードの追加
+
+| 地図モード | 表示内容 |
+|---|---|
+| 辺境化率 | タイル内の辺境面積 |
+| 経済荒廃率 | 生産設備・経済基盤の喪失 |
+| 政府実効支配 | 中央政府の統治能力 |
+| 地方自治 | 地方政府の権限・能力 |
+| 対抗勢力 | 各政治組織の実効支配 |
+| 住民支持 | 政府・地方勢力への支持 |
+| 国内統治負担 | 国内危機による国家資源の消費 |
+| 辺境経済 | 地方独自の生産・交易 |
+| 地方通貨圏 | 地方通貨の流通地域 |
+| 外国依存 | 外国援助・権威への依存 |
+| 文明保存 | 知識・文化・技術の残存状況 |
+| 復興状況 | 荒廃地域の回復と再開発 |
+
+特に、法的国境と実効支配の地図を切り替えることで、帝国の見かけ上の大きさと実際の統治能力の違いを把握できるようにします。
+
+## 22. 新しいLEGACYとヘッドライン
+
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦690年　重大ニュース</caption>
+  **帝国西部で行政機能が相次いで停止**
+
+  <text size="sm" color="secondary">財政危機と産業衰退により、中央政府の実効支配が急速に縮小。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦780年　経済史</caption>
+  **西方辺境で独自通貨が誕生**
+
+  <text size="sm" color="secondary">地方商会の信用証書が広域的な決済手段として普及する。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦900年　LEGACY</caption>
+  **西方自治共同体、独立国家へ**
+
+  <text size="sm" color="secondary">180年間にわたる地方自治を経て、西方連邦が国際的に承認される。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦980年　LEGACY</caption>
+  **辺境の修道院から失われた古代文献を発見**
+
+  <text size="sm" color="secondary">帝国崩壊以前の学術文献が再発見され、文明復興の契機となる。</text>
+</box>
+
+---
+
+## 23. 正式仕様17の選択
+
+<card gap={3}>
+  <caption>仕様策定 17 / 20</caption>
+  <title size="lg">辺境経済・抵抗勢力</title>
+  <caption>従来の正式仕様との整合性を考慮した推奨案です。</caption>
+  {#each qs as q,i}
+    <checkbox checked={a[i]} onChange={v=>setA(old=>old.map((x,j)=>i===j?v:x))}>
+      **{i+1}. {q[0]}**
+
+      <text size="sm" color="secondary">{q[1]}</text>
+    </checkbox>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <row align="center">
+    <caption>採用予定項目</caption>
+    <spacer/>
+    <title size="xl">{a.filter(Boolean).length} / 23</title>
+  </row>
+  <button block variant="outline" onClick={()=>setA(qs.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様17の選択："+qs.map((q,i)=>q[0]+"="+(a[i]?q[1]:"再検討")).join("、")+"。"+(a.every(Boolean)?"正式仕様17を確定し、18に進みましょう。":"未採用項目を再検討しましょう。"))}>正式仕様17を確定する</button>
+</card>
+
+## 現在の仕様策定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・文明の記憶","人口・民族・文化・大移動・旅行","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<16?"check-circle-filled":i===16?"circle-dot":"circle"} color={i<16?"success":i===16?"#648bbd":"tertiary"} size="sm"/>
+      <text size="sm" color="secondary">{String(i+1).padStart(2,"0")}</text>
+      <box flex={1}><text size="sm" color={i>16?"secondary":"default"} weight={i===16?"medium":"normal"}>{s}</text></box>
+      {#if i===16}<caption>検討中</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回の新規提案は、六つの統治能力、12種類の対抗勢力属性、辺境の独自通貨、残存経済資産の再利用、国内統治資源の配分です。
+
+辺境化の速度、国家形成の判定係数、タイル内部の複数組織を管理するデータ構造、計算負荷の最適化は未確定です。GitHubへの変更もまだ行っていません。
+
+---
+
+次は **正式仕様18：技術・学術・疫病・気候** です。
+
+ここでは特に、技術を単一のレベルとして管理する従来の方式を見直したいと思います。
+
+数学、医学、農学、哲学、冶金学、航海術、建築学、経済学などがそれぞれ独立して発展し、異なる学問分野の融合によって新しい技術が誕生する仕組みです。
+
+また、文明が発展しても疫病や気候変動によって衰退し、知識そのものが失われる可能性を残します。
+
+CIVITASでは、歴史が進むことと文明が進歩することは、必ずしも同じではないのです。

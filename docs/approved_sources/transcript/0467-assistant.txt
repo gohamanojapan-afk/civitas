@@ -1,0 +1,319 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様01〜04 確定</text>
+  <spacer/>
+  <caption>05 詳細検討中</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="20%" height="100%"/>
+</box>
+
+## 05-A. 政治思想の基本構造（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 思想生成 | 12軸の組み合わせによる自然生成 |
+| 思想名称 | 属性・思想家・発祥都市による自動命名 |
+| 無政府主義 | 独立した思想として発生可能 |
+| 無政府状態 | 思想とは独立した統治崩壊状態 |
+| 蛮族化 | 文明崩壊から自然発生 |
+| 略奪勢力 | 定住・組織化・建国を許容 |
+| 技術喪失 | 知識・実用技術の双方で発生可能 |
+| 暗黒時代 | LEGACYとして歴史に記録 |
+
+---
+
+# 05-B. 政治思想の構成要素と詳細仕様
+
+今回は、12軸の意味をさらに明確にして、思想の発明から国家の政治体制成立までの仕組みを整備します。
+
+## 1. 12思想軸の体系化
+
+12軸を4つの分野に整理すると、政治思想の違いが理解しやすくなります。
+
+<box gap={3}>
+  {#each [{n:"Ⅰ. 統治の正統性",c:"#b99a54",a:[["世襲性","血統による権力継承"],["民意重視","人民の意思による正統性"],["宗教依存性","宗教的権威による正統性"]]},{n:"Ⅱ. 国家と権力",c:"#648fb8",a:[["国家必要性","国家機構の存在をどこまで必要とするか"],["中央集権性","中央への権力集中"],["法治性","法による統治権力の制限"]]},{n:"Ⅲ. 社会と経済",c:"#6fa68e",a:[["個人主義","個人の自由と集団の利益の関係"],["経済的平等性","経済格差の是正"],["財産共有性","財産・生産手段の共同所有"]]},{n:"Ⅳ. 文明と対外関係",c:"#a18ac4",a:[["伝統重視","既存の慣習・制度の維持"],["排他性","異なる価値観への不寛容"],["拡張志向","領土・文明圏の拡大"]]}] as g}
+    <box border radius="lg" padding={3} gap={2}>
+      <row align="center">
+        <box background={g.c} width="5px" height="22px" radius="sm"/>
+        **{g.n}**
+      </row>
+      {#each g.a as a}
+        <row align="start">
+          <text weight="medium" size="sm" width="100px">{a[0]}</text>
+          <box flex={1}><text size="sm" color="secondary">{a[1]}</text></box>
+        </row>
+      {/each}
+    </box>
+  {/each}
+</box>
+
+ただし、世襲性・民意重視・宗教依存性の合計を100にする必要はありません。
+
+例えば、国民による支持と宗教的承認の双方を必要とする世襲君主という政治制度も成立できます。
+
+## 2. 思想・制度・実態の三層構造
+
+12軸は思想の理想を示すものであり、国家の現状を直接示すものではありません。
+
+<card gap={3}>
+  <title>ある立憲王国の政治構造</title>
+  <caption>架空の国家における比較例</caption>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#729bc9" radius="sm"/><caption>建国思想</caption></row>
+    <row gap={1}><box size="10px" background="#6fa68e" radius="sm"/><caption>法的制度</caption></row>
+    <row gap={1}><box size="10px" background="#c18b63" radius="sm"/><caption>政治の実態</caption></row>
+  </row>
+  {#each [{n:"世襲性",v:[80,85,90]},{n:"民意重視",v:[80,75,25]},{n:"法治性",v:[95,90,35]},{n:"中央集権性",v:[40,45,90]},{n:"個人主義",v:[85,80,30]},{n:"排他性",v:[20,25,75]}] as a}
+    <box gap={1}>
+      <text size="sm" weight="medium">{a.n}</text>
+      {#each a.v as v,i}
+        <row align="center" gap={2}>
+          <box flex={1} height={8} background="surface-tertiary" radius="sm" clip={true}>
+            <box height="100%" width={`${v}%`} background={["#729bc9","#6fa68e","#c18b63"][i]}/>
+          </box>
+          <text size="xs" width="24px" textAlign="end">{v}</text>
+        </row>
+      {/each}
+    </box>
+  {/each}
+</card>
+
+この王国では、憲法上は人民の権利が保障されていますが、実際には王族が権力を独占しています。
+
+この乖離が国民の不満、改革運動、革命、政党分裂などの原因になります。
+
+## 3. 政治制度も組み合わせで生成する
+
+政治制度についても、単一の名称で分類するのではなく、複数の制度的要素から構成します。
+
+| 制度要素 | 選択可能な制度例 |
+|---|---|
+| 国家元首 | 王・皇帝・大統領・宗教指導者・合議体・不在 |
+| 元首の選出 | 世襲・選挙・任命・宗教的認定 |
+| 行政府 | 君主直属・議院内閣・大統領制・評議会 |
+| 立法機関 | 不在・貴族院・人民議会・二院制 |
+| 選挙権 | 身分制・財産制・普通選挙 |
+| 政党制度 | 禁止・一党制・複数政党制 |
+| 司法 | 統治者直属・宗教裁判・独立司法 |
+| 地方制度 | 直轄・封建・自治・連邦 |
+| 経済制度 | 私有制・混合経済・共同所有 |
+| 宗教制度 | 国教・複数公認宗教・政教分離 |
+
+例えば、皇帝を選挙によって選出し、地方王国が自治権を持ち、人民議会が中央政府の予算を承認する帝国も成立可能です。
+
+政治体制の名称は、この制度の組み合わせから生成します。
+
+## 4. 思想の発明と系譜
+
+思想は突然、無関係な12軸の組み合わせとして誕生するのではなく、既存思想の問題点を修正する形で発展することを提案します。
+
+<svg viewBox="0 0 350 300" width="100%">
+  <g stroke="#929ca5" strokeWidth="1.5" fill="none">
+    <path d="M175 54 V78 H80 V100 M175 78 H270 V100"/>
+    <path d="M80 144 V169 H55 V190 M80 169 H175 V190"/>
+    <path d="M270 144 V169 H295 V190"/>
+    <path d="M270 144 Q270 160 175 190" strokeDasharray="5 3"/>
+  </g>
+  {#each [{x:105,y:10,w:140,t:"伝統的王権思想",s:"原始学派",c:"#b99a54"},{x:15,y:100,w:130,t:"立憲王権思想",s:"法治性・民意重視 ↑",c:"#648fb8"},{x:205,y:100,w:130,t:"神聖統合思想",s:"宗教依存・拡張 ↑",c:"#a18ac4"},{x:3,y:190,w:104,t:"自由共和思想",s:"世襲性 ↓",c:"#6fa68e"},{x:123,y:190,w:104,t:"宗教立憲思想",s:"二学派の融合",c:"#b28b9b"},{x:243,y:190,w:104,t:"神聖帝国思想",s:"中央集権性 ↑",c:"#a18ac4"}] as n}
+    <rect x={n.x} y={n.y} width={n.w} height="44" rx="5" fill={n.c} fillOpacity=".2" stroke={n.c}/>
+    <text x={n.x+n.w/2} y={n.y+18} textAnchor="middle" fontSize="11" fill="currentColor">{n.t}</text>
+    <text x={n.x+n.w/2} y={n.y+33} textAnchor="middle" fontSize="9" fill="currentColor">{n.s}</text>
+  {/each}
+  <path d="M55 234 V250 H175 M175 234 V250 M295 234 V250 H175" stroke="#929ca5" strokeDasharray="4 4" fill="none"/>
+  <text x="175" y="275" fontSize="12" textAnchor="middle" fill="currentColor">さらなる分派・融合・復興</text>
+</svg>
+<caption>思想系譜の生成例。矢印の方向や発生順序は固定しません。</caption>
+
+思想家が新しい思想を提唱する際には、以下の情報を永続的に保存します。
+
+- 思想ID・名称・12軸の属性
+- 創始者・発祥地・発明年
+- 母体となった思想
+- 発明の背景となった社会問題
+- 著作・学派・後継者
+- 支持人口・採用国家・歴史的影響
+
+これにより、思想そのものにも王朝のような系譜が生まれます。
+
+## 5. 思想間の親和性
+
+従来は6思想間の親和性を固定された行列で管理していました。
+
+今回は12軸の距離から思想的な親和性を計算し、歴史的関係によって補正する方法を提案します。
+
+{@body const axes=["世襲性","民意重視","法治性","中央集権性","国家必要性","個人主義","経済的平等性","財産共有性","宗教依存性","伝統重視","排他性","拡張志向"]}
+{@body const a=[80,70,90,40,80,75,50,20,50,70,20,30]}
+{@body const [b,setB]=DIL.useState([5,95,90,30,75,90,70,30,20,35,15,25])}
+{@body const [hostility,setHostility]=DIL.useState(20)}
+{@body const similarity=100-a.reduce((s,v,i)=>s+Math.abs(v-b[i]),0)/12}
+{@body const affinity=Math.max(0,similarity-hostility*.6)}
+<card gap={3}>
+  <title>思想間の親和性モデル</title>
+  <row>
+    <box size="10px" background="#729bc9" radius="sm"/><caption>思想A（固定）</caption>
+    <box size="10px" background="#b68d48" radius="sm"/><caption>思想B（変更可能）</caption>
+  </row>
+  <svg viewBox="0 0 350 310" width="100%">
+    {#each [.25,.5,.75,1] as r}
+      <polygon points={axes.map((_,i)=>`${175+100*r*Math.sin(i*Math.PI/6)},${155-100*r*Math.cos(i*Math.PI/6)}`).join(" ")} fill="none" stroke="currentColor" opacity=".18"/>
+    {/each}
+    {#each axes as n,i}
+      <line x1="175" y1="155" x2={175+100*Math.sin(i*Math.PI/6)} y2={155-100*Math.cos(i*Math.PI/6)} stroke="currentColor" opacity=".15"/>
+      <text x={175+130*Math.sin(i*Math.PI/6)} y={159-130*Math.cos(i*Math.PI/6)} textAnchor="middle" fontSize="10" fill="currentColor">{n}</text>
+    {/each}
+    <polygon points={a.map((v,i)=>`${175+v*Math.sin(i*Math.PI/6)},${155-v*Math.cos(i*Math.PI/6)}`).join(" ")} fill="#729bc9" fillOpacity=".18" stroke="#729bc9" strokeWidth="2"/>
+    <polygon points={b.map((v,i)=>`${175+v*Math.sin(i*Math.PI/6)},${155-v*Math.cos(i*Math.PI/6)}`).join(" ")} fill="#b68d48" fillOpacity=".18" stroke="#b68d48" strokeWidth="2"/>
+  </svg>
+  <grid columns={2}>
+    <grid-item>
+      <caption>思想的類似度</caption>
+      <title size="2xl" tabularNums={true}>{similarity.toFixed(1)}%</title>
+    </grid-item>
+    <grid-item>
+      <caption>歴史補正後の親和性</caption>
+      <title size="2xl" tabularNums={true}>{affinity.toFixed(1)}%</title>
+    </grid-item>
+  </grid>
+  {#each axes as n,i}
+    <box gap={0}>
+      <row><label>{n}</label><spacer/><text size="sm">{b[i]}</text></row>
+      <slider min={0} max={100} step={5} value={b[i]} onChange={v=>setB(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  <row><label>歴史的怨恨</label><spacer/>{hostility}</row>
+  <slider min={0} max={100} step={5} value={hostility} onChange={setHostility}/>
+  <button block variant="outline" onClick={()=>{setB([...a]);setHostility(0)}}>同一思想・怨恨なしで比較</button>
+  <caption>検討用の簡易計算モデルです。</caption>
+</card>
+
+ただし、思想の類似度が高いからといって、必ずしも友好的になるとは限りません。
+
+同じ思想を掲げていても、正統な後継者の地位や思想的権威を争って対立することがあります。
+
+逆に、異なる思想でも共通の敵や経済的利益があれば協力できます。
+
+したがって、思想的類似度、正統性競争、歴史的怨恨、外交関係は独立して管理します。
+
+## 6. 思想の発展と変質
+
+思想そのものが時代とともに変化することも認めたいと思います。
+
+<card gap={2}>
+  <title>ある革命思想の400年間</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"freedom","label":"個人主義"},{"dataKey":"equality","label":"経済的平等性"},{"dataKey":"central","label":"中央集権性"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"0年","freedom":85,"equality":95,"central":20},{"year":"50年","freedom":80,"equality":90,"central":35},{"year":"100年","freedom":55,"equality":90,"central":65},{"year":"150年","freedom":25,"equality":85,"central":95},{"year":"200年","freedom":20,"equality":65,"central":95},{"year":"250年","freedom":45,"equality":60,"central":75},{"year":"300年","freedom":65,"equality":70,"central":50},{"year":"400年","freedom":85,"equality":80,"central":30}]}}/>
+  <caption>革命・戦争・体制維持・改革による架空の思想変化。</caption>
+</card>
+
+ここでは原典となる思想は変更せず、後継学派が新しい解釈を加える方式が適していると思います。
+
+これによって、原典への回帰を主張する原理主義者と、時代に合わせた改革を求める修正主義者の対立も生まれます。
+
+---
+
+## 7. 無政府地帯の内部構造
+
+前回確定した文明崩壊システムについて、さらに詳細を詰めます。
+
+無政府地帯を単なる空白地帯にするのではなく、複数の勢力が混在する地域として扱います。
+
+<svg viewBox="0 0 340 235" width="100%">
+  <rect x="5" y="5" width="330" height="225" rx="7" fill="#8b806b" fillOpacity=".18" stroke="#a2947d" strokeDasharray="5 4"/>
+  <path d="M15 20 L130 20 150 85 85 130 15 95Z" fill="#b68d48" fillOpacity=".35" stroke="#b68d48"/>
+  <path d="M145 20 L320 20 320 90 220 105 150 85Z" fill="#729bc9" fillOpacity=".3" stroke="#729bc9"/>
+  <path d="M15 110 L85 130 150 85 180 165 125 220 15 220Z" fill="#6fa68e" fillOpacity=".3" stroke="#6fa68e"/>
+  <path d="M220 105 L320 90 320 220 200 220 180 165Z" fill="#bc7973" fillOpacity=".3" stroke="#bc7973"/>
+  <g fontSize="12" textAnchor="middle" fill="currentColor">
+    <text x="77" y="60">地方軍閥</text>
+    <text x="240" y="55">旧政府残存勢力</text>
+    <text x="75" y="180">自治共同体</text>
+    <text x="264" y="175">略奪勢力</text>
+    <text x="172" y="115" fontSize="10">支配空白</text>
+  </g>
+  <g fill="#b3b6b0" stroke="#6d7476">
+    <rect x="158" y="130" width="12" height="12"/>
+    <rect x="173" y="135" width="9" height="9"/>
+    <rect x="162" y="146" width="10" height="8"/>
+  </g>
+  <text x="170" y="170" fontSize="10" fill="currentColor" textAnchor="middle">荒廃した旧首都</text>
+</svg>
+<caption>崩壊した国家の内部に複数の政治主体が存在する模式図。</caption>
+
+### 無政府地帯で発生する勢力
+
+| 勢力 | 主な活動・発展経路 |
+|---|---|
+| 旧政府残存勢力 | 旧国家の再建 |
+| 地方軍閥 | 領域支配・独立国家化 |
+| 略奪勢力 | 周辺都市への襲撃・定住 |
+| 自治共同体 | 自給自足・共同防衛 |
+| 宗教共同体 | 信仰・教育・生活秩序の維持 |
+| 商業共同体 | 市場・交易路の再建 |
+| 亡命政府 | 外国の援助による復興 |
+
+無政府地帯の全住民が略奪勢力になるわけではありません。
+
+各勢力の発展は、食糧供給、社会的結束、残存インフラ、知識の保存、治安、外国からの援助によって変化します。
+
+## 8. 文明の退行と復興
+
+文明の水準も、単一の技術レベルではなく、複数の能力に分けて管理することを提案します。
+
+<card gap={3}>
+  <title>旧帝国の文明水準</title>
+  <row gap={3}>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>崩壊前</caption></row>
+    <row gap={1}><box size="10px" background="#b68d48"/><caption>崩壊後</caption></row>
+  </row>
+  {#each [{n:"農業生産能力",a:90,b:45},{n:"工業生産能力",a:95,b:12},{n:"交通・物流",a:90,b:15},{n:"行政・法制度",a:85,b:8},{n:"教育・学術",a:95,b:25},{n:"医療・衛生",a:85,b:18},{n:"知識の保存",a:98,b:55},{n:"文化的継承",a:95,b:80}] as v}
+    <box gap={1}>
+      <text size="sm">{v.n}</text>
+      {#each [v.a,v.b] as x,i}
+        <row align="center">
+          <box flex={1} height={9} background="surface-tertiary" radius="sm" clip={true}>
+            <box height="100%" width={`${x}%`} background={i===0?"#729bc9":"#b68d48"}/>
+          </box>
+          <text size="xs" width="24px" textAlign="end">{x}</text>
+        </row>
+      {/each}
+    </box>
+  {/each}
+  <caption>架空の文明崩壊例。各能力は独立して低下します。</caption>
+</card>
+
+工業技術を失っても、宗教や文化、歴史的記憶は残るかもしれません。
+
+原初六都市の一つが古代の知識を保存していれば、その都市が後世の文芸復興の中心となることもあります。
+
+ここで、仕様02の都市国家の存在意義がさらに大きくなります。
+
+---
+
+## 9. 正式仕様05-Bの詳細選択
+
+{@body const qs=[{n:"12思想軸",o:["4分野・12軸を独立管理","さらに思想軸を追加検討"]},{n:"政治構造",o:["思想・法的制度・政治実態の三層管理","思想と政治制度の二層管理"]},{n:"政治制度",o:["10制度要素の組み合わせから生成","既存の政治体制名から選択"]},{n:"思想の発明",o:["既存思想の修正・融合と独立発明を許容","既存思想からの派生のみ"]},{n:"思想家の誕生",o:["世界各地で誕生・都市国家の学術的優位を反映","原初六都市の権威機関に限定"]},{n:"思想の変化",o:["原典を保存し後継学派が変化","思想の属性そのものが変化"]},{n:"思想間の関係",o:["属性類似度・正統性競争・歴史的怨恨・外交関係を独立管理","属性類似度のみで管理"]},{n:"思想の支持率",o:["社会環境・政治的成果・階級・歴史により動的変化","一定の思想循環を導入"]},{n:"政治体制の転換",o:["合法的転換と革命を別条件で判定","支持率・制度・権力を一括評価","支持率3分の2で転換"]},{n:"無政府地帯",o:["複数の政治主体が混在・競争・統合","略奪勢力を中心に管理"]},{n:"文明水準",o:["8分野の能力を独立管理し退行・復興を許容","単一の文明レベルで管理"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 05 / 20 — 最終詳細案</caption>
+  <title size="lg">政治思想・制度・文明の退行</title>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様05-Bの選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様05を確定し、06に進みましょう。")}>正式仕様05を確定する</button>
+</card>
+
+今回の設計では、思想の数を固定しないことが大きな特徴になります。数千年のシミュレーションを通じて、その世界にしか存在しない政治思想史が形成されます。
+
+なお、思想や学派が無制限に増えると処理負荷が大きくなるため、活動中の学派と歴史資料として保存する学派を分ける必要があります。数値モデル、思想の命名規則、発生頻度は今後の調整事項です。GitHubへの変更はまだ行っていません。
+
+次は **正式仕様06：社会階級・政党・派閥・議会** です。

@@ -1,0 +1,680 @@
+{@body const qs=[["人口管理","年齢・性別・文化・宗教・階級・法的身分などを持つ人口集団単位で管理","地域ごとの総人口のみ管理"],["人口動態","出生・死亡・婚姻・世代交代を社会経済環境に応じて計算","一定の人口増加率を使用"],["人口転換","多産多死から少産少死への移行と逆行を許容","技術発展に比例して人口増加"],["人口収容力","食糧・住宅・衛生・雇用・物流による動的な収容力","土地面積による固定上限"],["民族の定義","祖先・言語・文化・自己認識・歴史的記憶を独立管理","祖先によって民族を固定"],["民族の形成","融合・分化・移民・解放・国家統合による新民族IDの自然生成","初期民族のみ使用"],["民族の系譜","複数の源流・派生・融合・休眠・復興を保存","単一の親民族のみ保存"],["帰属意識","地域・民族・宗教・国家・文明への複数の帰属を許容","一人につき一つの帰属"],["言語","言語の分化・融合・公用語・共通語・消滅・復興を管理","民族ごとに固定言語"],["移民の分類","10種類の移動属性と複数の移動理由を管理","通常移民と難民のみ"],["移民先の選択","安全・経済・文化・交通・家族・移民政策を総合評価","近隣の豊かな土地へ移動"],["移民の受け入れ","受容性・住宅・雇用・権利・社会統合を独立管理","人口収容力のみで判定"],["民族大移動","連鎖的な人口移動と受入地域の変化を許容","個別国家間の移民のみ"],["ディアスポラ","領土を持たない民族・国外共同体・送金・文化継承を管理","民族は領土を必要とする"],["文化融合","選択的な文化受容・混合文化・新文化IDの生成","多数派文化への自動同化"],["社会統合","経済・言語・政治・法的権利・文化・帰属意識を独立管理","単一の同化率で管理"],["民族間関係","協力・差別・分離・和解・混合・対立を可逆的に管理","民族構成比によって対立を判定"],["人口移動と国家形成","自治共同体・移民国家・帰還国家・既存国家への統合を許容","移民による国家形成なし"],["歴史的故郷","居住史・文化的故郷・現在の領有権・住民意思を独立管理","祖先の居住地を自動的に領土と認定"],["文化的記憶","アーティファクト・伝承・宗教・言語による世代間継承","文化は現在の居住地に依存"],["民族の消滅と復興","民族IDを永久保存し休眠・再発見・復興を許容","人口消滅時に民族データを削除"],["人口・民族史","人口転換・民族創生・大移動・文化融合などをLEGACYとして保存","人口増減のみ記録"]]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q[1]))}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様14 確定</text>
+  <spacer/>
+  <caption>14 / 20項目</caption>
+</row>
+<box height={7} background="surface-tertiary" radius="full" clip={true}>
+  <box height="100%" width="70%" background="#648bbd"/>
+</box>
+
+正式仕様14-A・14-Bの全33項目と統合追加仕様6項目、合計39項目を正式採用します。
+
+権威の陥落と再建、亡命、文化的アーティファクト、歴史の神話化、後世による歴史の政治利用までが確定しました。
+
+---
+
+# 15. 人口・民族・文化・大移動
+
+今回は、CIVITASの世界を構成する最も基本的な存在である「人間」を設計します。
+
+国家よりも長く存続する民族があり、民族よりも長く存続する文化があり、文化よりも長く存続する物語があります。
+
+一方で、数百年間の人口移動や婚姻、文化交流によって、それまで世界に存在しなかった民族が誕生することもあります。
+
+**民族をゲーム開始時に与えられた固定属性ではなく、歴史の結果として生まれる存在にします。**
+
+## 1. 過去の仕様変遷
+
+| バージョン | 関連する仕様 |
+|---|---|
+| v0.1〜0.9 | 人口増加・都市発展 |
+| v1.3 | 民族文化・少数派・自治 |
+| v1.5 | 食糧不足・人口減少 |
+| v1.8 | 祖先信仰・宗教伝播 |
+| v1.15 | 社会階級・混合文化 |
+| v2.4 | 亡命者の聖域 |
+| v2.9 | 民族大移動・連鎖的移住 |
+| v3.0 | 荒廃・辺境化・人口流出 |
+| 正式仕様12-B | 帰属意識・国民形成 |
+| 正式仕様12-C | 奴隷制・強制移民・文化融合 |
+| 正式仕様14-B | 文化的記憶・神話・伝承 |
+
+今回はこれらを人口集団の管理システムとして統合します。
+
+## 2. 人口集団の基本構造
+
+約3000の陸地タイルを持つ世界で、すべての人間を個別に計算することは現実的ではありません。
+
+一般住民は共通属性を持つ人口集団（Population Cohort）として管理し、歴史的に重要な人物は個別に管理します。
+
+<card gap={2}>
+  <caption>人口集団 No.01842・架空の表示例</caption>
+  <title size="xl">ポルト市のアストリア系商人</title>
+  <title size="2xl" tabularNums={true}>12,840人</title>
+  <divider/>
+  {#each [["居住地","ポルト市"],["祖先の出身地","旧アストリア王国"],["民族意識","アストリア系ポルト人"],["主言語","ポルト語"],["家庭内言語","古アストリア語"],["宗教","普遍慈愛教"],["社会階級","商人"],["法的身分","自由民・市民権保有"],["国家への帰属","ポルト共和国"],["移民世代","第5〜7世代"],["文化的記憶","『帰らざる海の歌』"]] as x}
+    <row align="start">
+      <caption>{x[0]}</caption>
+      <spacer/>
+      <text size="sm" textAlign="end">{x[1]}</text>
+    </row>
+  {/each}
+</card>
+
+人口集団は、婚姻、職業変更、改宗、移住、法的身分の変化などによって分割・統合されます。
+
+ただし、計算効率のために集団を統合しても、重要な民族的系譜や歴史的出身地を失わない設計にします。
+
+## 3. 人口増減と世代交代
+
+人口増加率を固定する方式は採用しません。
+
+出生率と死亡率を独立して計算します。
+
+| 出生率に影響する要因 | 死亡率に影響する要因 |
+|---|---|
+| 食糧供給 | 飢饉・栄養不足 |
+| 住宅事情 | 疫病・衛生環境 |
+| 婚姻制度 | 戦争・迫害 |
+| 宗教・文化 | 医療技術 |
+| 女性の教育・権利 | 自然災害 |
+| 乳幼児死亡率 | 年齢構成 |
+| 雇用・所得 | 労働環境 |
+| 社会保障 | 公共インフラ |
+
+年齢構成については、まず以下の6区分を提案します。
+
+<card gap={2}>
+  <title>人口構成の変化</title>
+  <grid columns={2} gap={3}>
+    <grid-item>
+      <text textAlign="center" weight="medium">農業文明</text>
+      <svg viewBox="0 0 155 185" width="100%">
+        {#each [3,7,12,18,26,34] as v,i}
+          <rect x={77-v*1.7} y={10+i*27} width={v*1.7} height="21" fill="#729bc9" rx="2"/>
+          <rect x="79" y={10+i*27} width={v*1.7} height="21" fill="#a18ac4" rx="2"/>
+        {/each}
+      </svg>
+    </grid-item>
+    <grid-item>
+      <text textAlign="center" weight="medium">成熟した工業文明</text>
+      <svg viewBox="0 0 155 185" width="100%">
+        {#each [15,18,20,19,15,13] as v,i}
+          <rect x={77-v*2.8} y={10+i*27} width={v*2.8} height="21" fill="#729bc9" rx="2"/>
+          <rect x="79" y={10+i*27} width={v*2.8} height="21" fill="#a18ac4" rx="2"/>
+        {/each}
+      </svg>
+    </grid-item>
+  </grid>
+  <caption>上から75歳以上、60〜74歳、45〜59歳、30〜44歳、15〜29歳、0〜14歳。架空の人口ピラミッド。</caption>
+</card>
+
+若年人口が多い国家は労働力や将来の人口増加に有利ですが、教育や食糧の需要も大きくなります。
+
+高齢化した国家は豊富な知識や資産を持つ一方、労働力不足や社会保障負担に直面する可能性があります。
+
+## 4. 人口転換
+
+文明の発展に伴い、出生率と死亡率の関係が変化します。
+
+<card gap={2}>
+  <title>文明発展と人口転換</title>
+  <Chart content={{"chartType":"line","xKey":"era","series":[{"dataKey":"birth","label":"出生率","valueSuffix":"‰"},{"dataKey":"death","label":"死亡率","valueSuffix":"‰"}],"yAxisMin":0,"data":[{"era":"初期農業","birth":43,"death":40},{"era":"農業発展","birth":42,"death":35},{"era":"衛生改善","birth":40,"death":20},{"era":"工業化","birth":30,"death":12},{"era":"都市化","birth":18,"death":9},{"era":"成熟社会","birth":9,"death":11}]}}/>
+  <caption>人口1000人当たりの年間出生・死亡数。説明用の架空モデル。</caption>
+</card>
+
+衛生や医療の改善によって死亡率が先に低下すると、人口爆発が起こります。
+
+その後、都市化や教育、生活様式の変化によって出生率が低下し、人口減少社会へ移行することもあります。
+
+ただし、すべての文明が同じ経路をたどる必要はありません。戦争や文明崩壊によって死亡率が再び上昇することも認めます。
+
+## 5. 土地の人口収容力
+
+人口収容力は固定値ではなく、文明の能力によって変化します。
+
+{@body const [food,setFood]=DIL.useState(80)}
+{@body const [housing,setHousing]=DIL.useState(65)}
+{@body const [jobs,setJobs]=DIL.useState(75)}
+{@body const [health,setHealth]=DIL.useState(60)}
+{@body const [logistics,setLogistics]=DIL.useState(85)}
+{@body const capacity=Math.round(100000*Math.pow(food/100,.35)*Math.pow(housing/100,.2)*Math.pow(jobs/100,.15)*Math.pow(health/100,.15)*Math.pow(logistics/100,.15))}
+<card gap={3}>
+  <title>都市の人口収容力</title>
+  <caption>基準収容人口10万人の架空都市</caption>
+  {#each [{n:"食糧供給能力",v:food,f:setFood},{n:"住宅供給能力",v:housing,f:setHousing},{n:"雇用環境",v:jobs,f:setJobs},{n:"医療・衛生",v:health,f:setHealth},{n:"交通・物流",v:logistics,f:setLogistics}] as x}
+    <box gap={1}>
+      <row><label>{x.n}</label><spacer/>{x.v}%</row>
+      <slider min={0} max={150} step={5} value={x.v} onChange={x.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>推定持続可能人口</caption>
+  <title size="2xl" tabularNums={true}>{capacity.toLocaleString()}人</title>
+  <caption>説明用の暫定モデル。実際には輸入、備蓄、土地利用、技術、資本なども反映します。</caption>
+</card>
+
+収容力を超えた人口が直ちに死亡するわけではありません。
+
+住宅価格の上昇、食糧価格の高騰、貧困、衛生悪化、移住などを通じて人口が調整されます。
+
+大都市は自らの農業生産能力が低くても、広大な経済圏から食糧を輸入することで数百万人を養えるようにします。
+
+## 6. 民族を構成する六つの要素
+
+民族は血統だけでは定義しません。
+
+| 構成要素 | 内容 |
+|---|---|
+| 祖先・系譜 | 人口集団の歴史的な由来 |
+| 言語 | 日常言語・母語・共通語 |
+| 文化 | 生活習慣・芸術・食文化 |
+| 宗教的伝統 | 信仰・儀礼・宗教史 |
+| 歴史的記憶 | 故郷・英雄伝・迫害・建国神話 |
+| 自己認識 | 自分を何者と認識しているか |
+
+祖先が異なっていても、共通の言語や文化、歴史的経験によって同じ民族を形成することがあります。
+
+逆に、同じ祖先を持つ人々が数百年間の分断を経て、異なる民族になることもあります。
+
+## 7. 新しい民族の誕生
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 290" width="100%">
+    <rect x="10" y="10" width="145" height="48" rx="6" fill="#729bc9" fillOpacity=".2" stroke="#729bc9"/>
+    <rect x="185" y="10" width="145" height="48" rx="6" fill="#b99a54" fillOpacity=".2" stroke="#b99a54"/>
+    <text x="82" y="30" textAnchor="middle" fontSize="12" fill="currentColor">アストリア民族</text>
+    <text x="82" y="46" textAnchor="middle" fontSize="10" fill="currentColor">移民・解放民</text>
+    <text x="257" y="30" textAnchor="middle" fontSize="12" fill="currentColor">ポルト民族</text>
+    <text x="257" y="46" textAnchor="middle" fontSize="10" fill="currentColor">現地住民</text>
+    <path d="M82 58 V82 H170 M257 58 V82 H170 V106" stroke="#929ca5" strokeWidth="1.5" fill="none"/>
+    <rect x="70" y="106" width="200" height="45" rx="6" fill="#a18ac4" fillOpacity=".15" stroke="#a18ac4"/>
+    <text x="170" y="124" textAnchor="middle" fontSize="12" fill="currentColor">婚姻・共通生活・文化交流</text>
+    <text x="170" y="140" textAnchor="middle" fontSize="10" fill="currentColor">数世代にわたる変化</text>
+    <path d="M170 151 V182" stroke="#929ca5" strokeWidth="1.5"/>
+    <rect x="65" y="182" width="210" height="47" rx="6" fill="#6fa68e" fillOpacity=".2" stroke="#6fa68e"/>
+    <text x="170" y="201" textAnchor="middle" fontSize="13" fontWeight="bold" fill="currentColor">新ポルト民族の誕生</text>
+    <text x="170" y="217" textAnchor="middle" fontSize="10" fill="currentColor">新しいEthnicity IDを付与</text>
+    <path d="M170 229 V250" stroke="#929ca5"/>
+    <text x="170" y="269" textAnchor="middle" fontSize="11" fill="currentColor">独自の言語・文学・帰属意識</text>
+  </svg>
+  <caption>複数の民族を源流とする新しい民族の形成例。</caption>
+</box>
+
+新民族の誕生には、共通生活の継続、独自の文化、自己認識、世代間継承などが必要です。
+
+人口構成比が一定値に達しただけで、新民族が機械的に誕生することは避けます。
+
+民族数に固定上限は設けません。
+
+## 8. 複数の帰属意識
+
+仕様12-Bで確定した国民形成を、人口集団の内部まで反映します。
+
+<card gap={2}>
+  <title>あるポルト市民の帰属意識</title>
+  {#each [{n:"ポルト市民",v:95},{n:"南方連邦国民",v:85},{n:"アストリア民族",v:65},{n:"普遍慈愛教徒",v:80},{n:"西方文明圏",v:45},{n:"旧アストリア王国民",v:15}] as x}
+    <box gap={1}>
+      <row><text size="sm">{x.n}</text><spacer/>{x.v}</row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>帰属意識は独立した強度として管理するため、合計100には限定しません。</caption>
+</card>
+
+平時には市民としての帰属意識が強く、外国から攻撃された際には連邦国民としての意識が強くなるかもしれません。
+
+宗教迫害が始まれば、国家よりも宗教共同体への帰属意識が強くなる可能性もあります。
+
+階級や世代によっても帰属意識は異なります。
+
+## 9. 言語の誕生・分化・融合
+
+言語についても民族とは独立したIDを持たせます。
+
+| 言語現象 | 内容 |
+|---|---|
+| 言語分化 | 地理的・政治的分断による変化 |
+| 方言形成 | 地域ごとの発音・語彙の変化 |
+| 共通語 | 交易・外交・学術に用いる言語 |
+| 混合言語 | 異なる言語共同体の交流による形成 |
+| 公用語化 | 国家による行政・教育言語の指定 |
+| 古典語化 | 日常使用を失っても宗教・学術に存続 |
+| 言語消滅 | 使用者と継承者の喪失 |
+| 言語復興 | 古文書・教育・民族運動による再生 |
+
+帝国が滅亡しても、その帝国の言語が数百年間、宗教や学術、国際外交の共通語として使われ続けることを認めます。
+
+また、聖典が古い言語で書かれているため、一般信徒には読めず、聖職者が解釈を独占するという状況も発生できます。
+
+翻訳技術や識字率の向上が宗教改革につながる仕組みです。
+
+---
+
+## 10. 人口移動の10種類
+
+| 移動属性 | 主な背景 |
+|---|---|
+| 経済移民 | 雇用・所得・商業 |
+| 開拓移民 | 農地・居住地の獲得 |
+| 学術移民 | 教育・研究・技術 |
+| 宗教移民 | 信仰・宗教共同体 |
+| 政治亡命 | 政治的迫害・政権崩壊 |
+| 戦争難民 | 戦乱・治安悪化 |
+| 環境難民 | 飢饉・気候変動・災害 |
+| 強制移民 | 追放・強制移住 |
+| 捕虜・奴隷移送 | 戦争・奴隷制度 |
+| 帰還移民 | 故郷・祖先の土地への帰還 |
+
+複数の移動理由が重なることも認めます。
+
+移民は人口だけでなく、技術、資産、職業能力、言語、宗教、文化的アーティファクトを携えて移動します。
+
+強制移民については、本人の意思に反する移動であることを明確に記録し、自由な移住とは区別します。
+
+## 11. 移民先の選択
+
+{@body const [safe,setSafe]=DIL.useState(85)}
+{@body const [wealth,setWealth]=DIL.useState(65)}
+{@body const [kin,setKin]=DIL.useState(40)}
+{@body const [welcome,setWelcome]=DIL.useState(75)}
+{@body const [access,setAccess]=DIL.useState(60)}
+{@body const [mtype,setMtype]=DIL.useState("refugee")}
+{@body const weights=mtype==="refugee"?[.45,.1,.15,.2,.1]:mtype==="economic"?[.15,.4,.15,.15,.15]:[.2,.1,.45,.15,.1]}
+{@body const attraction=[safe,wealth,kin,welcome,access].reduce((s,v,i)=>s+v*weights[i],0)}
+<card gap={3}>
+  <title>移民先の魅力度</title>
+  <segmented-control value={mtype} onChange={setMtype} options={[{"label":"難民","value":"refugee"},{"label":"経済移民","value":"economic"},{"label":"帰還移民","value":"return"}]}/>
+  {#each [{n:"安全性",v:safe,f:setSafe},{n:"経済的機会",v:wealth,f:setWealth},{n:"家族・民族とのつながり",v:kin,f:setKin},{n:"受け入れ政策",v:welcome,f:setWelcome},{n:"交通・到達可能性",v:access,f:setAccess}] as x}
+    <box gap={1}>
+      <row><label>{x.n}</label><spacer/>{x.v}</row>
+      <slider min={0} max={100} step={5} value={x.v} onChange={x.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>移住先としての魅力度</caption>
+  <title size="2xl">{attraction.toFixed(1)} / 100</title>
+  <box height={12} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${attraction}%`} background="#729bc9"/></box>
+  <caption>移動理由によって評価の重みを変える暫定モデルです。</caption>
+</card>
+
+難民は安全性を優先し、経済移民は雇用や所得を重視します。
+
+また、既に同じ民族の共同体が存在する土地には、後続の移民が集まりやすくなります。
+
+## 12. 民族大移動と連鎖的な人口移動
+
+以前検討した、帝国の拡大や戦乱を契機として、人口移動が大陸全体へ波及する仕組みです。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 255" width="100%">
+    <defs>
+      <marker id="migration15" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8" fill="#929ca5"/></marker>
+    </defs>
+    <path d="M12 25 L110 12 L137 88 L105 151 L18 133 Z" fill="#bc7973" fillOpacity=".23" stroke="#bc7973"/>
+    <path d="M140 15 L260 25 L285 112 L204 152 L139 90 Z" fill="#729bc9" fillOpacity=".2" stroke="#729bc9"/>
+    <path d="M18 142 L105 160 L202 157 L177 240 L20 225 Z" fill="#b99a54" fillOpacity=".2" stroke="#b99a54"/>
+    <path d="M212 166 L287 120 L330 175 L312 240 L205 240 Z" fill="#6fa68e" fillOpacity=".2" stroke="#6fa68e"/>
+    <text x="67" y="59" fontSize="13" textAnchor="middle" fill="currentColor">拡張帝国</text>
+    <text x="210" y="57" fontSize="12" textAnchor="middle" fill="currentColor">東方王国</text>
+    <text x="92" y="206" fontSize="12" textAnchor="middle" fill="currentColor">南方地域</text>
+    <text x="268" y="212" fontSize="12" textAnchor="middle" fill="currentColor">新天地</text>
+    <path d="M65 85 Q125 55 188 90" stroke="#929ca5" strokeWidth="5" fill="none" markerEnd="url(#migration15)"/>
+    <path d="M65 100 Q42 145 85 181" stroke="#929ca5" strokeWidth="4" fill="none" markerEnd="url(#migration15)"/>
+    <path d="M212 95 Q244 128 263 175" stroke="#929ca5" strokeWidth="4" fill="none" markerEnd="url(#migration15)"/>
+    <path d="M120 192 Q185 205 240 195" stroke="#929ca5" strokeWidth="3" fill="none" markerEnd="url(#migration15)"/>
+  </svg>
+  <caption>戦争を契機とした連鎖的な人口移動の概念図。</caption>
+</box>
+
+大量の難民が流入した地域では、住宅や食糧、雇用への需要が増加します。
+
+受け入れ能力が十分であれば経済発展につながりますが、不足していれば社会的摩擦や二次的な人口流出が起こる可能性があります。
+
+こうして、最初の戦争とは直接関係のない遠方の地域まで人口構成が変化します。
+
+ただし、民族が異なること自体を戦争の必然的な原因とはしません。資源不足、差別、政治的扇動、統治能力などを独立して評価します。
+
+## 13. 移民がもたらす文明の変化
+
+| 分野 | 想定される変化 |
+|---|---|
+| 農業 | 新しい作物・栽培技術 |
+| 工業 | 熟練労働者・製造技術 |
+| 商業 | 国際的な商業ネットワーク |
+| 金融 | 資本・信用・送金網 |
+| 学術 | 研究者・書籍・新しい学派 |
+| 宗教 | 新宗派・信仰の融合 |
+| 芸術 | 音楽・文学・美術 |
+| 食文化 | 料理・菓子・保存技術 |
+| 政治 | 新思想・自治運動 |
+| 人口 | 労働力・年齢構成の変化 |
+
+捕虜や奴隷、亡命者が残した文化が、後世には受け入れ国を代表する文化となることもあります。
+
+その文化の発展と、強制移住によって生じた被害は別々に記録します。
+
+## 14. 領土を持たない民族
+
+民族が国家や領土を失っても存続できるようにします。
+
+これはディアスポラ（離散共同体）の仕組みです。
+
+<card gap={2}>
+  <title>アストリア民族の世界分布</title>
+  <caption>旧王国滅亡から400年後・架空例</caption>
+  <title size="2xl">248万人</title>
+  <caption>独立国家なし</caption>
+  <Chart content={{"chartType":"pie","nameKey":"region","valueKey":"pop","data":[{"region":"ポルト共和国","pop":95},{"region":"南方連邦","pop":65},{"region":"東方帝国","pop":42},{"region":"旧王国領","pop":28},{"region":"その他","pop":18}]}}/>
+  <caption>人口単位：万人</caption>
+  <divider/>
+  {#each [{n:"民族意識",v:85},{n:"祖先の言語の継承",v:45},{n:"宗教的伝統",v:80},{n:"国外共同体の連携",v:90},{n:"故郷への帰還志向",v:35}] as x}
+    <box gap={1}>
+      <row><caption>{x.n}</caption><spacer/>{x.v}</row>
+      <box height={8} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#a18ac4"/></box>
+    </box>
+  {/each}
+</card>
+
+離散共同体は、宗教施設、学校、商業組織、文化団体、婚姻、送金などによって結びつきます。
+
+祖先の言語を失っても、宗教や文学によって民族意識を維持することができます。
+
+また、国外の共同体が故郷よりも豊かになり、故郷の政治や経済に影響を与える場合もあります。
+
+## 15. 移民の社会統合
+
+同化と統合を区別します。
+
+文化的に異なっていても、同じ国家の市民として協力する社会は成立します。
+
+<card gap={2}>
+  <title>移民共同体の社会統合</title>
+  <caption>移住から50年後の架空例</caption>
+  {#each [{n:"経済参加",v:90},{n:"共通言語の習得",v:85},{n:"政治参加",v:65},{n:"法的権利の平等",v:95},{n:"国家への帰属意識",v:80},{n:"多数派文化への同化",v:30}] as x}
+    <box gap={1}>
+      <row><text size="sm">{x.n}</text><spacer/>{x.v}</row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${x.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+</card>
+
+この共同体は独自の文化を強く維持していますが、経済や法律、国民意識の面では高度に統合されています。
+
+反対に、言語や生活文化が多数派とほぼ同じでも、法的差別が残っている社会も存在できます。
+
+## 16. 世代交代による文化の変化
+
+<card gap={2}>
+  <title>移民の子孫における帰属意識</title>
+  <Chart content={{"chartType":"line","xKey":"generation","series":[{"dataKey":"origin","label":"祖先の民族意識"},{"dataKey":"nation","label":"居住国への帰属"},{"dataKey":"new","label":"新しい混合文化への帰属"}],"yAxisMin":0,"yAxisMax":100,"data":[{"generation":"第1世代","origin":95,"nation":20,"new":5},{"generation":"第2世代","origin":80,"nation":40,"new":15},{"generation":"第3世代","origin":65,"nation":60,"new":35},{"generation":"第4世代","origin":50,"nation":75,"new":55},{"generation":"第5世代","origin":40,"nation":85,"new":75},{"generation":"第6世代","origin":35,"nation":90,"new":90}]}}/>
+  <caption>複数の帰属意識が共存しながら、新しい文化が形成される架空例。</caption>
+</card>
+
+ただし、差別や迫害を受けた場合には、祖先の民族意識が再び強まることもあります。
+
+祖先の文学作品の再発見や、故郷の国家の復興によって、失われつつあった民族意識が再生することも認めます。
+
+ここで正式仕様14-Bが重要な役割を果たします。
+
+---
+
+## 17. 移民による国家形成
+
+移民が増えた地域では、さまざまな政治的発展が起こり得ます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">
+    **移民共同体の成立**
+    <caption>居住・経済活動・文化継承</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **地域社会の発展**
+    <caption>自治組織・学校・商業・政治参加</caption>
+  </box>
+  <row justify="center"><icon name="git-fork" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each [{n:"既存国家への統合",d:"共通の国民意識を形成"},{n:"自治地域",d:"独自文化と自治制度を維持"},{n:"独立国家",d:"新たな国家の成立"},{n:"帰還運動",d:"祖先の故郷との関係を再構築"}] as x}
+      <grid-item><box border radius="md" padding={2}>**{x.n}**<caption>{x.d}</caption></box></grid-item>
+    {/each}
+  </grid>
+</box>
+
+国家形成には正式仕様03の成立条件を適用します。
+
+移民の人口比率が高くなっただけで、居住地が自動的に独立国家になることはありません。
+
+## 18. 歴史的故郷と現在の領土
+
+一つの土地が、複数の民族にとって歴史的な故郷であることを認めます。
+
+<card gap={2}>
+  <title>アストリア平原の歴史</title>
+  <caption>架空の地域における民族構成の変化</caption>
+  {#each [{y:"200年",v:[85,10,5]},{y:"400年",v:[45,40,15]},{y:"600年",v:[20,55,25]},{y:"800年",v:[10,50,40]},{y:"1000年",v:[8,37,55]}] as x}
+    <row align="center" gap={2}>
+      <caption>{x.y}</caption>
+      <row flex={1} height="24px" gap={1} radius="sm" clip={true}>
+        {#each x.v as v,i}
+          <box width={`${v}%`} background={["#729bc9","#b99a54","#6fa68e"][i]} align="center" justify="center">
+            {#if v>=15}<text size="xs" color="#ffffff">{v}%</text>{/if}
+          </box>
+        {/each}
+      </row>
+    </row>
+  {/each}
+  <row wrap="wrap" gap={3}>
+    {#each ["アストリア民族","ヴォルク民族","新平原民族"] as n,i}
+      <row gap={1}><box size="10px" background={["#729bc9","#b99a54","#6fa68e"][i]}/><caption>{n}</caption></row>
+    {/each}
+  </row>
+</card>
+
+世界暦1000年において、アストリア民族が800年前の歴史を根拠に領土返還を要求するかもしれません。
+
+しかし、現在の住民には現在の生活、文化、帰属意識、法的権利があります。
+
+歴史的居住、文化的故郷、法的領有権、実効支配、現在の住民意思をそれぞれ独立して管理します。
+
+## 19. 民族の消滅・休眠・復興
+
+民族の歴史は、人口がゼロになった時点でも削除しません。
+
+| 状態 | 内容 |
+|---|---|
+| 活動民族 | 現在も民族意識が継承されている |
+| 離散民族 | 複数の国家に分散して存続 |
+| 融合民族 | 他民族との融合が進行 |
+| 派生民族 | 旧民族から新民族が成立 |
+| 休眠民族 | 明確な民族意識を持つ集団が存在しない |
+| 消滅民族 | 現存する継承共同体が確認できない |
+| 復興民族 | 史料・伝承などから帰属意識が再形成 |
+
+古代民族の子孫であるという主張と、実際の人口系譜は区別します。
+
+数百年前に消滅した民族の文学が再発見され、新しい民族復興運動が起きる可能性もあります。
+
+## 20. 統合シミュレーション例
+
+<card gap={3}>
+  <title size="xl">海を渡った人々の千年史</title>
+  <caption>正式仕様12〜15を組み合わせた架空の歴史</caption>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>世界暦180年</caption>
+      **北方帝国の拡大**
+
+      周辺王国が征服され、戦争難民が南方へ移動する。
+    </list-item>
+    <list-item>
+      <caption>世界暦220年</caption>
+      **南方の人口危機**
+
+      難民流入と食糧不足により、一部住民が海を渡って新大陸へ移住する。
+    </list-item>
+    <list-item>
+      <caption>世界暦270年</caption>
+      **新大陸の港湾共同体成立**
+
+      移民と現地住民が交易都市を形成。異なる言語と宗教が共存する。
+    </list-item>
+    <list-item>
+      <caption>世界暦350年</caption>
+      **海洋共通語の誕生**
+
+      商業活動を通じて複数の言語が融合する。
+    </list-item>
+    <list-item>
+      <caption>世界暦430年</caption>
+      **海洋民族の形成**
+
+      移民の子孫が祖先とは異なる独自の民族意識を持ち始める。
+    </list-item>
+    <list-item>
+      <caption>世界暦510年</caption>
+      **『渡海の民の物語』成立**
+
+      最初の移民の苦難が民族創生の叙事詩としてまとめられる。
+    </list-item>
+    <list-item>
+      <caption>世界暦620年</caption>
+      **海洋共和国独立**
+
+      複数の港湾都市が連邦を形成。新しい国民意識が成立する。
+    </list-item>
+    <list-item>
+      <caption>世界暦800年</caption>
+      **海洋文明の黄金時代**
+
+      交易・金融・学術・音楽文化が世界各地へ広がる。
+    </list-item>
+    <list-item>
+      <caption>世界暦980年</caption>
+      **祖先の故郷をめぐる論争**
+
+      一部政党が叙事詩を根拠に旧大陸への領土要求を開始。別の政党は文化交流を主張する。
+    </list-item>
+    <list-item>
+      <caption>世界暦1180年</caption>
+      **世界海洋文化共同体成立**
+
+      祖先の異なる国家を含む国際的な文化・経済共同体へ発展する。
+    </list-item>
+  </list>
+</card>
+
+最初は戦争から逃れただけの人々が、1000年後には世界的な文明を形成している。
+
+一方、その文明の内部で再び迫害や戦争が起こり、新たな民族大移動が始まる可能性もあります。
+
+## 21. 地図モードの追加
+
+| 地図モード | 表示内容 |
+|---|---|
+| 人口密度 | 地域ごとの人口 |
+| 人口増減 | 自然増減・社会増減 |
+| 年齢構成 | 若年人口・高齢人口 |
+| 人口収容力 | 人口と生活基盤の関係 |
+| 民族分布 | 主要民族と少数民族 |
+| 民族多様性 | 地域内の民族構成 |
+| 言語分布 | 母語・共通語・公用語 |
+| 国民意識 | 国家への帰属意識 |
+| 移民流動 | 人口移動の方向と規模 |
+| 離散共同体 | 国外民族共同体の分布 |
+| 社会統合 | 権利・経済・政治参加 |
+| 歴史的故郷 | 民族の歴史的居住地域 |
+
+詳細な画面構成は正式仕様19で統合します。
+
+## 22. 新しいLEGACY
+
+| LEGACY | 記録内容 |
+|---|---|
+| 人口爆発 | 大規模な人口増加 |
+| 人口転換 | 出生・死亡構造の変化 |
+| 民族大移動 | 大陸規模の人口移動 |
+| 民族創生 | 新しい民族IDの成立 |
+| 民族離散 | 領土喪失と国外共同体形成 |
+| 新言語の誕生 | 独立した言語の成立 |
+| 文化融合 | 複数文化から新文化が成立 |
+| 民族復興 | 休眠していた帰属意識の再生 |
+| 大帰還 | 大規模な故郷への帰還 |
+| 人口崩壊 | 戦乱・疫病・飢饉による人口減少 |
+| 多民族文明 | 多様な民族の持続的な社会統合 |
+| 移民国家成立 | 移民共同体を源流とする国家成立 |
+
+ヘッドラインにも反映します。
+
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦220年　重大ニュース</caption>
+  **南方から新大陸へ、未曾有の民族大移動**
+  <text size="sm" color="secondary">戦乱と食糧不足を背景に、多数の住民が海を渡る。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦430年　LEGACY</caption>
+  **新たな民族「海洋民」が誕生**
+  <text size="sm" color="secondary">移民と現地住民の子孫が、独自の言語・文化・民族意識を形成。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦980年　外交危機</caption>
+  **古の叙事詩を根拠に祖先の土地の返還を要求**
+  <text size="sm" color="secondary">海洋共和国の復興党が歴史的領有権を主張。国内外で論争が広がる。</text>
+</box>
+
+---
+
+## 23. 正式仕様15の選択
+
+<card gap={3}>
+  <caption>仕様策定 15 / 20</caption>
+  <title size="lg">人口・民族・文化・大移動</title>
+  <caption>従来の仕様と整合性を持たせた推奨案を初期選択しています。</caption>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q[0]}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        <radio value={q[1]}>{q[1]}</radio>
+        <radio value={q[2]}>{q[2]}</radio>
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block variant="outline" onClick={()=>setAns(qs.map(q=>q[1]))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様15の選択："+qs.map((q,i)=>q[0]+"="+ans[i]).join("、")+"。正式仕様15を確定し、16に進みましょう。")}>正式仕様15を確定する</button>
+</card>
+
+---
+
+## 現在の仕様策定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・文明の記憶","人口・民族・文化・大移動","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<14?"check-circle-filled":i===14?"circle-dot":"circle"} color={i<14?"success":i===14?"#648bbd":"tertiary"} size="sm"/>
+      <text size="sm" color="secondary">{String(i+1).padStart(2,"0")}</text>
+      <box flex={1}><text size="sm" color={i>14?"secondary":"default"} weight={i===14?"medium":"normal"}>{s}</text></box>
+      {#if i===14}<caption>検討中</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回の主な新規提案は、人口転換、6区分の年齢構成、言語の独立管理、ディアスポラ、文化的同化と社会統合の分離です。
+
+人口集団の分割・統合による計算負荷、民族創生の判定条件、出生率・死亡率の計算係数については未確定です。GitHubへの変更も行っていません。
+
+---
+
+次は **正式仕様16：食糧・工業・金融・サプライチェーン** です。
+
+ここはCIVITASの経済的な根幹になります。
+
+農業から工業への発展だけでなく、通貨の誕生、地方通貨、中央銀行、国債、為替、インフレーション、金融危機、国家間の経済依存、経済制裁なども取り入れたいと思います。
+
+軍事的には強大な帝国が財政破綻によって崩壊する一方、領土の小さな都市国家が世界の金融を支配する。
+
+政治的な国境と経済的な国境が必ずしも一致しない世界を設計していきましょう。

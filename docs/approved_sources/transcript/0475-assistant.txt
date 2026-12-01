@@ -1,0 +1,499 @@
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様08 確定</text>
+  <spacer/>
+  <caption>8 / 20項目</caption>
+</row>
+<box background="surface-tertiary" height={6} radius="full" clip={true}>
+  <box background="#648bbd" width="40%" height="100%"/>
+</box>
+
+## 08. 都市国家の権威と任命権（確定）
+
+| 項目 | 正式採用仕様 |
+|---|---|
+| 権威の構成 | 思想・宗教・学術・経済・政治・歴史の6分野 |
+| 権威の成長 | 歴史的実績・承認による蓄積と衰退 |
+| 権威の承認 | 国家・政党・人物・宗教組織単位 |
+| 任命権 | 8種類を独立管理 |
+| 権威の階層 | 権威の委任・再委任を許容 |
+| 任命権の濫用 | 称号の希少性・適格性・承認による価値変動 |
+| 権威の競合 | 複数の正統性を許容 |
+| 権威の分裂 | 原初六系譜固定・複数機関の成立 |
+| 傀儡・亡命権威 | 独立性・依存度・正統性を分離 |
+| 制裁 | 8段階・拒否・権威低下を許容 |
+| 権威圏 | 複数圏の重複・分野別依存 |
+| 可視化 | 相対的影響力・絶対的影響力・国家依存度 |
+| 新興権威 | 領土国家による独自権威の形成 |
+
+---
+
+# 09. 宗教・宗派・教義・世俗化
+
+政治思想と同様に、宗教についても既存の宗教を固定的に配置するのではなく、その世界の歴史の中から自然に誕生させます。
+
+特に今回は、**信仰・教義・宗教組織・宗教的権威を独立させること**が重要になります。
+
+同じ宗教を信仰していても異なる法王を支持し、異なる宗教を信仰していても共通の政治思想のもとで国家を形成できるようにします。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 変更内容 |
+|---|---|
+| v0.1〜0.9 | 実在する宗教の配置・布教 |
+| v1.3 | 宗教的少数派・自治・独立 |
+| v1.8 | 祖先信仰・宣教師・宗派・殉教 |
+| v1.9 | 教義による社会への影響 |
+| v1.10 | 宗派数の制限・新宗派の成立条件 |
+| v1.11 | 世俗化・宗教と科学の関係 |
+| v1.15 | 一つの地域に複数宗教が混在 |
+| v2.2 | 宗教の非合法化・迫害・再合法化 |
+| v2.5 | 宗教都市・法王・聖戦 |
+| v2.8 | 10教義属性・破門・対立法王 |
+| v2.9 | 宗教の発生促進・都市国家の独自性 |
+| v3.0 | 宗教権威の占領・傀儡化・亡命 |
+| 正式仕様08 | 宗教的権威の競合・委任・自立 |
+
+以前は宗教や宗派の数に上限を設けていましたが、正式仕様05の政治思想モデルと整合させ、宗教についても自然発生と自然淘汰を基本とすることを提案します。
+
+## 2. 宗教の誕生
+
+世界の開始時点では、体系化された世界宗教は存在しません。
+
+先住民の共同体には、自然崇拝、祖先崇拝、精霊信仰などが存在し、それらが思想家や宗教家によって体系化されていきます。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"原始信仰",d:"自然・祖先・精霊・地域の伝承"},{n:"宗教家・預言者の誕生",d:"既存信仰の解釈・新たな世界観の提唱"},{n:"教義の体系化",d:"聖典・儀礼・倫理・死生観の成立"},{n:"宗教共同体の形成",d:"信者・聖職者・礼拝施設"},{n:"宗教組織の発展",d:"布教・教育・慈善・政治的承認"},{n:"世界宗教への成長",d:"複数国家・文化圏・大陸への普及"}] as a,i}
+    <box border radius="md" padding={2} align="center" gap={1}>
+      **{a.n}**
+      <caption>{a.d}</caption>
+    </box>
+    {#if i<5}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+宗教の誕生と成長は別々に判定します。
+
+優れた教義を持つ宗教が誕生しても、布教組織や支援者を獲得できなければ、地域信仰のまま消滅することもあります。
+
+原初六都市は学術・宗教活動の中心になりやすいものの、宗教家は世界中のどこからでも誕生できます。
+
+## 3. 宗教の基本構成要素
+
+従来の10教義属性を拡張し、政治思想と同様に12軸で管理する案です。
+
+<box gap={3}>
+  {#each [{n:"Ⅰ. 信仰と世界観",c:"#b99a54",a:[["超自然性","神・精霊・超自然的存在の重視"],["来世重視","死後の世界・救済の重視"],["教義厳格性","聖典・儀礼・戒律への忠実さ"]]},{n:"Ⅱ. 社会と倫理",c:"#6fa68e",a:[["人間の平等性","身分・民族を超えた平等"],["個人の自由","個人の判断・信仰の自由"],["共同体重視","慈善・相互扶助・共同生活"]]},{n:"Ⅲ. 政治と権威",c:"#a18ac4",a:[["王権神授性","統治者への宗教的正統性付与"],["聖職者権威","聖職者・宗教組織の権威"],["宗教統治志向","政治・法律への宗教的関与"]]},{n:"Ⅳ. 文明と対外関係",c:"#729bc9",a:[["排他性","異教・異端への不寛容"],["布教志向","信仰を他地域に広める傾向"],["学術寛容性","科学・学問・新知識の受容"]]}] as g}
+    <box border radius="lg" padding={3} gap={2}>
+      <row align="center">
+        <box width="5px" height="22px" background={g.c} radius="sm"/>
+        **{g.n}**
+      </row>
+      {#each g.a as a}
+        <row align="start">
+          <text weight="medium" size="sm" width="100px">{a[0]}</text>
+          <box flex={1}><text size="sm" color="secondary">{a[1]}</text></box>
+        </row>
+      {/each}
+    </box>
+  {/each}
+</box>
+
+これらの属性は独立しています。
+
+例えば、布教志向が強くても異教徒に寛容な宗教や、戒律が厳格でありながら学術研究を奨励する宗教も成立できます。
+
+なお、従来の教義に含まれていた共同所有、商業の奨励、国家主権の尊重などは、別途「社会・経済的教則」として保持する案です。
+
+## 4. 宗教の構造そのものも自然生成する
+
+教義だけでなく、神学的な世界観や宗教組織の形態も組み合わせによって生成します。
+
+| 構成要素 | 生成される形態の例 |
+|---|---|
+| 神学 | 一神教・多神教・精霊信仰・非有神論 |
+| 聖典 | 単一聖典・複数聖典・口承伝統 |
+| 聖職者 | 世襲・任命・選挙・修行・不在 |
+| 宗教組織 | 中央集権・地方分権・独立共同体 |
+| 最高指導者 | 法王・大祭司・評議会・不在 |
+| 救済観 | 信仰・善行・修行・儀礼 |
+| 聖地 | 単一聖地・複数聖地・特定聖地なし |
+| 宗教施設 | 神殿・教会・修道院・地域集会所 |
+
+すべての宗教に法王が存在する必要はありません。
+
+中央集権的な宗教では最高指導者の任命権をめぐる争いが発生しやすく、分権的な宗教では地域ごとに異なる教義が発展しやすくなります。
+
+## 5. 宗教の教義比較
+
+{@body const doctrines=[{n:"神聖王権教",v:[95,80,85,30,25,65,95,90,85,70,80,45],c:"#b99a54"},{n:"普遍慈愛教",v:[75,85,40,95,80,95,15,45,25,10,90,85],c:"#6fa68e"},{n:"自然調和教",v:[65,30,35,75,90,80,20,15,10,15,25,95],c:"#729bc9"},{n:"禁欲救済教",v:[90,95,95,80,30,85,25,85,60,75,65,40],c:"#a18ac4"}]}
+{@body const names=["超自然性","来世重視","教義厳格性","平等性","個人の自由","共同体重視","王権神授性","聖職者権威","宗教統治","排他性","布教志向","学術寛容性"]}
+{@body const [religion,setReligion]=DIL.useState("神聖王権教")}
+{@body const [compare,setCompare]=DIL.useState("普遍慈愛教")}
+{@body const r1=doctrines.find(r=>r.n===religion)}
+{@body const r2=doctrines.find(r=>r.n===compare)}
+<card gap={3}>
+  <title>宗教教義の比較モデル</title>
+  <grid columns={2}>
+    <grid-item>
+      <select value={religion} onChange={setReligion} options={doctrines.map(r=>({label:r.n,value:r.n}))}/>
+    </grid-item>
+    <grid-item>
+      <select value={compare} onChange={setCompare} options={doctrines.map(r=>({label:r.n,value:r.n}))}/>
+    </grid-item>
+  </grid>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>{religion}</caption></row>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>{compare}</caption></row>
+  </row>
+  <svg viewBox="0 0 350 310" width="100%">
+    {#each [.25,.5,.75,1] as r}
+      <polygon points={names.map((_,i)=>`${175+100*r*Math.sin(i*Math.PI/6)},${155-100*r*Math.cos(i*Math.PI/6)}`).join(" ")} fill="none" stroke="currentColor" opacity=".18"/>
+    {/each}
+    {#each names as n,i}
+      <line x1="175" y1="155" x2={175+100*Math.sin(i*Math.PI/6)} y2={155-100*Math.cos(i*Math.PI/6)} stroke="currentColor" opacity=".15"/>
+      <text x={175+128*Math.sin(i*Math.PI/6)} y={159-128*Math.cos(i*Math.PI/6)} textAnchor="middle" fontSize="9.5" fill="currentColor">{n}</text>
+    {/each}
+    <polygon points={r1.v.map((v,i)=>`${175+v*Math.sin(i*Math.PI/6)},${155-v*Math.cos(i*Math.PI/6)}`).join(" ")} fill="#729bc9" fillOpacity=".2" stroke="#729bc9" strokeWidth="2"/>
+    <polygon points={r2.v.map((v,i)=>`${175+v*Math.sin(i*Math.PI/6)},${155-v*Math.cos(i*Math.PI/6)}`).join(" ")} fill="#b99a54" fillOpacity=".2" stroke="#b99a54" strokeWidth="2"/>
+  </svg>
+  <caption>架空の宗教による比較例。実在する宗教の評価ではありません。</caption>
+</card>
+
+このように教義を数値化することで、宗教と政治思想との親和性を計算できます。
+
+ただし、宗教的な平等を重視することが、必ずしも政治的な民主主義や経済的な共同所有を意味するわけではありません。それぞれ独立して評価します。
+
+## 6. 宗教・宗派・宗教組織の分離
+
+正式仕様07で国家と王朝を分離したように、宗教についても複数の主体を独立管理します。
+
+| 管理主体 | 保存する情報 |
+|---|---|
+| 宗教系譜 | 発祥・創始者・原始教義 |
+| 宗派 | 教義の解釈・改革・独自性 |
+| 宗教組織 | 財産・聖職者・施設・指導者 |
+| 宗教的権威 | 正統性・任命権・承認 |
+| 信者 | 信仰対象・信仰の強さ・地域分布 |
+| 聖地 | 宗教史・巡礼・象徴的価値 |
+
+同一宗派の内部に複数の宗教組織が存在することも可能にします。
+
+そのため、法王の対立が直ちに宗派分裂につながるとは限りません。
+
+## 7. 宗教改革と宗派分裂
+
+<svg viewBox="0 0 350 320" width="100%">
+  <g stroke="#929ca5" strokeWidth="1.5" fill="none">
+    <path d="M175 55 V80 H85 V100 M175 80 H265 V100"/>
+    <path d="M85 150 V175 H48 V195 M85 175 H150 V195 M265 150 V195"/>
+    <path d="M150 245 V265 H265 V245 M208 265 V280" strokeDasharray="4 3"/>
+  </g>
+  {#each [{x:105,y:5,w:140,n:"原始聖光教",s:"創始者の教義",c:"#b99a54"},{x:15,y:100,w:140,n:"聖光正統派",s:"伝統・聖職者権威",c:"#b99a54"},{x:195,y:100,w:140,n:"聖光改革派",s:"平等・個人の自由",c:"#729bc9"},{x:3,y:195,w:90,n:"中央教会",s:"旧法王支持",c:"#b99a54"},{x:100,y:195,w:100,n:"東方教会",s:"対立法王支持",c:"#a18ac4"},{x:215,y:195,w:100,n:"自由教会",s:"地方自治",c:"#6fa68e"}] as a}
+    <rect x={a.x} y={a.y} width={a.w} height="50" rx="6" fill={a.c} fillOpacity=".2" stroke={a.c}/>
+    <text x={a.x+a.w/2} y={a.y+20} fontSize="11" textAnchor="middle" fill="currentColor">{a.n}</text>
+    <text x={a.x+a.w/2} y={a.y+36} fontSize="9" textAnchor="middle" fill="currentColor">{a.s}</text>
+  {/each}
+  <rect x="130" y="280" width="155" height="32" rx="5" fill="#6fa68e" fillOpacity=".2" stroke="#6fa68e"/>
+  <text x="207.5" y="300" textAnchor="middle" fontSize="11" fill="currentColor">統合・新宗派の成立</text>
+</svg>
+<caption>教義上の分裂と組織上の分裂を区別した架空の宗教系譜。</caption>
+
+宗派分裂の原因として、教義の解釈、聖職者の腐敗、最高指導者の継承問題、民族・文化の違い、国家による宗教支配、科学の発展、社会格差などを考慮します。
+
+宗派が成立した後も、相互承認、教義の融合、宗派統合、原典回帰が可能です。
+
+従来の「最大3宗派」という上限は撤廃し、信者数・組織力・資金・政治的支援によって存続を判定する方式を提案します。
+
+## 8. 信仰人口と信仰の強さ
+
+宗教を信仰している人口と、その宗教への帰属意識の強さを分離します。
+
+<card gap={3}>
+  <title>ある王国の宗教構成</title>
+  <row align="center" gap={3}>
+    <svg viewBox="0 0 140 140" width="130px">
+      {#each [{v:55,o:0,c:"#b99a54"},{v:25,o:55,c:"#729bc9"},{v:12,o:80,c:"#6fa68e"},{v:8,o:92,c:"#969da6"}] as a}
+        <circle cx="70" cy="70" r="51" fill="none" stroke={a.c} strokeWidth="22" pathLength="100" strokeDasharray={`${a.v} ${100-a.v}`} strokeDashoffset={-a.o} transform="rotate(-90 70 70)"/>
+      {/each}
+      <text x="70" y="67" textAnchor="middle" fontSize="20" fontWeight="bold" fill="currentColor">120万</text>
+      <text x="70" y="84" textAnchor="middle" fontSize="10" fill="currentColor">総人口</text>
+    </svg>
+    <box flex={1} gap={2}>
+      {#each [{n:"聖光正統派",v:55,c:"#b99a54"},{n:"聖光改革派",v:25,c:"#729bc9"},{n:"自然調和教",v:12,c:"#6fa68e"},{n:"無宗教",v:8,c:"#969da6"}] as a}
+        <row align="center" gap={1}>
+          <box size="9px" background={a.c} radius="sm"/>
+          <text size="sm">{a.n}</text>
+          <spacer/>
+          <text size="sm">{a.v}%</text>
+        </row>
+      {/each}
+    </box>
+  </row>
+  <divider/>
+  **各集団の平均的な信仰強度**
+  {#each [{n:"聖光正統派",v:45,c:"#b99a54"},{n:"聖光改革派",v:85,c:"#729bc9"},{n:"自然調和教",v:70,c:"#6fa68e"}] as a}
+    <box gap={1}>
+      <row><text size="sm">{a.n}</text><spacer/><text size="sm">{a.v}/100</text></row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background={a.c}/></box>
+    </box>
+  {/each}
+  <caption>多数派の宗教よりも少数派の宗教の方が強い結束を持つ例。</caption>
+</card>
+
+宗教的少数派であっても、信仰強度と組織力が高ければ大きな政治的影響を持つことができます。
+
+また、形式上は国教を信仰しているものの、実際には別の信仰を維持している住民も表現したいところです。
+
+## 9. 宗教の伝播
+
+宗教は単純に隣接タイルへ拡大するだけではなく、複数の経路を通じて広がります。
+
+| 伝播経路 | 主な特徴 |
+|---|---|
+| 家庭・世代継承 | 親から子への信仰継承 |
+| 宣教師 | 積極的な布教活動 |
+| 商業・交易 | 港湾・交易都市を経由 |
+| 移民 | 信仰を移住先へ持ち込む |
+| 教育・学術 | 学校・大学・宗教施設 |
+| 王族の改宗 | 上流階級からの普及 |
+| 国家政策 | 国教化・保護・改宗圧力 |
+| 慈善・救済 | 災害・貧困・戦乱時の支援 |
+| 婚姻 | 異文化・異宗教間の交流 |
+
+宗教が広がるためには、信者を獲得するだけでなく、聖職者や宗教施設などの基盤も必要になります。
+
+これによって、急速に普及した宗教が組織化に失敗し、数世代後には衰退することもあります。
+
+## 10. 原初六都市の宗教的独自性
+
+以前のバージョンでは、最初に発生した正統宗教が世界を独占しやすい問題がありました。
+
+これを防ぐため、都市国家には宗教的・思想的な独立を維持しようとする傾向を持たせます。
+
+{@body const [ind,setInd]=DIL.useState(80)}
+{@body const [prestige,setPrestige]=DIL.useState(65)}
+{@body const [local,setLocal]=DIL.useState(40)}
+{@body const choices=[{n:"世界的な正統宗教を採用",v:Math.max(0,prestige*.7+(100-ind)*.3),c:"#b99a54"},{n:"独自の改革宗派を形成",v:ind*.55+prestige*.2+local*.25,c:"#729bc9"},{n:"地域信仰を体系化",v:ind*.45+local*.55,c:"#6fa68e"}]}
+<card gap={3}>
+  <title>都市国家の宗教選択傾向</title>
+  {#each [{n:"都市の独立志向",v:ind,s:setInd},{n:"既存世界宗教の権威",v:prestige,s:setPrestige},{n:"地域信仰の強さ",v:local,s:setLocal}] as a}
+    <box gap={1}>
+      <row><label>{a.n}</label><spacer/>{a.v}</row>
+      <slider min={0} max={100} step={5} value={a.v} onChange={a.s}/>
+    </box>
+  {/each}
+  <divider/>
+  {#each choices as a}
+    <box gap={1}>
+      <row><text size="sm">{a.n}</text><spacer/><text tabularNums={true}>{a.v.toFixed(1)}</text></row>
+      <box height={12} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background={a.c}/></box>
+    </box>
+  {/each}
+  <caption>選択傾向の暫定指数であり、発生確率ではありません。</caption>
+</card>
+
+ただし、六都市が必ず異なる宗教を選ぶという強制ルールは設けません。
+
+同じ宗教を信仰する六都市が、宗教的権威の中心をめぐって対立する世界も成立可能です。
+
+## 11. 国家の宗教政策
+
+国家の宗教政策も、単一の寛容度ではなく複数の軸で管理します。
+
+| 政策軸 | 内容 |
+|---|---|
+| 宗教的寛容性 | 異教徒・異端者への対応 |
+| 国教保護 | 特定宗教への財政・制度的支援 |
+| 政教分離 | 政治と宗教組織の独立 |
+| 宗教統制 | 国家による聖職者・教義への介入 |
+| 布教の自由 | 宗教活動・改宗の自由 |
+| 宗教財産保護 | 宗教施設・土地・財産の保障 |
+
+例えば、国教を持ちながら信仰の自由を認める国家や、政教分離を掲げながら宗教組織を厳しく統制する国家も成立できます。
+
+さらに、法的な宗教政策と実際の運用を区別します。
+
+## 12. 宗教迫害と殉教
+
+宗教迫害によって、対象となる宗教が必ず衰退するとは限りません。
+
+<svg viewBox="0 0 340 240" width="100%">
+  <rect x="90" y="5" width="160" height="42" rx="6" fill="#bc7973" fillOpacity=".2" stroke="#bc7973"/>
+  <text x="170" y="31" textAnchor="middle" fontSize="13" fill="currentColor">宗教迫害</text>
+  <path d="M170 47 V65 H85 V85 M170 65 H255 V85" stroke="#929ca5" strokeWidth="1.5" fill="none"/>
+  {#each [{x:5,n:"宗教の衰退",s:["改宗・信者減少","施設・財産の喪失","組織の崩壊"],c:"#929ca5"},{x:175,n:"信仰の強化",s:["殉教者の象徴化","共同体の結束","地下組織の発展"],c:"#b99a54"}] as a}
+    <rect x={a.x} y="85" width="160" height="90" rx="6" fill={a.c} fillOpacity=".15" stroke={a.c}/>
+    <text x={a.x+80} y="105" fontSize="12" textAnchor="middle" fill="currentColor">{a.n}</text>
+    {#each a.s as s,i}
+      <text x={a.x+80} y={125+i*18} fontSize="10.5" textAnchor="middle" fill="currentColor">{s}</text>
+    {/each}
+  {/each}
+  <path d="M85 175 V195 H170 M255 175 V195 H170 V210" stroke="#929ca5" strokeDasharray="4 3" fill="none"/>
+  <text x="170" y="228" textAnchor="middle" fontSize="12" fill="currentColor">移民・亡命・抵抗・宗教復興</text>
+</svg>
+
+どちらの結果になるかは、信仰強度、共同体の結束、外国からの支援、迫害の期間、代替宗教の存在などによって変化します。
+
+迫害を逃れた信者が別の大陸に移住し、そこで新たな宗教共同体や国家を形成することも可能です。
+
+これは仕様15の民族大移動にも接続します。
+
+## 13. 宗教と科学の関係
+
+科学技術の発展が、必ずしも宗教の衰退につながるとは限りません。
+
+宗教組織が教育・研究を支援し、科学の発展を促進する場合もあります。
+
+| 宗教と学術の関係 | 社会への影響 |
+|---|---|
+| 学術の積極的保護 | 大学・研究機関の発展 |
+| 教義との調和 | 新知識を宗教的に再解釈 |
+| 相互独立 | 宗教と科学が別領域で発展 |
+| 教義上の制限 | 特定分野の研究が停滞 |
+| 学術との対立 | 学者の流出・宗教改革 |
+| 宗教組織の改革 | 新たな教義・宗派の成立 |
+
+暗黒時代に修道院や宗教施設が知識を保存し、数百年後の文明復興に寄与する展開も認めます。
+
+## 14. 世俗化と宗教復興
+
+ここは過去の仕様との整合性を確認する必要があります。
+
+以前のGAによるパラメータ調整では、世俗化係数を明示的に0としました。今回はその意図を尊重し、**時間経過や技術発展だけで宗教が自動的に消滅する仕組みは採用しない**ことを提案します。
+
+一方で、社会環境や宗教組織の活動による信仰の増減は許容します。
+
+<card gap={2}>
+  <title>ある文明圏の宗教意識の変化</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"faith","label":"宗教帰属率","valueSuffix":"%"},{"dataKey":"intensity","label":"平均信仰強度"},{"dataKey":"politics","label":"宗教の政治的影響力"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"0年","faith":95,"intensity":85,"politics":90},{"year":"100年","faith":92,"intensity":80,"politics":85},{"year":"200年","faith":90,"intensity":65,"politics":55},{"year":"300年","faith":85,"intensity":45,"politics":25},{"year":"400年","faith":82,"intensity":40,"politics":15},{"year":"500年","faith":88,"intensity":75,"politics":35},{"year":"600年","faith":94,"intensity":90,"politics":65},{"year":"700年","faith":90,"intensity":75,"politics":45}]}}/>
+  <caption>架空の例。400〜500年に文明危機が発生し、その後に宗教復興が起きています。</caption>
+</card>
+
+世俗化については、次の4つを区別します。
+
+- **無宗教化**：特定の宗教に帰属しなくなる。
+- **信仰の弱体化**：宗教には帰属するが信仰強度が低下する。
+- **政教分離**：宗教組織が政治的権限を失う。
+- **社会の世俗化**：教育・医療・福祉などを非宗教組織が担うようになる。
+
+政教分離が進んでいても、国民の信仰強度が高い社会は成立できます。
+
+## 15. 聖地・巡礼・宗教経済
+
+宗教の発祥地、創始者の墓所、歴史的な宗教施設などを聖地として管理することを提案します。
+
+聖地は、現在の宗教的権威の所在地とは独立しています。
+
+<svg viewBox="0 0 340 230" width="100%">
+  <path d="M15 30 L155 15 185 95 145 215 15 190Z" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+  <path d="M185 15 L325 25 325 210 145 215 185 95Z" fill="#b99a54" fillOpacity=".12" stroke="#b99a54"/>
+  <text x="78" y="48" textAnchor="middle" fontSize="12" fill="currentColor">王国A</text>
+  <text x="260" y="48" textAnchor="middle" fontSize="12" fill="currentColor">帝国B</text>
+  <g stroke="#b99a54" strokeWidth="2" strokeDasharray="5 4" fill="none">
+    <path d="M50 95 Q120 55 250 130"/>
+    <path d="M90 175 Q150 150 250 130"/>
+    <path d="M285 75 L250 130"/>
+    <path d="M290 185 L250 130"/>
+  </g>
+  {#each [[50,95],[90,175],[285,75],[290,185]] as p}
+    <circle cx={p[0]} cy={p[1]} r="5" fill="#929ca5"/>
+  {/each}
+  <circle cx="50" cy="95" r="10" fill="#729bc9" stroke="#729bc9"/>
+  <text x="50" y="118" textAnchor="middle" fontSize="10" fill="currentColor">宗教本部</text>
+  <circle cx="250" cy="130" r="14" fill="#b99a54" fillOpacity=".3" stroke="#b99a54"/>
+  <path d="M250 120 L253 127 261 127 255 132 257 140 250 135 243 140 245 132 239 127 247 127Z" fill="#b99a54"/>
+  <text x="250" y="157" textAnchor="middle" fontSize="12" fill="currentColor">聖地</text>
+</svg>
+<caption>宗教本部と聖地が異なる国家に存在し、国境を越えて巡礼が行われる例。</caption>
+
+聖地への巡礼は、交通網、宿泊施設、商業、宗教施設の発展を促進します。
+
+異教徒の国家が聖地を統治していても、巡礼の自由が保障されていれば平和的な関係を維持できます。
+
+逆に、聖地の破壊や巡礼禁止は、宗教的怨恨や国際的な対立を引き起こす要因になります。
+
+## 16. 宗教の融合と文化的継承
+
+異なる宗教が接触した場合、必ずしも一方が他方を駆逐する必要はありません。
+
+宗教的融合も認めます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <grid columns={2}>
+    <grid-item>
+      <box border radius="md" padding={3} align="center">
+        **祖先信仰**
+        <caption>地域の伝統・祖先祭祀</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={3} align="center">
+        **普遍救済教**
+        <caption>聖典・救済・倫理</caption>
+      </box>
+    </grid-item>
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    **地域的な融合宗派**
+    <caption>祖先祭祀と普遍的救済教義が共存</caption>
+  </box>
+</box>
+
+住民が複数の宗教的伝統を共有することも可能にします。
+
+人口統計では主たる宗教への帰属を集計し、別途、儀礼・文化的信仰への参加を記録することで、人口の二重計上を防ぎます。
+
+## 17. 宗教史のLEGACY
+
+宗教史においても、重要な出来事を世界の歴史として保存します。
+
+| LEGACY | 発生条件の概要 |
+|---|---|
+| 宗教の誕生 | 新たな体系的宗教の成立 |
+| 世界宗教の成立 | 複数の文明圏への定着 |
+| 大宗教改革 | 大規模な教義・制度の変革 |
+| 大分裂 | 複数の有力な宗教権威の成立 |
+| 大陸の宗教的統一 | 同一宗教系譜が大陸に広く定着 |
+| 宗教的和解 | 長期対立した宗派間の相互承認 |
+| 宗教復興 | 衰退した宗教の大規模な再興 |
+| 聖地の陥落 | 重要な聖地の支配権喪失 |
+| 古代宗教の消滅 | 信者・宗教組織の消失 |
+| 宗教的黄金時代 | 学術・文化・慈善活動の長期的発展 |
+
+消滅した宗教についても、聖典や遺跡が残っていれば、後世の思想家によって再発見・復興される可能性を残します。
+
+---
+
+## 18. 正式仕様09の選択
+
+{@body const qs=[{n:"宗教の誕生",o:["原始信仰から体系化・独立発明・融合を許容","既存宗教を初期配置"]},{n:"教義の構成",o:["4分野・12教義軸と補助的な社会経済教則","従来の10教義属性を維持"]},{n:"宗教制度",o:["神学・聖典・聖職者・組織など8要素から生成","中央集権的な宗教組織を基本とする"]},{n:"宗教の管理構造",o:["宗教系譜・宗派・組織・権威・信者・聖地を独立管理","宗教と宗派のみ管理"]},{n:"宗派の発生と存続",o:["上限なし・信者数と組織維持能力で自然調整","従来の宗派数制限を維持"]},{n:"信仰人口",o:["宗教帰属・信仰強度・組織力を独立管理","宗教人口比率のみ管理"]},{n:"宗教伝播",o:["世代継承・布教・交易・移民・教育など9経路","隣接地域への伝播を中心とする"]},{n:"都市国家の宗教選択",o:["独立志向に応じた多様化・同一宗教も許容","六都市に異なる宗教を強制"]},{n:"国家の宗教政策",o:["6政策軸・法的制度と実態を独立管理","宗教的寛容度のみ管理"]},{n:"宗教迫害",o:["衰退・殉教・結束強化・亡命・復興を許容","迫害による信者減少を基本とする"]},{n:"宗教と科学",o:["教義と組織の性格に応じて協力・対立・改革","科学発展によって宗教が衰退"]},{n:"世俗化",o:["自動世俗化係数0・社会環境による信仰変動と復興を許容","技術発展に応じて自動世俗化","信仰の弱体化や無宗教化も禁止"]},{n:"聖地と巡礼",o:["聖地を独立管理・巡礼経済・国際関係に反映","宗教施設としてのみ管理"]},{n:"宗教融合",o:["教義融合・複数の宗教的伝統の共存を許容","一人につき単一宗教のみ"]},{n:"宗教史",o:["LEGACY・消滅宗教の保存・再発見と復興を許容","現存宗教のみ管理"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+<card gap={3}>
+  <caption>仕様策定 09 / 20</caption>
+  <title size="lg">宗教・宗派・教義・世俗化</title>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様09の選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様09を確定し、10に進みましょう。")}>正式仕様09を確定する</button>
+</card>
+
+---
+
+今回の設計によって、宗教は政治思想と並ぶ、独自の歴史を持った文明の構成要素になります。
+
+特に、国家が滅亡しても宗教が存続し、宗教が消滅しても文化的な慣習が残り、その慣習が数百年後の新宗教の基盤になるという循環が面白いと思います。
+
+なお、12教義軸への拡張、宗教制度の組み合わせ生成、宗派数の上限撤廃、巡礼経済、宗教融合は今回の追加・改訂提案です。発生頻度や計算係数は未確定で、GitHubへの変更もまだ行っていません。
+
+次は **正式仕様10：外交・歴史的怨恨・和解** です。

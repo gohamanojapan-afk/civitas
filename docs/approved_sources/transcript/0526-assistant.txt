@@ -1,0 +1,445 @@
+# CIVITAS — Phase 2：マスターデータ構造設計
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **統合接続規則 IR-01〜09 確定**
+</row>
+
+<box gap={2}>
+  {#each [["Phase 0","正式仕様20分野","確定"],["Phase 1","統合基本原則13項目・接続規則9項目","確定"],["Phase 2","マスターデータ構造設計","設計開始"],["Phase 3","数理モデル・計算係数","次工程"],["Phase 4","基幹エンジン実装","未着手"],["Phase 5","全システム接続","未着手"],["Phase 6","長期シミュレーション検証","未着手"],["Phase 7","係数最適化","未着手"],["Phase 8","正式版公開","未着手"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i<2?"check-circle":i===2?"circle-dot":"circle"} color={i<2?"success":i===2?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{x[2]}</caption>
+    </row>
+  {/each}
+</box>
+
+ここからは、CIVITASの世界を構成するすべての存在について、コンピューター内部でどのように管理するかを決めていきます。
+
+今回の設計で最も重要なのは、**国家を世界の中心的なデータ構造にしないこと**です。
+
+国家が滅亡しても、都市、住民、企業、王朝、宗教、文化作品、道路、金融資産などは、それぞれ独立して存在し続けるからです。
+
+## 1. 世界の基本データ構造
+
+<card gap={2}>
+  <svg viewBox="0 0 340 350" width="100%">
+    {#each [[170,170,170,35],[170,170,280,80],[170,170,280,170],[170,170,280,260],[170,170,170,305],[170,170,60,260],[170,170,60,170],[170,170,60,80]] as l}
+      <line x1={l[0]} y1={l[1]} x2={l[2]} y2={l[3]} stroke="currentColor" strokeOpacity=".3" strokeWidth="1.5"/>
+    {/each}
+    {#each [{x:170,y:35,n:"地理・地域",c:"#739b87"},{x:280,y:80,n:"人口・民族",c:"#729bc9"},{x:280,y:170,n:"国家・組織",c:"#ad7972"},{x:280,y:260,n:"人物・家系",c:"#ad7972"},{x:170,y:305,n:"経済・資産",c:"#b99a54"},{x:60,y:260,n:"宗教・思想",c:"#8e7cae"},{x:60,y:170,n:"知識・文化",c:"#729bc9"},{x:60,y:80,n:"事件・歴史",c:"#b99a54"}] as p}
+      <rect x={p.x-48} y={p.y-20} width="96" height="40" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="170" r="49" fill="#729bc9" fillOpacity=".15" stroke="#729bc9" strokeWidth="2"/>
+    <text x="170" y="157" fontSize="13" fontWeight="bold" textAnchor="middle" fill="currentColor">WORLD</text>
+    <text x="170" y="174" fontSize="13" fontWeight="bold" textAnchor="middle" fill="currentColor">REGISTRY</text>
+    <text x="170" y="192" fontSize="10" textAnchor="middle" fill="currentColor">共通ID管理</text>
+  </svg>
+  <caption>すべての主体が独立して存在し、共通IDと関係データによって接続されます。</caption>
+</card>
+
+例えば、ある帝国が崩壊しても、その帝国に所属していた企業のデータを消去することはありません。企業は新国家の法制度に移行したり、国外に移転したり、倒産したりします。
+
+国家の消滅と企業の消滅は、別々の歴史的事件として扱います。
+
+## 2. マスターデータの分類
+
+管理主体を16分野に整理します。以下はデータ構造の設計案であり、新しいゲーム仕様を追加するものではありません。
+
+| 分野 | 主な独立管理主体 |
+|---|---|
+| 地理 | Tile、Region、City、Province |
+| 文明 | CivilizationLineage |
+| 国家 | State、Government、Union |
+| 人物 | Person、Family、Dynasty |
+| 官位 | Office、Title、Appointment |
+| 社会 | PopulationCohort、Ethnicity、Language |
+| 政治 | Ideology、Party、Faction、Parliament |
+| 宗教 | Religion、Sect、ReligiousOrganization |
+| 権威 | Authority、Recognition、Delegation |
+| 経済 | Enterprise、Facility、Resource、Commodity |
+| 金融 | Currency、Bank、Security、Contract |
+| 外交 | Treaty、DiplomaticRelation、Claim |
+| 軍事 | War、Army、Occupation、Resistance |
+| 学術・医療 | Knowledge、Technology、Institute、Disease |
+| 文化・移動 | Artifact、Tradition、Journey、Migration |
+| 歴史 | Event、Legacy、Era、HistoricalRecord |
+
+この分類は管理上の区分です。例えば、宗教組織が銀行を設立したり、大学が政治思想の発祥地になったりすることを妨げません。
+
+---
+
+# Phase 2-A　共通データ管理規則
+
+## 3. 永久IDと主体の状態
+
+すべての独立管理主体には、名前とは別に変更されないIDを付与します。
+
+<card gap={2}>
+  <caption>国家データの例</caption>
+  <title size="lg">アストリア王国</title>
+  {#each [["永久ID","STATE-000184"],["成立年","412年"],["滅亡年","810年"],["状態","滅亡・歴史保存"],["原初文明系譜","CIV-003"],["創始王朝","DYNASTY-000042"],["後継国家","STATE-000319"],["関連歴史事件","EVENT-018294"]] as x}
+    <row><caption>{x[0]}</caption><spacer/><text size="sm">{x[1]}</text></row>
+    <divider/>
+  {/each}
+</card>
+
+主体の状態は、存在するか消滅したかの二択にはしません。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 240" width="100%">
+    <defs><marker id="ar2a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#929ca5"/></marker></defs>
+    {#each ["M170 43 V75","M120 110 L70 155","M220 110 L270 155","M100 175 H230","M270 195 V220 H170 V120","M70 155 V95 H115"] as p}
+      <path d={p} fill="none" stroke="#929ca5" strokeWidth="1.5" markerEnd="url(#ar2a)"/>
+    {/each}
+    {#each [{x:170,y:25,n:"誕生",c:"#729bc9"},{x:170,y:95,n:"活動中",c:"#6fa68e"},{x:70,y:175,n:"休眠・亡命",c:"#b99a54"},{x:270,y:175,n:"消滅・滅亡",c:"#92949c"}] as p}
+      <rect x={p.x-48} y={p.y-18} width="96" height="36" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="205" y="234" fontSize="10" fill="currentColor">復興・再活動</text>
+  </svg>
+  <caption>主体の種類に応じて異なる状態遷移を許容します。消滅した主体のIDも削除しません。</caption>
+</box>
+
+IDの再利用は禁止します。ただし、同一主体としての復興が認められる場合は、元のIDを再び活動状態に戻します。
+
+## 4. データを五種類に分離する
+
+すべての情報を毎年書き換える必要はありません。
+
+| データ種別 | 例 | 更新方法 |
+|---|---|---|
+| 固定属性 | ID、出生年、発祥地 | 原則変更なし |
+| 動的属性 | 人口、資産、支持率 | シミュレーション計算 |
+| 関係属性 | 婚姻、同盟、任命、所属 | 関係の変化時 |
+| 派生属性 | GDP、人口密度、勢力順位 | 必要時に集計 |
+| 歴史属性 | 戦争、革命、発明、死去 | 発生時に追記 |
+
+例えば国家人口は、所属する人口集団から計算します。国家データと人口集団データの双方に、独立した人口の正解を持たせないようにします。
+
+これを**単一の正本（Single Source of Truth）**という原則で管理します。
+
+## 5. 主体間の関係を独立管理する
+
+CIVITASでは、主体そのものと同じくらい、主体間の関係が重要になります。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 310" width="100%">
+    {#each [{x:170,y:30,n:"アストリア王朝",r:"血縁"},{x:275,y:95,n:"北方王国",r:"統治"},{x:275,y:220,n:"光明教",r:"信仰"},{x:170,y:280,n:"王立大学",r:"研究支援"},{x:65,y:220,n:"ポルト銀行",r:"出資"},{x:65,y:95,n:"リベルタ聖庁",r:"王権承認"}] as p}
+      <line x1="170" y1="155" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".35"/>
+      <rect x={p.x-54} y={p.y-18} width="108" height="36" rx="6" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <rect x={(170+p.x)/2-23} y={(155+p.y)/2-8} width="46" height="16" rx="3" fill="#929ca5" fillOpacity=".85"/>
+      <text x={(170+p.x)/2} y={(155+p.y)/2+3} fontSize="9" textAnchor="middle" fill="#ffffff">{p.r}</text>
+    {/each}
+    <circle cx="170" cy="155" r="40" fill="#b99a54" fillOpacity=".22" stroke="#b99a54"/>
+    <text x="170" y="151" fontSize="12" textAnchor="middle" fill="currentColor">国王</text>
+    <text x="170" y="166" fontSize="11" textAnchor="middle" fill="currentColor">エリアス三世</text>
+  </svg>
+  <caption>架空の人物と他の管理主体との関係。</caption>
+</card>
+
+各関係には、関係の種類、開始年、終了年、法的根拠、実効性、関連事件を保存します。
+
+これにより、国王が死亡した後も、その人物がどの宗教を信仰し、どの大学を支援し、誰から王権を承認されていたかを調べられます。
+
+---
+
+# Phase 2-B　地理・地域データ
+
+## 6. タイルを世界の物理的基盤とする
+
+約3000の陸地タイルは、国家や文明が変化しても存在し続けます。
+
+<card gap={2}>
+  <caption>TILE-001842 ／ 架空の地域データ</caption>
+  <title size="lg">銀嶺山脈南部</title>
+  <grid columns={2} gap={2}>
+    {#each [["面積","42,800 km²"],["平均標高","1,840 m"],["人口","128,400人"],["年間降水量","860 mm"],["平均気温","12.4°C"],["辺境化率","36%"]] as x}
+      <grid-item><box background="surface-secondary" radius="md" padding={2}><caption>{x[0]}</caption><title size="md">{x[1]}</title></box></grid-item>
+    {/each}
+  </grid>
+  <divider/>
+  **土地利用**
+  <row height="20px" gap={0} radius="sm" clip={true}>
+    {#each [[12,"#729bc9"],[28,"#86a66e"],[8,"#92949c"],[5,"#b99a54"],[3,"#8e7cae"],[2,"#b67eae"],[6,"#ad7972"],[36,"#666e75"]] as x}
+      <box width={`${x[0]}%`} background={x[1]}/>
+    {/each}
+  </row>
+  <grid columns={2} gap={1}>
+    {#each [["住宅",12,"#729bc9"],["農業",28,"#86a66e"],["工業",8,"#92949c"],["商業",5,"#b99a54"],["文化・学術",3,"#8e7cae"],["宗教",2,"#b67eae"],["公共・軍事",6,"#ad7972"],["未開発・放棄地",36,"#666e75"]] as x}
+      <grid-item><row gap={1}><box size="9px" background={x[2]}/><caption>{x[0]}</caption><spacer/><caption>{x[1]}%</caption></row></grid-item>
+    {/each}
+  </grid>
+  <divider/>
+  **資源分布**
+  {#each [["鉄鉱石",85],["石炭",45],["銅",60],["希少鉱物",92],["農業適性",35]] as x}
+    <box gap={1}>
+      <row><caption>{x[0]}</caption><spacer/><caption>{x[1]}</caption></row>
+      <box height={7} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#b99a54"/></box>
+    </box>
+  {/each}
+</card>
+
+タイルには、地理、自然環境、土地利用、資源、施設、統治関係などを関連付けます。
+
+なお、未開発地率と辺境化率は別の指標です。未開発地が多くても政府の統治が安定している地域は存在します。
+
+## 7. タイル・都市・州・国家の関係
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 260" width="100%">
+    {#each Array.from({length:48},(_,i)=>({x:10+(i%8)*40,y:10+Math.floor(i/8)*40,i})) as p}
+      <rect x={p.x} y={p.y} width="39" height="39" fill={p.i%8<4?"#729bc9":"#b99a54"} fillOpacity=".13" stroke="currentColor" strokeOpacity=".15"/>
+    {/each}
+    <rect x="10" y="10" width="160" height="240" fill="none" stroke="#729bc9" strokeWidth="2"/>
+    <rect x="170" y="10" width="160" height="240" fill="none" stroke="#b99a54" strokeWidth="2"/>
+    <path d="M10 130 H170 M170 170 H330" stroke="currentColor" strokeOpacity=".5" strokeDasharray="5 4"/>
+    <ellipse cx="170" cy="105" rx="100" ry="55" fill="#6fa68e" fillOpacity=".18" stroke="#6fa68e" strokeWidth="2" strokeDasharray="5 3"/>
+    {#each [[110,110],[190,90],[250,210],[50,210]] as p}
+      <circle cx={p[0]} cy={p[1]} r="7" fill="#ad7972" stroke="#ffffff" strokeWidth="1.5"/>
+    {/each}
+    <text x="85" y="35" fontSize="12" textAnchor="middle" fill="currentColor">国家A</text>
+    <text x="250" y="35" fontSize="12" textAnchor="middle" fill="currentColor">国家B</text>
+    <text x="170" y="145" fontSize="11" textAnchor="middle" fill="currentColor">国境横断都市圏</text>
+  </svg>
+  <row wrap="wrap" justify="center">
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>国家A</caption></row>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>国家B</caption></row>
+    <row gap={1}><box size="10px" background="#6fa68e"/><caption>都市経済圏</caption></row>
+    <row gap={1}><box size="10px" background="#ad7972" radius="full"/><caption>都市</caption></row>
+  </row>
+</box>
+
+都市圏が国境を越えて発展することを許容します。
+
+州は行政上の区分、都市圏は経済・交通・生活上の区分です。その境界が一致する必要はありません。
+
+道路、鉄道、河川航路、海上航路についても、タイル間を接続する独立した交通ネットワークとして管理します。
+
+---
+
+# Phase 2-C　人口データの構造
+
+## 8. 人口集団（PopulationCohort）
+
+一般住民は、共通した属性を持つ人口集団として計算します。
+
+<card gap={2}>
+  <caption>COHORT-0082941</caption>
+  <title size="lg">ある都市の人口集団</title>
+  <title size="2xl" color="default">12,480人</title>
+  {#each [["居住地","リベルタ市"],["民族","アストリア系"],["主要言語","リベルタ語"],["宗教","光明教・改革派"],["社会階級","商人"],["法的身分","完全市民"],["平均資産","地域平均の2.4倍"],["主要支持思想","立憲主義"]] as x}
+    <row><caption>{x[0]}</caption><spacer/><text size="sm">{x[1]}</text></row>
+  {/each}
+  <divider/>
+  **年齢構成**
+  {#each [["0〜14歳",22],["15〜29歳",24],["30〜44歳",23],["45〜59歳",17],["60〜74歳",10],["75歳以上",4]] as x}
+    <row>
+      <caption>{x[0]}</caption>
+      <box flex={1} height={10} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]*3}%`} background="#729bc9"/></box>
+      <caption>{x[1]}%</caption>
+    </row>
+  {/each}
+  <caption>架空の集団データ。実装時には年齢・性別別の人口数を保持します。</caption>
+</card>
+
+## 9. 人口集団の分割と統合
+
+例えば、上記の人口集団から新しい宗派への改宗が発生した場合です。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">
+    <caption>改宗前</caption>
+    <title size="xl">12,480人</title>
+    光明教・改革派
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    <grid-item><box border radius="md" padding={2} align="center"><caption>既存集団</caption><title size="xl">9,984人</title><text size="sm">光明教・改革派</text></box></grid-item>
+    <grid-item><box border radius="md" padding={2} align="center"><caption>新集団</caption><title size="xl">2,496人</title><text size="sm">光明教・新宗派</text></box></grid-item>
+  </grid>
+  <caption textAlign="center">人口合計・12,480人で変化なし</caption>
+</box>
+
+ただし、あらゆる属性のわずかな違いによって人口集団を分割し続けると、計算量が爆発します。
+
+そのため、人口収支と歴史的に重要な少数集団を維持しながら、類似した集団を統合する処理を設けます。
+
+これは民族数や宗教数を制限するのではなく、計算上の表現を効率化するための仕組みです。
+
+## 10. 個別人物の生成
+
+人口集団から歴史上重要な人物が登場します。
+
+- 王族・貴族・政治家
+- 宗教家・思想家・学者
+- 医師・発明家・文学者
+- 商人・企業家・金融家
+- 軍人・地方指導者・革命家
+- 歴史的事件の当事者
+
+個別人物は元の人口集団との関連を保持します。
+
+人物の重要性が失われた場合も、歴史記録に必要な情報は保存し、日常的な詳細計算だけを停止できます。
+
+---
+
+# Phase 2-D　歴史と関係データ
+
+## 11. 時間を持つ関係データ
+
+CIVITASでは、現在の所属だけでは不十分です。
+
+<card gap={2}>
+  <title>銀嶺地方の領有史</title>
+  <svg viewBox="0 0 340 125" width="100%">
+    {#each [{s:0,e:280,n:"王国A",c:"#729bc9"},{s:280,e:600,n:"帝国B",c:"#b99a54"},{s:600,e:740,n:"自治政府",c:"#6fa68e"},{s:740,e:1000,n:"連邦C",c:"#8e7cae"}] as x}
+      <rect x={10+x.s*.32} y="20" width={(x.e-x.s)*.32-1} height="35" fill={x.c} rx="3"/>
+      <text x={10+(x.s+x.e)*.16} y="41" fontSize="10" textAnchor="middle" fill="#ffffff">{x.n}</text>
+    {/each}
+    {#each [0,250,500,750,1000] as x}
+      <line x1={10+x*.32} y1="59" x2={10+x*.32} y2="65" stroke="currentColor" strokeOpacity=".5"/>
+      <text x={10+x*.32} y="80" fontSize="10" textAnchor={x===0?"start":x===1000?"end":"middle"} fill="currentColor">{x}年</text>
+    {/each}
+    <text x="170" y="110" fontSize="11" textAnchor="middle" fill="currentColor">過去の帰属関係も保存</text>
+  </svg>
+</card>
+
+現在の領有国が変わっても、以前の領有関係を削除せず、有効期間を終了させます。
+
+この方式は、婚姻、官職、宗教的承認、条約、企業所有権、国際組織への加盟などにも適用します。
+
+## 12. 歴史的因果関係
+
+事件同士を接続することで、年代順の記録だけではなく、歴史の因果関係を探索できるようにします。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 285" width="100%">
+    {#each [[85,30,170,95],[255,30,170,95],[170,95,85,165],[170,95,255,165],[85,165,170,235],[255,165,170,235]] as p}
+      <line x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} stroke="currentColor" strokeOpacity=".4" strokeWidth="1.5"/>
+    {/each}
+    {#each [{x:85,y:30,n:"財政危機",c:"#b99a54"},{x:255,y:30,n:"後継者争い",c:"#ad7972"},{x:170,y:95,n:"王朝滅亡",c:"#ad7972"},{x:85,y:165,n:"王族の亡命",c:"#729bc9"},{x:255,y:165,n:"民族の離散",c:"#729bc9"},{x:170,y:235,n:"民族文学の誕生",c:"#8e7cae"}] as p}
+      <rect x={p.x-66} y={p.y-18} width="132" height="36" rx="6" fill={p.c} fillOpacity=".2" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>一つの事件に複数の原因と結果を関連付けられます。</caption>
+</box>
+
+ただし、実際にシステムが作用させた因果関係と、後世の歴史家が推測した因果関係は区別します。
+
+---
+
+# Phase 2-E　保存と処理性能
+
+## 13. データの活動状態による分類
+
+| 保存領域 | 内容 |
+|---|---|
+| HOT | 現在活動中で頻繁に計算する主体 |
+| WARM | 休眠中だが復興・再活動し得る主体 |
+| COLD | 歴史資料として保存する主体 |
+| CACHE | 再計算可能な集計値・表示情報 |
+
+例えば世界暦10000年において、世界暦200年に死亡した国王の行動を毎年計算する必要はありません。
+
+しかし、その国王の著書が再発見された場合には、著書と人物の歴史的評価が更新される可能性があります。
+
+歴史的事実を保存することと、すべての主体を常時計算することを分離します。
+
+## 14. 長期シミュレーションの規模
+
+{@body const [years,setYears]=DIL.useState("10000")}
+{@body const [interval,setInterval]=DIL.useState("10")}
+{@body const [bytes,setBytes]=DIL.useState("256")}
+<card gap={3}>
+  <title>地域統計の保存容量試算</title>
+  <caption>3000陸地タイルの定期スナップショットのみを対象とした概算</caption>
+  <label>シミュレーション期間</label>
+  <radio-group value={years} onChange={setYears} direction="row">
+    <radio value="1000">1000年</radio>
+    <radio value="5000">5000年</radio>
+    <radio value="10000">10000年</radio>
+  </radio-group>
+  <label>保存間隔</label>
+  <radio-group value={interval} onChange={setInterval} direction="row">
+    <radio value="1">毎年</radio>
+    <radio value="10">10年</radio>
+    <radio value="50">50年</radio>
+  </radio-group>
+  <label>1タイル当たりの保存量</label>
+  <radio-group value={bytes} onChange={setBytes} direction="row">
+    <radio value="64">64 B</radio>
+    <radio value="256">256 B</radio>
+    <radio value="1024">1 KB</radio>
+  </radio-group>
+  <divider/>
+  <caption>圧縮前の推定容量</caption>
+  <title size="2xl" color="default">{(3000*(Math.floor(Number(years)/Number(interval))+1)*Number(bytes)/1000000).toLocaleString("ja-JP",{maximumFractionDigits:1})} MB</title>
+  <caption>保存時点数：{(Math.floor(Number(years)/Number(interval))+1).toLocaleString()}回</caption>
+  <caption>人物・国家・企業・事件・文化作品などのデータ容量は含みません。</caption>
+</card>
+
+この規模を考えると、すべてのデータを巨大なJSONファイル一つで管理する従来方式には限界があります。
+
+そこで以下の構造を推奨します。
+
+| 用途 | 推奨方式 |
+|---|---|
+| シミュレーション計算 | メモリ上の構造化データ・TypedArray |
+| 自動保存 | IndexedDB |
+| 長期歴史資料 | 分割保存・差分圧縮 |
+| 世界ファイル | バージョン情報付き圧縮アーカイブ |
+| 外部分析 | JSON・CSV |
+| 計算処理 | Web Worker |
+| 地図描画 | Canvas・必要に応じてWebGL |
+
+GitHub Pages上でも動作可能な技術を中心に選択しています。ただし、実際のスマートフォンでの処理速度や保存容量は、実装後に測定する必要があります。
+
+---
+
+# 15. マスターデータ構造の基本規則の選択
+
+{@body const rules=[["MD-01","永久ID","全独立管理主体に変更されないIDを付与"],["MD-02","主体の独立性","国家の滅亡によって所属主体を自動消去しない"],["MD-03","状態管理","活動・休眠・亡命・消滅・復興を主体別に管理"],["MD-04","データ分類","固定・動的・関係・派生・歴史属性を分離"],["MD-05","単一の正本","同一の事実を複数システムで独立更新しない"],["MD-06","関係管理","主体間の関係を独立管理し有効期間を保存"],["MD-07","地理基盤","タイルを恒久的な物理基盤として管理"],["MD-08","地域構造","都市・州・国家・都市圏の境界を独立管理"],["MD-09","交通網","タイル間の交通・物流ネットワークを独立管理"],["MD-10","人口集団","一般住民を属性別人口集団として管理"],["MD-11","集団の分割統合","人口収支・少数集団・系譜を維持して計算を効率化"],["MD-12","重要人物","人口集団と接続した個別人物管理"],["MD-13","歴史的関係","過去の所属・所有・承認・任命関係を保存"],["MD-14","因果関係","実際の因果関係と歴史的解釈を分離"],["MD-15","活動状態別保存","HOT・WARM・COLD・CACHEによる管理"],["MD-16","保存形式","世界状態・歴史資料・統計を分割圧縮保存"],["MD-17","処理構造","描画・計算・保存を分離し端末性能に対応"],["MD-18","データ互換性","データ形式のバージョン管理と移行処理を設ける"]]}
+{@body const [selected,setSelected]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 — MASTER DATA ARCHITECTURE</caption>
+  <title size="lg">マスターデータ基本規則</title>
+  {#each rules as r,i}
+    <checkbox checked={selected[i]} onChange={v=>setSelected(old=>old.map((x,j)=>i===j?v:x))}>
+      **{r[0]}　{r[1]}**
+
+      <text size="sm" color="secondary">{r[2]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{selected.filter(Boolean).length} / 18</title></row>
+  <button block variant="outline" onClick={()=>setSelected(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITASマスターデータ基本規則："+rules.map((r,i)=>r[0]+" "+r[1]+"="+(selected[i]?r[2]:"再検討")).join("、")+"。"+(selected.every(Boolean)?"全18規則を採用し、個別管理主体の詳細データスキーマ設計に進みましょう。":"未採用規則を再検討しましょう。"))}>マスターデータ基本規則を確定する</button>
+</card>
+
+---
+
+## 統合仕様書の整備状況
+
+過去の設計記録を追加確認し、前回確認が残っていた仕様17-Aについても、23項目すべての採用経緯と項目の概要を確認できました。ただし、全条項の完全な原文までは取得できていません。
+
+<box gap={2}>
+  {#each [["MASTER_SPECIFICATION.md","全20正式仕様","原文照合が一部残存"],["INTEGRATION_RULES.md","13原則・9接続規則","内容確定"],["DATA_SCHEMA.md","マスターデータ構造","設計中"],["SIMULATION_MODEL.md","数理モデル","次工程"],["VALIDATION.md","検証基準・実測結果","実装後に検証"]] as x}
+    <row align="start" gap={2}>
+      <icon name="file-text" color="secondary"/>
+      <box flex={1} gap={1}>**{x[0]}**<caption>{x[1]}</caption><caption>{x[2]}</caption></box>
+    </row>
+    <divider/>
+  {/each}
+</box>
+
+今回は統合規則の確定とマスターデータの基本設計までです。仕様書ファイルの実際の作成、GitHubへの保存、性能試験はまだ行っていません。
+
+次の詳細データスキーマ設計では、特に国家、人物、人口集団、企業、宗教、思想、権威、文化作品について、具体的な属性・データ型・参照関係・更新責任を定義します。
+
+この構造が完成すれば、今後どれだけ複雑な文明現象を追加しても、世界全体を作り直さずに拡張できる基盤になります。

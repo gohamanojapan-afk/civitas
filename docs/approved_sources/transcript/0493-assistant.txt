@@ -1,0 +1,631 @@
+{@body const qs=[{n:"分裂の原因",o:["複数の政治・経済・民族・宗教・王朝・国際的要因を独立管理","国内の不満度を中心に判定"]},{n:"分裂の進行",o:["自治拡大・主権回復・事実上の独立・正式独立を可逆的に管理","独立イベントによって即時分裂"]},{n:"独立の成立",o:["法的独立・実効支配・国際承認・経済的自立を独立管理","領土の確保によって独立成立"]},{n:"国際的分断",o:["外国の占領・権威対立による住民の意思に反した分断を許容","国内の独立運動による分裂のみ"]},{n:"後継者国家",o:["複数国家による旧国家の継承権・正統性の主張を許容","最大の後継国家のみ継承"]},{n:"王朝的分裂",o:["分割相続・後継者戦争・首都荒廃・群雄割拠を許容","王朝交代のみ管理"]},{n:"帰属意識",o:["国家分裂後も旧国民意識を保存し新しいIDの派生を許容","独立時に新国家への帰属へ変更"]},{n:"経済的分断",o:["食糧・資源・工業・金融・物流の供給網の分断を個別計算","独立時に一律の経済ペナルティ"]},{n:"独立後の経済",o:["繁栄・依存・産業転換・荒廃・再統合を自然発生","独立国家は自動的に経済的自立"]},{n:"国家資産と債務",o:["財産・公債・外貨準備・公共施設・年金などの承継を交渉","領土面積に比例して分配"]},{n:"国境と飛び地",o:["旧行政区画・実効支配・住民構成・交渉によって形成","民族分布に沿って自動分割"]},{n:"分裂後の住民",o:["国籍・居住権・財産権・少数派保護・人口移動を独立管理","新国境に合わせて国籍を変更"]},{n:"分断国家間の関係",o:["敵対・冷戦・交流・相互承認・共同体形成を可逆的に管理","再統一まで敵対関係を維持"]},{n:"再統一の経路",o:["平和交渉・住民投票・王朝継承・連邦形成・征服などを許容","軍事的征服による再統一のみ"]},{n:"再統一後の体制",o:["旧体制の復活・一方への統合・新しい政治体制の成立を許容","旧国家の政治体制を復元"]},{n:"再統一後の負担",o:["制度・通貨・経済格差・社会保障・歴史認識の調整を管理","統一によって即時に社会統合"]},{n:"国家の復興",o:["旧国家IDと歴史を保存し復興・後継・自称継承を区別","復興時はすべて新規国家ID"]},{n:"分裂史",o:["分断・独立・経済崩壊・群雄割拠・再統一をLEGACYとして保存","国家の成立と滅亡のみ保存"]}]}
+{@body const [ans,setAns]=DIL.useState(qs.map(q=>q.o[0]))}
+# CIVITAS MASTER SPECIFICATION
+
+<row align="center">
+  <text color="success"><icon name="check-circle-filled" inline={true}/> 正式仕様12 確定</text>
+  <spacer/>
+  <caption>12 / 20項目</caption>
+</row>
+<box height={6} background="surface-tertiary" radius="full" clip={true}>
+  <box height="100%" width="60%" background="#648bbd"/>
+</box>
+
+正式仕様12-A・B・Cの全47項目と、統合追加仕様5項目、合計52項目を正式採用します。
+
+国家統合、国民意識の形成、奴隷制、人権、文化の発展が相互に作用する仕組みが確定しました。
+
+---
+
+# 13. 国家分裂・独立・再統一
+
+今回の仕様は、これまでの国家統合の仕組みと対をなすものです。
+
+以前から検討してきた、独立による経済的荒廃、東西ドイツや南北朝鮮のような国際的分断、応仁の乱のような中央権威の崩壊と群雄割拠を統合します。
+
+さらに、仕様12で確定した国民意識の概念を取り入れることで、分裂した国家が数百年後に再統一する歴史も表現できるようにします。
+
+## 1. 過去の仕様変遷
+
+| バージョン | 関連する仕様 |
+|---|---|
+| v0.1〜0.9 | 革命・内戦・亡命・王政復古 |
+| v1.3 | 少数民族・自治・独立住民投票 |
+| v1.5 | 食糧不足・都市の衰退 |
+| v1.7 | 国際共同体からの離脱 |
+| v2.5 | 都市国家の独立・再独立 |
+| v2.9 | 帝国分裂・供給網崩壊・国際的分断 |
+| v3.0 | 辺境化・中央政府の実効支配低下 |
+| 正式仕様07 | 王朝・後継者・官位制度 |
+| 正式仕様12 | 主権委譲・国民意識・文化的統合 |
+
+今回は、従来の単純な独立判定を廃止し、政治・経済・社会の分裂を独立して管理することを提案します。
+
+## 2. 国家分裂の10種類の原因
+
+| 分裂原因 | 背景 |
+|---|---|
+| 民族的分裂 | 民族自決・民族間対立 |
+| 宗教的分裂 | 宗派対立・宗教迫害 |
+| 思想的分裂 | 政治思想・体制の対立 |
+| 王朝的分裂 | 分割相続・王位継承問題 |
+| 経済的分裂 | 財政負担・地域間格差 |
+| 地方自治的分裂 | 中央集権化への反発 |
+| 国際的分断 | 外国の占領・権威圏の対立 |
+| 行政的崩壊 | 中央政府の統治能力喪失 |
+| 人権・身分的分裂 | 奴隷解放・法的差別への抵抗 |
+| 文明的崩壊 | 疫病・飢饉・技術喪失・経済崩壊 |
+
+複数の原因が重なることを認めます。
+
+例えば、後継者戦争によって中央政府が弱体化し、地方の経済格差や宗教対立が顕在化し、さらに外国が介入することで帝国が分裂する、といった複合的な歴史です。
+
+## 3. 分裂の段階
+
+国家分裂は必ずしも突然起きるわけではありません。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"統一国家",d:"中央政府による安定した統治",v:100},{n:"地方自治の拡大",d:"地方議会・独自政策の発展",v:80},{n:"地方政府の自立",d:"独自財政・軍事・外交の獲得",v:55},{n:"事実上の独立",d:"中央政府の命令が及ばなくなる",v:25},{n:"独立宣言",d:"新政府による主権の主張",v:10},{n:"国際的な独立承認",d:"他国との正式な外交関係の成立",v:0}] as a,i}
+    <box border radius="md" padding={2} gap={1}>
+      **{a.n}**
+      <caption>{a.d}</caption>
+      <box height={7} background="surface-tertiary" radius="sm" clip={true}>
+        <box height="100%" width={`${a.v}%`} background="#729bc9"/>
+      </box>
+    </box>
+    {#if i<5}<row justify="center"><icon name="arrow-down-up" color="secondary" size="sm"/></row>{/if}
+  {/each}
+  <caption>青色は中央政府の実効支配力の概念的な目安。段階の逆行・飛び越しも可能です。</caption>
+</box>
+
+ただし、自治権の拡大が必ず独立につながるわけではありません。適切な地方分権によって国家の統一が維持される場合もあります。
+
+## 4. 独立を構成する四つの要素
+
+独立国家としての状態を、四つの指標に分解します。
+
+<card gap={3}>
+  <title>独立を宣言した南方共和国</title>
+  <caption>架空の国家・独立宣言から3年後</caption>
+  {#each [{n:"法的独立性",v:100,d:"独自の憲法・政府を制定"},{n:"実効支配力",v:85,d:"大部分の領土を統治"},{n:"国際承認",v:35,d:"一部の外国のみ承認"},{n:"経済的自立性",v:20,d:"旧中央政府への依存が大きい"}] as a}
+    <box gap={1}>
+      <row><text size="sm">{a.n}</text><spacer/>**{a.v}**</row>
+      <box height={12} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background="#729bc9"/></box>
+      <caption>{a.d}</caption>
+    </box>
+  {/each}
+</card>
+
+政治的には独立していても、食糧や通貨、工業製品を旧国家に依存している状態を許容します。
+
+また、国際的に承認されていなくても、安定した政府と経済を持つ国家も存在できます。
+
+## 5. 国際的な権威対立による国家分断
+
+これは以前から取り入れたいと考えていた重要な仕組みです。
+
+同じ民族、同じ言語、同じ国民意識を持つ国家が、外国の介入によって異なる政治体制へ分断されることを認めます。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 300" width="100%">
+    <defs>
+      <marker id="p13" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#929ca5"/></marker>
+    </defs>
+    <rect x="95" y="10" width="150" height="45" rx="7" fill="#929ca5" fillOpacity=".15" stroke="#929ca5"/>
+    <text x="170" y="28" fontSize="12" textAnchor="middle" fill="currentColor">旧アウレリア共和国</text>
+    <text x="170" y="43" fontSize="10" textAnchor="middle" fill="currentColor">共通の国民・文化</text>
+    <path d="M170 55 V85 H85 V112 M170 85 H255 V112" stroke="#929ca5" fill="none" markerEnd="url(#p13)"/>
+    <rect x="10" y="112" width="150" height="75" rx="6" fill="#729bc9" fillOpacity=".22" stroke="#729bc9"/>
+    <rect x="180" y="112" width="150" height="75" rx="6" fill="#bc7973" fillOpacity=".22" stroke="#bc7973"/>
+    <text x="85" y="135" fontSize="12" textAnchor="middle" fill="currentColor">西アウレリア</text>
+    <text x="85" y="153" fontSize="10" textAnchor="middle" fill="currentColor">自由共和主義</text>
+    <text x="85" y="171" fontSize="10" textAnchor="middle" fill="currentColor">旧国家の正統性を主張</text>
+    <text x="255" y="135" fontSize="12" textAnchor="middle" fill="currentColor">東アウレリア</text>
+    <text x="255" y="153" fontSize="10" textAnchor="middle" fill="currentColor">共同体社会主義</text>
+    <text x="255" y="171" fontSize="10" textAnchor="middle" fill="currentColor">旧国家の正統性を主張</text>
+    <path d="M85 240 V190 M255 240 V190" stroke="#929ca5" strokeWidth="2" markerEnd="url(#p13)"/>
+    <rect x="10" y="240" width="150" height="40" rx="6" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+    <rect x="180" y="240" width="150" height="40" rx="6" fill="#bc7973" fillOpacity=".12" stroke="#bc7973"/>
+    <text x="85" y="264" fontSize="12" textAnchor="middle" fill="currentColor">西方権威圏</text>
+    <text x="255" y="264" fontSize="12" textAnchor="middle" fill="currentColor">東方権威圏</text>
+    <path d="M160 150 H180" stroke="#bc7973" strokeWidth="2" strokeDasharray="3 3"/>
+    <text x="170" y="102" fontSize="10" textAnchor="middle" fill="currentColor">分断</text>
+  </svg>
+  <caption>国際的な権威対立による架空の分断国家。</caption>
+</box>
+
+分断後も、両国が自らを唯一の正統政府と主張することができます。
+
+国名や国旗が類似していたり、双方が同じ旧国家の領土全体を自国領と主張したりすることも可能です。
+
+正統性は、歴史的継承、法的継承、住民の支持、都市国家による承認、国際承認、実効支配を別々に評価します。
+
+## 6. 分断による国民意識の変化
+
+仕様12-Bを活用します。
+
+<card gap={2}>
+  <title>分断国家の国民意識の推移</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"old","label":"共通の旧国民意識"},{"dataKey":"west","label":"西側の新国民意識"},{"dataKey":"east","label":"東側の新国民意識"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"分断時","old":95,"west":5,"east":5},{"year":"25年","old":90,"west":25,"east":30},{"year":"50年","old":80,"west":45,"east":55},{"year":"100年","old":65,"west":70,"east":80},{"year":"150年","old":45,"west":85,"east":90},{"year":"200年","old":30,"west":90,"east":95}]}}/>
+  <caption>世代交代によって異なる国民意識が形成された架空の事例。</caption>
+</card>
+
+分断が長期化すると、同じ民族であっても教育、政治制度、経済環境、生活文化の違いから新しい帰属意識が生まれます。
+
+一方で、国境を越えた家族関係や文化交流が維持されていれば、数百年後も共通の国民意識が強く残る可能性があります。
+
+したがって、分断年数だけで再統一の可能性を決定しません。
+
+## 7. 後継者戦争と群雄割拠
+
+帝国の中央政府が崩壊しても、従来の官位や爵位、王朝、宗教的権威が直ちに消滅するわけではありません。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>帝国崩壊後の権力構造</title>
+  <box border radius="md" padding={2} align="center">
+    **皇帝・中央政府**
+    <caption>名目的な権威は存続・実効支配は低下</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each [{n:"東方大公",d:"軍事力による自立"},{n:"西方王家",d:"王位継承権を主張"},{n:"南方総督",d:"旧官位を維持して独立"},{n:"北方宗教領",d:"宗教的権威による統治"}] as a}
+      <grid-item>
+        <box border radius="md" padding={2}>
+          **{a.n}**
+          <caption>{a.d}</caption>
+        </box>
+      </grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **群雄割拠の時代**
+    <caption>旧帝国の権威序列と独立した実力者が共存</caption>
+  </box>
+</box>
+
+地方の実力者が旧皇帝から官位を授かることで、競争相手よりも高い正統性を得ようとすることもあります。
+
+逆に、皇帝が地方勢力の軍事力や財政力に依存する状態も認めます。
+
+再統一した人物が皇帝になるとは限らず、皇帝を存続させたまま軍事政権や新しい行政機構を成立させることも可能です。
+
+## 8. 分裂による経済ネットワークの崩壊
+
+ここは特に重要です。独立が政治的な成功であっても、経済的には失敗する可能性があります。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 350" width="100%">
+    {#each [0,1] as k}
+      <text x="170" y={18+k*180} fontSize="13" textAnchor="middle" fill="currentColor">{k===0?"分裂前：統合された帝国経済":"分裂後：供給網の寸断"}</text>
+      {#if k===0}
+        <rect x="10" y="28" width="320" height="132" rx="8" fill="#729bc9" fillOpacity=".05" stroke="#729bc9"/>
+      {:else}
+        <rect x="10" y="208" width="155" height="132" rx="8" fill="#b99a54" fillOpacity=".07" stroke="#b99a54"/>
+        <rect x="175" y="208" width="155" height="132" rx="8" fill="#bc7973" fillOpacity=".07" stroke="#bc7973"/>
+      {/if}
+      <g stroke={k===0?"#6fa68e":"#bc7973"} strokeWidth="2" strokeDasharray={k===0?"0":"5 5"} fill="none">
+        <path d={`M85 ${65+k*180} H255 M85 ${125+k*180} H255 M85 ${65+k*180} L255 ${125+k*180} M85 ${125+k*180} L255 ${65+k*180}`}/>
+      </g>
+      {#each [{x:85,y:65,n:"農業地域",c:"#6fa68e"},{x:255,y:65,n:"工業地域",c:"#729bc9"},{x:85,y:125,n:"資源地域",c:"#b99a54"},{x:255,y:125,n:"金融都市",c:"#a18ac4"}] as a}
+        <rect x={a.x-53} y={a.y-18+k*180} width="106" height="36" rx="5" fill={a.c} fillOpacity=".28" stroke={a.c}/>
+        <text x={a.x} y={a.y+4+k*180} fontSize="11" textAnchor="middle" fill="currentColor">{a.n}</text>
+      {/each}
+      {#if k===1}
+        <line x1="170" y1="205" x2="170" y2="342" stroke="#bc7973" strokeWidth="3"/>
+        <circle cx="170" cy="245" r="10" fill="#bc7973"/>
+        <circle cx="170" cy="305" r="10" fill="#bc7973"/>
+        <text x="170" y="249" fill="white" fontSize="13" textAnchor="middle">×</text>
+        <text x="170" y="309" fill="white" fontSize="13" textAnchor="middle">×</text>
+      {/if}
+    {/each}
+  </svg>
+  <caption>新国境や関税・制裁によって、それまで国内取引だった供給網が分断される例。</caption>
+</box>
+
+工業地域は食糧や原材料が不足し、農業地域は農業機械や肥料を入手できなくなる可能性があります。
+
+金融都市も、それまでの広大な市場を失うことで衰退するかもしれません。
+
+ただし、独立後も自由貿易協定や通貨同盟を維持できれば、経済的な混乱を最小限に抑えることができます。
+
+## 9. 独立後の経済シミュレーター
+
+{@body const [food,setFood]=DIL.useState(75)}
+{@body const [raw,setRaw]=DIL.useState(80)}
+{@body const [energy,setEnergy]=DIL.useState(60)}
+{@body const [market,setMarket]=DIL.useState(70)}
+{@body const [trade,setTrade]=DIL.useState(25)}
+{@body const [adapt,setAdapt]=DIL.useState(20)}
+{@body const supplies=[food,raw,energy,market].map(v=>100-v*(1-trade/100)*(1-adapt/100))}
+{@body const output=Math.min(supplies[1],supplies[2])*(.5+supplies[3]/200)}
+<card gap={3}>
+  <title>独立国家の経済的自立性</title>
+  <caption>旧帝国から独立した工業国家を想定</caption>
+  {#each [{n:"旧帝国への食糧依存率",v:food,f:setFood},{n:"原材料依存率",v:raw,f:setRaw},{n:"エネルギー依存率",v:energy,f:setEnergy},{n:"旧帝国市場への販売依存率",v:market,f:setMarket},{n:"独立後も維持される貿易",v:trade,f:setTrade},{n:"代替供給網の確保率",v:adapt,f:setAdapt}] as a}
+    <box gap={1}>
+      <row><label>{a.n}</label><spacer/>**{a.v}%**</row>
+      <slider min={0} max={100} step={5} value={a.v} onChange={a.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <title size="md">独立後の供給・市場維持率</title>
+  {#each ["食糧供給","原材料供給","エネルギー供給","販売市場"].map((n,i)=>({n,v:supplies[i]})) as a}
+    <box gap={1}>
+      <row><caption>{a.n}</caption><spacer/>{a.v.toFixed(1)}%</row>
+      <box height={10} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${a.v}%`} background={a.v>=80?"#6fa68e":a.v>=50?"#b99a54":"#bc7973"}/></box>
+    </box>
+  {/each}
+  <divider/>
+  <caption>推定工業生産維持率</caption>
+  <title size="2xl" color={output>=80?"success":output>=50?"default":"#bc7973"}>{output.toFixed(1)}%</title>
+  <text size="sm">{output>=80?"既存の工業経済を概ね維持可能":output>=50?"産業の縮小・雇用悪化の可能性":"深刻な産業危機・人口流出の可能性"}</text>
+  <button variant="outline" block onClick={()=>{setFood(75);setRaw(80);setEnergy(60);setMarket(70);setTrade(25);setAdapt(20)}}>初期条件に戻す</button>
+  <caption>説明用の暫定モデルです。実際には産業別の在庫・価格・物流・生産能力を計算します。</caption>
+</card>
+
+独立後の貿易維持率を変えてみると、政治的な独立と経済的な断絶を区別する意味が分かりやすいと思います。
+
+## 10. 独立後の荒廃と辺境化
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"供給網の分断",d:"食糧・資源・エネルギー不足"},{n:"物価上昇・生産低下",d:"生活費増加・工場の稼働率低下"},{n:"失業・人口流出",d:"熟練労働者・資本・知識人の流出"},{n:"税収の減少",d:"行政・軍事・公共サービスの縮小"},{n:"インフラの荒廃",d:"道路・港湾・教育施設の維持困難"},{n:"辺境化・実効支配の低下",d:"地方自治勢力・抵抗勢力の発展"},{n:"さらなる国家分裂",d:"新国家が再び分裂する可能性"}] as a,i}
+    <box border radius="md" padding={2}>
+      **{a.n}**
+      <caption>{a.d}</caption>
+    </box>
+    {#if i<6}<row justify="center"><icon name="arrow-down" color="secondary" size="sm"/></row>{/if}
+  {/each}
+</box>
+
+この悪循環によって、独立当初は豊かな工業国家だった地域が、数十年後には人口の少ない荒廃地域になることもあります。
+
+反対に、旧中央政府の過大な徴税や経済的制約から解放され、独立後に繁栄する国家も存在できます。
+
+結果は独立そのものではなく、独立後の条件によって決まります。
+
+## 11. 国家資産と債務の分割
+
+国家が分裂するときには、領土だけでなく資産と負債の帰属も問題になります。
+
+| 分割対象 | 想定される問題 |
+|---|---|
+| 国庫・外貨準備 | 新国家への配分 |
+| 国債・対外債務 | 返済義務の承継 |
+| 軍事資産 | 旧中央軍の所属 |
+| 公共施設 | 所有権と維持費 |
+| 国営企業 | 株式・生産施設の帰属 |
+| 年金・社会保障 | 既存の給付義務 |
+| 中央銀行 | 通貨発行権・準備資産 |
+| 文化財・公文書 | 歴史的資産の所有 |
+| 海外領土・外交施設 | 国家継承をめぐる争い |
+
+分裂時の交渉が成功すれば、平和的な独立が可能になります。
+
+交渉が失敗すると、債務不履行、通貨危機、外交対立などが生じます。
+
+## 12. 分裂後の通貨制度
+
+独立国家には複数の選択肢を用意します。
+
+| 通貨制度 | 特徴 |
+|---|---|
+| 旧国家通貨の継続使用 | 取引の安定・金融政策の制約 |
+| 共通通貨同盟 | 独立後も金融制度を共有 |
+| 独自通貨の発行 | 金融政策の自立・通貨信用の問題 |
+| 外国通貨の採用 | 外国経済圏への依存 |
+| 複数通貨の流通 | 過渡期の混合経済 |
+| 地方通貨の発行 | 中央金融制度の崩壊時など |
+
+国家の分裂と通貨圏の分裂を独立して扱います。
+
+通貨・為替・中央銀行の詳細については、正式仕様16で確定することにします。
+
+## 13. 分裂後の国境と住民
+
+国境は必ずしも民族や文化の分布に一致しません。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 230" width="100%">
+    {#each Array.from({length:60},(_,i)=>i) as i}
+      <rect x={20+(i%10)*30} y={15+Math.floor(i/10)*30} width="28" height="28" rx="2" fill={(i%10+Math.floor(i/10)*.45)%10<4.8?"#729bc9":(i*7)%11<3?"#b99a54":"#6fa68e"} fillOpacity=".55"/>
+    {/each}
+    <path d="M170 8 V75 H200 V135 H140 V195" fill="none" stroke="currentColor" strokeWidth="3"/>
+    <text x="80" y="215" fontSize="12" textAnchor="middle" fill="currentColor">独立国家A</text>
+    <text x="255" y="215" fontSize="12" textAnchor="middle" fill="currentColor">独立国家B</text>
+  </svg>
+  <row wrap="wrap" gap={3}>
+    {#each [{n:"民族A",c:"#729bc9"},{n:"民族B",c:"#6fa68e"},{n:"民族C",c:"#b99a54"}] as a}
+      <row gap={1}><box size="10px" background={a.c}/><caption>{a.n}</caption></row>
+    {/each}
+  </row>
+  <caption>新しい国境によって、双方の国家に少数民族が残る概念図。</caption>
+</box>
+
+分裂後には、国籍選択、二重国籍、無国籍、居住権、財産権、少数民族の保護などが問題になります。
+
+国家が分裂したからといって、住民を自動的に移動させることはしません。
+
+移民、帰還、難民化、強制移住などは、それぞれ独立した歴史的現象として記録します。
+
+## 14. 分断国家の異なる発展
+
+同じ国家から分裂した二つの国家が、全く異なる経済・社会構造へ発展することもあります。
+
+<card gap={2}>
+  <title>分断後100年間の経済発展</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"a","label":"西アウレリア"},{"dataKey":"b","label":"東アウレリア"}],"data":[{"year":"分断時","a":100,"b":100},{"year":"10年","a":85,"b":110},{"year":"20年","a":105,"b":135},{"year":"30年","a":140,"b":155},{"year":"40年","a":180,"b":170},{"year":"50年","a":240,"b":180},{"year":"60年","a":310,"b":175},{"year":"80年","a":450,"b":220},{"year":"100年","a":620,"b":340}]}}/>
+  <caption>分断時を100とした一人当たり実質GDP指数の架空の推移。</caption>
+</card>
+
+どちらが繁栄するかは、政治思想の名称だけでは決定しません。
+
+資源、地理、外国支援、教育、産業政策、統治能力、貿易、戦争、技術革新などによって結果が変わります。
+
+分断直後は東側が繁栄し、後に西側が追い抜くといった逆転も自然に起こり得ます。
+
+## 15. 分断国家間の関係変化
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"軍事的対立",d:"互いに唯一の正統政府を主張"},{n:"冷戦・長期停戦",d:"軍事的緊張と体制間競争"},{n:"緊張緩和",d:"人的交流・貿易の再開"},{n:"相互承認",d:"互いの政府の存在を認める"},{n:"共同体の形成",d:"共通市場・自由往来・共同機関"},{n:"再統一",d:"連邦・統一国家・新体制の成立"}] as a,i}
+    <box border radius="md" padding={2}>
+      **{a.n}**
+      <caption>{a.d}</caption>
+    </box>
+    {#if i<5}<row justify="center"><icon name="arrow-down-up" color="secondary" size="sm"/></row>{/if}
+  {/each}
+</box>
+
+冷戦が数百年間続くことも、相互承認後に再び対立することも可能です。
+
+外国の支援国が崩壊した場合には、分断国家の一方が急速に弱体化し、再統一の機運が高まる可能性もあります。
+
+## 16. 再統一の8種類の経路
+
+| 再統一の経路 | 内容 |
+|---|---|
+| 平和的交渉 | 政府間の統合合意 |
+| 住民投票 | 国民の意思による統合 |
+| 経済的再統合 | 共通市場から政治統合へ |
+| 王朝的再統合 | 婚姻・相続・同君連合 |
+| 共通の敵 | 外国の脅威による連帯 |
+| 革命・体制変革 | 政治的対立の解消 |
+| 軍事的統一 | 一方による征服 |
+| 国際的仲介 | 外国・都市国家による和平調停 |
+
+再統一後の政治体制は、分裂前の制度に戻る必要はありません。
+
+かつての帝国が共和国として復興したり、旧王国が民主的な連邦国家として再統一されたりすることを認めます。
+
+## 17. 再統一を促進する要因
+
+{@body const [id,setId]=DIL.useState(80)}
+{@body const [ec,setEc]=DIL.useState(70)}
+{@body const [tr,setTr]=DIL.useState(55)}
+{@body const [diff,setDiff]=DIL.useState(40)}
+{@body const [foreign,setForeign]=DIL.useState(30)}
+{@body const [hate,setHate]=DIL.useState(35)}
+{@body const re=Math.max(0,Math.min(100,50+(id-50)*.35+(ec-50)*.25+(tr-50)*.35-(diff-50)*.25-(foreign-50)*.25-(hate-50)*.3))}
+<card gap={3}>
+  <title>平和的再統一の環境評価</title>
+  {#each [{n:"共通の国民意識",v:id,f:setId},{n:"経済的な相互依存",v:ec,f:setEc},{n:"相互の政治的信頼",v:tr,f:setTr},{n:"政治制度の隔たり",v:diff,f:setDiff},{n:"外国による統一への反対",v:foreign,f:setForeign},{n:"歴史的怨恨",v:hate,f:setHate}] as a}
+    <box gap={1}>
+      <row><label>{a.n}</label><spacer/>**{a.v}**</row>
+      <slider min={0} max={100} step={5} value={a.v} onChange={a.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>再統一に適した環境の指数</caption>
+  <title size="2xl">{re.toFixed(1)} / 100</title>
+  <box height={12} background="surface-tertiary" radius="sm" clip={true}><box height="100%" width={`${re}%`} background="#729bc9"/></box>
+  <text size="sm">{re>=75?"平和的統合を検討しやすい環境":re>=45?"段階的な交流・交渉が必要な環境":"政治的対立・外国介入などが大きな障害"}</text>
+  <caption>再統一の発生確率ではなく、説明用の環境評価モデルです。</caption>
+</card>
+
+共通の国民意識が強くても、政治的対立や外国の介入が大きければ再統一できない場合があります。
+
+逆に、民族的には異なっていても、経済的利益と政治的信頼によって統合が実現する可能性があります。
+
+## 18. 再統一後の経済的・社会的負担
+
+再統一は歴史の終着点ではありません。
+
+| 調整分野 | 統一後の課題 |
+|---|---|
+| 経済 | 所得格差・産業競争力 |
+| 通貨 | 通貨交換・物価調整 |
+| 財政 | 債務承継・財政移転 |
+| 社会保障 | 年金・医療・生活保障 |
+| 行政 | 法律・官僚制度の統合 |
+| 軍事 | 軍隊・指揮系統の統合 |
+| 教育 | 教科書・歴史認識 |
+| 人権 | 旧体制の差別・迫害への対応 |
+| 文化 | 異なる生活文化の共存 |
+| 政治 | 旧国家の権力層の処遇 |
+
+<card gap={2}>
+  <title>再統一後の経済と社会</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"a","label":"経済統合度"},{"dataKey":"b","label":"社会統合度"},{"dataKey":"c","label":"財政負担指数"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"統一前","a":25,"b":35,"c":10},{"year":"統一時","a":40,"b":45,"c":70},{"year":"5年","a":60,"b":40,"c":95},{"year":"10年","a":75,"b":50,"c":80},{"year":"25年","a":85,"b":65,"c":55},{"year":"50年","a":95,"b":85,"c":30}]}}/>
+  <caption>再統一後、一時的に財政負担や社会的摩擦が増加する架空の事例。</caption>
+</card>
+
+再統一に成功した国家が、統合費用や国内対立に耐えられず再分裂することも可能です。
+
+## 19. 国家の死と復興
+
+国家の滅亡をデータの削除として扱いません。
+
+旧国家には、次のような状態を持たせます。
+
+| 状態 | 内容 |
+|---|---|
+| 現存国家 | 独自の政府を持つ |
+| 統合国家 | 他国の州・加盟主体となっている |
+| 被占領国家 | 領土を失っている |
+| 亡命国家 | 国外に政府が存続 |
+| 休眠国家 | 政府は存在しないが歴史的帰属が残る |
+| 復興国家 | 旧国家の継承を認められ再成立 |
+| 後継国家 | 旧国家の一部を継承 |
+| 自称継承国家 | 旧国家の正統性を主張する新国家 |
+
+複数の国家が同じ帝国の後継者を名乗ることも可能です。
+
+国家の継承関係は、単純な親子関係ではなく、分裂・融合・復興を記録できる系譜ネットワークとして保存します。
+
+## 20. 国家分裂の長期的な歴史
+
+<card gap={3}>
+  <title size="lg">アウレリア帝国の崩壊と再生</title>
+  <caption>複数の正式仕様を組み合わせた架空の歴史</caption>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <caption>世界暦600年</caption>
+      **帝国の黄金時代**
+
+      12の旧王国を統合。共通通貨と帝国民意識が定着する。
+    </list-item>
+    <list-item>
+      <caption>世界暦780年</caption>
+      **皇位継承戦争**
+
+      三つの王家が皇位を主張。首都が荒廃し中央政府が弱体化。
+    </list-item>
+    <list-item>
+      <caption>世界暦820年</caption>
+      **帝国の大分裂**
+
+      七つの王国と四つの自治都市が独立する。
+    </list-item>
+    <list-item>
+      <caption>世界暦860年</caption>
+      **旧工業地域の経済崩壊**
+
+      食糧と資源の供給が途絶え、人口流出と辺境化が進む。
+    </list-item>
+    <list-item>
+      <caption>世界暦930年</caption>
+      **南方文化の誕生**
+
+      難民と現地住民の文化が融合し、新しい民族意識が形成される。
+    </list-item>
+    <list-item>
+      <caption>世界暦1050年</caption>
+      **帝国復興思想の誕生**
+
+      旧帝国民意識を持つ思想家が、王政ではなく連邦共和国による再統一を提唱。
+    </list-item>
+    <list-item>
+      <caption>世界暦1120年</caption>
+      **アウレリア経済共同体成立**
+
+      旧帝国の六つの国家が共同市場を形成する。
+    </list-item>
+    <list-item>
+      <caption>世界暦1250年</caption>
+      **アウレリア連邦共和国成立**
+
+      帝国崩壊から430年後、旧帝国の主要地域が再統一される。
+    </list-item>
+  </list>
+</card>
+
+ただし、南方で生まれた新しい民族は、旧帝国の復興を望まないかもしれません。
+
+このように、分裂後の歴史そのものが再統一の形を変えていく仕組みにします。
+
+## 21. 地図モードの追加
+
+国家分裂を理解するため、従来の国境地図だけでは不十分です。
+
+| 地図モード | 表示内容 |
+|---|---|
+| 法的領土 | 各国家が主張する領土 |
+| 実効支配 | 実際に統治している勢力 |
+| 地方自治 | 中央政府からの自立度 |
+| 独立支持率 | 地域住民の独立への支持 |
+| 歴史的領土 | 旧帝国・旧国家の領域 |
+| 国民意識 | 現在の主要な帰属意識 |
+| 経済依存 | 他国への供給依存度 |
+| 分裂危機 | 政治・経済・社会の不安定性 |
+| 国家継承権 | 旧国家の正統性を主張する勢力 |
+| 再統一支持 | 旧国家の再建への支持 |
+
+具体的な画面構成は仕様19で統合します。
+
+## 22. 新しいLEGACY
+
+| LEGACY | 記録する歴史 |
+|---|---|
+| 帝国の大分裂 | 大規模国家の解体 |
+| 群雄割拠時代 | 中央権威の崩壊と地方勢力の自立 |
+| 分断国家の誕生 | 国際的対立による国家分断 |
+| 民族独立 | 新しい民族国家の成立 |
+| 経済圏の崩壊 | 大規模な供給網の寸断 |
+| 失われた工業文明 | 産業基盤の著しい衰退 |
+| 平和的独立 | 交渉による国家分離 |
+| 歴史的和解 | 長期対立した後継国家間の和解 |
+| 国家の再興 | 滅亡した国家の復興 |
+| 大再統一 | 長期間分裂していた地域の統合 |
+
+ヘッドラインにも反映します。
+
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦820年　歴史的事件</caption>
+  **アウレリア帝国、220年の統一に終止符**
+  <text size="sm" color="secondary">皇位継承戦争により11の政治主体へ分裂。旧皇帝は名目的な地位を維持。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦860年　経済危機</caption>
+  **旧帝国の工業地帯で大規模な人口流出**
+  <text size="sm" color="secondary">食糧不足と産業衰退により都市人口が減少。地方の実効支配も低下。</text>
+</box>
+<box border radius="md" padding={3} gap={1}>
+  <caption>世界暦1250年　歴史的事件</caption>
+  **430年の分裂を経てアウレリア再統一**
+  <text size="sm" color="secondary">旧帝国の国民意識を受け継ぐ連邦共和国が成立。</text>
+</box>
+
+---
+
+## 23. 正式仕様13の選択
+
+<card gap={3}>
+  <caption>仕様策定 13 / 20</caption>
+  <title size="lg">国家分裂・独立・再統一</title>
+  <caption>従来の仕様を継承し、正式仕様12との整合性を持たせた案を初期選択しています。</caption>
+  {#each qs as q,i}
+    <box gap={2}>
+      **{String.fromCharCode(65+i)}. {q.n}**
+      <radio-group direction="col" value={ans[i]} onChange={v=>setAns(old=>old.map((x,j)=>i===j?v:x))}>
+        {#each q.o as o}
+          <radio value={o}>{o}</radio>
+        {/each}
+      </radio-group>
+    </box>
+    {#if i<qs.length-1}<divider/>{/if}
+  {/each}
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS正式仕様13の選択："+qs.map((q,i)=>q.n+"="+ans[i]).join("、")+"。正式仕様13を確定し、14に進みましょう。")}>正式仕様13を確定する</button>
+</card>
+
+---
+
+## 現在の仕様策定状況
+
+<box gap={2}>
+  {#each ["世界地図・地理・タイル構造","原初六都市国家の定義","領土国家の誕生条件","都市・州・辺境の関係","政治思想の種類と発生条件","社会階級・政党・派閥・議会","王朝・後継者・官位制度","都市国家の権威と任命権","宗教・宗派・教義・思想","外交・歴史的怨恨・和解","戦争・内戦・代理戦争","国家統合・国民形成・人権・文化","国家分裂・独立・再統一","都市国家陥落・亡命・解放戦争","人口・民族・文化・大移動","食糧・工業・金融・サプライチェーン","辺境経済・抵抗勢力","技術・学術・疫病・気候","画面構成・地図モード・神の介入","ヘッドライン・LEGACY・歴史保存"] as s,i}
+    <row align="center" gap={2}>
+      <icon name={i<12?"check-circle-filled":i===12?"circle-dot":"circle"} color={i<12?"success":i===12?"#648bbd":"tertiary"} size="sm"/>
+      <text size="sm" color="secondary" tabularNums={true}>{String(i+1).padStart(2,"0")}</text>
+      <box flex={1}><text size="sm" color={i>12?"secondary":"default"} weight={i===12?"medium":"normal"}>{s}</text></box>
+      {#if i===12}<caption>検討中</caption>{/if}
+    </row>
+  {/each}
+</box>
+
+今回の主な新規提案は、国家資産・債務の承継、分裂後の通貨制度、再統一後の社会的・経済的負担、国家継承関係のネットワーク化です。具体的な計算係数や判定条件は未確定であり、GitHubへの変更も行っていません。
+
+次は **正式仕様14：都市国家陥落・亡命・解放戦争** です。
+
+以前検討した、解放戦争の3回失敗による権威都市の移転、占領国による任命権の濫用、亡命権威と傀儡権威の正統性争いを中心に設計します。
+
+原初六都市の権威が永遠に保証されるわけではなく、その歴史的な権威が失われ、新興都市や領土国家に文明の中心が移っていく世界にしたいと思います。
