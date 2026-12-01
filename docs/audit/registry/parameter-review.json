@@ -2299,5 +2299,120 @@
         "approval": "docs/approved_sources/transcript/0601-user.txt"
       }
     ]
+  },
+  "embeddedModelContextReview": {
+    "scope": "Formula binding and distinctions for selected SM entries. Coverage excludes other equation and prose constants.",
+    "rows": [
+      {
+        "id": "transport.congestion.alpha",
+        "value": "0.15",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "道路の混雑式。都市集積の0.15と別の値。",
+        "source": "docs/approved_sources/transcript/0558-assistant.txt",
+        "line": 744,
+        "approval": "docs/approved_sources/transcript/0559-user.txt"
+      },
+      {
+        "id": "transport.congestion.beta",
+        "value": "4",
+        "unit": "exponent",
+        "disposition": "PROVISIONAL",
+        "scope": "道路混雑のべき指数。距離や時間の単位とは独立。",
+        "source": "docs/approved_sources/transcript/0558-assistant.txt",
+        "line": 745,
+        "approval": "docs/approved_sources/transcript/0559-user.txt"
+      },
+      {
+        "id": "food.reserveTarget",
+        "value": "24",
+        "unit": "simulation_month",
+        "disposition": "PROVISIONAL",
+        "scope": "備蓄政策の目標期間。現物在庫や予約済み在庫は増やさない。",
+        "source": "docs/approved_sources/transcript/0562-assistant.txt",
+        "line": 874,
+        "approval": "docs/approved_sources/transcript/0563-user.txt"
+      },
+      {
+        "id": "food.grainElasticityMagnitude",
+        "value": "0.2",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "穀物需要の価格弾力性の大きさ。価格上昇で需要を増やす符号には用いない。",
+        "source": "docs/approved_sources/transcript/0562-assistant.txt",
+        "line": 875,
+        "approval": "docs/approved_sources/transcript/0563-user.txt"
+      },
+      {
+        "id": "industry.agglomeration",
+        "value": "0.15",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "産業集積効果。道路混雑係数と独立。",
+        "source": "docs/approved_sources/transcript/0564-assistant.txt",
+        "line": 694,
+        "approval": "docs/approved_sources/transcript/0565-user.txt"
+      },
+      {
+        "id": "industry.congestionLoss",
+        "value": "0.25",
+        "unit": "ratio",
+        "disposition": "PROVISIONAL",
+        "scope": "過密損失。SM-02の道路混雑と同一値として扱わない。",
+        "source": "docs/approved_sources/transcript/0564-assistant.txt",
+        "line": 695,
+        "approval": "docs/approved_sources/transcript/0565-user.txt"
+      },
+      {
+        "id": "industry.capitalExponent",
+        "value": "0.35",
+        "unit": "exponent",
+        "disposition": "PROVISIONAL",
+        "scope": "生産関数の資本指数。減価率と別。",
+        "source": "docs/approved_sources/transcript/0564-assistant.txt",
+        "line": 696,
+        "approval": "docs/approved_sources/transcript/0565-user.txt"
+      },
+      {
+        "id": "industry.laborExponent",
+        "value": "0.65",
+        "unit": "exponent",
+        "disposition": "PROVISIONAL",
+        "scope": "生産関数の労働指数。労働参加率と別。",
+        "source": "docs/approved_sources/transcript/0564-assistant.txt",
+        "line": 697,
+        "approval": "docs/approved_sources/transcript/0565-user.txt"
+      },
+      {
+        "id": "ideology.oldRevolutionReference",
+        "value": "66.7",
+        "unit": "percent",
+        "disposition": "REFERENCE_ONLY",
+        "scope": "旧仕様を比較する参考値。革命成立の一律の閾値にしない。",
+        "source": "docs/approved_sources/transcript/0570-assistant.txt",
+        "line": 783,
+        "approval": "docs/approved_sources/transcript/0571-user.txt"
+      },
+      {
+        "id": "forest.naturalRecovery",
+        "value": "0.03",
+        "unit": "per_simulation_year",
+        "disposition": "PROVISIONAL",
+        "scope": "自然森林再生率。土地面積そのものの増加率や土壌回復率ではない。",
+        "source": "docs/approved_sources/transcript/0586-assistant.txt",
+        "line": 627,
+        "approval": "docs/approved_sources/transcript/0587-user.txt"
+      },
+      {
+        "id": "soil.naturalRecovery",
+        "value": "0.01",
+        "unit": "per_simulation_year",
+        "disposition": "APPROVED_PROVISIONAL",
+        "scope": "C-008に従う。SM-04の0.02は重ねて適用しない。",
+        "source": "docs/approved_sources/transcript/0586-assistant.txt",
+        "line": 628,
+        "approval": "docs/approved_sources/transcript/0587-user.txt"
+      }
+    ]
   }
 }

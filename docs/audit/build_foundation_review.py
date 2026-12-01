@@ -126,6 +126,37 @@ INVENTORY_CONTRACT = {
 }
 
 
+# Domain records can contain a relationship, an observation, or a materialized
+# view of another domain. These bindings concern the stored field only.
+RECORD_FIELD_OVERRIDES = {
+    ("Enterprise", "ownershipRelations"): ("SM-06", "reference_projection", "0542:208–220; 0544:122–142,1018–1033"),
+    ("ArtifactInstance", "ownerId"): ("SM-06", "reference_projection", "0550:354–370; 0544:122–142,1018–1033"),
+    ("ClimateProfile", "latitude"): ("SM-02", "reference_projection", "0530:52–69; 0548:563–575"),
+    ("ClimateProfile", "elevation"): ("SM-02", "reference_projection", "0530:52–69; 0548:563–575"),
+    ("FiscalAccount", "budgetPolicyId"): ("SM-07", "reference_projection", "0544:457–497; 0566:757–763"),
+    ("Authority", "recognitionRelations"): ("SM-10", "relation_index", "0540:435–446,472–496"),
+    ("HistoricalEvent", "originSystem"): ("SM-18", "committed_event_provenance", "0552:49–65; 0554:1174–1188"),
+    ("HistoricalEvent", "severityAtOccurrence"): ("SM-18", "committed_event_provenance", "0552:49–65"),
+    ("LedgerTransaction", "transactionId"): ("DS-14 Engine identity allocator", "created_identity", "0544:186–198; 0598:197–211"),
+}
+REFERENCE_BOUNDARIES = {
+    "Government": "Officer and political-organization references do not mutate their source records.",
+    "AdministrativeUnit": "Fiscal references link to the ledger. Control and legal ownership remain distinct.",
+    "Union": "Membership and sovereignty are union records; a member government or territory changes through its own owner.",
+    "Person": "Personal lifecycle and profile records consume committed population, health and education contributions. Death must be a single SM-03 population transaction.",
+    "IdeaAdherence": "This structure records non-count belief and participation. The count override is resolved separately.",
+    "ReligiousAffiliation": "SM-09 owns faith attributes. SM-03 owns the primary count and its cohort allocation.",
+    "EmploymentRelation": "Employment terms do not modify labor supply, population or payment records directly.",
+    "Market": "Market use, prices and access records do not modify currency issuance, treaties or settlements directly.",
+    "PeaceSettlement": "Terms are records of an agreement. Effects on territory, debt, administration and diplomacy require requests to their respective domains.",
+    "MilitaryOrganization": "Personnel, equipment and funding fields reference committed records. Mobilization and casualties go through population and resource owners.",
+    "HealthcareFacility": "Staff, supplies, accounts and equipment reference committed records. Service state is independent.",
+    "DisasterEvent": "Physical event and impact references are authoritative here. Casualties, asset loss and fiscal responses require other owners.",
+    "TravelCohort": "Travel location and participation do not create residents or another population count.",
+    "CollectiveMemory": "Belief and memory may change. The historical event record remains separate.",
+}
+
+
 def read_json(name):
     return json.loads((REGISTRY / name).read_text(encoding="utf-8"))
 
@@ -139,7 +170,10 @@ def writer_queue():
         struct = row["section"].lstrip("# ").split(" — ", 1)[0]
         field = row["field"]
         key = (struct, field)
-        if key in DETAIL:
+        if key in RECORD_FIELD_OVERRIDES:
+            writer, role, evidence = RECORD_FIELD_OVERRIDES[key]
+            status = "record_field_contract"
+        elif key in DETAIL:
             writer, status, evidence = DETAIL[key]
         elif key in FIELD_CONTRACTS:
             writer, evidence = FIELD_CONTRACTS[key]
@@ -162,14 +196,19 @@ def writer_queue():
                       else CONTRACT_STRUCTURES[struct])
             status, evidence = "design_selected_boundary", "foundation-contracts.md"
         else:
-            writer, status, evidence = model_by_structure[struct], "structure_route_candidate", "0596:68–93"
+            writer = model_by_structure[struct]
+            status, evidence = "domain_record_contract", "0596:68–93; foundation-contracts.md"
+        if key not in RECORD_FIELD_OVERRIDES:
+            role = "stored_record_field"
         records.append({
             "schema": row["schema"], "structure": struct, "field": field,
             "source": row["source"], "line": row["line"], "sourceBlob": row["blob"],
             "writerCandidate": writer, "status": status, "boundaryEvidence": evidence,
+            "writeRole": role, "crossDomainRule": REFERENCE_BOUNDARIES.get(struct),
         })
     keys = {(item["source"], item["line"]) for item in records}
-    if len(keys) != len(records) or len(records) != 936:
+    if (len(keys) != len(records) or len(records) != 936
+            or any(not item["writerCandidate"] for item in records)):
         raise ValueError("Writer queue coverage mismatch")
     return records
 
@@ -177,6 +216,11 @@ def writer_queue():
 def numeric_queue():
     literal = re.compile(r"(?<![A-Za-z0-9])(?:\d+(?:[.,]\d+)*|[０-９]+)")
     family_ranges = {"SM": range(556, 591, 2), "IM": range(592, 611, 2)}
+    # Only standalone literal drawing elements qualify. Keep captions, loops,
+    # equations, mixed attributes and presentation setup in the review queue.
+    svg_geometry = re.compile(
+        r'^<(?:path|line|rect|circle|ellipse|polygon|polyline)\b[^{}<>]*?/?>$'
+    )
     records = []
     coverage = Counter()
     for family, sources in family_ranges.items():
@@ -194,8 +238,13 @@ def numeric_queue():
                     kind = "heading_or_presentation"
                 else:
                     kind = "prose_or_formula"
+                geometry_only = bool(
+                    svg_geometry.fullmatch(stripped.strip())
+                    and re.search(r'\b(?:d|points|x|cx|x1|width|r)=["\']', stripped)
+                )
                 records.append({"module": module, "path": str(path.relative_to(AUDIT.parent)),
-                                "line": line_no, "kind": kind, "source": line})
+                                "line": line_no, "kind": kind, "source": line,
+                                "numericDisposition": "display_geometry_only" if geometry_only else "review_required"})
                 coverage[module] += 1
     if len(coverage) != 28 or any(count == 0 for count in coverage.values()):
         raise ValueError("Numeric queue source coverage mismatch")
@@ -219,6 +268,7 @@ def main():
             "numericSourceDocuments": len(coverage),
             "numericCandidateLines": len(numbers),
             "numericLineKinds": dict(Counter(row["kind"] for row in numbers)),
+            "numericDispositions": dict(Counter(row["numericDisposition"] for row in numbers)),
         }
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

@@ -76,15 +76,18 @@
       "contextual_writer_contract": 20,
       "design_selected_land_movement_contract": 58,
       "source_supported_boundary": 5,
-      "structure_route_candidate": 718,
+      "domain_record_contract": 709,
+      "design_selected_cohort_contract": 16,
       "design_selected_field_contract": 10,
       "design_selected_boundary": 37,
+      "record_field_contract": 9,
       "approved_boundary": 1,
-      "engine_contract_design": 71,
-      "design_selected_cohort_contract": 16
+      "engine_contract_design": 71
     },
-    "writerContractsOrBoundariesRecorded": 218,
-    "embeddedFoundationAndGenesisValuesReviewed": 25
+    "writerContractsOrBoundariesRecorded": 936,
+    "embeddedFoundationAndGenesisValuesReviewed": 25,
+    "embeddedModelContextReviewed": 11,
+    "numericDisplayOnlyLines": 195
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -96,11 +99,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Continue embedded coefficient semantics, field-level writer confirmation, and SM-01 integration beyond archive memory decay. Validate in a browser with a working runtime and keep archive compatibility distinct from CIVITAS 4.0 model completion.",
-    "startRegistry": "docs/audit/sm01-implementation.md"
+    "action": "Continue full embedded coefficient semantics and track implementation/tests for every model. Use review_required numeric candidates and preserve the ordered gate before further model implementation.",
+    "startRegistry": "docs/audit/registry/parameter-review.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "28505d50059c5014f1e0cb397ee70175fd51b415",
+  "lastAuditedInputCommit": "1be8b6a30f45582c3137ee725ad1cf40206d475c",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -119,14 +122,14 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "28505d50059c5014f1e0cb397ee70175fd51b415",
+  "previousRemoteCheckpoint": "1be8b6a30f45582c3137ee725ad1cf40206d475c",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
     "source": "docs/approved_sources/transcript/0610-assistant.txt",
     "missing": [
-      "718 structure-level routes need field-level semantic confirmation",
-      "embedded numerical values beyond the 25 contextual decisions and previous targeted reviews",
+      "full semantic review of embedded formula and prose constants",
+      "runtime owner contract verification and model-specific changes",
       "remaining requirement-level traceability"
     ]
   },
@@ -218,9 +221,9 @@
     },
     {
       "measure": "Field writer contracts or specific boundaries documented",
-      "done": 218,
+      "done": 936,
       "total": 936,
-      "basis": "Includes DS-05 cohort references and projections; excludes 718 structural candidates"
+      "basis": "All record-level routes covered; field evidence and runtime write-enforcement coverage are separate"
     },
     {
       "measure": "Embedded foundation and genesis values reviewed",
@@ -233,6 +236,12 @@
       "done": 1,
       "total": 18,
       "basis": "SM-01 partial computation functions; seven unit cases pass"
+    },
+    {
+      "measure": "Targeted embedded values with units and scopes reviewed",
+      "done": 36,
+      "total": 36,
+      "basis": "25 foundation/GENESIS and 11 SM entries; targeted subset only"
     }
   ],
   "scopedImplementation": {
