@@ -68,7 +68,10 @@
       "device and progress targets",
       "long-run performance targets",
       "validation campaign sizes"
-    ]
+    ],
+    "writerDesignSelectedBoundaryFields": 37,
+    "explicitCoefficientTableRowsClassified": 175,
+    "foundationContractsDocumented": 2
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -80,11 +83,11 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Resolve per-field writer contracts starting from the runtime framework and contested Inventory/Shipment/ReligiousAffiliation fields. Classify numeric candidates by normative scope, units and conflicts, continuing beyond the initial calendar and storage values; then recheck the foundation gate.",
-    "startRegistry": "docs/audit/phase-5-00c-cross-model.md"
+    "action": "Continue individual field writer confirmation for remaining structural candidates and embedded model parameter meaning and units. Contract documents are ready for review; execution and runtime acceptance remain pending.",
+    "startRegistry": "docs/audit/foundation-contracts.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "5ad105df078f8cffdf13e9fd1cd7e22d56dc9321",
+  "lastAuditedInputCommit": "ebb5abfb5776a798ace98f948ecba359a1d3d51d",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -103,15 +106,15 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "4f3fad843830293bb51f57bcb9e3f829e1c18372",
+  "previousRemoteCheckpoint": "ebb5abfb5776a798ace98f948ecba359a1d3d51d",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
     "source": "docs/approved_sources/transcript/0610-assistant.txt",
     "missing": [
-      "semantic ownership and duplicate decisions",
-      "parameter conflicts and validation status",
-      "complete specification traceability"
+      "individual field review beyond the priority design decisions",
+      "embedded parameter semantic review and relationship to equations",
+      "remaining requirement-level traceability"
     ]
   },
   "progressAsOf": "2026-12-01",
@@ -181,6 +184,24 @@
       "done": 28,
       "total": 28,
       "basis": "mechanical numeric line scan; semantic coefficient review outstanding"
+    },
+    {
+      "measure": "Previously unresolved priority writer fields with design decisions",
+      "done": 37,
+      "total": 37,
+      "basis": "Concrete routing for Shipment, Inventory, RecognitionRelation, religious affiliation count and facility owner"
+    },
+    {
+      "measure": "Explicit parameter table dispositions",
+      "done": 175,
+      "total": 175,
+      "basis": "SM-02–18 table rows; excludes embedded values"
+    },
+    {
+      "measure": "Foundation update and storage contracts documented",
+      "done": 2,
+      "total": 2,
+      "basis": "foundation-contracts.md; implementation and runtime verification pending"
     }
   ]
 }

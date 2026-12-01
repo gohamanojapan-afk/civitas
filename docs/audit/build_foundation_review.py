@@ -52,15 +52,23 @@ DETAIL = {
     ("EcosystemState", "soilFertility"): ("SM-16", "approved_boundary", "C-008"),
     ("ResourceDeposit", "actualReserve"): ("SM-16", "source_supported_boundary", "0586:287–301,639–643"),
     ("IdeaAdherence", "supporterCount"): ("SM-03", "source_supported_boundary", "0538:613–615; 0570:791–804"),
-    ("ProductionFacility", "ownerId"): (None, "legal_projection_unresolved", "0542:277–294; 0544:122–142,1018–1033"),
+    ("ProductionFacility", "ownerId"): ("SM-06", "design_selected_boundary", "foundation-contracts.md; 0542:277–294; 0544:122–142,1018–1033"),
     ("Asset", "ownerRelations"): ("SM-06", "source_supported_boundary", "0544:122–142,1018–1033; 0596:78"),
-    ("ReligiousAffiliation", "primaryAffiliationCount"): (None, "cross_domain_unresolved", "0560:884–891; 0572:158–176,768–783"),
+    ("ReligiousAffiliation", "primaryAffiliationCount"): ("SM-03", "design_selected_boundary", "foundation-contracts.md; 0560:884–891; 0572:158–176,768–783"),
     ("RandomState", "rootSeed"): ("DS-14 Controller", "reference_or_snapshot_candidate", "0554:65–79,364–376"),
     ("WorldBranch", "currentTime"): ("DS-14 Controller", "source_supported_boundary", "0554:461–478,1174–1188"),
     ("ChangeRequest", "status"): ("DS-14 Engine", "source_supported_boundary", "0554:247–260,1174–1188"),
     ("Intervention", "newValues"): ("DS-14 Engine", "commit_record_candidate", "0554:542–558,1174–1188"),
 }
-UNCERTAIN_STRUCTURES = {"Shipment", "Inventory", "RecognitionRelation"}
+CONTRACT_STRUCTURES = {
+    "Shipment": "SM-05",
+    "RecognitionRelation": "SM-10",
+}
+INVENTORY_CONTRACT = {
+    "ownerId": "SM-06",
+    "quantity": "SM-04 for food / SM-05 for other goods",
+    "reservedQuantity": "SM-04 for food / SM-05 for other goods",
+}
 
 
 def read_json(name):
@@ -82,8 +90,11 @@ def writer_queue():
             writer, status, evidence = None, "entity_context_required", "0528:37–49,154–172; 0554:1174–1188"
         elif struct in ENGINE_STRUCTURES:
             writer, status, evidence = ENGINE_STRUCTURES[struct], "engine_contract_candidate", ENGINE_EVIDENCE[struct]
-        elif struct in UNCERTAIN_STRUCTURES:
-            writer, status, evidence = None, "cross_domain_unresolved", "See phase-5-00c-state-boundaries.md"
+        elif struct in CONTRACT_STRUCTURES or struct == "Inventory":
+            writer = (INVENTORY_CONTRACT.get(field, "SM-05") if struct == "Inventory"
+                      else "SM-06" if struct == "Shipment" and field == "ownerId"
+                      else CONTRACT_STRUCTURES[struct])
+            status, evidence = "design_selected_boundary", "foundation-contracts.md"
         else:
             writer, status, evidence = model_by_structure[struct], "structure_route_candidate", "0596:68–93"
         records.append({

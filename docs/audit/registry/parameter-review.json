@@ -405,5 +405,1594 @@
       ],
       "finding": "250シミュレーション年を適応型処理の初期値とする。適応条件と性能は未検証。"
     }
-  ]
+  ],
+  "explicitTableDisposition": {
+    "scope": "All 175 already extracted table rows. Status and special-case review; this is separate from per-equation unit review and the embedded numeric scan.",
+    "counts": {
+      "provisional_source_value": 142,
+      "approximate_design_target": 1,
+      "model_dependent_setting": 8,
+      "design_constraint": 16,
+      "superseded": 1,
+      "fixed_source_value": 6,
+      "approved_provisional": 1
+    },
+    "rows": [
+      {
+        "model": "SM-02",
+        "line": 739,
+        "name": "地球半径",
+        "source": "transcript/0558-assistant.txt",
+        "value": "6,371 km",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-02",
+        "line": 740,
+        "name": "陸地タイル数",
+        "source": "transcript/0558-assistant.txt",
+        "value": "約3,000",
+        "disposition": "approximate_design_target",
+        "reason": "Approximate target, avoid treating as an exact invariant"
+      },
+      {
+        "model": "SM-02",
+        "line": 741,
+        "name": "地形制約軽減係数",
+        "source": "transcript/0558-assistant.txt",
+        "value": "0.04",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-02",
+        "line": 742,
+        "name": "土地転換速度",
+        "source": "transcript/0558-assistant.txt",
+        "value": "年0.5～5%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-02",
+        "line": 743,
+        "name": "インフラ自然劣化率",
+        "source": "transcript/0558-assistant.txt",
+        "value": "年0.5～3%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-02",
+        "line": 744,
+        "name": "道路混雑係数 α",
+        "source": "transcript/0558-assistant.txt",
+        "value": "0.15",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-02",
+        "line": 745,
+        "name": "道路混雑指数 β",
+        "source": "transcript/0558-assistant.txt",
+        "value": "4",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-02",
+        "line": 746,
+        "name": "資源自然回復率",
+        "source": "transcript/0558-assistant.txt",
+        "value": "資源種別に設定",
+        "disposition": "model_dependent_setting",
+        "reason": "Source specifies a policy, category-dependent value or tuning requirement; no scalar can be loaded"
+      },
+      {
+        "model": "SM-02",
+        "line": 747,
+        "name": "資源探査基礎発生率",
+        "source": "transcript/0558-assistant.txt",
+        "value": "地質・資源種別に設定",
+        "disposition": "model_dependent_setting",
+        "reason": "Source specifies a policy, category-dependent value or tuning requirement; no scalar can be loaded"
+      },
+      {
+        "model": "SM-03",
+        "line": 914,
+        "name": "前近代の粗出生率",
+        "source": "transcript/0560-assistant.txt",
+        "value": "年30～45‰",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-03",
+        "line": 915,
+        "name": "前近代の粗死亡率",
+        "source": "transcript/0560-assistant.txt",
+        "value": "年25～40‰",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-03",
+        "line": 916,
+        "name": "低死亡社会の粗死亡率",
+        "source": "transcript/0560-assistant.txt",
+        "value": "年5～15‰",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-03",
+        "line": 917,
+        "name": "人口圧力調整係数",
+        "source": "transcript/0560-assistant.txt",
+        "value": "年0.015",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-03",
+        "line": 918,
+        "name": "社会統合基礎速度",
+        "source": "transcript/0560-assistant.txt",
+        "value": "年0.04",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-03",
+        "line": 919,
+        "name": "家庭による帰属継承重み",
+        "source": "transcript/0560-assistant.txt",
+        "value": "0.40",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-03",
+        "line": 920,
+        "name": "新民族形成評価値",
+        "source": "transcript/0560-assistant.txt",
+        "value": "70 / 100",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-03",
+        "line": 921,
+        "name": "新民族形成持続期間",
+        "source": "transcript/0560-assistant.txt",
+        "value": "20年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-03",
+        "line": 922,
+        "name": "民族・文化の世俗化係数",
+        "source": "transcript/0560-assistant.txt",
+        "value": "自動変化なし",
+        "disposition": "design_constraint",
+        "reason": "No automatic change in this scope; distinct from the religion coefficient"
+      },
+      {
+        "model": "SM-04",
+        "line": 873,
+        "name": "成人の基準エネルギー需要",
+        "source": "transcript/0562-assistant.txt",
+        "value": "2,200 kcal/日",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-04",
+        "line": 874,
+        "name": "戦略備蓄政策目標",
+        "source": "transcript/0562-assistant.txt",
+        "value": "24か月",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-04",
+        "line": 875,
+        "name": "穀物需要の価格弾力性",
+        "source": "transcript/0562-assistant.txt",
+        "value": "0.2",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-04",
+        "line": 876,
+        "name": "農業収益期待の評価期間",
+        "source": "transcript/0562-assistant.txt",
+        "value": "3年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-04",
+        "line": 877,
+        "name": "土壌自然回復係数",
+        "source": "transcript/0562-assistant.txt",
+        "value": "年0.02",
+        "disposition": "superseded",
+        "reason": "C-008 supplies one effective SM-16 parameter"
+      },
+      {
+        "model": "SM-04",
+        "line": 878,
+        "name": "農業革命の生産性上昇基準",
+        "source": "transcript/0562-assistant.txt",
+        "value": "50%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-04",
+        "line": 879,
+        "name": "農業革命の評価期間",
+        "source": "transcript/0562-assistant.txt",
+        "value": "30年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-04",
+        "line": 880,
+        "name": "生産性改善の持続確認",
+        "source": "transcript/0562-assistant.txt",
+        "value": "10年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 694,
+        "name": "集積効果係数",
+        "source": "transcript/0564-assistant.txt",
+        "value": "0.15",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 695,
+        "name": "過密損失係数",
+        "source": "transcript/0564-assistant.txt",
+        "value": "0.25",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 696,
+        "name": "生産関数の資本指数",
+        "source": "transcript/0564-assistant.txt",
+        "value": "0.35",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 697,
+        "name": "生産関数の労働指数",
+        "source": "transcript/0564-assistant.txt",
+        "value": "0.65",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 698,
+        "name": "設備年間減価率",
+        "source": "transcript/0564-assistant.txt",
+        "value": "4%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 699,
+        "name": "企業の投資期待期間",
+        "source": "transcript/0564-assistant.txt",
+        "value": "5年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 700,
+        "name": "都市階層の持続確認",
+        "source": "transcript/0564-assistant.txt",
+        "value": "5年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 701,
+        "name": "都市圏形成の持続確認",
+        "source": "transcript/0564-assistant.txt",
+        "value": "10年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 702,
+        "name": "産業革命の評価期間",
+        "source": "transcript/0564-assistant.txt",
+        "value": "30年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-05",
+        "line": 703,
+        "name": "生産性改善の持続確認",
+        "source": "transcript/0564-assistant.txt",
+        "value": "10年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 769,
+        "name": "通貨信用の調整半減期",
+        "source": "transcript/0566-assistant.txt",
+        "value": "5年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 770,
+        "name": "国際通貨普及の調整半減期",
+        "source": "transcript/0566-assistant.txt",
+        "value": "15年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 771,
+        "name": "近代的中央銀行の物価目標",
+        "source": "transcript/0566-assistant.txt",
+        "value": "年2%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 772,
+        "name": "政策金利の物価乖離係数",
+        "source": "transcript/0566-assistant.txt",
+        "value": "0.5",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 773,
+        "name": "政策金利の需給乖離係数",
+        "source": "transcript/0566-assistant.txt",
+        "value": "0.5",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 774,
+        "name": "近代的銀行の最低自己資本比率候補",
+        "source": "transcript/0566-assistant.txt",
+        "value": "8%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 775,
+        "name": "企業価値の基本予測期間",
+        "source": "transcript/0566-assistant.txt",
+        "value": "10年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 776,
+        "name": "金融政策波及の基本遅延",
+        "source": "transcript/0566-assistant.txt",
+        "value": "2～6四半期",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-06",
+        "line": 777,
+        "name": "金融覇権の持続確認期間",
+        "source": "transcript/0566-assistant.txt",
+        "value": "20年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 695,
+        "name": "国家形成能力の基準値",
+        "source": "transcript/0568-assistant.txt",
+        "value": "0.70",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 696,
+        "name": "通常の国家形成蓄積期間",
+        "source": "transcript/0568-assistant.txt",
+        "value": "5～20年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 697,
+        "name": "行政伝達遅延の基準",
+        "source": "transcript/0568-assistant.txt",
+        "value": "60日",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 698,
+        "name": "人口に対する行政需要指数",
+        "source": "transcript/0568-assistant.txt",
+        "value": "0.9",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 699,
+        "name": "面積に対する行政需要指数",
+        "source": "transcript/0568-assistant.txt",
+        "value": "0.8",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 700,
+        "name": "政府支持の調整半減期",
+        "source": "transcript/0568-assistant.txt",
+        "value": "2年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 701,
+        "name": "実績的正統性の調整半減期",
+        "source": "transcript/0568-assistant.txt",
+        "value": "5年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 702,
+        "name": "制度的信頼の調整半減期",
+        "source": "transcript/0568-assistant.txt",
+        "value": "15年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 703,
+        "name": "歴史的正統性の自然減衰半減期",
+        "source": "transcript/0568-assistant.txt",
+        "value": "150年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-07",
+        "line": 704,
+        "name": "通常の地方自治調整半減期",
+        "source": "transcript/0568-assistant.txt",
+        "value": "10年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 776,
+        "name": "思想親和性距離係数",
+        "source": "transcript/0570-assistant.txt",
+        "value": "2.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 777,
+        "name": "思想支持調整半減期",
+        "source": "transcript/0570-assistant.txt",
+        "value": "5年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 778,
+        "name": "階級意識調整半減期",
+        "source": "transcript/0570-assistant.txt",
+        "value": "10年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 779,
+        "name": "政党支持調整半減期",
+        "source": "transcript/0570-assistant.txt",
+        "value": "2年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 780,
+        "name": "思想の世代的慣性半減期",
+        "source": "transcript/0570-assistant.txt",
+        "value": "25年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 781,
+        "name": "思想的記憶の自然減衰半減期",
+        "source": "transcript/0570-assistant.txt",
+        "value": "100年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 782,
+        "name": "政党合併後の派閥統合半減期",
+        "source": "transcript/0570-assistant.txt",
+        "value": "15年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 783,
+        "name": "革命支持率の旧仕様参考値",
+        "source": "transcript/0570-assistant.txt",
+        "value": "66.7%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 784,
+        "name": "思想形成基本ハザード倍率",
+        "source": "transcript/0570-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-08",
+        "line": 785,
+        "name": "原初文明の思想形成倍率",
+        "source": "transcript/0570-assistant.txt",
+        "value": "3.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 710,
+        "name": "自動世俗化係数",
+        "source": "transcript/0572-assistant.txt",
+        "value": "**0**",
+        "disposition": "fixed_source_value",
+        "reason": "Shared SM-09 rule inherited by SM-15"
+      },
+      {
+        "model": "SM-09",
+        "line": 711,
+        "name": "宗教成立基本倍率",
+        "source": "transcript/0572-assistant.txt",
+        "value": "1.5",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 712,
+        "name": "原初文明の宗教形成倍率",
+        "source": "transcript/0572-assistant.txt",
+        "value": "3.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 713,
+        "name": "信仰帰属調整半減期",
+        "source": "transcript/0572-assistant.txt",
+        "value": "20年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 714,
+        "name": "信仰強度調整半減期",
+        "source": "transcript/0572-assistant.txt",
+        "value": "8年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 715,
+        "name": "宗教組織信頼調整半減期",
+        "source": "transcript/0572-assistant.txt",
+        "value": "5年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 716,
+        "name": "宗派間関係調整半減期",
+        "source": "transcript/0572-assistant.txt",
+        "value": "30年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 717,
+        "name": "宗教的記憶の自然減衰半減期",
+        "source": "transcript/0572-assistant.txt",
+        "value": "150年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 718,
+        "name": "宗派分裂基本ハザード倍率",
+        "source": "transcript/0572-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 719,
+        "name": "宗教融合基本倍率",
+        "source": "transcript/0572-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-09",
+        "line": 720,
+        "name": "原初文明の宗教多様性選好",
+        "source": "transcript/0572-assistant.txt",
+        "value": "0.15",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 908,
+        "name": "人物能力の年間教育成長係数",
+        "source": "transcript/0574-assistant.txt",
+        "value": "0.04",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 909,
+        "name": "人物能力の年間経験成長係数",
+        "source": "transcript/0574-assistant.txt",
+        "value": "0.025",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 910,
+        "name": "王朝的記憶の減衰半減期",
+        "source": "transcript/0574-assistant.txt",
+        "value": "150年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 911,
+        "name": "政治的権威の調整半減期",
+        "source": "transcript/0574-assistant.txt",
+        "value": "15年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 912,
+        "name": "宗教的権威の調整半減期",
+        "source": "transcript/0574-assistant.txt",
+        "value": "30年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 913,
+        "name": "学術的権威の調整半減期",
+        "source": "transcript/0574-assistant.txt",
+        "value": "20年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 914,
+        "name": "経済的権威の調整半減期",
+        "source": "transcript/0574-assistant.txt",
+        "value": "10年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 915,
+        "name": "歴史的権威の調整半減期",
+        "source": "transcript/0574-assistant.txt",
+        "value": "100年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 916,
+        "name": "官位濫用感応度",
+        "source": "transcript/0574-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 917,
+        "name": "王朝復古基本倍率",
+        "source": "transcript/0574-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 918,
+        "name": "継承危機基本倍率",
+        "source": "transcript/0574-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 919,
+        "name": "権威移転後の復興基本倍率",
+        "source": "transcript/0574-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-10",
+        "line": 920,
+        "name": "原初文明の歴史的系譜数",
+        "source": "transcript/0574-assistant.txt",
+        "value": "**6（固定）**",
+        "disposition": "fixed_source_value",
+        "reason": "Same six lineage invariant as SM-14"
+      },
+      {
+        "model": "SM-10",
+        "line": 921,
+        "name": "解放戦争失敗による方針転換",
+        "source": "transcript/0574-assistant.txt",
+        "value": "**3回（固定）**",
+        "disposition": "fixed_source_value",
+        "reason": "Same three-failure condition as SM-13"
+      },
+      {
+        "model": "SM-11",
+        "line": 885,
+        "name": "国家統合基本倍率",
+        "source": "transcript/0576-assistant.txt",
+        "value": "1.5",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-11",
+        "line": 886,
+        "name": "国家分裂基本倍率",
+        "source": "transcript/0576-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-11",
+        "line": 887,
+        "name": "覇権形成基本倍率",
+        "source": "transcript/0576-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-11",
+        "line": 888,
+        "name": "経済統合による帰属意識形成係数",
+        "source": "transcript/0576-assistant.txt",
+        "value": "0.025／年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-11",
+        "line": 889,
+        "name": "社会統合による帰属意識形成係数",
+        "source": "transcript/0576-assistant.txt",
+        "value": "0.04／年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-11",
+        "line": 890,
+        "name": "国家帰属意識の記憶半減期",
+        "source": "transcript/0576-assistant.txt",
+        "value": "100年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-11",
+        "line": 891,
+        "name": "統合後の制度調整期間",
+        "source": "transcript/0576-assistant.txt",
+        "value": "5〜20年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-11",
+        "line": 892,
+        "name": "分裂後の産業再編期間",
+        "source": "transcript/0576-assistant.txt",
+        "value": "5〜30年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-11",
+        "line": 893,
+        "name": "国家数上限",
+        "source": "transcript/0576-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-11",
+        "line": 894,
+        "name": "国際共同体数上限",
+        "source": "transcript/0576-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-11",
+        "line": 895,
+        "name": "帝国領土上限",
+        "source": "transcript/0576-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-11",
+        "line": 896,
+        "name": "世界統一後のゲーム終了",
+        "source": "transcript/0576-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-12",
+        "line": 677,
+        "name": "外交関係調整係数",
+        "source": "transcript/0578-assistant.txt",
+        "value": "0.15／年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 678,
+        "name": "軽度事件の記憶半減期",
+        "source": "transcript/0578-assistant.txt",
+        "value": "20年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 679,
+        "name": "重大事件の記憶半減期",
+        "source": "transcript/0578-assistant.txt",
+        "value": "100年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 680,
+        "name": "共通脅威による協力倍率",
+        "source": "transcript/0578-assistant.txt",
+        "value": "1.5",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 681,
+        "name": "思想親和性基本倍率",
+        "source": "transcript/0578-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 682,
+        "name": "宗教親和性基本倍率",
+        "source": "transcript/0578-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 683,
+        "name": "経済依存基本倍率",
+        "source": "transcript/0578-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 684,
+        "name": "歴史的怨恨基本倍率",
+        "source": "transcript/0578-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 685,
+        "name": "外交的恩義基本倍率",
+        "source": "transcript/0578-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-12",
+        "line": 686,
+        "name": "外交主体数上限",
+        "source": "transcript/0578-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-12",
+        "line": 687,
+        "name": "同盟数上限",
+        "source": "transcript/0578-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-12",
+        "line": 688,
+        "name": "国際陣営数上限",
+        "source": "transcript/0578-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-13",
+        "line": 618,
+        "name": "戦争疲労基本倍率",
+        "source": "transcript/0580-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-13",
+        "line": 619,
+        "name": "軍事財政負担倍率",
+        "source": "transcript/0580-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-13",
+        "line": 620,
+        "name": "占領行政費用倍率",
+        "source": "transcript/0580-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-13",
+        "line": 621,
+        "name": "戦後復興基本倍率",
+        "source": "transcript/0580-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-13",
+        "line": 622,
+        "name": "軍事組織忠誠調整倍率",
+        "source": "transcript/0580-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-13",
+        "line": 623,
+        "name": "外国介入基本倍率",
+        "source": "transcript/0580-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-13",
+        "line": 624,
+        "name": "解放戦争方針転換",
+        "source": "transcript/0580-assistant.txt",
+        "value": "3回（確定仕様）",
+        "disposition": "fixed_source_value",
+        "reason": "Same three-failure condition as SM-10"
+      },
+      {
+        "model": "SM-13",
+        "line": 625,
+        "name": "軍事組織数上限",
+        "source": "transcript/0580-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-13",
+        "line": 626,
+        "name": "戦争参加国数上限",
+        "source": "transcript/0580-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-13",
+        "line": 627,
+        "name": "戦争陣営数上限",
+        "source": "transcript/0580-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-14",
+        "line": 632,
+        "name": "辺境化速度",
+        "source": "transcript/0582-assistant.txt",
+        "value": "0.12/年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-14",
+        "line": 633,
+        "name": "統治回復速度",
+        "source": "transcript/0582-assistant.txt",
+        "value": "0.08/年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-14",
+        "line": 634,
+        "name": "辺境組織成立倍率",
+        "source": "transcript/0582-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-14",
+        "line": 635,
+        "name": "辺境経済復興倍率",
+        "source": "transcript/0582-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-14",
+        "line": 636,
+        "name": "地方自治発展倍率",
+        "source": "transcript/0582-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-14",
+        "line": 637,
+        "name": "国内統治負担倍率",
+        "source": "transcript/0582-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-14",
+        "line": 638,
+        "name": "非国家主体数上限",
+        "source": "transcript/0582-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-14",
+        "line": 639,
+        "name": "辺境国家数上限",
+        "source": "transcript/0582-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-14",
+        "line": 640,
+        "name": "原初文明系譜数",
+        "source": "transcript/0582-assistant.txt",
+        "value": "6（確定）",
+        "disposition": "fixed_source_value",
+        "reason": "Same six lineage invariant as SM-10"
+      },
+      {
+        "model": "SM-15",
+        "line": 738,
+        "name": "原初文明初期研究倍率",
+        "source": "transcript/0584-assistant.txt",
+        "value": "3〜5",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-15",
+        "line": 739,
+        "name": "研究限界収益指数",
+        "source": "transcript/0584-assistant.txt",
+        "value": "0.7",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-15",
+        "line": 740,
+        "name": "研究人材指数",
+        "source": "transcript/0584-assistant.txt",
+        "value": "0.5",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-15",
+        "line": 741,
+        "name": "研究資金指数",
+        "source": "transcript/0584-assistant.txt",
+        "value": "0.3",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-15",
+        "line": 742,
+        "name": "研究設備指数",
+        "source": "transcript/0584-assistant.txt",
+        "value": "0.2",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-15",
+        "line": 743,
+        "name": "技術初期普及係数",
+        "source": "transcript/0584-assistant.txt",
+        "value": "0.015/年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-15",
+        "line": 744,
+        "name": "社会的普及係数",
+        "source": "transcript/0584-assistant.txt",
+        "value": "0.30/年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-15",
+        "line": 745,
+        "name": "技術利用喪失率",
+        "source": "transcript/0584-assistant.txt",
+        "value": "0.02/年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-15",
+        "line": 746,
+        "name": "自動世俗化係数",
+        "source": "transcript/0584-assistant.txt",
+        "value": "0（確定）",
+        "disposition": "fixed_source_value",
+        "reason": "Shared SM-09 rule inherited by SM-15"
+      },
+      {
+        "model": "SM-15",
+        "line": 747,
+        "name": "学術知識量上限",
+        "source": "transcript/0584-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-15",
+        "line": 748,
+        "name": "技術数上限",
+        "source": "transcript/0584-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-15",
+        "line": 749,
+        "name": "疾病数上限",
+        "source": "transcript/0584-assistant.txt",
+        "value": "なし",
+        "disposition": "design_constraint",
+        "reason": "Absence of a fixed limit or terminal trigger; not a numeric sentinel"
+      },
+      {
+        "model": "SM-16",
+        "line": 627,
+        "name": "自然森林再生率",
+        "source": "transcript/0586-assistant.txt",
+        "value": "0.03/年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-16",
+        "line": 628,
+        "name": "土壌自然回復率",
+        "source": "transcript/0586-assistant.txt",
+        "value": "0.01/年",
+        "disposition": "approved_provisional",
+        "reason": "C-008; runtime calibration pending"
+      },
+      {
+        "model": "SM-16",
+        "line": 629,
+        "name": "基礎インフラ復興係数",
+        "source": "transcript/0586-assistant.txt",
+        "value": "0.12/年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-16",
+        "line": 630,
+        "name": "環境汚染自然減衰率",
+        "source": "transcript/0586-assistant.txt",
+        "value": "汚染種類別",
+        "disposition": "model_dependent_setting",
+        "reason": "Source specifies a policy, category-dependent value or tuning requirement; no scalar can be loaded"
+      },
+      {
+        "model": "SM-16",
+        "line": 631,
+        "name": "自然災害発生率",
+        "source": "transcript/0586-assistant.txt",
+        "value": "地域・災害種類別",
+        "disposition": "model_dependent_setting",
+        "reason": "Source specifies a policy, category-dependent value or tuning requirement; no scalar can be loaded"
+      },
+      {
+        "model": "SM-16",
+        "line": 632,
+        "name": "気候適合性",
+        "source": "transcript/0586-assistant.txt",
+        "value": "作物・産業別",
+        "disposition": "model_dependent_setting",
+        "reason": "Source specifies a policy, category-dependent value or tuning requirement; no scalar can be loaded"
+      },
+      {
+        "model": "SM-16",
+        "line": 633,
+        "name": "資源再生率",
+        "source": "transcript/0586-assistant.txt",
+        "value": "資源・生態系別",
+        "disposition": "model_dependent_setting",
+        "reason": "Source specifies a policy, category-dependent value or tuning requirement; no scalar can be loaded"
+      },
+      {
+        "model": "SM-16",
+        "line": 634,
+        "name": "気候応答速度",
+        "source": "transcript/0586-assistant.txt",
+        "value": "気候モデル別",
+        "disposition": "model_dependent_setting",
+        "reason": "Source specifies a policy, category-dependent value or tuning requirement; no scalar can be loaded"
+      },
+      {
+        "model": "SM-16",
+        "line": 635,
+        "name": "環境難民発生係数",
+        "source": "transcript/0586-assistant.txt",
+        "value": "暫定調整対象",
+        "disposition": "model_dependent_setting",
+        "reason": "Source specifies a policy, category-dependent value or tuning requirement; no scalar can be loaded"
+      },
+      {
+        "model": "SM-17",
+        "line": 653,
+        "name": "文化創造係数",
+        "source": "transcript/0588-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 654,
+        "name": "文化伝播係数",
+        "source": "transcript/0588-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 655,
+        "name": "文化融合係数",
+        "source": "transcript/0588-assistant.txt",
+        "value": "1.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 656,
+        "name": "文化的嗜好の半減期",
+        "source": "transcript/0588-assistant.txt",
+        "value": "20年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 657,
+        "name": "民族的文化記憶の半減期",
+        "source": "transcript/0588-assistant.txt",
+        "value": "150年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 658,
+        "name": "文化的権威の半減期",
+        "source": "transcript/0588-assistant.txt",
+        "value": "50年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 659,
+        "name": "旅行費用感応度",
+        "source": "transcript/0588-assistant.txt",
+        "value": "3.0",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 660,
+        "name": "観光魅力弾性",
+        "source": "transcript/0588-assistant.txt",
+        "value": "1.3",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 661,
+        "name": "文化黄金時代の持続条件",
+        "source": "transcript/0588-assistant.txt",
+        "value": "30年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-17",
+        "line": 662,
+        "name": "原初文明の文化形成優位",
+        "source": "transcript/0588-assistant.txt",
+        "value": "2.0倍",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 672,
+        "name": "歴史的重要性の当時重大性比重",
+        "source": "transcript/0590-assistant.txt",
+        "value": "20%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 673,
+        "name": "後続事件への因果的影響",
+        "source": "transcript/0590-assistant.txt",
+        "value": "30%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 674,
+        "name": "影響持続期間",
+        "source": "transcript/0590-assistant.txt",
+        "value": "20%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 675,
+        "name": "集団記憶",
+        "source": "transcript/0590-assistant.txt",
+        "value": "15%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 676,
+        "name": "歴史的独自性",
+        "source": "transcript/0590-assistant.txt",
+        "value": "15%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 677,
+        "name": "黄金時代持続条件",
+        "source": "transcript/0590-assistant.txt",
+        "value": "30年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 678,
+        "name": "暗黒時代持続条件",
+        "source": "transcript/0590-assistant.txt",
+        "value": "30年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 679,
+        "name": "時代区分の評価窓",
+        "source": "transcript/0590-assistant.txt",
+        "value": "25年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 680,
+        "name": "百年平和条件",
+        "source": "transcript/0590-assistant.txt",
+        "value": "100年",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 681,
+        "name": "歴史評価更新",
+        "source": "transcript/0590-assistant.txt",
+        "value": "10年ごと",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      },
+      {
+        "model": "SM-18",
+        "line": 682,
+        "name": "LEGACY再成立解除比率",
+        "source": "transcript/0590-assistant.txt",
+        "value": "成立閾値の80%",
+        "disposition": "provisional_source_value",
+        "reason": "Initial source value or range; unit and application may depend on the model"
+      }
+    ]
+  }
 }
