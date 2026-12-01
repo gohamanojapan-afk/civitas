@@ -1,0 +1,230 @@
+{
+  "scope": "classification audit, not calibration",
+  "counts": {
+    "PROVISIONAL": 153,
+    "REVIEW_FIXED": 22
+  },
+  "duplicateNames": [
+    [
+      "生産性改善の持続確認",
+      [
+        {
+          "model": "SM-04",
+          "name": "生産性改善の持続確認",
+          "value": "10年",
+          "source": "transcript/0562-assistant.txt",
+          "line": 880,
+          "status": "PROVISIONAL"
+        },
+        {
+          "model": "SM-05",
+          "name": "生産性改善の持続確認",
+          "value": "10年",
+          "source": "transcript/0564-assistant.txt",
+          "line": 703,
+          "status": "PROVISIONAL"
+        }
+      ]
+    ],
+    [
+      "自動世俗化係数",
+      [
+        {
+          "model": "SM-09",
+          "name": "自動世俗化係数",
+          "value": "**0**",
+          "source": "transcript/0572-assistant.txt",
+          "line": 710,
+          "status": "REVIEW_FIXED"
+        },
+        {
+          "model": "SM-15",
+          "name": "自動世俗化係数",
+          "value": "0（確定）",
+          "source": "transcript/0584-assistant.txt",
+          "line": 746,
+          "status": "REVIEW_FIXED"
+        }
+      ]
+    ]
+  ],
+  "approvedOverrides": "effective-overrides.json",
+  "review": [
+    {
+      "model": "SM-03",
+      "name": "民族・文化の世俗化係数",
+      "value": "自動変化なし",
+      "source": "transcript/0560-assistant.txt",
+      "line": 922,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-09",
+      "name": "自動世俗化係数",
+      "value": "**0**",
+      "source": "transcript/0572-assistant.txt",
+      "line": 710,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-10",
+      "name": "原初文明の歴史的系譜数",
+      "value": "**6（固定）**",
+      "source": "transcript/0574-assistant.txt",
+      "line": 920,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-10",
+      "name": "解放戦争失敗による方針転換",
+      "value": "**3回（固定）**",
+      "source": "transcript/0574-assistant.txt",
+      "line": 921,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-11",
+      "name": "国家数上限",
+      "value": "なし",
+      "source": "transcript/0576-assistant.txt",
+      "line": 893,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-11",
+      "name": "国際共同体数上限",
+      "value": "なし",
+      "source": "transcript/0576-assistant.txt",
+      "line": 894,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-11",
+      "name": "帝国領土上限",
+      "value": "なし",
+      "source": "transcript/0576-assistant.txt",
+      "line": 895,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-11",
+      "name": "世界統一後のゲーム終了",
+      "value": "なし",
+      "source": "transcript/0576-assistant.txt",
+      "line": 896,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-12",
+      "name": "外交主体数上限",
+      "value": "なし",
+      "source": "transcript/0578-assistant.txt",
+      "line": 686,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-12",
+      "name": "同盟数上限",
+      "value": "なし",
+      "source": "transcript/0578-assistant.txt",
+      "line": 687,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-12",
+      "name": "国際陣営数上限",
+      "value": "なし",
+      "source": "transcript/0578-assistant.txt",
+      "line": 688,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-13",
+      "name": "解放戦争方針転換",
+      "value": "3回（確定仕様）",
+      "source": "transcript/0580-assistant.txt",
+      "line": 624,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-13",
+      "name": "軍事組織数上限",
+      "value": "なし",
+      "source": "transcript/0580-assistant.txt",
+      "line": 625,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-13",
+      "name": "戦争参加国数上限",
+      "value": "なし",
+      "source": "transcript/0580-assistant.txt",
+      "line": 626,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-13",
+      "name": "戦争陣営数上限",
+      "value": "なし",
+      "source": "transcript/0580-assistant.txt",
+      "line": 627,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-14",
+      "name": "非国家主体数上限",
+      "value": "なし",
+      "source": "transcript/0582-assistant.txt",
+      "line": 638,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-14",
+      "name": "辺境国家数上限",
+      "value": "なし",
+      "source": "transcript/0582-assistant.txt",
+      "line": 639,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-14",
+      "name": "原初文明系譜数",
+      "value": "6（確定）",
+      "source": "transcript/0582-assistant.txt",
+      "line": 640,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-15",
+      "name": "自動世俗化係数",
+      "value": "0（確定）",
+      "source": "transcript/0584-assistant.txt",
+      "line": 746,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-15",
+      "name": "学術知識量上限",
+      "value": "なし",
+      "source": "transcript/0584-assistant.txt",
+      "line": 747,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-15",
+      "name": "技術数上限",
+      "value": "なし",
+      "source": "transcript/0584-assistant.txt",
+      "line": 748,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-15",
+      "name": "疾病数上限",
+      "value": "なし",
+      "source": "transcript/0584-assistant.txt",
+      "line": 749,
+      "status": "REVIEW_FIXED"
+    }
+  ]
+}
