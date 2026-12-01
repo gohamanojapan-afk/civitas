@@ -5,3 +5,11 @@ export function seasonalTemperatureOffset(amplitude, time, phase) {
   nonnegative(amplitude, 'amplitude')
   return amplitude * Math.cos(2 * Math.PI * (finite(time, 'time') % 1) - finite(phase, 'phase'))
 }
+
+// SM-16 §20. Extraction and quantity in situ use the same physical unit.
+export function reserveAfterExtraction(actualReserve, extraction) {
+  nonnegative(actualReserve, 'actual reserve')
+  nonnegative(extraction, 'extraction')
+  if (extraction > actualReserve) throw new RangeError('extraction exceeds actual reserve')
+  return actualReserve - extraction
+}

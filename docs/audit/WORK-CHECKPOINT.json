@@ -87,7 +87,10 @@
     "writerContractsOrBoundariesRecorded": 936,
     "embeddedFoundationAndGenesisValuesReviewed": 25,
     "embeddedModelContextReviewed": 11,
-    "numericDisplayOnlyLines": 195
+    "numericDisplayOnlyLines": 195,
+    "modelApprovalItemsTracked": 1767,
+    "modelApprovalItemsWithCalculationEvidence": 30,
+    "additionalContextualNumericDispositions": 8
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -99,11 +102,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Continue embedded coefficient semantic review and implement the shared world transaction/tick pipeline. Wire model computations to state with registered ownership, tests and source constraints.",
-    "startRegistry": "docs/audit/model-entrypoints.md"
+    "action": "Expand model behavior and numerical source review beyond registered calculations. Use model_implementation_coverage.py --rows to track requirements lacking evidence.",
+    "startRegistry": "docs/audit/registry/model-implementation-evidence.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "aa4c64640adbb0555575f933d3406166019252ca",
+  "lastAuditedInputCommit": "d0622f45754a233c10dfe1cd981ed3cc04fb9864",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -122,7 +125,7 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "aa4c64640adbb0555575f933d3406166019252ca",
+  "previousRemoteCheckpoint": "d0622f45754a233c10dfe1cd981ed3cc04fb9864",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -270,7 +273,8 @@
     "started": 18,
     "fullyImplemented": 0,
     "record": "docs/audit/model-entrypoints.md",
-    "testsPassed": 16,
-    "worldIntegrationComplete": false
+    "testsPassed": 24,
+    "worldIntegrationComplete": false,
+    "coverageRecord": "docs/audit/registry/model-implementation-evidence.json"
   }
 }

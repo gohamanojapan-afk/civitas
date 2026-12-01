@@ -56,3 +56,52 @@ export function eventTendency(score, threshold, sensitivity) {
   const exponential = Math.exp(scaled)
   return exponential / (1 + exponential)
 }
+
+// SM-01 §§7–9. Factors are nonnegative on a common scale.
+function normalizedWeights(factors, weights) {
+  if (factors.length !== weights.length || factors.length === 0) {
+    throw new RangeError('factors and weights must have the same positive length')
+  }
+  for (const factor of factors) requireNonnegativeFinite(factor, 'factor')
+  for (const weight of weights) requireNonnegativeFinite(weight, 'weight')
+  const peak = weights.reduce((largest, weight) => Math.max(largest, weight), 0)
+  if (peak === 0) throw new RangeError('at least one weight must be positive')
+  const scaled = weights.map(weight => weight / peak)
+  const total = scaled.reduce((sum, weight) => sum + weight, 0)
+  return scaled.map(weight => weight / total)
+}
+
+export function weightedMean(factors, weights) {
+  const normalized = normalizedWeights(factors, weights)
+  const peak = factors.reduce((largest, factor) => Math.max(largest, factor), 0)
+  if (peak === 0) return 0
+  const scaledMean = factors.reduce((sum, factor, i) => sum + (factor / peak) * normalized[i], 0)
+  return peak * Math.min(1, scaledMean)
+}
+
+export function weightedGeometricMean(factors, weights) {
+  const normalized = normalizedWeights(factors, weights)
+  if (factors.some((factor, i) => factor === 0 && weights[i] > 0)) return 0
+  const logarithm = factors.reduce((sum, factor, i) =>
+    normalized[i] === 0 ? sum : sum + normalized[i] * Math.log(factor), 0)
+  const peak = factors.reduce((largest, factor) => Math.max(largest, factor), 0)
+  return Math.min(peak, Math.exp(logarithm))
+}
+
+export function bottleneck(factors) {
+  if (factors.length === 0) throw new RangeError('at least one factor is required')
+  return factors.reduce((smallest, factor) => {
+    requireNonnegativeFinite(factor, 'factor')
+    return Math.min(smallest, factor)
+  }, Infinity)
+}
+
+// SM-01 §19. Thresholds are supplied by the owning model or scenario.
+export function hysteresis(active, value, formationThreshold, retentionThreshold) {
+  if (typeof active !== 'boolean' ||
+      ![value, formationThreshold, retentionThreshold].every(Number.isFinite) ||
+      retentionThreshold > formationThreshold) {
+    throw new RangeError('invalid hysteresis state or thresholds')
+  }
+  return value >= (active ? retentionThreshold : formationThreshold)
+}

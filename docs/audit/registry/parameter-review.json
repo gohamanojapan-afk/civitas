@@ -2414,5 +2414,66 @@
         "approval": "docs/approved_sources/transcript/0587-user.txt"
       }
     ]
+  },
+  "newModelCalculationNumericReview": {
+    "scope": "Targeted review prompted by the added calculations; not the full embedded inventory.",
+    "rows": [
+      {
+        "id": "aggregation.previewFactors",
+        "source": "docs/approved_sources/transcript/0556-assistant.txt",
+        "line": 273,
+        "disposition": "ILLUSTRATION",
+        "scope": "説明用の四要素。既定値として採用しない。"
+      },
+      {
+        "id": "aggregation.previewWeights",
+        "source": "docs/approved_sources/transcript/0556-assistant.txt",
+        "line": 286,
+        "disposition": "ILLUSTRATION",
+        "scope": "図の等配分。式では供給された重みを正規化する。"
+      },
+      {
+        "id": "memory.previewDecay",
+        "source": "docs/approved_sources/transcript/0556-assistant.txt",
+        "line": 455,
+        "disposition": "ILLUSTRATION",
+        "scope": "学習用の減衰設定。4.0の既定値にしない。"
+      },
+      {
+        "id": "hysteresis.previewThresholds",
+        "source": "docs/approved_sources/transcript/0556-assistant.txt",
+        "line": 481,
+        "disposition": "ILLUSTRATION",
+        "scope": "成立と維持を別閾値で扱う説明用。実装では引数とする。"
+      },
+      {
+        "id": "agriculture.diminishingInputRate",
+        "source": "docs/approved_sources/transcript/0562-assistant.txt",
+        "line": 163,
+        "disposition": "UNSPECIFIED_MODEL_PARAMETER",
+        "scope": "投入単位あたりの飽和率。この式では初期値を指定しない。"
+      },
+      {
+        "id": "urban.referencePopulation",
+        "source": "docs/approved_sources/transcript/0564-assistant.txt",
+        "line": 159,
+        "disposition": "UNSPECIFIED_MODEL_PARAMETER",
+        "scope": "基準人口。実人口と同じ人数単位。"
+      },
+      {
+        "id": "urban.infrastructureCapacity",
+        "source": "docs/approved_sources/transcript/0564-assistant.txt",
+        "line": 166,
+        "disposition": "DYNAMIC_MODEL_INPUT",
+        "scope": "人口換算したインフラ容量。世界状態から供給する。"
+      },
+      {
+        "id": "administration.resourceSufficiency",
+        "source": "docs/approved_sources/transcript/0568-assistant.txt",
+        "line": 191,
+        "disposition": "DYNAMIC_MODEL_INPUT",
+        "scope": "行政の資金・設備充足率。固定値を仮定しない。"
+      }
+    ]
   }
 }

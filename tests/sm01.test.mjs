@@ -2,10 +2,14 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import {
+  bottleneck,
   competingHazardProbabilities,
   decayMemory,
   eventTendency,
   hazardProbability,
+  hysteresis,
+  weightedGeometricMean,
+  weightedMean,
 } from '../src/models/sm01.mjs'
 
 function close(actual, expected) {
@@ -66,4 +70,31 @@ test('SM-01-012 maps the threshold to one half and keeps extreme scores finite',
   assert.equal(eventTendency(1000, 0, 1), 1)
   assert.equal(eventTendency(-1000, 0, 1), 0)
   close(eventTendency(2, 0, 1) + eventTendency(-2, 0, 1), 1)
+})
+
+test('SM-01-007: arithmetic aggregation allows compensation and normalizes weights', () => {
+  close(weightedMean([0, 20], [1, 3]), 15)
+  assert.equal(weightedMean([Number.MAX_VALUE, Number.MAX_VALUE], [1, 1]), Number.MAX_VALUE)
+  assert.throws(() => weightedMean([1, 2], [0, 0]), RangeError)
+})
+
+test('SM-01-008: geometric aggregation distinguishes absent and unweighted factors', () => {
+  close(weightedGeometricMean([4, 9], [1, 1]), 6)
+  assert.equal(weightedGeometricMean([0, 9], [1, 1]), 0)
+  close(weightedGeometricMean([0, 9], [0, 1]), 9)
+  assert.throws(() => weightedGeometricMean([-1, 9], [1, 1]), RangeError)
+})
+
+test('SM-01-009: a missing essential input limits capacity', () => {
+  assert.equal(bottleneck([12, 4, 8]), 4)
+  assert.equal(bottleneck([12, 0, 8]), 0)
+  assert.throws(() => bottleneck([]), RangeError)
+})
+
+test('SM-01-019: prior state matters between formation and retention thresholds', () => {
+  assert.equal(hysteresis(false, 0.5, 0.8, 0.3), false)
+  assert.equal(hysteresis(true, 0.5, 0.8, 0.3), true)
+  assert.equal(hysteresis(false, 0.8, 0.8, 0.3), true)
+  assert.equal(hysteresis(true, 0.29, 0.8, 0.3), false)
+  assert.throws(() => hysteresis(true, 0.5, 0.2, 0.8), RangeError)
 })
