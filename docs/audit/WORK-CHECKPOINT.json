@@ -57,7 +57,18 @@
     "writerRoutingQueueFields": 936,
     "numericScanDocuments": 28,
     "numericScanCandidateLines": 5443,
-    "writerBoundaryApprovedOrSourceSupported": 6
+    "writerBoundaryApprovedOrSourceSupported": 6,
+    "numericGroupsReviewedThisPass": [
+      "calendar and intervals",
+      "hazard illustration",
+      "storage and C-001",
+      "soil and C-008",
+      "genesis defaults",
+      "city weights",
+      "device and progress targets",
+      "long-run performance targets",
+      "validation campaign sizes"
+    ]
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -92,7 +103,7 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "5ad105df078f8cffdf13e9fd1cd7e22d56dc9321",
+  "previousRemoteCheckpoint": "4f3fad843830293bb51f57bcb9e3f829e1c18372",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
