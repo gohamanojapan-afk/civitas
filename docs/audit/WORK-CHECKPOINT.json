@@ -89,7 +89,7 @@
     "embeddedModelContextReviewed": 11,
     "numericDisplayOnlyLines": 195,
     "modelApprovalItemsTracked": 1767,
-    "modelApprovalItemsWithCalculationEvidence": 43,
+    "modelApprovalItemsWithCalculationEvidence": 45,
     "additionalContextualNumericDispositions": 8,
     "conservationEquationReviewRows": 11,
     "independentlyTestedStandaloneItems": 7
@@ -104,11 +104,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Continue independently testable requirements and integrable model behavior, updating per-requirement verification scope. Reach at least 177 completed requirements without treating partial calculations as completion.",
+    "action": "Connect fiscal calculations to the authorized ledger, continue the requirement-level implementation and embedded coefficient review, and validate full world integration.",
     "startRegistry": "docs/audit/registry/model-implementation-evidence.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "e924e83da171f3d4cb634312ce23bfca03354a14",
+  "lastAuditedInputCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -281,7 +281,7 @@
     "started": 18,
     "fullyImplemented": 0,
     "record": "docs/audit/model-entrypoints.md",
-    "testsPassed": 34,
+    "testsPassed": 36,
     "worldIntegrationComplete": false,
     "coverageRecord": "docs/audit/registry/model-implementation-evidence.json"
   },

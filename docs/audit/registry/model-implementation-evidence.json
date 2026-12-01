@@ -145,6 +145,18 @@
     "designLine": 163
   },
   {
+    "requirement": "SM-06-017",
+    "symbol": "expectedLoanReturn",
+    "implementation": "src/models/sm06.mjs",
+    "designLine": 228
+  },
+  {
+    "requirement": "SM-06-031",
+    "symbol": "collectedTaxes",
+    "implementation": "src/models/sm06.mjs",
+    "designLine": 315
+  },
+  {
     "requirement": "SM-06-038",
     "symbol": "debtRatioAfterPeriod",
     "implementation": "src/models/sm06.mjs",

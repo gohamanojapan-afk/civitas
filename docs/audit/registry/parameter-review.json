@@ -2557,5 +2557,15 @@
         "scope": "日割り例。4.0内部暦の初期値360日を上書きしない。"
       }
     ]
-  }
+  },
+  "fiscalEquationInputs": [
+    {
+      "source": "0566-assistant.txt:228",
+      "scope": "Interest, PD and LGD are same-period inputs. PD and LGD are separate fractions. Cost and principal use one currency unit. No new default."
+    },
+    {
+      "source": "0566-assistant.txt:315",
+      "scope": "The statutory rate, compliance and collection capacity are distinct. Compliance and capacity are fractions. Aggregate tax bases only through the computed revenue in one currency and period. No new default."
+    }
+  ]
 }
