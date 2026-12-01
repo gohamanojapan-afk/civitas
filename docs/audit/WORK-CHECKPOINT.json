@@ -51,7 +51,9 @@
     "integratedFormalExactSelections": 96,
     "integratedFormalExactAdditions": 11,
     "formalSectionsAdoptionRecordsChecked": 20,
-    "formalExplicitSelectionsMatched": 326
+    "formalExplicitSelectionsMatched": 326,
+    "differentNameReviewUnits": 99,
+    "differentNameSourceAttributesScanned": 936
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -63,11 +65,11 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Continue PHASE 5-00C with cross-name semantic overlaps and concrete update contracts identified by same-name review. Review pending model and integration coefficients before checking the foundation gate.",
-    "startRegistry": "docs/audit/registry/field-semantic-review-004.json"
+    "action": "Review concrete write-owner contracts and embedded SM/IM parameters; preserve remaining conflict candidates and recheck the IM-10 foundation gate.",
+    "startRegistry": "docs/audit/registry/state-ownership.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "a3645fd64afd0ad7f4ad27f5712ac72045d3f5ff",
+  "lastAuditedInputCommit": "ae106600545a1296a3687fa575dcd3dfeb608047",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -86,7 +88,7 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "a3645fd64afd0ad7f4ad27f5712ac72045d3f5ff",
+  "previousRemoteCheckpoint": "ae106600545a1296a3687fa575dcd3dfeb608047",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -128,6 +130,12 @@
       "done": 120,
       "total": 120,
       "basis": "field-name-review-queue and field-semantic-review-003/004; dispositions recorded for all groups, open implementation questions remain"
+    },
+    {
+      "measure": "Different-name candidate review units",
+      "done": 99,
+      "total": 99,
+      "basis": "29 identical descriptions, 58 shared stems and 12 targeted groups; overlapping criteria"
     },
     {
       "measure": "CIVITAS 4.0 models recorded as implemented",

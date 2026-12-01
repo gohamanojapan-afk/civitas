@@ -1,0 +1,3277 @@
+{
+  "baseline": "ae106600545a1296a3687fa575dcd3dfeb608047",
+  "classificationBlob": "be4073455f17b5d1bed0165daa231e61922e146a",
+  "scope": "All 936 attributes scanned. Review units are exact-description groups, name-stem groups and the 12 listed domain cases. A group may appear under multiple criteria. This is not exhaustive semantic equivalence coverage. No merge or write owner implied.",
+  "rules": {
+    "identicalDescriptions": "literal description match, at least two different field names",
+    "sharedNameStems": "remove terminal Id, Ids or Relations (case-sensitive), at least two different field names",
+    "knownCrossSchemaCases": "explicitly enumerated field pairs/groups from prior boundary reviews"
+  },
+  "counts": {
+    "attributesScanned": 936,
+    "reviewUnits": 99,
+    "reviewed": 99
+  },
+  "sources": {
+    "docs/approved_sources/transcript/0528-assistant.txt": {
+      "blob": "9af532ba5b4cd162367ca43c07914a518cd90ad3",
+      "approval": "docs/approved_sources/transcript/0529-user.txt",
+      "approvalBlob": "910742c06bd9fff0d604e3a5a647b19ea06e1944"
+    },
+    "docs/approved_sources/transcript/0530-assistant.txt": {
+      "blob": "a16e08964e2c2622679db42475d9594407888971",
+      "approval": "docs/approved_sources/transcript/0531-user.txt",
+      "approvalBlob": "1ca1a4ec30db7b02636ddd49728a415ef275d75c"
+    },
+    "docs/approved_sources/transcript/0532-assistant.txt": {
+      "blob": "9b9a10637fab6c8a376c3a5802fb51d2b7ac77ae",
+      "approval": "docs/approved_sources/transcript/0533-user.txt",
+      "approvalBlob": "a37e37470138b5615746ce49906aa2c8f8ba6ede"
+    },
+    "docs/approved_sources/transcript/0534-assistant.txt": {
+      "blob": "979fa415cad345db32ab13a6c19a4b75f6ac725d",
+      "approval": "docs/approved_sources/transcript/0535-user.txt",
+      "approvalBlob": "1d5d9ce7b1009537c4efa1923db7b21a88a9a5f9"
+    },
+    "docs/approved_sources/transcript/0536-assistant.txt": {
+      "blob": "50f82372b038136fc4acd976205cb749f7213805",
+      "approval": "docs/approved_sources/transcript/0537-user.txt",
+      "approvalBlob": "a02c220f77061292332ac8603d3188f21f77ef60"
+    },
+    "docs/approved_sources/transcript/0538-assistant.txt": {
+      "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+      "approval": "docs/approved_sources/transcript/0539-user.txt",
+      "approvalBlob": "419c906465da7808e9138b9f7fb64a066140b596"
+    },
+    "docs/approved_sources/transcript/0540-assistant.txt": {
+      "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+      "approval": "docs/approved_sources/transcript/0541-user.txt",
+      "approvalBlob": "7b5e43d34e791fff92a942ab2d2be1302aab4fc5"
+    },
+    "docs/approved_sources/transcript/0542-assistant.txt": {
+      "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+      "approval": "docs/approved_sources/transcript/0543-user.txt",
+      "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+    },
+    "docs/approved_sources/transcript/0544-assistant.txt": {
+      "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+      "approval": "docs/approved_sources/transcript/0545-user.txt",
+      "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+    },
+    "docs/approved_sources/transcript/0546-assistant.txt": {
+      "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+      "approval": "docs/approved_sources/transcript/0547-user.txt",
+      "approvalBlob": "0e1d3817dec70ff01791234009047549b4b3d9c5"
+    },
+    "docs/approved_sources/transcript/0548-assistant.txt": {
+      "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+      "approval": "docs/approved_sources/transcript/0549-user.txt",
+      "approvalBlob": "568bea17e187fcc31b34a82c89d4fe9364e91236"
+    },
+    "docs/approved_sources/transcript/0550-assistant.txt": {
+      "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+      "approval": "docs/approved_sources/transcript/0551-user.txt",
+      "approvalBlob": "14f67d9b296f427dd98746e2fde3e36a01da22cd"
+    },
+    "docs/approved_sources/transcript/0552-assistant.txt": {
+      "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+      "approval": "docs/approved_sources/transcript/0553-user.txt",
+      "approvalBlob": "5387c86807b90e680cdaf85db3c2044f40f3d316"
+    },
+    "docs/approved_sources/transcript/0554-assistant.txt": {
+      "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+      "approval": "docs/approved_sources/transcript/0555-user.txt",
+      "approvalBlob": "dcf65690698472fce99c685f6a6a6a02164fbdaf"
+    }
+  },
+  "groups": {
+    "identicalDescriptions": [
+      {
+        "key": "Enum",
+        "finding": "主体の種別と活動状態は独立の分類。",
+        "members": [
+          {
+            "schema": "DS-01",
+            "section": "## 2. 全主体に共通する基本属性",
+            "field": "type",
+            "description": "Enum",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 40
+          },
+          {
+            "schema": "DS-01",
+            "section": "## 2. 全主体に共通する基本属性",
+            "field": "status",
+            "description": "Enum",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 44
+          }
+        ]
+      },
+      {
+        "key": "開始時点",
+        "finding": "関係の有効開始と差分の区間開始は別の時点。",
+        "members": [
+          {
+            "schema": "DS-01",
+            "section": "## 6. 関係データの共通構造",
+            "field": "validFrom",
+            "description": "開始時点",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 164
+          },
+          {
+            "schema": "DS-14",
+            "section": "### StateDelta",
+            "field": "fromTime",
+            "description": "開始時点",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 709
+          }
+        ]
+      },
+      {
+        "key": "終了時点",
+        "finding": "関係の有効終了、災害収束、差分区間終端を区別。",
+        "members": [
+          {
+            "schema": "DS-01",
+            "section": "## 6. 関係データの共通構造",
+            "field": "validTo",
+            "description": "終了時点",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 165
+          },
+          {
+            "schema": "DS-11",
+            "section": "### DisasterEvent",
+            "field": "endedAt",
+            "description": "終了時点",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 731
+          },
+          {
+            "schema": "DS-14",
+            "section": "### StateDelta",
+            "field": "toTime",
+            "description": "終了時点",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 710
+          }
+        ]
+      },
+      {
+        "key": "永久ID",
+        "finding": "共通ID規約を適用する異なる主体。IDの同一性は主体型とともに確認。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### Tile — 基本データスキーマ",
+            "field": "tileId",
+            "description": "永久ID",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 56
+          },
+          {
+            "schema": "DS-04",
+            "section": "### Person",
+            "field": "personId",
+            "description": "永久ID",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 43
+          },
+          {
+            "schema": "DS-10",
+            "section": "### NonStateActor",
+            "field": "actorId",
+            "description": "永久ID",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 622
+          },
+          {
+            "schema": "DS-13",
+            "section": "### Legacy",
+            "field": "legacyId",
+            "description": "永久ID",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 346
+          }
+        ]
+      },
+      {
+        "key": "所在地",
+        "finding": "鉱床のタイル参照と各施設・作品・観光地の所在。参照先の粒度と対象を保持。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### ResourceDeposit — 資源鉱床",
+            "field": "tileId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 210
+          },
+          {
+            "schema": "DS-08",
+            "section": "### ProductionFacility",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 282
+          },
+          {
+            "schema": "DS-11",
+            "section": "### ResearchInstitution",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 207
+          },
+          {
+            "schema": "DS-11",
+            "section": "### HealthcareFacility",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 435
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactInstance",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 363
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TourismDestination",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 582
+          }
+        ]
+      },
+      {
+        "key": "必要技術",
+        "finding": "鉱床開発、産業、個々の生産レシピの前提。共通技術参照と適用条件を分離。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### ResourceDeposit — 資源鉱床",
+            "field": "requiredTechnology",
+            "description": "必要技術",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 216
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Industry",
+            "field": "requiredTechnologyIds",
+            "description": "必要技術",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 72
+          },
+          {
+            "schema": "DS-08",
+            "section": "### ProductionRecipe",
+            "field": "technologyRequirements",
+            "description": "必要技術",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 148
+          }
+        ]
+      },
+      {
+        "key": "環境負荷",
+        "finding": "鉱床の負荷と生態系に累積する汚染負荷。発生源から状態への更新要求を想定。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### ResourceDeposit — 資源鉱床",
+            "field": "environmentalImpact",
+            "description": "環境負荷",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 219
+          },
+          {
+            "schema": "DS-11",
+            "section": "### EcosystemState",
+            "field": "pollutionLoads",
+            "description": "環境負荷",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 632
+          }
+        ]
+      },
+      {
+        "key": "発祥地域",
+        "finding": "言語・宗教・文化の発祥。所在が同じでも独立した起源記録。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### Language",
+            "field": "originRegionIds",
+            "description": "発祥地域",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 241
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "originLocationId",
+            "description": "発祥地域",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 88
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "originLocationIds",
+            "description": "発祥地域",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 79
+          }
+        ]
+      },
+      {
+        "key": "目的地",
+        "finding": "移住と貨物の目的地。共通する場所IDを使えても移動主体と到着処理は別。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### MigrationFlow",
+            "field": "destinationId",
+            "description": "目的地",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 454
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "destinationLocationId",
+            "description": "目的地",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 558
+          }
+        ]
+      },
+      {
+        "key": "出発時点",
+        "finding": "移住・貨物・旅行の別イベント。共通時間型の候補。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### MigrationFlow",
+            "field": "departureTime",
+            "description": "出発時点",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 456
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "departureTime",
+            "description": "出発時点",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 560
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TravelCohort",
+            "field": "departureAt",
+            "description": "出発時点",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 609
+          }
+        ]
+      },
+      {
+        "key": "成立時点",
+        "finding": "思想・宗教・文化・作品・版それぞれの成立。版の時点で原作品を更新しない。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### Idea",
+            "field": "originTime",
+            "description": "成立時点",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 45
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "originTime",
+            "description": "成立時点",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 87
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "emergedAt",
+            "description": "成立時点",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 87
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Artifact",
+            "field": "createdAt",
+            "description": "成立時点",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 245
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactVersion",
+            "field": "createdAt",
+            "description": "成立時点",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 344
+          }
+        ]
+      },
+      {
+        "key": "創設者",
+        "finding": "政治組織と非国家主体の創設者。兼務しても所属・創設関係は個別。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "field": "founderRelations",
+            "description": "創設者",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 230
+          },
+          {
+            "schema": "DS-10",
+            "section": "### NonStateActor",
+            "field": "founderIds",
+            "description": "創設者",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 624
+          }
+        ]
+      },
+      {
+        "key": "宗派",
+        "finding": "宗教から宗派への一覧と所属レコードの宗派参照。階層と信者所属を区別。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "denominationRelations",
+            "description": "宗派",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 93
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousAffiliation",
+            "field": "denominationId",
+            "description": "宗派",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 236
+          }
+        ]
+      },
+      {
+        "key": "聖地",
+        "finding": "宗教が認める聖地と観光地の関連聖地。指定・関連付けは異なる。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "holySiteRelations",
+            "description": "聖地",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 95
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TourismDestination",
+            "field": "relatedSacredSiteIds",
+            "description": "聖地",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 585
+          }
+        ]
+      },
+      {
+        "key": "宗教",
+        "finding": "個別所属の宗教参照と非国家主体の宗教関係。単数と関係集合の変換は条件付き。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousAffiliation",
+            "field": "religionId",
+            "description": "宗教",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 235
+          },
+          {
+            "schema": "DS-10",
+            "section": "### NonStateActor",
+            "field": "religionRelations",
+            "description": "宗教",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 629
+          }
+        ]
+      },
+      {
+        "key": "活動地域",
+        "finding": "宗教組織の活動・管轄と軍事組織の作戦地域。法的権限を自動推定しない。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousOrganization",
+            "field": "jurisdictionRelations",
+            "description": "活動地域",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 284
+          },
+          {
+            "schema": "DS-10",
+            "section": "### MilitaryOrganization",
+            "field": "operationalRegions",
+            "description": "活動地域",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 303
+          }
+        ]
+      },
+      {
+        "key": "管理者",
+        "finding": "聖地・商品・文化財の管理。法的所有者と分離し、委任期間の要否を確認。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### HolySite",
+            "field": "custodianRelations",
+            "description": "管理者",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 382
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "field": "custodianId",
+            "description": "管理者",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 441
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactInstance",
+            "field": "custodianId",
+            "description": "管理者",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 365
+          }
+        ]
+      },
+      {
+        "key": "必要技能",
+        "finding": "産業で必要な技能と技術導入の必要技能。適用粒度を保持。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Industry",
+            "field": "skillRequirements",
+            "description": "必要技能",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 74
+          },
+          {
+            "schema": "DS-11",
+            "section": "### Technology",
+            "field": "requiredSkillIds",
+            "description": "必要技能",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 162
+          }
+        ]
+      },
+      {
+        "key": "必要設備",
+        "finding": "生産レシピの設備条件と技術の必要設備。要件を満たす設備と設備の存在を区別。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### ProductionRecipe",
+            "field": "equipmentRequirements",
+            "description": "必要設備",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 147
+          },
+          {
+            "schema": "DS-11",
+            "section": "### Technology",
+            "field": "requiredEquipmentIds",
+            "description": "必要設備",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 164
+          }
+        ]
+      },
+      {
+        "key": "稼働率",
+        "finding": "生産施設と医療施設で供給能力、使用量、集計尺度が異なる。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### ProductionFacility",
+            "field": "utilizationRate",
+            "description": "稼働率",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 291
+          },
+          {
+            "schema": "DS-11",
+            "section": "### HealthcareFacility",
+            "field": "utilization",
+            "description": "稼働率",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 444
+          }
+        ]
+      },
+      {
+        "key": "関連事件",
+        "finding": "決済の関連事件、LEGACYの関連事件、差分に含まれる事件参照は別の関係。",
+        "members": [
+          {
+            "schema": "DS-09",
+            "section": "### LedgerTransaction",
+            "field": "originEventId",
+            "description": "関連事件",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 196
+          },
+          {
+            "schema": "DS-13",
+            "section": "### Legacy",
+            "field": "relatedEventIds",
+            "description": "関連事件",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 355
+          },
+          {
+            "schema": "DS-14",
+            "section": "### StateDelta",
+            "field": "eventRefs",
+            "description": "関連事件",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 717
+          }
+        ]
+      },
+      {
+        "key": "担保",
+        "finding": "融資契約の担保IDと債券担保関係。権利の共通参照は候補。契約の違いを保持。",
+        "members": [
+          {
+            "schema": "DS-09",
+            "section": "### LoanContract",
+            "field": "collateralIds",
+            "description": "担保",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 297
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "field": "collateralRelations",
+            "description": "担保",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 550
+          }
+        ]
+      },
+      {
+        "key": "観測時点",
+        "finding": "為替価格と諜報評価を観測した時点。事象時点や記録時点と分離。",
+        "members": [
+          {
+            "schema": "DS-09",
+            "section": "### ExchangeRateObservation",
+            "field": "time",
+            "description": "観測時点",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 402
+          },
+          {
+            "schema": "DS-10",
+            "section": "### IntelligenceAssessment",
+            "field": "observedAt",
+            "description": "観測時点",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 182
+          }
+        ]
+      },
+      {
+        "key": "評価対象",
+        "finding": "外交関係の相手方と情報評価の対象。情報評価の対象を外交主体に限定しない。",
+        "members": [
+          {
+            "schema": "DS-10",
+            "section": "### DiplomaticRelation",
+            "field": "targetActorId",
+            "description": "評価対象",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 40
+          },
+          {
+            "schema": "DS-10",
+            "section": "### IntelligenceAssessment",
+            "field": "targetId",
+            "description": "評価対象",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 178
+          }
+        ]
+      },
+      {
+        "key": "検証状態",
+        "finding": "諜報評価の確認状態と知識の検証状態。判定手続と証拠を区別。",
+        "members": [
+          {
+            "schema": "DS-10",
+            "section": "### IntelligenceAssessment",
+            "field": "verificationStatus",
+            "description": "検証状態",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 184
+          },
+          {
+            "schema": "DS-11",
+            "section": "### KnowledgeHolding",
+            "field": "verification",
+            "description": "検証状態",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 116
+          }
+        ]
+      },
+      {
+        "key": "発生地域",
+        "finding": "外交事件・疾病・歴史事件の発生地。複数地域、伝播元、観測地を区別。",
+        "members": [
+          {
+            "schema": "DS-10",
+            "section": "### DiplomaticIncident",
+            "field": "locationId",
+            "description": "発生地域",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 748
+          },
+          {
+            "schema": "DS-11",
+            "section": "### Disease",
+            "field": "originLocationId",
+            "description": "発生地域",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 340
+          },
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalEvent",
+            "field": "locationIds",
+            "description": "発生地域",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 55
+          }
+        ]
+      },
+      {
+        "key": "保存状態",
+        "finding": "知識保持・文化財・史料で指標の意味が異なる。複製と正本を区別。",
+        "members": [
+          {
+            "schema": "DS-11",
+            "section": "### KnowledgeHolding",
+            "field": "preservationQuality",
+            "description": "保存状態",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 118
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactInstance",
+            "field": "condition",
+            "description": "保存状態",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 366
+          },
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalSource",
+            "field": "preservationStatus",
+            "description": "保存状態",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 557
+          }
+        ]
+      },
+      {
+        "key": "発生時点",
+        "finding": "疾病、災害、歴史事件それぞれの発生。相互参照しても同時点を強制しない。",
+        "members": [
+          {
+            "schema": "DS-11",
+            "section": "### Disease",
+            "field": "emergedAt",
+            "description": "発生時点",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 339
+          },
+          {
+            "schema": "DS-11",
+            "section": "### DisasterEvent",
+            "field": "startedAt",
+            "description": "発生時点",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 730
+          },
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalEvent",
+            "field": "startedAt",
+            "description": "発生時点",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 53
+          }
+        ]
+      },
+      {
+        "key": "対象主体",
+        "finding": "歴史書の対象と介入の適用対象は別の関係。",
+        "members": [
+          {
+            "schema": "DS-13",
+            "section": "### HistoriaVolume",
+            "field": "subjectIds",
+            "description": "対象主体",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 723
+          },
+          {
+            "schema": "DS-14",
+            "section": "### Intervention",
+            "field": "targetIds",
+            "description": "対象主体",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 550
+          }
+        ]
+      }
+    ],
+    "sharedNameStems": [
+      {
+        "key": "name",
+        "finding": "表示名と名称レコードIDを区別。",
+        "members": [
+          {
+            "schema": "DS-01",
+            "section": "## 2. 全主体に共通する基本属性",
+            "field": "name",
+            "description": "String",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 41
+          },
+          {
+            "schema": "DS-03",
+            "section": "### State",
+            "field": "nameId",
+            "description": "現在の名称への参照",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 48
+          },
+          {
+            "schema": "DS-14",
+            "section": "### World",
+            "field": "name",
+            "description": "世界名称",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 70
+          }
+        ]
+      },
+      {
+        "key": "originEvent",
+        "finding": "起源事件の単一参照と複数原因を区別。",
+        "members": [
+          {
+            "schema": "DS-01",
+            "section": "## 2. 全主体に共通する基本属性",
+            "field": "originEventId",
+            "description": "ID / null",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 45
+          },
+          {
+            "schema": "DS-01",
+            "section": "## 6. 関係データの共通構造",
+            "field": "originEventId",
+            "description": "関係成立の原因",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 169
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Faction",
+            "field": "originEventId",
+            "description": "派閥成立事件",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 319
+          },
+          {
+            "schema": "DS-07",
+            "section": "### HolySite",
+            "field": "originEventIds",
+            "description": "聖地成立の背景",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 380
+          },
+          {
+            "schema": "DS-09",
+            "section": "### Asset",
+            "field": "originEventId",
+            "description": "資産成立事件",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 138
+          },
+          {
+            "schema": "DS-09",
+            "section": "### LedgerTransaction",
+            "field": "originEventId",
+            "description": "関連事件",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 196
+          },
+          {
+            "schema": "DS-10",
+            "section": "### War",
+            "field": "originEventIds",
+            "description": "開戦原因",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 224
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "originEventIds",
+            "description": "成立背景",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 80
+          }
+        ]
+      },
+      {
+        "key": "revision",
+        "finding": "数値の更新版と改訂の関係履歴を区別。",
+        "members": [
+          {
+            "schema": "DS-01",
+            "section": "## 2. 全主体に共通する基本属性",
+            "field": "revision",
+            "description": "Integer",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 46
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Idea",
+            "field": "revisionRelations",
+            "description": "改訂・派生思想",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 53
+          }
+        ]
+      },
+      {
+        "key": "source",
+        "finding": "起点主体と史料を区別し、単複だけで同一型にしない。",
+        "members": [
+          {
+            "schema": "DS-01",
+            "section": "## 6. 関係データの共通構造",
+            "field": "sourceId",
+            "description": "関係の起点",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 161
+          },
+          {
+            "schema": "DS-10",
+            "section": "### IntelligenceAssessment",
+            "field": "sourceIds",
+            "description": "情報源",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 180
+          },
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalSource",
+            "field": "sourceId",
+            "description": "史料の永久ID",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 550
+          }
+        ]
+      },
+      {
+        "key": "target",
+        "finding": "対象型と対象数を各関係・介入・評価の定義で管理。",
+        "members": [
+          {
+            "schema": "DS-01",
+            "section": "## 6. 関係データの共通構造",
+            "field": "targetId",
+            "description": "関係の対象",
+            "source": "docs/approved_sources/transcript/0528-assistant.txt",
+            "line": 162
+          },
+          {
+            "schema": "DS-10",
+            "section": "### IntelligenceAssessment",
+            "field": "targetId",
+            "description": "評価対象",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 178
+          },
+          {
+            "schema": "DS-14",
+            "section": "### Intervention",
+            "field": "targetIds",
+            "description": "対象主体",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 550
+          }
+        ]
+      },
+      {
+        "key": "resource",
+        "finding": "資源そのもののIDと利用・保有関係を区別。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### Tile — 基本データスキーマ",
+            "field": "resourceIds",
+            "description": "資源鉱床参照",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 67
+          },
+          {
+            "schema": "DS-02",
+            "section": "### ResourceDeposit — 資源鉱床",
+            "field": "resourceId",
+            "description": "資源鉱床ID",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 208
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Faction",
+            "field": "resourceRelations",
+            "description": "資金・人脈・組織資源",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 316
+          }
+        ]
+      },
+      {
+        "key": "category",
+        "finding": "分類値・分類参照・複数分類を区別。分類体系の同一性が共有条件。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### LandUse — 土地利用データ",
+            "field": "category",
+            "description": "土地利用分類",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 154
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Industry",
+            "field": "categoryId",
+            "description": "基本産業分類",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 68
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Commodity",
+            "field": "categoryId",
+            "description": "商品分類",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 99
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "categoryIds",
+            "description": "文化分類",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 78
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Artifact",
+            "field": "categoryIds",
+            "description": "作品分類",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 243
+          },
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalEvent",
+            "field": "categoryIds",
+            "description": "事件分類",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 52
+          },
+          {
+            "schema": "DS-13",
+            "section": "### Legacy",
+            "field": "categoryIds",
+            "description": "分類",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 348
+          }
+        ]
+      },
+      {
+        "key": "requiredTechnology",
+        "finding": "同じ技術を指し得るが、鉱床と産業の適用条件を保持。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### ResourceDeposit — 資源鉱床",
+            "field": "requiredTechnology",
+            "description": "必要技術",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 216
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Industry",
+            "field": "requiredTechnologyIds",
+            "description": "必要技術",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 72
+          }
+        ]
+      },
+      {
+        "key": "foundationEvent",
+        "finding": "成立イベントと成立背景の複数事件を区別。",
+        "members": [
+          {
+            "schema": "DS-03",
+            "section": "### State",
+            "field": "foundationEventId",
+            "description": "建国事件",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 50
+          },
+          {
+            "schema": "DS-03",
+            "section": "### Union — 国際組織",
+            "field": "foundationEventId",
+            "description": "成立事件",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 349
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Idea",
+            "field": "foundationEventIds",
+            "description": "成立の背景となった事件",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 50
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Authority",
+            "field": "foundationEventIds",
+            "description": "権威成立の背景",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 441
+          }
+        ]
+      },
+      {
+        "key": "predecessor",
+        "finding": "前身IDの一覧と、継承条件を持つ関係履歴を区別。",
+        "members": [
+          {
+            "schema": "DS-03",
+            "section": "### State",
+            "field": "predecessorIds",
+            "description": "前身国家",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 53
+          },
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "field": "predecessorRelations",
+            "description": "前身組織",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 240
+          }
+        ]
+      },
+      {
+        "key": "successor",
+        "finding": "後継IDの一覧と法的・歴史的継承関係を区別。",
+        "members": [
+          {
+            "schema": "DS-03",
+            "section": "### State",
+            "field": "successorIds",
+            "description": "後継国家",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 54
+          },
+          {
+            "schema": "DS-03",
+            "section": "### Union — 国際組織",
+            "field": "successorIds",
+            "description": "後継組織・国家",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 358
+          },
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "field": "successorRelations",
+            "description": "後継組織",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 241
+          }
+        ]
+      },
+      {
+        "key": "government",
+        "finding": "政府ID・複数参照・統治関係。関係の役割と期間を保持。",
+        "members": [
+          {
+            "schema": "DS-03",
+            "section": "### State",
+            "field": "governmentRelations",
+            "description": "政府との関係",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 56
+          },
+          {
+            "schema": "DS-03",
+            "section": "### Government",
+            "field": "governmentId",
+            "description": "政府ID",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 106
+          },
+          {
+            "schema": "DS-03",
+            "section": "### AdministrativeUnit",
+            "field": "governmentId",
+            "description": "所属政府",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 259
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FiscalAccount",
+            "field": "governmentId",
+            "description": "管理政府",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 466
+          },
+          {
+            "schema": "DS-10",
+            "section": "### CivilConflict",
+            "field": "governmentIds",
+            "description": "競合政府",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 425
+          }
+        ]
+      },
+      {
+        "key": "institution",
+        "finding": "制度・金融機関・学術機関で制度と組織のIDを区別。",
+        "members": [
+          {
+            "schema": "DS-03",
+            "section": "### State",
+            "field": "institutionId",
+            "description": "政治制度への参照",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 57
+          },
+          {
+            "schema": "DS-03",
+            "section": "### Government",
+            "field": "institutionId",
+            "description": "統治制度",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 111
+          },
+          {
+            "schema": "DS-03",
+            "section": "### Union — 国際組織",
+            "field": "institutionIds",
+            "description": "共同統治機関",
+            "source": "docs/approved_sources/transcript/0532-assistant.txt",
+            "line": 354
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousOrganization",
+            "field": "institutionRelations",
+            "description": "宗教施設",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 279
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FinancialAccount",
+            "field": "institutionId",
+            "description": "管理金融機関",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 182
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FinancialInstitution",
+            "field": "institutionId",
+            "description": "金融機関ID",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 220
+          },
+          {
+            "schema": "DS-11",
+            "section": "### ResearchInstitution",
+            "field": "institutionId",
+            "description": "学術機関ID",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 205
+          }
+        ]
+      },
+      {
+        "key": "currentLocation",
+        "finding": "座標・地点表現と拠点ID参照の変換は条件付き。",
+        "members": [
+          {
+            "schema": "DS-04",
+            "section": "### Person",
+            "field": "currentLocationId",
+            "description": "現在地",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 48
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "currentLocation",
+            "description": "現在位置",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 562
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TravelCohort",
+            "field": "currentLocationId",
+            "description": "現在地",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 606
+          }
+        ]
+      },
+      {
+        "key": "family",
+        "finding": "家系IDと血縁・養子・政治的な王朝基盤の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-04",
+            "section": "### Person",
+            "field": "familyRelations",
+            "description": "家系との関係",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 50
+          },
+          {
+            "schema": "DS-04",
+            "section": "### Family — 家系",
+            "field": "familyId",
+            "description": "家系ID",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 186
+          },
+          {
+            "schema": "DS-04",
+            "section": "### Dynasty — 王朝",
+            "field": "familyRelations",
+            "description": "基盤となる家系",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 201
+          }
+        ]
+      },
+      {
+        "key": "founder",
+        "finding": "創設者単数・複数・関係の各表現。対象主体と創設役割に対応付ける。",
+        "members": [
+          {
+            "schema": "DS-04",
+            "section": "### Family — 家系",
+            "field": "founderRelations",
+            "description": "始祖・創設者",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 187
+          },
+          {
+            "schema": "DS-04",
+            "section": "### Dynasty — 王朝",
+            "field": "founderId",
+            "description": "王朝創設者",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 202
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Idea",
+            "field": "founderRelations",
+            "description": "創始者・共同創始者",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 44
+          },
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "field": "founderRelations",
+            "description": "創設者",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 230
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "founderRelations",
+            "description": "開祖・共同創始者",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 86
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Denomination",
+            "field": "founderRelations",
+            "description": "宗派創始者",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 194
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Enterprise",
+            "field": "founderRelations",
+            "description": "創業者",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 209
+          },
+          {
+            "schema": "DS-10",
+            "section": "### MilitaryOrganization",
+            "field": "founderId",
+            "description": "創設主体",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 296
+          },
+          {
+            "schema": "DS-10",
+            "section": "### NonStateActor",
+            "field": "founderIds",
+            "description": "創設者",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 624
+          },
+          {
+            "schema": "DS-11",
+            "section": "### ResearchInstitution",
+            "field": "founderId",
+            "description": "設立主体",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 206
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "founderIds",
+            "description": "創始者・創始集団",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 81
+          }
+        ]
+      },
+      {
+        "key": "branch",
+        "finding": "分岐IDと複数分岐への参照や関係。世界と分岐の型を保持。",
+        "members": [
+          {
+            "schema": "DS-04",
+            "section": "### Family — 家系",
+            "field": "branchRelations",
+            "description": "本家・分家関係",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 189
+          },
+          {
+            "schema": "DS-14",
+            "section": "### World",
+            "field": "branchIds",
+            "description": "世界線",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 76
+          },
+          {
+            "schema": "DS-14",
+            "section": "### WorldBranch",
+            "field": "branchId",
+            "description": "世界線ID",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 465
+          },
+          {
+            "schema": "DS-14",
+            "section": "### Intervention",
+            "field": "branchId",
+            "description": "対象世界線",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 547
+          },
+          {
+            "schema": "DS-14",
+            "section": "### SaveManifest",
+            "field": "branchId",
+            "description": "世界線ID",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 637
+          }
+        ]
+      },
+      {
+        "key": "tradition",
+        "finding": "伝承参照と伝承の継承・関連関係を区別。",
+        "members": [
+          {
+            "schema": "DS-04",
+            "section": "### Family — 家系",
+            "field": "traditionRelations",
+            "description": "家訓・伝統・文化",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 192
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "traditionIds",
+            "description": "関連伝統",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 86
+          }
+        ]
+      },
+      {
+        "key": "recognition",
+        "finding": "承認記録のIDと承認関係の一覧。法的承認・宗教的承認を区別。",
+        "members": [
+          {
+            "schema": "DS-04",
+            "section": "### Dynasty — 王朝",
+            "field": "recognitionRelations",
+            "description": "王朝の正統性承認",
+            "source": "docs/approved_sources/transcript/0534-assistant.txt",
+            "line": 205
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Denomination",
+            "field": "recognitionRelations",
+            "description": "他宗派からの承認",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 199
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Authority",
+            "field": "recognitionRelations",
+            "description": "他主体からの承認",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 442
+          },
+          {
+            "schema": "DS-07",
+            "section": "### RecognitionRelation",
+            "field": "recognitionId",
+            "description": "承認関係ID",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 485
+          },
+          {
+            "schema": "DS-10",
+            "section": "### NonStateActor",
+            "field": "recognitionRelations",
+            "description": "外交承認",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 635
+          }
+        ]
+      },
+      {
+        "key": "language",
+        "finding": "言語のIDと主体が使う言語の関係。使用者の変化で定義を更新しない。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### EthnicGroup",
+            "field": "languageRelations",
+            "description": "言語との関係",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 191
+          },
+          {
+            "schema": "DS-05",
+            "section": "### Language",
+            "field": "languageId",
+            "description": "言語ID",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 239
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactVersion",
+            "field": "languageId",
+            "description": "言語",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 343
+          }
+        ]
+      },
+      {
+        "key": "culture",
+        "finding": "文化IDと継承・所属・関連の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### EthnicGroup",
+            "field": "cultureRelations",
+            "description": "文化との関係",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 192
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "cultureId",
+            "description": "文化の永久ID",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 77
+          }
+        ]
+      },
+      {
+        "key": "sourceCohort",
+        "finding": "元コホート単数と複数。人数保存と個人化・移動の集計を確認。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### MigrationFlow",
+            "field": "sourceCohortIds",
+            "description": "移動元人口集団",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 452
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TravelCohort",
+            "field": "sourceCohortId",
+            "description": "元の人口集団",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 602
+          }
+        ]
+      },
+      {
+        "key": "originLocation",
+        "finding": "起源の単一点と複数地点。移動の出発地と成立地を区別。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### MigrationFlow",
+            "field": "originLocationId",
+            "description": "出発地",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 453
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Idea",
+            "field": "originLocationId",
+            "description": "成立地域",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 46
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "originLocationId",
+            "description": "発祥地域",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 88
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "originLocationId",
+            "description": "出発地",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 557
+          },
+          {
+            "schema": "DS-11",
+            "section": "### Knowledge",
+            "field": "originLocationId",
+            "description": "発見地域",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 96
+          },
+          {
+            "schema": "DS-11",
+            "section": "### Disease",
+            "field": "originLocationId",
+            "description": "発生地域",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 340
+          },
+          {
+            "schema": "DS-11",
+            "section": "### DisasterEvent",
+            "field": "originLocationId",
+            "description": "発生地点",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 727
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "originLocationIds",
+            "description": "発祥地域",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 79
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Artifact",
+            "field": "originLocationId",
+            "description": "成立地域",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 246
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TravelCohort",
+            "field": "originLocationId",
+            "description": "出発地",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 604
+          }
+        ]
+      },
+      {
+        "key": "destination",
+        "finding": "目的地単数と複数対象。予定と到着を区別。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### MigrationFlow",
+            "field": "destinationId",
+            "description": "目的地",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 454
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TourismDestination",
+            "field": "destinationId",
+            "description": "観光地ID",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 581
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TravelCohort",
+            "field": "destinationIds",
+            "description": "訪問予定地",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 605
+          }
+        ]
+      },
+      {
+        "key": "route",
+        "finding": "経路単数と複数候補。予約・選択・実通過を区別。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### MigrationFlow",
+            "field": "routeId",
+            "description": "移動経路",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 455
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "routeId",
+            "description": "輸送経路",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 559
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TravelCohort",
+            "field": "routeIds",
+            "description": "利用経路",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 607
+          }
+        ]
+      },
+      {
+        "key": "idea",
+        "finding": "思想IDと思想への支持・関連の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### Idea",
+            "field": "ideaId",
+            "description": "思想の永久ID",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 43
+          },
+          {
+            "schema": "DS-06",
+            "section": "### IdeaAdherence",
+            "field": "ideaId",
+            "description": "支持対象の思想",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 159
+          },
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "field": "ideaRelations",
+            "description": "支持思想",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 232
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Faction",
+            "field": "ideaRelations",
+            "description": "支持思想",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 313
+          }
+        ]
+      },
+      {
+        "key": "doctrineProfile",
+        "finding": "教義プロファイルの内容と参照ID。同一内容の独立編集を避ける候補。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### Idea",
+            "field": "doctrineProfile",
+            "description": "思想の基本的主張",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 49
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "doctrineProfileId",
+            "description": "基本教義",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 91
+          }
+        ]
+      },
+      {
+        "key": "artifact",
+        "finding": "作品ID・一覧と著作・保管・引用等の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### Idea",
+            "field": "artifactRelations",
+            "description": "著作・宣言・論文",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 51
+          },
+          {
+            "schema": "DS-07",
+            "section": "### HolySite",
+            "field": "artifactRelations",
+            "description": "聖遺物・宗教作品",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 381
+          },
+          {
+            "schema": "DS-11",
+            "section": "### Knowledge",
+            "field": "artifactIds",
+            "description": "論文・書籍・記録",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 99
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Culture",
+            "field": "artifactIds",
+            "description": "関連作品",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 85
+          },
+          {
+            "schema": "DS-12",
+            "section": "### Artifact",
+            "field": "artifactId",
+            "description": "作品の永久ID",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 241
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactVersion",
+            "field": "artifactId",
+            "description": "原作品",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 340
+          },
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalSource",
+            "field": "artifactId",
+            "description": "関連する作品",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 551
+          }
+        ]
+      },
+      {
+        "key": "organization",
+        "finding": "組織IDと所属・管理の関係。政治・宗教・軍事の型を保持。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "field": "organizationId",
+            "description": "政治組織ID",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 228
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "organizationRelations",
+            "description": "宗教組織",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 94
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Denomination",
+            "field": "organizationRelations",
+            "description": "所属宗教組織",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 197
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousOrganization",
+            "field": "organizationId",
+            "description": "宗教組織ID",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 274
+          },
+          {
+            "schema": "DS-10",
+            "section": "### MilitaryOrganization",
+            "field": "organizationId",
+            "description": "軍事組織ID",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 295
+          }
+        ]
+      },
+      {
+        "key": "faction",
+        "finding": "派閥IDと派閥所属・連携関係を区別。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "field": "factionRelations",
+            "description": "内部派閥",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 235
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Faction",
+            "field": "factionId",
+            "description": "派閥ID",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 310
+          }
+        ]
+      },
+      {
+        "key": "jurisdiction",
+        "finding": "管轄の参照と管轄権の関係。地理範囲、権限、期間を区別。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "field": "jurisdictionRelations",
+            "description": "活動地域・合法性",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 236
+          },
+          {
+            "schema": "DS-06",
+            "section": "### Legislature",
+            "field": "jurisdictionId",
+            "description": "管轄国家・地域・国際組織",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 421
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousOrganization",
+            "field": "jurisdictionRelations",
+            "description": "活動地域",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 284
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FinancialInstitution",
+            "field": "jurisdictionIds",
+            "description": "営業管轄",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 223
+          },
+          {
+            "schema": "DS-09",
+            "section": "### CentralBank",
+            "field": "jurisdictionIds",
+            "description": "管轄国家・地域",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 346
+          }
+        ]
+      },
+      {
+        "key": "leader",
+        "finding": "指導者IDの一覧と任命・権限・在任期間の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### Faction",
+            "field": "leaderRelations",
+            "description": "派閥指導者",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 312
+          },
+          {
+            "schema": "DS-10",
+            "section": "### NonStateActor",
+            "field": "leaderIds",
+            "description": "指導者",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 625
+          }
+        ]
+      },
+      {
+        "key": "coalition",
+        "finding": "連立IDの一覧と連立・協力の関係。法的成立と交渉を区別。",
+        "members": [
+          {
+            "schema": "DS-06",
+            "section": "### Legislature",
+            "field": "coalitionRelations",
+            "description": "連立・会派",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 428
+          },
+          {
+            "schema": "DS-10",
+            "section": "### War",
+            "field": "coalitionIds",
+            "description": "交戦陣営",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 225
+          }
+        ]
+      },
+      {
+        "key": "religion",
+        "finding": "宗教IDと信仰・所属・関連関係を区別。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "religionId",
+            "description": "宗教の永久ID",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 85
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousAffiliation",
+            "field": "religionId",
+            "description": "宗教",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 235
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousOrganization",
+            "field": "religionRelations",
+            "description": "所属宗教・宗派",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 275
+          },
+          {
+            "schema": "DS-07",
+            "section": "### HolySite",
+            "field": "religionRelations",
+            "description": "関連宗教・宗派",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 379
+          },
+          {
+            "schema": "DS-10",
+            "section": "### NonStateActor",
+            "field": "religionRelations",
+            "description": "宗教",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 629
+          }
+        ]
+      },
+      {
+        "key": "denomination",
+        "finding": "宗派IDと宗教―宗派の関係。所属人数を別に管理。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "denominationRelations",
+            "description": "宗派",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 93
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Denomination",
+            "field": "denominationId",
+            "description": "宗派ID",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 191
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousAffiliation",
+            "field": "denominationId",
+            "description": "宗派",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 236
+          }
+        ]
+      },
+      {
+        "key": "holySite",
+        "finding": "聖地IDと宗教―聖地の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### Religion",
+            "field": "holySiteRelations",
+            "description": "聖地",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 95
+          },
+          {
+            "schema": "DS-07",
+            "section": "### HolySite",
+            "field": "holySiteId",
+            "description": "聖地ID",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 377
+          }
+        ]
+      },
+      {
+        "key": "authority",
+        "finding": "権威IDと承認・委任・所属等の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### Denomination",
+            "field": "authorityRelations",
+            "description": "承認する宗教的権威",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 198
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousOrganization",
+            "field": "authorityRelations",
+            "description": "宗教的権威",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 285
+          },
+          {
+            "schema": "DS-07",
+            "section": "### Authority",
+            "field": "authorityId",
+            "description": "権威の永久ID",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 435
+          }
+        ]
+      },
+      {
+        "key": "location",
+        "finding": "単一・複数の地点IDと有効期間や役割を持つ所在関係を区別。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### HolySite",
+            "field": "locationId",
+            "description": "地理的位置",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 378
+          },
+          {
+            "schema": "DS-08",
+            "section": "### ProductionFacility",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 282
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "field": "locationId",
+            "description": "保管場所",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 436
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Market",
+            "field": "locationRelations",
+            "description": "市場の地理的範囲",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 502
+          },
+          {
+            "schema": "DS-10",
+            "section": "### DiplomaticIncident",
+            "field": "locationId",
+            "description": "発生地域",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 748
+          },
+          {
+            "schema": "DS-11",
+            "section": "### ResearchInstitution",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 207
+          },
+          {
+            "schema": "DS-11",
+            "section": "### HealthcareFacility",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 435
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactInstance",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 363
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TourismDestination",
+            "field": "locationId",
+            "description": "所在地",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 582
+          },
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalEvent",
+            "field": "locationIds",
+            "description": "発生地域",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 55
+          }
+        ]
+      },
+      {
+        "key": "custodian",
+        "finding": "管理者IDと保管・管理の権限関係を区別。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### HolySite",
+            "field": "custodianRelations",
+            "description": "管理者",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 382
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "field": "custodianId",
+            "description": "管理者",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 441
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactInstance",
+            "field": "custodianId",
+            "description": "管理者",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 365
+          }
+        ]
+      },
+      {
+        "key": "holder",
+        "finding": "保有主体IDと持分・権利履歴を含む関係を区別。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### Authority",
+            "field": "holderRelations",
+            "description": "権威保有者",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 437
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FinancialAccount",
+            "field": "holderId",
+            "description": "勘定保有主体",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 178
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "field": "holderRelations",
+            "description": "債券保有者",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 545
+          },
+          {
+            "schema": "DS-09",
+            "section": "### EquityInstrument",
+            "field": "holderRelations",
+            "description": "保有者",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 640
+          },
+          {
+            "schema": "DS-11",
+            "section": "### KnowledgeHolding",
+            "field": "holderId",
+            "description": "人物・組織・地域",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 112
+          },
+          {
+            "schema": "DS-13",
+            "section": "### CollectiveMemory",
+            "field": "holderId",
+            "description": "記憶を継承する主体",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 573
+          }
+        ]
+      },
+      {
+        "key": "evidence",
+        "finding": "根拠資料のIDと信頼度・反証を表せる関係を区別。",
+        "members": [
+          {
+            "schema": "DS-07",
+            "section": "### RecognitionRelation",
+            "field": "evidenceRelations",
+            "description": "承認の根拠",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 496
+          },
+          {
+            "schema": "DS-10",
+            "section": "### DiplomaticIncident",
+            "field": "evidenceIds",
+            "description": "証拠・情報源",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 753
+          }
+        ]
+      },
+      {
+        "key": "industry",
+        "finding": "産業IDと産業への所属・依存等の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Industry",
+            "field": "industryId",
+            "description": "産業の永久ID",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 67
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Enterprise",
+            "field": "industryRelations",
+            "description": "事業分野",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 216
+          }
+        ]
+      },
+      {
+        "key": "commodity",
+        "finding": "商品IDと商品の利用・供給関係を区別。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Commodity",
+            "field": "commodityId",
+            "description": "商品ID",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 98
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "field": "commodityId",
+            "description": "商品",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 434
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Market",
+            "field": "commodityRelations",
+            "description": "取扱商品",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 504
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "commodityId",
+            "description": "輸送商品",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 553
+          }
+        ]
+      },
+      {
+        "key": "technology",
+        "finding": "技術IDと利用・保有・伝播関係を区別。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Commodity",
+            "field": "technologyRelations",
+            "description": "関連技術",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 107
+          },
+          {
+            "schema": "DS-11",
+            "section": "### Technology",
+            "field": "technologyId",
+            "description": "技術ID",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 158
+          }
+        ]
+      },
+      {
+        "key": "facility",
+        "finding": "施設単数・複数参照と使用・運営等の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Enterprise",
+            "field": "facilityRelations",
+            "description": "生産設備・事業所",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 215
+          },
+          {
+            "schema": "DS-08",
+            "section": "### ProductionFacility",
+            "field": "facilityId",
+            "description": "設備・工場ID",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 281
+          },
+          {
+            "schema": "DS-11",
+            "section": "### ResearchInstitution",
+            "field": "facilityIds",
+            "description": "研究・教育施設",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 214
+          },
+          {
+            "schema": "DS-11",
+            "section": "### HealthcareFacility",
+            "field": "facilityId",
+            "description": "医療施設ID",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 434
+          }
+        ]
+      },
+      {
+        "key": "financialAccount",
+        "finding": "勘定単数と複数参照。集計や財源共有で重複を避ける。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Enterprise",
+            "field": "financialAccountId",
+            "description": "財務台帳参照",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 217
+          },
+          {
+            "schema": "DS-10",
+            "section": "### NonStateActor",
+            "field": "financialAccountIds",
+            "description": "財政・資産",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 632
+          }
+        ]
+      },
+      {
+        "key": "employment",
+        "finding": "雇用記録IDと雇用関係。所属人数・労働時間・同時雇用の集計が必要。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Enterprise",
+            "field": "employmentRelations",
+            "description": "雇用関係",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 218
+          },
+          {
+            "schema": "DS-08",
+            "section": "### EmploymentRelation",
+            "field": "employmentId",
+            "description": "雇用関係ID",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 348
+          }
+        ]
+      },
+      {
+        "key": "owner",
+        "finding": "単一所有者IDと所有権関係。単独所有時の投影候補をA-002で追跡。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### ProductionFacility",
+            "field": "ownerId",
+            "description": "法的所有者",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 283
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "field": "ownerId",
+            "description": "所有者",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 435
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "ownerId",
+            "description": "商品所有者",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 555
+          },
+          {
+            "schema": "DS-09",
+            "section": "### Asset",
+            "field": "ownerRelations",
+            "description": "所有権",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 133
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactInstance",
+            "field": "ownerId",
+            "description": "所有者",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 364
+          }
+        ]
+      },
+      {
+        "key": "inventory",
+        "finding": "在庫単数と複数参照。商品・所在地・保管数量を二重集計しない。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "field": "inventoryId",
+            "description": "在庫ID",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 433
+          },
+          {
+            "schema": "DS-11",
+            "section": "### HealthcareFacility",
+            "field": "inventoryIds",
+            "description": "医薬品・物資",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 441
+          }
+        ]
+      },
+      {
+        "key": "participant",
+        "finding": "参加主体IDと参加関係。締約・参戦・交渉などの役割を保持。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Market",
+            "field": "participantRelations",
+            "description": "市場参加者",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 503
+          },
+          {
+            "schema": "DS-10",
+            "section": "### Treaty",
+            "field": "participantIds",
+            "description": "締約主体",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 101
+          },
+          {
+            "schema": "DS-10",
+            "section": "### War",
+            "field": "participantIds",
+            "description": "参戦主体",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 226
+          },
+          {
+            "schema": "DS-10",
+            "section": "### PeaceSettlement",
+            "field": "participantIds",
+            "description": "交渉主体",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 515
+          },
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalEvent",
+            "field": "participantIds",
+            "description": "関係主体",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 56
+          }
+        ]
+      },
+      {
+        "key": "currency",
+        "finding": "通貨IDと使用・管理等の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Market",
+            "field": "currencyRelations",
+            "description": "使用通貨",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 505
+          },
+          {
+            "schema": "DS-09",
+            "section": "### Currency",
+            "field": "currencyId",
+            "description": "通貨の永久ID",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 67
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FinancialAccount",
+            "field": "currencyId",
+            "description": "記帳通貨",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 180
+          },
+          {
+            "schema": "DS-09",
+            "section": "### LoanContract",
+            "field": "currencyId",
+            "description": "借入通貨",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 291
+          },
+          {
+            "schema": "DS-09",
+            "section": "### CentralBank",
+            "field": "currencyRelations",
+            "description": "管理通貨",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 345
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FiscalAccount",
+            "field": "currencyId",
+            "description": "会計通貨",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 467
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "field": "currencyId",
+            "description": "発行通貨",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 546
+          }
+        ]
+      },
+      {
+        "key": "collateral",
+        "finding": "担保のID一覧と担保権関係。権利IDの共通化候補を維持。",
+        "members": [
+          {
+            "schema": "DS-09",
+            "section": "### Asset",
+            "field": "collateralRelations",
+            "description": "担保権",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 136
+          },
+          {
+            "schema": "DS-09",
+            "section": "### LoanContract",
+            "field": "collateralIds",
+            "description": "担保",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 297
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "field": "collateralRelations",
+            "description": "担保",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 550
+          }
+        ]
+      },
+      {
+        "key": "settlement",
+        "finding": "和解・決済等の対象と参照の単複・関係を原文の型で区別。",
+        "members": [
+          {
+            "schema": "DS-09",
+            "section": "### FinancialInstitution",
+            "field": "settlementRelations",
+            "description": "決済網",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 228
+          },
+          {
+            "schema": "DS-10",
+            "section": "### CivilConflict",
+            "field": "settlementIds",
+            "description": "和解・講和",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 430
+          },
+          {
+            "schema": "DS-10",
+            "section": "### PeaceSettlement",
+            "field": "settlementId",
+            "description": "講和ID",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 513
+          }
+        ]
+      },
+      {
+        "key": "treaty",
+        "finding": "条約のIDと関連条約一覧。根拠となる条約を単独に識別可能にする。",
+        "members": [
+          {
+            "schema": "DS-10",
+            "section": "### DiplomaticRelation",
+            "field": "treatyIds",
+            "description": "有効な条約",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 43
+          },
+          {
+            "schema": "DS-10",
+            "section": "### Treaty",
+            "field": "treatyId",
+            "description": "条約ID",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 100
+          }
+        ]
+      },
+      {
+        "key": "war",
+        "finding": "戦争IDと複数の関連戦争。講和と事件の関係を区別。",
+        "members": [
+          {
+            "schema": "DS-10",
+            "section": "### War",
+            "field": "warId",
+            "description": "戦争ID",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 222
+          },
+          {
+            "schema": "DS-10",
+            "section": "### CivilConflict",
+            "field": "warIds",
+            "description": "関連戦争",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 429
+          },
+          {
+            "schema": "DS-10",
+            "section": "### PeaceSettlement",
+            "field": "warId",
+            "description": "対象戦争",
+            "source": "docs/approved_sources/transcript/0546-assistant.txt",
+            "line": 514
+          }
+        ]
+      },
+      {
+        "key": "knowledge",
+        "finding": "知識IDと複数の知識参照。保有・引用を知識の定義から分離。",
+        "members": [
+          {
+            "schema": "DS-11",
+            "section": "### Knowledge",
+            "field": "knowledgeId",
+            "description": "知識の永久ID",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 92
+          },
+          {
+            "schema": "DS-11",
+            "section": "### KnowledgeHolding",
+            "field": "knowledgeId",
+            "description": "対象知識",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 113
+          },
+          {
+            "schema": "DS-11",
+            "section": "### Technology",
+            "field": "knowledgeIds",
+            "description": "基礎知識",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 160
+          }
+        ]
+      },
+      {
+        "key": "version",
+        "finding": "版IDと複数版への参照。作品本体と版を区別。",
+        "members": [
+          {
+            "schema": "DS-12",
+            "section": "### Artifact",
+            "field": "versionIds",
+            "description": "写本・翻訳・改訂版",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 251
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactVersion",
+            "field": "versionId",
+            "description": "版の永久ID",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 339
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactInstance",
+            "field": "versionId",
+            "description": "対応する版",
+            "source": "docs/approved_sources/transcript/0550-assistant.txt",
+            "line": 361
+          }
+        ]
+      },
+      {
+        "key": "event",
+        "finding": "事件IDと複数関連事件。発生原因・関連・記録範囲を区別。",
+        "members": [
+          {
+            "schema": "DS-13",
+            "section": "### HistoricalEvent",
+            "field": "eventId",
+            "description": "事件の永久ID",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 51
+          },
+          {
+            "schema": "DS-13",
+            "section": "### CollectiveMemory",
+            "field": "eventIds",
+            "description": "対象事件",
+            "source": "docs/approved_sources/transcript/0552-assistant.txt",
+            "line": 574
+          }
+        ]
+      }
+    ],
+    "knownCrossSchemaCases": [
+      {
+        "key": "land_area",
+        "kind": "容量と割当",
+        "finding": "タイルの陸地面積と用途別使用面積。排他的用途の合計、重複利用の例外は土地保存の仕様で検証。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### Tile — 基本データスキーマ",
+            "field": "landArea",
+            "description": "陸地面積",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 61
+          },
+          {
+            "schema": "DS-02",
+            "section": "### LandUse — 土地利用データ",
+            "field": "area",
+            "description": "使用面積",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 155
+          }
+        ]
+      },
+      {
+        "key": "reserves",
+        "kind": "物理量と推定",
+        "finding": "採掘が物理量を変える。探査による推定更新は物理量を変えない。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### ResourceDeposit — 資源鉱床",
+            "field": "actualReserve",
+            "description": "実際の残存量",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 211
+          },
+          {
+            "schema": "DS-02",
+            "section": "### ResourceDeposit — 資源鉱床",
+            "field": "estimatedReserve",
+            "description": "推定埋蔵量",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 212
+          }
+        ]
+      },
+      {
+        "key": "religious_membership",
+        "kind": "部分的重複",
+        "finding": "プロフィールの信仰強度と主要所属人数を区別。同じ人数を独立更新しない方向。具体的な書込み責任は未確定。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### PopulationCohort",
+            "field": "religiousProfile",
+            "description": "宗教・宗派・信仰強度",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 54
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousAffiliation",
+            "field": "primaryAffiliationCount",
+            "description": "主要所属人口",
+            "source": "docs/approved_sources/transcript/0540-assistant.txt",
+            "line": 237
+          }
+        ]
+      },
+      {
+        "key": "ideology_membership",
+        "kind": "部分的重複",
+        "finding": "コホートの思想構成と支持人数を対応付ける。主要支持と副次的共感を分ける。A-007で一意性を追跡。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### PopulationCohort",
+            "field": "ideologyProfile",
+            "description": "思想支持構成",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 55
+          },
+          {
+            "schema": "DS-06",
+            "section": "### IdeaAdherence",
+            "field": "supporterCount",
+            "description": "支持人口",
+            "source": "docs/approved_sources/transcript/0538-assistant.txt",
+            "line": 161
+          }
+        ]
+      },
+      {
+        "key": "facility_ownership",
+        "kind": "法的関係と投影",
+        "finding": "同じ設備であれば単独の法的所有者を投影する候補。共有・係争・有効期間の扱いと書込み責任は未確定。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### ProductionFacility",
+            "field": "ownerId",
+            "description": "法的所有者",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 283
+          },
+          {
+            "schema": "DS-09",
+            "section": "### Asset",
+            "field": "ownerRelations",
+            "description": "所有権",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 133
+          }
+        ]
+      },
+      {
+        "key": "reserved_inventory",
+        "kind": "物理量と予約",
+        "finding": "予約分は物理在庫の配分。加算して在庫を増やさない。政策上の戦略備蓄目標は別。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "field": "quantity",
+            "description": "保有数量",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 437
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "field": "reservedQuantity",
+            "description": "契約・用途確保済み数量",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 438
+          }
+        ]
+      },
+      {
+        "key": "shipment_loss",
+        "kind": "原数量と累積損失",
+        "finding": "未着量の算出で二重控除を防ぐ。Shipment.quantityが積出量か現在量かは決定待ち。",
+        "members": [
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "quantity",
+            "description": "輸送数量",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 554
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "lossQuantity",
+            "description": "輸送中損失",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 564
+          }
+        ]
+      },
+      {
+        "key": "arrival",
+        "kind": "到着と予定",
+        "finding": "移動人口の到着時点と貨物の到着予定を区別。予定時点に貨物を自動加算しない。",
+        "members": [
+          {
+            "schema": "DS-05",
+            "section": "### MigrationFlow",
+            "field": "arrivalTime",
+            "description": "到着時点",
+            "source": "docs/approved_sources/transcript/0536-assistant.txt",
+            "line": 457
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "field": "expectedArrivalTime",
+            "description": "到着予定",
+            "source": "docs/approved_sources/transcript/0542-assistant.txt",
+            "line": 561
+          }
+        ]
+      },
+      {
+        "key": "accounting",
+        "kind": "残高と仕訳",
+        "finding": "残高と仕訳の整合を検証する。残高の再計算・永続化方式は未確定。",
+        "members": [
+          {
+            "schema": "DS-09",
+            "section": "### FinancialAccount",
+            "field": "balance",
+            "description": "残高",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 181
+          },
+          {
+            "schema": "DS-09",
+            "section": "### LedgerTransaction",
+            "field": "postingEntries",
+            "description": "借方・貸方の記帳",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 192
+          }
+        ]
+      },
+      {
+        "key": "loan_principal",
+        "kind": "契約当初値と変動残高",
+        "finding": "当初元本と未返済元本。元本返済と貸倒の別処理を適用。",
+        "members": [
+          {
+            "schema": "DS-09",
+            "section": "### LoanContract",
+            "field": "principal",
+            "description": "当初元本",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 292
+          },
+          {
+            "schema": "DS-09",
+            "section": "### LoanContract",
+            "field": "outstandingPrincipal",
+            "description": "未返済元本",
+            "source": "docs/approved_sources/transcript/0544-assistant.txt",
+            "line": 293
+          }
+        ]
+      },
+      {
+        "key": "world_delta",
+        "kind": "保存時点と差分区間",
+        "finding": "保存時点は差分の開始や終了と常に一致する必要がない。復元時に連続性を検証。",
+        "members": [
+          {
+            "schema": "DS-14",
+            "section": "### SaveManifest",
+            "field": "worldTime",
+            "description": "保存年代",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 638
+          },
+          {
+            "schema": "DS-14",
+            "section": "### StateDelta",
+            "field": "fromTime",
+            "description": "開始時点",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 709
+          },
+          {
+            "schema": "DS-14",
+            "section": "### StateDelta",
+            "field": "toTime",
+            "description": "終了時点",
+            "source": "docs/approved_sources/transcript/0554-assistant.txt",
+            "line": 710
+          }
+        ]
+      },
+      {
+        "key": "pollution",
+        "kind": "原因と累積状態",
+        "finding": "発生源から生態系への反映と自然浄化を分け、負荷を二重計上しない。",
+        "members": [
+          {
+            "schema": "DS-02",
+            "section": "### ResourceDeposit — 資源鉱床",
+            "field": "environmentalImpact",
+            "description": "環境負荷",
+            "source": "docs/approved_sources/transcript/0530-assistant.txt",
+            "line": 219
+          },
+          {
+            "schema": "DS-11",
+            "section": "### EcosystemState",
+            "field": "pollutionLoads",
+            "description": "環境負荷",
+            "source": "docs/approved_sources/transcript/0548-assistant.txt",
+            "line": 632
+          }
+        ]
+      }
+    ]
+  }
+}
