@@ -1,0 +1,55 @@
+{
+  "scope": "manifest entries 9–16",
+  "method": "remote blob SHA compared to local archive git blob SHA1; local SHA256 matches local manifest",
+  "rows": [
+    {
+      "path": "docs/approved_sources/transcript/0461-assistant.txt",
+      "remote_blob_sha": "605a506acb518a22fda8245acaf2c2555d35ad69",
+      "local_blob_sha": "605a506acb518a22fda8245acaf2c2555d35ad69",
+      "local_sha256_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0462-user.txt",
+      "remote_blob_sha": "d6b86741e66823c7a744c559feae790bf21da654",
+      "local_blob_sha": "d6b86741e66823c7a744c559feae790bf21da654",
+      "local_sha256_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0463-assistant.txt",
+      "remote_blob_sha": "bc62984a83a59066c363db35eb8f840f10be0b54",
+      "local_blob_sha": "bc62984a83a59066c363db35eb8f840f10be0b54",
+      "local_sha256_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0464-user.txt",
+      "remote_blob_sha": "33f8e428107dc91811831f990dd36fdbf3781fb1",
+      "local_blob_sha": "33f8e428107dc91811831f990dd36fdbf3781fb1",
+      "local_sha256_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0465-assistant.txt",
+      "remote_blob_sha": "a1115fbedec952027f88e0b5d3519eff7836801f",
+      "local_blob_sha": "a1115fbedec952027f88e0b5d3519eff7836801f",
+      "local_sha256_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0466-user.txt",
+      "remote_blob_sha": "b06049037605b6790c443135d615ea7d19c68f57",
+      "local_blob_sha": "b06049037605b6790c443135d615ea7d19c68f57",
+      "local_sha256_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0467-assistant.txt",
+      "remote_blob_sha": "9f67c2d8432eb43f314bfaa6880607d05a9384eb",
+      "local_blob_sha": "9f67c2d8432eb43f314bfaa6880607d05a9384eb",
+      "local_sha256_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0468-user.txt",
+      "remote_blob_sha": "507ac2e2aa770c2f8e4aca249c5d825355307d92",
+      "local_blob_sha": "507ac2e2aa770c2f8e4aca249c5d825355307d92",
+      "local_sha256_match": true
+    }
+  ],
+  "remaining": 138
+}
