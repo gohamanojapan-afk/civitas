@@ -1,0 +1,3966 @@
+{
+  "baseline": "05babba7791c2c9b1fc03f3f1893b58c7fecb2a1",
+  "queueBlob": "8c638e772873b8a854fb5d3afddaccb01d049a2e",
+  "scope": "First-pass provisional triage; entity catalog entries flagged; no final merge or SM ownership",
+  "groups": [
+    {
+      "field": "routeId",
+      "occurrences": [
+        {
+          "schema": "DS-05",
+          "field": "routeId",
+          "description": "移動経路",
+          "section": "### MigrationFlow",
+          "source": "transcript/0536-assistant.txt",
+          "line": 455,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "routeId",
+          "description": "輸送経路",
+          "section": "### Shipment",
+          "source": "transcript/0542-assistant.txt",
+          "line": 559,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0536-assistant.txt",
+          "line": 455,
+          "blob": "50f82372b038136fc4acd976205cb749f7213805",
+          "text": "| `routeId` | 移動経路 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 559,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `routeId` | 輸送経路 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "departureTime",
+      "occurrences": [
+        {
+          "schema": "DS-05",
+          "field": "departureTime",
+          "description": "出発時点",
+          "section": "### MigrationFlow",
+          "source": "transcript/0536-assistant.txt",
+          "line": 456,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "departureTime",
+          "description": "出発時点",
+          "section": "### Shipment",
+          "source": "transcript/0542-assistant.txt",
+          "line": 560,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0536-assistant.txt",
+          "line": 456,
+          "blob": "50f82372b038136fc4acd976205cb749f7213805",
+          "text": "| `departureTime` | 出発時点 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 560,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `departureTime` | 出発時点 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "relatedEventIds",
+      "occurrences": [
+        {
+          "schema": "DS-05",
+          "field": "relatedEventIds",
+          "description": "戦争・災害などの原因",
+          "section": "### MigrationFlow",
+          "source": "transcript/0536-assistant.txt",
+          "line": 463,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "relatedEventIds",
+          "description": "関連歴史事件",
+          "section": "### Artifact",
+          "source": "transcript/0550-assistant.txt",
+          "line": 248,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "relatedEventIds",
+          "description": "関連事件",
+          "section": "### Legacy",
+          "source": "transcript/0552-assistant.txt",
+          "line": 355,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0536-assistant.txt",
+          "line": 463,
+          "blob": "50f82372b038136fc4acd976205cb749f7213805",
+          "text": "| `relatedEventIds` | 戦争・災害などの原因 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 248,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `relatedEventIds` | 関連歴史事件 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 355,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `relatedEventIds` | 関連事件 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "Occupation",
+      "occurrences": [
+        {
+          "schema": "DS-05",
+          "field": "Occupation",
+          "description": "労働・産業",
+          "section": "## 23. 管理主体と更新責任",
+          "source": "transcript/0536-assistant.txt",
+          "line": 605,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "Occupation",
+          "description": "職業",
+          "section": "## 30. 管理主体とデータ構造",
+          "source": "transcript/0542-assistant.txt",
+          "line": 878,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "entity_catalog_not_scalar_field",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0536-assistant.txt",
+          "line": 605,
+          "blob": "50f82372b038136fc4acd976205cb749f7213805",
+          "text": "| `Occupation` | 労働・産業 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 878,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `Occupation` | 職業 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "ideaId",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "ideaId",
+          "description": "思想の永久ID",
+          "section": "### Idea",
+          "source": "transcript/0538-assistant.txt",
+          "line": 43,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-06",
+          "field": "ideaId",
+          "description": "支持対象の思想",
+          "section": "### IdeaAdherence",
+          "source": "transcript/0538-assistant.txt",
+          "line": 159,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 43,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `ideaId` | 思想の永久ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 159,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `ideaId` | 支持対象の思想 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "foundationEventIds",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "foundationEventIds",
+          "description": "成立の背景となった事件",
+          "section": "### Idea",
+          "source": "transcript/0538-assistant.txt",
+          "line": 50,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "foundationEventIds",
+          "description": "権威成立の背景",
+          "section": "### Authority",
+          "source": "transcript/0540-assistant.txt",
+          "line": 441,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 50,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `foundationEventIds` | 成立の背景となった事件 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 441,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `foundationEventIds` | 権威成立の背景 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "artifactRelations",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "artifactRelations",
+          "description": "著作・宣言・論文",
+          "section": "### Idea",
+          "source": "transcript/0538-assistant.txt",
+          "line": 51,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "artifactRelations",
+          "description": "聖遺物・宗教作品",
+          "section": "### HolySite",
+          "source": "transcript/0540-assistant.txt",
+          "line": 381,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 51,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `artifactRelations` | 著作・宣言・論文 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 381,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `artifactRelations` | 聖遺物・宗教作品 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "publicExpression",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "publicExpression",
+          "description": "公然と表明する程度",
+          "section": "### IdeaAdherence",
+          "source": "transcript/0538-assistant.txt",
+          "line": 163,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "publicExpression",
+          "description": "公然とした信仰表明",
+          "section": "### ReligiousAffiliation",
+          "source": "transcript/0540-assistant.txt",
+          "line": 241,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 163,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `publicExpression` | 公然と表明する程度 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 241,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `publicExpression` | 公然とした信仰表明 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "organizationId",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "organizationId",
+          "description": "政治組織ID",
+          "section": "### PoliticalOrganization",
+          "source": "transcript/0538-assistant.txt",
+          "line": 228,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "organizationId",
+          "description": "宗教組織ID",
+          "section": "### ReligiousOrganization",
+          "source": "transcript/0540-assistant.txt",
+          "line": 274,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "organizationId",
+          "description": "軍事組織ID",
+          "section": "### MilitaryOrganization",
+          "source": "transcript/0546-assistant.txt",
+          "line": 295,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 228,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `organizationId` | 政治組織ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 274,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `organizationId` | 宗教組織ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 295,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `organizationId` | 軍事組織ID |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "leadershipRelations",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "leadershipRelations",
+          "description": "指導者・執行部",
+          "section": "### PoliticalOrganization",
+          "source": "transcript/0538-assistant.txt",
+          "line": 231,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "leadershipRelations",
+          "description": "指導者・評議会",
+          "section": "### ReligiousOrganization",
+          "source": "transcript/0540-assistant.txt",
+          "line": 277,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 231,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `leadershipRelations` | 指導者・執行部 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 277,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `leadershipRelations` | 指導者・評議会 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "ideaRelations",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "ideaRelations",
+          "description": "支持思想",
+          "section": "### PoliticalOrganization",
+          "source": "transcript/0538-assistant.txt",
+          "line": 232,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-06",
+          "field": "ideaRelations",
+          "description": "支持思想",
+          "section": "### Faction",
+          "source": "transcript/0538-assistant.txt",
+          "line": 313,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 232,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `ideaRelations` | 支持思想 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 313,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `ideaRelations` | 支持思想 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "jurisdictionRelations",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "jurisdictionRelations",
+          "description": "活動地域・合法性",
+          "section": "### PoliticalOrganization",
+          "source": "transcript/0538-assistant.txt",
+          "line": 236,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "jurisdictionRelations",
+          "description": "活動地域",
+          "section": "### ReligiousOrganization",
+          "source": "transcript/0540-assistant.txt",
+          "line": 284,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 236,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `jurisdictionRelations` | 活動地域・合法性 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 284,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `jurisdictionRelations` | 活動地域 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "loyaltyRelations",
+      "occurrences": [
+        {
+          "schema": "DS-06",
+          "field": "loyaltyRelations",
+          "description": "党本部への忠誠",
+          "section": "### Faction",
+          "source": "transcript/0538-assistant.txt",
+          "line": 317,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "loyaltyRelations",
+          "description": "忠誠対象",
+          "section": "### MilitaryOrganization",
+          "source": "transcript/0546-assistant.txt",
+          "line": 302,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0538-assistant.txt",
+          "line": 317,
+          "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+          "text": "| `loyaltyRelations` | 党本部への忠誠 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 302,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `loyaltyRelations` | 忠誠対象 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "religionId",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "religionId",
+          "description": "宗教の永久ID",
+          "section": "### Religion",
+          "source": "transcript/0540-assistant.txt",
+          "line": 85,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "religionId",
+          "description": "宗教",
+          "section": "### ReligiousAffiliation",
+          "source": "transcript/0540-assistant.txt",
+          "line": 235,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 85,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `religionId` | 宗教の永久ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 235,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `religionId` | 宗教 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "organizationRelations",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "organizationRelations",
+          "description": "宗教組織",
+          "section": "### Religion",
+          "source": "transcript/0540-assistant.txt",
+          "line": 94,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "organizationRelations",
+          "description": "所属宗教組織",
+          "section": "### Denomination",
+          "source": "transcript/0540-assistant.txt",
+          "line": 197,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 94,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `organizationRelations` | 宗教組織 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 197,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `organizationRelations` | 所属宗教組織 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "historicalEventIds",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "historicalEventIds",
+          "description": "関連する歴史的事件",
+          "section": "### Religion",
+          "source": "transcript/0540-assistant.txt",
+          "line": 96,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "historicalEventIds",
+          "description": "関係を形成した事件",
+          "section": "### DiplomaticRelation",
+          "source": "transcript/0546-assistant.txt",
+          "line": 42,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 96,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `historicalEventIds` | 関連する歴史的事件 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 42,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `historicalEventIds` | 関係を形成した事件 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "denominationId",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "denominationId",
+          "description": "宗派ID",
+          "section": "### Denomination",
+          "source": "transcript/0540-assistant.txt",
+          "line": 191,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "denominationId",
+          "description": "宗派",
+          "section": "### ReligiousAffiliation",
+          "source": "transcript/0540-assistant.txt",
+          "line": 236,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 191,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `denominationId` | 宗派ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 236,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `denominationId` | 宗派 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "authorityRelations",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "authorityRelations",
+          "description": "承認する宗教的権威",
+          "section": "### Denomination",
+          "source": "transcript/0540-assistant.txt",
+          "line": 198,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "authorityRelations",
+          "description": "宗教的権威",
+          "section": "### ReligiousOrganization",
+          "source": "transcript/0540-assistant.txt",
+          "line": 285,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 198,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `authorityRelations` | 承認する宗教的権威 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 285,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `authorityRelations` | 宗教的権威 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "religionRelations",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "religionRelations",
+          "description": "所属宗教・宗派",
+          "section": "### ReligiousOrganization",
+          "source": "transcript/0540-assistant.txt",
+          "line": 275,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-07",
+          "field": "religionRelations",
+          "description": "関連宗教・宗派",
+          "section": "### HolySite",
+          "source": "transcript/0540-assistant.txt",
+          "line": 379,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "religionRelations",
+          "description": "宗教",
+          "section": "### NonStateActor",
+          "source": "transcript/0546-assistant.txt",
+          "line": 629,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 275,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `religionRelations` | 所属宗教・宗派 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 379,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `religionRelations` | 関連宗教・宗派 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 629,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `religionRelations` | 宗教 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "locationId",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "locationId",
+          "description": "地理的位置",
+          "section": "### HolySite",
+          "source": "transcript/0540-assistant.txt",
+          "line": 378,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "locationId",
+          "description": "所在地",
+          "section": "### ProductionFacility",
+          "source": "transcript/0542-assistant.txt",
+          "line": 282,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "locationId",
+          "description": "保管場所",
+          "section": "### Inventory",
+          "source": "transcript/0542-assistant.txt",
+          "line": 436,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "locationId",
+          "description": "発生地域",
+          "section": "### DiplomaticIncident",
+          "source": "transcript/0546-assistant.txt",
+          "line": 748,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "locationId",
+          "description": "所在地",
+          "section": "### ResearchInstitution",
+          "source": "transcript/0548-assistant.txt",
+          "line": 207,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "locationId",
+          "description": "所在地",
+          "section": "### HealthcareFacility",
+          "source": "transcript/0548-assistant.txt",
+          "line": 435,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "locationId",
+          "description": "所在地",
+          "section": "### ArtifactInstance",
+          "source": "transcript/0550-assistant.txt",
+          "line": 363,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "locationId",
+          "description": "所在地",
+          "section": "### TourismDestination",
+          "source": "transcript/0550-assistant.txt",
+          "line": 582,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 378,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `locationId` | 地理的位置 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 282,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `locationId` | 所在地 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 436,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `locationId` | 保管場所 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 748,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `locationId` | 発生地域 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 207,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `locationId` | 所在地 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 435,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `locationId` | 所在地 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 363,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `locationId` | 所在地 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 582,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `locationId` | 所在地 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "originEventIds",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "originEventIds",
+          "description": "聖地成立の背景",
+          "section": "### HolySite",
+          "source": "transcript/0540-assistant.txt",
+          "line": 380,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "originEventIds",
+          "description": "開戦原因",
+          "section": "### War",
+          "source": "transcript/0546-assistant.txt",
+          "line": 224,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "originEventIds",
+          "description": "成立背景",
+          "section": "### Culture",
+          "source": "transcript/0550-assistant.txt",
+          "line": 80,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 380,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `originEventIds` | 聖地成立の背景 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 224,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `originEventIds` | 開戦原因 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 80,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `originEventIds` | 成立背景 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "holderRelations",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "holderRelations",
+          "description": "権威保有者",
+          "section": "### Authority",
+          "source": "transcript/0540-assistant.txt",
+          "line": 437,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "holderRelations",
+          "description": "債券保有者",
+          "section": "### DebtInstrument",
+          "source": "transcript/0544-assistant.txt",
+          "line": 545,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "holderRelations",
+          "description": "保有者",
+          "section": "### EquityInstrument",
+          "source": "transcript/0544-assistant.txt",
+          "line": 640,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 437,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `holderRelations` | 権威保有者 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 545,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `holderRelations` | 債券保有者 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 640,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `holderRelations` | 保有者 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "LiberationMovement",
+      "occurrences": [
+        {
+          "schema": "DS-07",
+          "field": "LiberationMovement",
+          "description": "解放運動",
+          "section": "## 25. 権威所在地の選択",
+          "source": "transcript/0540-assistant.txt",
+          "line": 884,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "LiberationMovement",
+          "description": "解放運動",
+          "section": "## 43. 管理主体とデータ構造",
+          "source": "transcript/0546-assistant.txt",
+          "line": 875,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "entity_catalog_not_scalar_field",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0540-assistant.txt",
+          "line": 884,
+          "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+          "text": "| `LiberationMovement` | 解放運動 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 875,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `LiberationMovement` | 解放運動 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "categoryId",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "categoryId",
+          "description": "基本産業分類",
+          "section": "### Industry",
+          "source": "transcript/0542-assistant.txt",
+          "line": 68,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "categoryId",
+          "description": "商品分類",
+          "section": "### Commodity",
+          "source": "transcript/0542-assistant.txt",
+          "line": 99,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 68,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `categoryId` | 基本産業分類 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 99,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `categoryId` | 商品分類 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "productionRecipeIds",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "productionRecipeIds",
+          "description": "生産工程",
+          "section": "### Industry",
+          "source": "transcript/0542-assistant.txt",
+          "line": 71,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "productionRecipeIds",
+          "description": "生産方法",
+          "section": "### Commodity",
+          "source": "transcript/0542-assistant.txt",
+          "line": 106,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "productionRecipeIds",
+          "description": "実行可能な生産工程",
+          "section": "### ProductionFacility",
+          "source": "transcript/0542-assistant.txt",
+          "line": 288,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 71,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `productionRecipeIds` | 生産工程 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 106,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `productionRecipeIds` | 生産方法 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 288,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `productionRecipeIds` | 実行可能な生産工程 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "commodityId",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "commodityId",
+          "description": "商品ID",
+          "section": "### Commodity",
+          "source": "transcript/0542-assistant.txt",
+          "line": 98,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "commodityId",
+          "description": "商品",
+          "section": "### Inventory",
+          "source": "transcript/0542-assistant.txt",
+          "line": 434,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "commodityId",
+          "description": "輸送商品",
+          "section": "### Shipment",
+          "source": "transcript/0542-assistant.txt",
+          "line": 553,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 98,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `commodityId` | 商品ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 434,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `commodityId` | 商品 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 553,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `commodityId` | 輸送商品 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "enterpriseId",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "enterpriseId",
+          "description": "企業の永久ID",
+          "section": "### Enterprise",
+          "source": "transcript/0542-assistant.txt",
+          "line": 208,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "enterpriseId",
+          "description": "企業データ参照",
+          "section": "### FinancialInstitution",
+          "source": "transcript/0544-assistant.txt",
+          "line": 221,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "enterpriseId",
+          "description": "発行企業",
+          "section": "### EquityInstrument",
+          "source": "transcript/0544-assistant.txt",
+          "line": 637,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 208,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `enterpriseId` | 企業の永久ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 221,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `enterpriseId` | 企業データ参照 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 637,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `enterpriseId` | 発行企業 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "facilityId",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "facilityId",
+          "description": "設備・工場ID",
+          "section": "### ProductionFacility",
+          "source": "transcript/0542-assistant.txt",
+          "line": 281,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "facilityId",
+          "description": "医療施設ID",
+          "section": "### HealthcareFacility",
+          "source": "transcript/0548-assistant.txt",
+          "line": 434,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 281,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `facilityId` | 設備・工場ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 434,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `facilityId` | 医療施設ID |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "ownerId",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "ownerId",
+          "description": "法的所有者",
+          "section": "### ProductionFacility",
+          "source": "transcript/0542-assistant.txt",
+          "line": 283,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "ownerId",
+          "description": "所有者",
+          "section": "### Inventory",
+          "source": "transcript/0542-assistant.txt",
+          "line": 435,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "ownerId",
+          "description": "商品所有者",
+          "section": "### Shipment",
+          "source": "transcript/0542-assistant.txt",
+          "line": 555,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "ownerId",
+          "description": "所有者",
+          "section": "### ArtifactInstance",
+          "source": "transcript/0550-assistant.txt",
+          "line": 364,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 283,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `ownerId` | 法的所有者 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 435,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `ownerId` | 所有者 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 555,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `ownerId` | 商品所有者 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 364,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `ownerId` | 所有者 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "operatorId",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "operatorId",
+          "description": "実際の運営主体",
+          "section": "### ProductionFacility",
+          "source": "transcript/0542-assistant.txt",
+          "line": 284,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "operatorId",
+          "description": "運営主体",
+          "section": "### HealthcareFacility",
+          "source": "transcript/0548-assistant.txt",
+          "line": 436,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 284,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `operatorId` | 実際の運営主体 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 436,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `operatorId` | 運営主体 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "quantity",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "quantity",
+          "description": "保有数量",
+          "section": "### Inventory",
+          "source": "transcript/0542-assistant.txt",
+          "line": 437,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-08",
+          "field": "quantity",
+          "description": "輸送数量",
+          "section": "### Shipment",
+          "source": "transcript/0542-assistant.txt",
+          "line": 554,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 437,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `quantity` | 保有数量 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 554,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `quantity` | 輸送数量 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "custodianId",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "custodianId",
+          "description": "管理者",
+          "section": "### Inventory",
+          "source": "transcript/0542-assistant.txt",
+          "line": 441,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "custodianId",
+          "description": "管理者",
+          "section": "### ArtifactInstance",
+          "source": "transcript/0550-assistant.txt",
+          "line": 365,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 441,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `custodianId` | 管理者 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 365,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `custodianId` | 管理者 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "marketId",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "marketId",
+          "description": "市場ID",
+          "section": "### Market",
+          "source": "transcript/0542-assistant.txt",
+          "line": 501,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "marketId",
+          "description": "為替市場",
+          "section": "### ExchangeRateObservation",
+          "source": "transcript/0544-assistant.txt",
+          "line": 398,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 501,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `marketId` | 市場ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 398,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `marketId` | 為替市場 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "currencyRelations",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "currencyRelations",
+          "description": "使用通貨",
+          "section": "### Market",
+          "source": "transcript/0542-assistant.txt",
+          "line": 505,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "currencyRelations",
+          "description": "管理通貨",
+          "section": "### CentralBank",
+          "source": "transcript/0544-assistant.txt",
+          "line": 345,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 505,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `currencyRelations` | 使用通貨 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 345,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `currencyRelations` | 管理通貨 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "SkillProfile",
+      "occurrences": [
+        {
+          "schema": "DS-08",
+          "field": "SkillProfile",
+          "description": "技能構成",
+          "section": "## 30. 管理主体とデータ構造",
+          "source": "transcript/0542-assistant.txt",
+          "line": 879,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "SkillProfile",
+          "description": "専門技能",
+          "section": "## 45. 管理主体とデータ構造",
+          "source": "transcript/0548-assistant.txt",
+          "line": 881,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "entity_catalog_not_scalar_field",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0542-assistant.txt",
+          "line": 879,
+          "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+          "text": "| `SkillProfile` | 技能構成 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 881,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `SkillProfile` | 専門技能 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "currencyId",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "currencyId",
+          "description": "通貨の永久ID",
+          "section": "### Currency",
+          "source": "transcript/0544-assistant.txt",
+          "line": 67,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "currencyId",
+          "description": "記帳通貨",
+          "section": "### FinancialAccount",
+          "source": "transcript/0544-assistant.txt",
+          "line": 180,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "currencyId",
+          "description": "借入通貨",
+          "section": "### LoanContract",
+          "source": "transcript/0544-assistant.txt",
+          "line": 291,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "currencyId",
+          "description": "会計通貨",
+          "section": "### FiscalAccount",
+          "source": "transcript/0544-assistant.txt",
+          "line": 467,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "currencyId",
+          "description": "発行通貨",
+          "section": "### DebtInstrument",
+          "source": "transcript/0544-assistant.txt",
+          "line": 546,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 67,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `currencyId` | 通貨の永久ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 180,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `currencyId` | 記帳通貨 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 291,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `currencyId` | 借入通貨 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 467,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `currencyId` | 会計通貨 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 546,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `currencyId` | 発行通貨 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "issuerId",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "issuerId",
+          "description": "発行主体",
+          "section": "### Currency",
+          "source": "transcript/0544-assistant.txt",
+          "line": 68,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "issuerId",
+          "description": "発行主体",
+          "section": "### DebtInstrument",
+          "source": "transcript/0544-assistant.txt",
+          "line": 544,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 68,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `issuerId` | 発行主体 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 544,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `issuerId` | 発行主体 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "collateralRelations",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "collateralRelations",
+          "description": "担保権",
+          "section": "### Asset",
+          "source": "transcript/0544-assistant.txt",
+          "line": 136,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "collateralRelations",
+          "description": "担保",
+          "section": "### DebtInstrument",
+          "source": "transcript/0544-assistant.txt",
+          "line": 550,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 136,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `collateralRelations` | 担保権 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 550,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `collateralRelations` | 担保 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "holderId",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "holderId",
+          "description": "勘定保有主体",
+          "section": "### FinancialAccount",
+          "source": "transcript/0544-assistant.txt",
+          "line": 178,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "holderId",
+          "description": "人物・組織・地域",
+          "section": "### KnowledgeHolding",
+          "source": "transcript/0548-assistant.txt",
+          "line": 112,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "holderId",
+          "description": "記憶を継承する主体",
+          "section": "### CollectiveMemory",
+          "source": "transcript/0552-assistant.txt",
+          "line": 573,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 178,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `holderId` | 勘定保有主体 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 112,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `holderId` | 人物・組織・地域 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 573,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `holderId` | 記憶を継承する主体 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "time",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "time",
+          "description": "取引時点",
+          "section": "### LedgerTransaction",
+          "source": "transcript/0544-assistant.txt",
+          "line": 191,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "time",
+          "description": "観測時点",
+          "section": "### ExchangeRateObservation",
+          "source": "transcript/0544-assistant.txt",
+          "line": 402,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 191,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `time` | 取引時点 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 402,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `time` | 観測時点 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "institutionType",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "institutionType",
+          "description": "金融機関の種類",
+          "section": "### FinancialInstitution",
+          "source": "transcript/0544-assistant.txt",
+          "line": 222,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "institutionType",
+          "description": "機関の形態",
+          "section": "### ResearchInstitution",
+          "source": "transcript/0548-assistant.txt",
+          "line": 208,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 222,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `institutionType` | 金融機関の種類 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 208,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `institutionType` | 機関の形態 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "jurisdictionIds",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "jurisdictionIds",
+          "description": "営業管轄",
+          "section": "### FinancialInstitution",
+          "source": "transcript/0544-assistant.txt",
+          "line": 223,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "jurisdictionIds",
+          "description": "管轄国家・地域",
+          "section": "### CentralBank",
+          "source": "transcript/0544-assistant.txt",
+          "line": 346,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 223,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `jurisdictionIds` | 営業管轄 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 346,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `jurisdictionIds` | 管轄国家・地域 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "maturityTime",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "maturityTime",
+          "description": "満期",
+          "section": "### LoanContract",
+          "source": "transcript/0544-assistant.txt",
+          "line": 295,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "maturityTime",
+          "description": "償還期限",
+          "section": "### DebtInstrument",
+          "source": "transcript/0544-assistant.txt",
+          "line": 549,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 295,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `maturityTime` | 満期 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 549,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `maturityTime` | 償還期限 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "seniority",
+      "occurrences": [
+        {
+          "schema": "DS-09",
+          "field": "seniority",
+          "description": "弁済順位",
+          "section": "### LoanContract",
+          "source": "transcript/0544-assistant.txt",
+          "line": 299,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-09",
+          "field": "seniority",
+          "description": "弁済順位",
+          "section": "### DebtInstrument",
+          "source": "transcript/0544-assistant.txt",
+          "line": 551,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 299,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `seniority` | 弁済順位 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0544-assistant.txt",
+          "line": 551,
+          "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+          "text": "| `seniority` | 弁済順位 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "participantIds",
+      "occurrences": [
+        {
+          "schema": "DS-10",
+          "field": "participantIds",
+          "description": "締約主体",
+          "section": "### Treaty",
+          "source": "transcript/0546-assistant.txt",
+          "line": 101,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "participantIds",
+          "description": "参戦主体",
+          "section": "### War",
+          "source": "transcript/0546-assistant.txt",
+          "line": 226,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "participantIds",
+          "description": "交渉主体",
+          "section": "### PeaceSettlement",
+          "source": "transcript/0546-assistant.txt",
+          "line": 515,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "participantIds",
+          "description": "関係主体",
+          "section": "### HistoricalEvent",
+          "source": "transcript/0552-assistant.txt",
+          "line": 56,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 101,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `participantIds` | 締約主体 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 226,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `participantIds` | 参戦主体 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 515,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `participantIds` | 交渉主体 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 56,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `participantIds` | 関係主体 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "warId",
+      "occurrences": [
+        {
+          "schema": "DS-10",
+          "field": "warId",
+          "description": "戦争ID",
+          "section": "### War",
+          "source": "transcript/0546-assistant.txt",
+          "line": 222,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "warId",
+          "description": "対象戦争",
+          "section": "### PeaceSettlement",
+          "source": "transcript/0546-assistant.txt",
+          "line": 514,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 222,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `warId` | 戦争ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 514,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `warId` | 対象戦争 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "objectiveIds",
+      "occurrences": [
+        {
+          "schema": "DS-10",
+          "field": "objectiveIds",
+          "description": "戦争目的",
+          "section": "### War",
+          "source": "transcript/0546-assistant.txt",
+          "line": 227,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-10",
+          "field": "objectiveIds",
+          "description": "政治・社会的目的",
+          "section": "### NonStateActor",
+          "source": "transcript/0546-assistant.txt",
+          "line": 627,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 227,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `objectiveIds` | 戦争目的 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 627,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `objectiveIds` | 政治・社会的目的 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "startedAt",
+      "occurrences": [
+        {
+          "schema": "DS-10",
+          "field": "startedAt",
+          "description": "開戦時点",
+          "section": "### War",
+          "source": "transcript/0546-assistant.txt",
+          "line": 229,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "startedAt",
+          "description": "発生時点",
+          "section": "### DisasterEvent",
+          "source": "transcript/0548-assistant.txt",
+          "line": 730,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "startedAt",
+          "description": "発生時点",
+          "section": "### HistoricalEvent",
+          "source": "transcript/0552-assistant.txt",
+          "line": 53,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "startedAt",
+          "description": "条件成立開始時点",
+          "section": "### Legacy",
+          "source": "transcript/0552-assistant.txt",
+          "line": 351,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 229,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `startedAt` | 開戦時点 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 730,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `startedAt` | 発生時点 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 53,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `startedAt` | 発生時点 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 351,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `startedAt` | 条件成立開始時点 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "fundingAccountIds",
+      "occurrences": [
+        {
+          "schema": "DS-10",
+          "field": "fundingAccountIds",
+          "description": "財源",
+          "section": "### MilitaryOrganization",
+          "source": "transcript/0546-assistant.txt",
+          "line": 301,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "fundingAccountIds",
+          "description": "財源",
+          "section": "### ResearchInstitution",
+          "source": "transcript/0548-assistant.txt",
+          "line": 213,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "fundingAccountIds",
+          "description": "財源",
+          "section": "### HealthcareFacility",
+          "source": "transcript/0548-assistant.txt",
+          "line": 442,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 301,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `fundingAccountIds` | 財源 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 213,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `fundingAccountIds` | 財源 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 442,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `fundingAccountIds` | 財源 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "founderIds",
+      "occurrences": [
+        {
+          "schema": "DS-10",
+          "field": "founderIds",
+          "description": "創設者",
+          "section": "### NonStateActor",
+          "source": "transcript/0546-assistant.txt",
+          "line": 624,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "founderIds",
+          "description": "創始者・創始集団",
+          "section": "### Culture",
+          "source": "transcript/0550-assistant.txt",
+          "line": 81,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 624,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `founderIds` | 創設者 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 81,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `founderIds` | 創始者・創始集団 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "responseIds",
+      "occurrences": [
+        {
+          "schema": "DS-10",
+          "field": "responseIds",
+          "description": "外交対応",
+          "section": "### DiplomaticIncident",
+          "source": "transcript/0546-assistant.txt",
+          "line": 754,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "responseIds",
+          "description": "災害対応",
+          "section": "### DisasterEvent",
+          "source": "transcript/0548-assistant.txt",
+          "line": 734,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0546-assistant.txt",
+          "line": 754,
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+          "text": "| `responseIds` | 外交対応 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 734,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `responseIds` | 災害対応 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "knowledgeId",
+      "occurrences": [
+        {
+          "schema": "DS-11",
+          "field": "knowledgeId",
+          "description": "知識の永久ID",
+          "section": "### Knowledge",
+          "source": "transcript/0548-assistant.txt",
+          "line": 92,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "knowledgeId",
+          "description": "対象知識",
+          "section": "### KnowledgeHolding",
+          "source": "transcript/0548-assistant.txt",
+          "line": 113,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 92,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `knowledgeId` | 知識の永久ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 113,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `knowledgeId` | 対象知識 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "disciplineIds",
+      "occurrences": [
+        {
+          "schema": "DS-11",
+          "field": "disciplineIds",
+          "description": "所属学術分野",
+          "section": "### Knowledge",
+          "source": "transcript/0548-assistant.txt",
+          "line": 93,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-11",
+          "field": "disciplineIds",
+          "description": "研究分野",
+          "section": "### ResearchInstitution",
+          "source": "transcript/0548-assistant.txt",
+          "line": 211,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 93,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `disciplineIds` | 所属学術分野 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 211,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `disciplineIds` | 研究分野 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "artifactIds",
+      "occurrences": [
+        {
+          "schema": "DS-11",
+          "field": "artifactIds",
+          "description": "論文・書籍・記録",
+          "section": "### Knowledge",
+          "source": "transcript/0548-assistant.txt",
+          "line": 99,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "artifactIds",
+          "description": "関連作品",
+          "section": "### Culture",
+          "source": "transcript/0550-assistant.txt",
+          "line": 85,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 99,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `artifactIds` | 論文・書籍・記録 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 85,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `artifactIds` | 関連作品 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "awareness",
+      "occurrences": [
+        {
+          "schema": "DS-11",
+          "field": "awareness",
+          "description": "知識の存在の認知",
+          "section": "### KnowledgeHolding",
+          "source": "transcript/0548-assistant.txt",
+          "line": 114,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "awareness",
+          "description": "社会的認知度",
+          "section": "### CollectiveMemory",
+          "source": "transcript/0552-assistant.txt",
+          "line": 576,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 114,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `awareness` | 知識の存在の認知 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 576,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `awareness` | 社会的認知度 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "emergedAt",
+      "occurrences": [
+        {
+          "schema": "DS-11",
+          "field": "emergedAt",
+          "description": "発生時点",
+          "section": "### Disease",
+          "source": "transcript/0548-assistant.txt",
+          "line": 339,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "emergedAt",
+          "description": "成立時点",
+          "section": "### Culture",
+          "source": "transcript/0550-assistant.txt",
+          "line": 87,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 339,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `emergedAt` | 発生時点 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 87,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `emergedAt` | 成立時点 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "serviceCapacity",
+      "occurrences": [
+        {
+          "schema": "DS-11",
+          "field": "serviceCapacity",
+          "description": "診療・治療能力",
+          "section": "### HealthcareFacility",
+          "source": "transcript/0548-assistant.txt",
+          "line": 439,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "serviceCapacity",
+          "description": "観光サービス能力",
+          "section": "### TourismDestination",
+          "source": "transcript/0550-assistant.txt",
+          "line": 589,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0548-assistant.txt",
+          "line": 439,
+          "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+          "text": "| `serviceCapacity` | 診療・治療能力 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 589,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `serviceCapacity` | 観光サービス能力 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "categoryIds",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "categoryIds",
+          "description": "文化分類",
+          "section": "### Culture",
+          "source": "transcript/0550-assistant.txt",
+          "line": 78,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "categoryIds",
+          "description": "作品分類",
+          "section": "### Artifact",
+          "source": "transcript/0550-assistant.txt",
+          "line": 243,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "categoryIds",
+          "description": "事件分類",
+          "section": "### HistoricalEvent",
+          "source": "transcript/0552-assistant.txt",
+          "line": 52,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "categoryIds",
+          "description": "分類",
+          "section": "### Legacy",
+          "source": "transcript/0552-assistant.txt",
+          "line": 348,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 78,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `categoryIds` | 文化分類 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 243,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `categoryIds` | 作品分類 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 52,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `categoryIds` | 事件分類 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 348,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `categoryIds` | 分類 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "artifactId",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "artifactId",
+          "description": "作品の永久ID",
+          "section": "### Artifact",
+          "source": "transcript/0550-assistant.txt",
+          "line": 241,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "artifactId",
+          "description": "原作品",
+          "section": "### ArtifactVersion",
+          "source": "transcript/0550-assistant.txt",
+          "line": 340,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "artifactId",
+          "description": "関連する作品",
+          "section": "### HistoricalSource",
+          "source": "transcript/0552-assistant.txt",
+          "line": 551,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 241,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `artifactId` | 作品の永久ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 340,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `artifactId` | 原作品 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 551,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `artifactId` | 関連する作品 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "title",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "title",
+          "description": "原題",
+          "section": "### Artifact",
+          "source": "transcript/0550-assistant.txt",
+          "line": 242,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "title",
+          "description": "書名",
+          "section": "### HistoriaVolume",
+          "source": "transcript/0552-assistant.txt",
+          "line": 722,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 242,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `title` | 原題 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 722,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `title` | 書名 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "interpretationIds",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "interpretationIds",
+          "description": "社会的解釈",
+          "section": "### Artifact",
+          "source": "transcript/0550-assistant.txt",
+          "line": 252,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "interpretationIds",
+          "description": "歴史解釈",
+          "section": "### CollectiveMemory",
+          "source": "transcript/0552-assistant.txt",
+          "line": 575,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 252,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `interpretationIds` | 社会的解釈 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 575,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `interpretationIds` | 歴史解釈 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "versionId",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "versionId",
+          "description": "版の永久ID",
+          "section": "### ArtifactVersion",
+          "source": "transcript/0550-assistant.txt",
+          "line": 339,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "versionId",
+          "description": "対応する版",
+          "section": "### ArtifactInstance",
+          "source": "transcript/0550-assistant.txt",
+          "line": 361,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 339,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `versionId` | 版の永久ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 361,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `versionId` | 対応する版 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "accessibility",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "accessibility",
+          "description": "閲覧・利用可能性",
+          "section": "### ArtifactInstance",
+          "source": "transcript/0550-assistant.txt",
+          "line": 368,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "accessibility",
+          "description": "交通利便性",
+          "section": "### TourismDestination",
+          "source": "transcript/0550-assistant.txt",
+          "line": 587,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "accessibility",
+          "description": "閲覧可能性",
+          "section": "### HistoricalSource",
+          "source": "transcript/0552-assistant.txt",
+          "line": 556,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 368,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `accessibility` | 閲覧・利用可能性 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 587,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `accessibility` | 交通利便性 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 556,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `accessibility` | 閲覧可能性 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "HistoricalEvent",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "HistoricalEvent",
+          "description": "実際に起こった事件",
+          "section": "## 20. 歴史的事実と伝承",
+          "source": "transcript/0550-assistant.txt",
+          "line": 378,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "HistoricalEvent",
+          "description": "歴史的事件",
+          "section": "## 52. データ構造一覧",
+          "source": "transcript/0552-assistant.txt",
+          "line": 945,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "entity_catalog_not_scalar_field",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 378,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `HistoricalEvent` | 実際に起こった事件 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 945,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `HistoricalEvent` | 歴史的事件 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "HistoricalSource",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "HistoricalSource",
+          "description": "事件について残された史料",
+          "section": "## 20. 歴史的事実と伝承",
+          "source": "transcript/0550-assistant.txt",
+          "line": 379,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "HistoricalSource",
+          "description": "歴史史料",
+          "section": "## 52. データ構造一覧",
+          "source": "transcript/0552-assistant.txt",
+          "line": 965,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "entity_catalog_not_scalar_field",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 379,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `HistoricalSource` | 事件について残された史料 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 965,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `HistoricalSource` | 歴史史料 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "Tradition",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "Tradition",
+          "description": "社会で継承される伝承",
+          "section": "## 20. 歴史的事実と伝承",
+          "source": "transcript/0550-assistant.txt",
+          "line": 380,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "Tradition",
+          "description": "伝承・口承文化",
+          "section": "## 48. 管理構造一覧",
+          "source": "transcript/0550-assistant.txt",
+          "line": 876,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "entity_catalog_not_scalar_field",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 380,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `Tradition` | 社会で継承される伝承 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 876,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `Tradition` | 伝承・口承文化 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "Interpretation",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "Interpretation",
+          "description": "事件・作品に対する解釈",
+          "section": "## 20. 歴史的事実と伝承",
+          "source": "transcript/0550-assistant.txt",
+          "line": 381,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "Interpretation",
+          "description": "社会的解釈",
+          "section": "## 48. 管理構造一覧",
+          "source": "transcript/0550-assistant.txt",
+          "line": 877,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "entity_catalog_not_scalar_field",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 381,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `Interpretation` | 事件・作品に対する解釈 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 877,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `Interpretation` | 社会的解釈 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "HistoricalClaim",
+      "occurrences": [
+        {
+          "schema": "DS-12",
+          "field": "HistoricalClaim",
+          "description": "歴史を根拠とした主張",
+          "section": "## 20. 歴史的事実と伝承",
+          "source": "transcript/0550-assistant.txt",
+          "line": 382,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-12",
+          "field": "HistoricalClaim",
+          "description": "歴史的主張",
+          "section": "## 48. 管理構造一覧",
+          "source": "transcript/0550-assistant.txt",
+          "line": 878,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "entity_catalog_not_scalar_field",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 382,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `HistoricalClaim` | 歴史を根拠とした主張 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0550-assistant.txt",
+          "line": 878,
+          "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+          "text": "| `HistoricalClaim` | 歴史的主張 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "originSystem",
+      "occurrences": [
+        {
+          "schema": "DS-13",
+          "field": "originSystem",
+          "description": "事件を生成したシステム",
+          "section": "### HistoricalEvent",
+          "source": "transcript/0552-assistant.txt",
+          "line": 65,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "originSystem",
+          "description": "要求元",
+          "section": "### ChangeRequest",
+          "source": "transcript/0554-assistant.txt",
+          "line": 252,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "subject_scoped_values_or_overlap_pending",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 65,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `originSystem` | 事件を生成したシステム |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 252,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `originSystem` | 要求元 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "subjectIds",
+      "occurrences": [
+        {
+          "schema": "DS-13",
+          "field": "subjectIds",
+          "description": "達成・変化の主体",
+          "section": "### Legacy",
+          "source": "transcript/0552-assistant.txt",
+          "line": 349,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "subjectIds",
+          "description": "対象主体",
+          "section": "### HistoriaVolume",
+          "source": "transcript/0552-assistant.txt",
+          "line": 723,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 349,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `subjectIds` | 達成・変化の主体 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 723,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `subjectIds` | 対象主体 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "authorIds",
+      "occurrences": [
+        {
+          "schema": "DS-13",
+          "field": "authorIds",
+          "description": "記録者",
+          "section": "### HistoricalSource",
+          "source": "transcript/0552-assistant.txt",
+          "line": 552,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-13",
+          "field": "authorIds",
+          "description": "執筆者",
+          "section": "### HistoriaVolume",
+          "source": "transcript/0552-assistant.txt",
+          "line": 727,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "distinct_reference_or_relation_contexts",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 552,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `authorIds` | 記録者 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0552-assistant.txt",
+          "line": 727,
+          "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+          "text": "| `authorIds` | 執筆者 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "worldId",
+      "occurrences": [
+        {
+          "schema": "DS-14",
+          "field": "worldId",
+          "description": "世界の永久ID",
+          "section": "### World",
+          "source": "transcript/0554-assistant.txt",
+          "line": 69,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "worldId",
+          "description": "所属世界",
+          "section": "### WorldBranch",
+          "source": "transcript/0554-assistant.txt",
+          "line": 466,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "worldId",
+          "description": "世界ID",
+          "section": "### SaveManifest",
+          "source": "transcript/0554-assistant.txt",
+          "line": 636,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 69,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `worldId` | 世界の永久ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 466,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `worldId` | 所属世界 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 636,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `worldId` | 世界ID |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "rootSeed",
+      "occurrences": [
+        {
+          "schema": "DS-14",
+          "field": "rootSeed",
+          "description": "初期乱数シード",
+          "section": "### World",
+          "source": "transcript/0554-assistant.txt",
+          "line": 72,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "rootSeed",
+          "description": "世界の基本シード",
+          "section": "### RandomState",
+          "source": "transcript/0554-assistant.txt",
+          "line": 368,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "snapshot_or_configuration_consistency_review",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 72,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `rootSeed` | 初期乱数シード |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 368,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `rootSeed` | 世界の基本シード |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "engineVersion",
+      "occurrences": [
+        {
+          "schema": "DS-14",
+          "field": "engineVersion",
+          "description": "エンジンバージョン",
+          "section": "### World",
+          "source": "transcript/0554-assistant.txt",
+          "line": 77,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "engineVersion",
+          "description": "エンジンバージョン",
+          "section": "### SaveManifest",
+          "source": "transcript/0554-assistant.txt",
+          "line": 635,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "snapshot_or_configuration_consistency_review",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 77,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `engineVersion` | エンジンバージョン |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 635,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `engineVersion` | エンジンバージョン |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "schemaVersion",
+      "occurrences": [
+        {
+          "schema": "DS-14",
+          "field": "schemaVersion",
+          "description": "データ構造バージョン",
+          "section": "### World",
+          "source": "transcript/0554-assistant.txt",
+          "line": 78,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "schemaVersion",
+          "description": "データ構造バージョン",
+          "section": "### SaveManifest",
+          "source": "transcript/0554-assistant.txt",
+          "line": 634,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "snapshot_or_configuration_consistency_review",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 78,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `schemaVersion` | データ構造バージョン |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 634,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `schemaVersion` | データ構造バージョン |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "parameterSetId",
+      "occurrences": [
+        {
+          "schema": "DS-14",
+          "field": "parameterSetId",
+          "description": "数理係数",
+          "section": "### World",
+          "source": "transcript/0554-assistant.txt",
+          "line": 80,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "parameterSetId",
+          "description": "適用係数",
+          "section": "### WorldBranch",
+          "source": "transcript/0554-assistant.txt",
+          "line": 472,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "snapshot_or_configuration_consistency_review",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 80,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `parameterSetId` | 数理係数 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 472,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `parameterSetId` | 適用係数 |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "branchId",
+      "occurrences": [
+        {
+          "schema": "DS-14",
+          "field": "branchId",
+          "description": "世界線ID",
+          "section": "### WorldBranch",
+          "source": "transcript/0554-assistant.txt",
+          "line": 465,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "branchId",
+          "description": "対象世界線",
+          "section": "### Intervention",
+          "source": "transcript/0554-assistant.txt",
+          "line": 547,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "branchId",
+          "description": "世界線ID",
+          "section": "### SaveManifest",
+          "source": "transcript/0554-assistant.txt",
+          "line": 637,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "identity_and_reference_roles",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 465,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `branchId` | 世界線ID |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 547,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `branchId` | 対象世界線 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 637,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `branchId` | 世界線ID |",
+          "match": true
+        }
+      ]
+    },
+    {
+      "field": "worldTime",
+      "occurrences": [
+        {
+          "schema": "DS-14",
+          "field": "worldTime",
+          "description": "介入年代",
+          "section": "### Intervention",
+          "source": "transcript/0554-assistant.txt",
+          "line": 548,
+          "owner": null,
+          "status": "extracted_candidate"
+        },
+        {
+          "schema": "DS-14",
+          "field": "worldTime",
+          "description": "保存年代",
+          "section": "### SaveManifest",
+          "source": "transcript/0554-assistant.txt",
+          "line": 638,
+          "owner": null,
+          "status": "extracted_candidate"
+        }
+      ],
+      "disposition": "pending_semantic_review",
+      "classification": "snapshot_or_configuration_consistency_review",
+      "status": "provisional_semantic_review",
+      "evidence": [
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 548,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `worldTime` | 介入年代 |",
+          "match": true
+        },
+        {
+          "source": "transcript/0554-assistant.txt",
+          "line": 638,
+          "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+          "text": "| `worldTime` | 保存年代 |",
+          "match": true
+        }
+      ]
+    }
+  ]
+}
