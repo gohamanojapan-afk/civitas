@@ -1,0 +1,2337 @@
+{
+  "baseline": "a3645fd64afd0ad7f4ad27f5712ac72045d3f5ff",
+  "queueBlob": "8c638e772873b8a854fb5d3afddaccb01d049a2e",
+  "previousReviewBlob": "627506c3474cc495bb21a7439606e81f35735683",
+  "scope": "Remaining same-name groups. Evidence-linked review disposition for every queued key. Catalog labels are retained. Cross-schema merges and writer contracts remain separately tracked.",
+  "summary": {
+    "newGroups": 106,
+    "newOccurrences": 303,
+    "coveredGroups": 120,
+    "coveredOccurrences": 340
+  },
+  "sources": {
+    "docs/approved_sources/transcript/0528-assistant.txt": {
+      "blob": "9af532ba5b4cd162367ca43c07914a518cd90ad3",
+      "approval": "docs/approved_sources/transcript/0529-user.txt",
+      "approvalBlob": "910742c06bd9fff0d604e3a5a647b19ea06e1944"
+    },
+    "docs/approved_sources/transcript/0554-assistant.txt": {
+      "blob": "fcbfaca52c1b3f47bee20a362eb06a8a1c1364ff",
+      "approval": "docs/approved_sources/transcript/0555-user.txt",
+      "approvalBlob": "dcf65690698472fce99c685f6a6a6a02164fbdaf"
+    },
+    "docs/approved_sources/transcript/0550-assistant.txt": {
+      "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+      "approval": "docs/approved_sources/transcript/0551-user.txt",
+      "approvalBlob": "14f67d9b296f427dd98746e2fde3e36a01da22cd"
+    },
+    "docs/approved_sources/transcript/0552-assistant.txt": {
+      "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+      "approval": "docs/approved_sources/transcript/0553-user.txt",
+      "approvalBlob": "5387c86807b90e680cdaf85db3c2044f40f3d316"
+    },
+    "docs/approved_sources/transcript/0532-assistant.txt": {
+      "blob": "9b9a10637fab6c8a376c3a5802fb51d2b7ac77ae",
+      "approval": "docs/approved_sources/transcript/0533-user.txt",
+      "approvalBlob": "a37e37470138b5615746ce49906aa2c8f8ba6ede"
+    },
+    "docs/approved_sources/transcript/0546-assistant.txt": {
+      "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+      "approval": "docs/approved_sources/transcript/0547-user.txt",
+      "approvalBlob": "0e1d3817dec70ff01791234009047549b4b3d9c5"
+    },
+    "docs/approved_sources/transcript/0548-assistant.txt": {
+      "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+      "approval": "docs/approved_sources/transcript/0549-user.txt",
+      "approvalBlob": "568bea17e187fcc31b34a82c89d4fe9364e91236"
+    },
+    "docs/approved_sources/transcript/0534-assistant.txt": {
+      "blob": "979fa415cad345db32ab13a6c19a4b75f6ac725d",
+      "approval": "docs/approved_sources/transcript/0535-user.txt",
+      "approvalBlob": "1d5d9ce7b1009537c4efa1923db7b21a88a9a5f9"
+    },
+    "docs/approved_sources/transcript/0536-assistant.txt": {
+      "blob": "50f82372b038136fc4acd976205cb749f7213805",
+      "approval": "docs/approved_sources/transcript/0537-user.txt",
+      "approvalBlob": "a02c220f77061292332ac8603d3188f21f77ef60"
+    },
+    "docs/approved_sources/transcript/0538-assistant.txt": {
+      "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+      "approval": "docs/approved_sources/transcript/0539-user.txt",
+      "approvalBlob": "419c906465da7808e9138b9f7fb64a066140b596"
+    },
+    "docs/approved_sources/transcript/0540-assistant.txt": {
+      "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+      "approval": "docs/approved_sources/transcript/0541-user.txt",
+      "approvalBlob": "7b5e43d34e791fff92a942ab2d2be1302aab4fc5"
+    },
+    "docs/approved_sources/transcript/0542-assistant.txt": {
+      "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+      "approval": "docs/approved_sources/transcript/0543-user.txt",
+      "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+    },
+    "docs/approved_sources/transcript/0544-assistant.txt": {
+      "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+      "approval": "docs/approved_sources/transcript/0545-user.txt",
+      "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+    },
+    "docs/approved_sources/transcript/0530-assistant.txt": {
+      "blob": "a16e08964e2c2622679db42475d9594407888971",
+      "approval": "docs/approved_sources/transcript/0531-user.txt",
+      "approvalBlob": "1ca1a4ec30db7b02636ddd49728a415ef275d75c"
+    }
+  },
+  "groups": [
+    {
+      "field": "name",
+      "finding": "継承候補。共通名称と世界名称。同一Worldに両方を持たせる場合の継承・表示規則を確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 41,
+          "section": "## 2. 全主体に共通する基本属性"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 70,
+          "section": "### World"
+        }
+      ]
+    },
+    {
+      "field": "createdAt",
+      "finding": "時点の意味が異なる。作品・版・史料成立と世界作成・保存時刻を区別。実時間と世界時間の型を確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 42,
+          "section": "## 2. 全主体に共通する基本属性"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 245,
+          "section": "### Artifact"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 344,
+          "section": "### ArtifactVersion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 553,
+          "section": "### HistoricalSource"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 71,
+          "section": "### World"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 639,
+          "section": "### SaveManifest"
+        }
+      ]
+    },
+    {
+      "field": "endedAt",
+      "finding": "終了条件が異なる。滅亡・終戦・災害収束・事件終結・LEGACY失効を共通属性で表す場合も遷移条件は個別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 43,
+          "section": "## 2. 全主体に共通する基本属性"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 59,
+          "section": "### State"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 230,
+          "section": "### War"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 731,
+          "section": "### DisasterEvent"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 54,
+          "section": "### HistoricalEvent"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 353,
+          "section": "### Legacy"
+        }
+      ]
+    },
+    {
+      "field": "status",
+      "finding": "主体別の状態機械。共通Enumは型の枠。口座、戦争、貨物、変更要求等の状態遷移を共用しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 44,
+          "section": "## 2. 全主体に共通する基本属性"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 58,
+          "section": "### State"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 207,
+          "section": "### Dynasty — 王朝"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 198,
+          "section": "### EthnicGroup"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 247,
+          "section": "### Language"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 54,
+          "section": "### Idea"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 429,
+          "section": "### Legislature"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 97,
+          "section": "### Religion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 200,
+          "section": "### Denomination"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 446,
+          "section": "### Authority"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 75,
+          "section": "### Industry"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 220,
+          "section": "### Enterprise"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 294,
+          "section": "### ProductionFacility"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 565,
+          "section": "### Shipment"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 78,
+          "section": "### Currency"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 139,
+          "section": "### Asset"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 184,
+          "section": "### FinancialAccount"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 230,
+          "section": "### FinancialInstitution"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 300,
+          "section": "### LoanContract"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 110,
+          "section": "### Treaty"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 233,
+          "section": "### War"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 305,
+          "section": "### MilitaryOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 636,
+          "section": "### NonStateActor"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 88,
+          "section": "### Culture"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 254,
+          "section": "### Artifact"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 357,
+          "section": "### Legacy"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 260,
+          "section": "### ChangeRequest"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 475,
+          "section": "### WorldBranch"
+        }
+      ]
+    },
+    {
+      "field": "originEventId",
+      "finding": "原因と関連を区別。派閥・資産の起源、関係成立原因、取引の関連事件は意味が異なる。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 45,
+          "section": "## 2. 全主体に共通する基本属性"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 169,
+          "section": "## 6. 関係データの共通構造"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 319,
+          "section": "### Faction"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 138,
+          "section": "### Asset"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 196,
+          "section": "### LedgerTransaction"
+        }
+      ]
+    },
+    {
+      "field": "relationId",
+      "finding": "継承候補。外交関係を共通関係として実装する場合は同じ関係IDを使用し、別採番を避ける。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 160,
+          "section": "## 6. 関係データの共通構造"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 38,
+          "section": "### DiplomaticRelation"
+        }
+      ]
+    },
+    {
+      "field": "sourceId",
+      "finding": "異種。関係の起点は参照、史料sourceIdは史料自体の永久ID。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 161,
+          "section": "## 6. 関係データの共通構造"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 550,
+          "section": "### HistoricalSource"
+        }
+      ]
+    },
+    {
+      "field": "targetId",
+      "finding": "対象型が異なる。汎用関係の対象と情報評価の対象。評価が同一関係を構成する場合のみ共通化候補。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 162,
+          "section": "## 6. 関係データの共通構造"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 178,
+          "section": "### IntelligenceAssessment"
+        }
+      ]
+    },
+    {
+      "field": "validFrom",
+      "finding": "継承候補。承認関係の有効開始は共通関係開始の具体例。発表時点との対応は別途確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0528-assistant.txt",
+          "line": 164,
+          "section": "## 6. 関係データの共通構造"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 494,
+          "section": "### RecognitionRelation"
+        }
+      ]
+    },
+    {
+      "field": "tileId",
+      "finding": "Tileの永久IDを土地利用・鉱床・気候・生態系が参照。所在と状態の更新責任は別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 56,
+          "section": "### Tile — 基本データスキーマ"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 153,
+          "section": "### LandUse — 土地利用データ"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 210,
+          "section": "### ResourceDeposit — 資源鉱床"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 566,
+          "section": "### ClimateProfile"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 624,
+          "section": "### EcosystemState"
+        }
+      ]
+    },
+    {
+      "field": "latitude",
+      "finding": "地理Tileの緯度とClimateProfileの参照。独立変更を避け、参照時点が必要か確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 58,
+          "section": "### Tile — 基本データスキーマ"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 567,
+          "section": "### ClimateProfile"
+        }
+      ]
+    },
+    {
+      "field": "elevation",
+      "finding": "地理Tileの標高分布とClimateProfileの参照。気候式が使う集約方法は別途設計。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 62,
+          "section": "### Tile — 基本データスキーマ"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 568,
+          "section": "### ClimateProfile"
+        }
+      ]
+    },
+    {
+      "field": "utilization",
+      "finding": "土地利用の稼働率と医療施設の稼働率は対象と分母が異なる。共用施設の集計で重み付けを確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 157,
+          "section": "### LandUse — 土地利用データ"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 444,
+          "section": "### HealthcareFacility"
+        }
+      ]
+    },
+    {
+      "field": "condition",
+      "finding": "土地、交通、生産、医療、文化財の状態。値域や劣化・回復条件を型ごとに定義。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 158,
+          "section": "### LandUse — 土地利用データ"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 300,
+          "section": "### TransportLink — 交通接続"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 290,
+          "section": "### ProductionFacility"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 445,
+          "section": "### HealthcareFacility"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 366,
+          "section": "### ArtifactInstance"
+        }
+      ]
+    },
+    {
+      "field": "maintenanceCost",
+      "finding": "土地用途の維持費と交通接続の維持費。施設が重なる場合に同一支出を二重計上しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 161,
+          "section": "### LandUse — 土地利用データ"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 303,
+          "section": "### TransportLink — 交通接続"
+        }
+      ]
+    },
+    {
+      "field": "transportCost",
+      "finding": "経路の費用条件と個別貨物の費用。貨物側の経路別算定・確定費は条件値と区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 299,
+          "section": "### TransportLink — 交通接続"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 563,
+          "section": "### Shipment"
+        }
+      ]
+    },
+    {
+      "field": "accessRights",
+      "finding": "交通リンクの通行権と聖地の巡礼・訪問権。両者が必要な経路を表現する。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 304,
+          "section": "### TransportLink — 交通接続"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 383,
+          "section": "### HolySite"
+        }
+      ]
+    },
+    {
+      "field": "ClimateProfile",
+      "finding": "管理主体カタログ。同じClimateProfileの地理参照と気候情報の担当範囲を対応付ける。属性ではない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0530-assistant.txt",
+          "line": 406,
+          "section": "## 14. 地理関連の独立管理主体"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 899,
+          "section": "## 45. 管理主体とデータ構造"
+        }
+      ]
+    },
+    {
+      "field": "foundationEventId",
+      "finding": "国家の建国事件と国際組織の成立事件。共有原因はあり得るが各主体の成立・存続は独立。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 50,
+          "section": "### State"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 349,
+          "section": "### Union — 国際組織"
+        }
+      ]
+    },
+    {
+      "field": "successorIds",
+      "finding": "国家と国際組織の後継関係。後継主体の種別と法的継承条件を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 54,
+          "section": "### State"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 358,
+          "section": "### Union — 国際組織"
+        }
+      ]
+    },
+    {
+      "field": "institutionId",
+      "finding": "政治制度参照、管理金融機関参照、金融機関ID、学術機関IDが混在。型の一致を前提にしない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 57,
+          "section": "### State"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 111,
+          "section": "### Government"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 182,
+          "section": "### FinancialAccount"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 220,
+          "section": "### FinancialInstitution"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 205,
+          "section": "### ResearchInstitution"
+        }
+      ]
+    },
+    {
+      "field": "governmentId",
+      "finding": "GovernmentのIDを行政単位と財政勘定が参照。所属政府と台帳は独立。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 106,
+          "section": "### Government"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 259,
+          "section": "### AdministrativeUnit"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 466,
+          "section": "### FiscalAccount"
+        }
+      ]
+    },
+    {
+      "field": "seatLocationId",
+      "finding": "政府所在地と権威の所在地。遷都、亡命、権威移転を独立に記録。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 110,
+          "section": "### Government"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 439,
+          "section": "### Authority"
+        }
+      ]
+    },
+    {
+      "field": "charterId",
+      "finding": "国際組織の条約・憲章と宗教組織の組織憲章。法的根拠の種類と改訂履歴を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 352,
+          "section": "### Union — 国際組織"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 276,
+          "section": "### ReligiousOrganization"
+        }
+      ]
+    },
+    {
+      "field": "membershipRelations",
+      "finding": "国際組織加盟、政治組織の構成員、派閥構成員の関係。加盟と所属を統合せず有効期間・資格を保持。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "line": 353,
+          "section": "### Union — 国際組織"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 234,
+          "section": "### PoliticalOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 315,
+          "section": "### Faction"
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "lines": [
+            346,
+            360
+          ],
+          "blob": "9b9a10637fab6c8a376c3a5802fb51d2b7ac77ae"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "lines": [
+            95,
+            112
+          ],
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "lines": [
+            218,
+            234
+          ],
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "lines": [
+            836,
+            851
+          ],
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0578-assistant.txt",
+          "lines": [
+            258,
+            272
+          ],
+          "blob": "9e2bf840bf2851b9f7473f1f7a784ae6f3e6f9ca"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0580-assistant.txt",
+          "lines": [
+            446,
+            454
+          ],
+          "blob": "d93faf1693cce3c53dce1f05fa56f63c1263aa52"
+        }
+      ]
+    },
+    {
+      "field": "residenceId",
+      "finding": "人物と人口コホートの居住地。個別化した人物をコホート人数に重複加算しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 47,
+          "section": "### Person"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 49,
+          "section": "### PopulationCohort"
+        }
+      ]
+    },
+    {
+      "field": "currentLocationId",
+      "finding": "人物と旅行集団の現在地。個人の集団参加を位置の二重正本にしない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 48,
+          "section": "### Person"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 606,
+          "section": "### TravelCohort"
+        }
+      ]
+    },
+    {
+      "field": "cohortId",
+      "finding": "コホートの定義IDを人物・思想支持・宗教所属が参照。集計数や所属状態は参照先IDと分離。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 49,
+          "section": "### Person"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 46,
+          "section": "### PopulationCohort"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 160,
+          "section": "### IdeaAdherence"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 234,
+          "section": "### ReligiousAffiliation"
+        }
+      ]
+    },
+    {
+      "field": "familyRelations",
+      "finding": "個人の家系関係と王朝を支える家系。血縁と法的・政治的基盤を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 50,
+          "section": "### Person"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 201,
+          "section": "### Dynasty — 王朝"
+        }
+      ]
+    },
+    {
+      "field": "healthProfile",
+      "finding": "個人の健康と集団の健康・栄養分布。集約値を個人へ無条件に複写しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 53,
+          "section": "### Person"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 61,
+          "section": "### PopulationCohort"
+        }
+      ]
+    },
+    {
+      "field": "educationRelations",
+      "finding": "人物の教育・師弟と宗教組織の教育機関関係。教育を受けたことと機関の運営を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 54,
+          "section": "### Person"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 282,
+          "section": "### ReligiousOrganization"
+        }
+      ]
+    },
+    {
+      "field": "founderRelations",
+      "finding": "始祖・思想家・組織創設者・開祖・宗派創始者・創業者。共通人物参照を使えても役割の根拠は個別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 187,
+          "section": "### Family — 家系"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 44,
+          "section": "### Idea"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 230,
+          "section": "### PoliticalOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 86,
+          "section": "### Religion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 194,
+          "section": "### Denomination"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 209,
+          "section": "### Enterprise"
+        }
+      ]
+    },
+    {
+      "field": "reputationProfile",
+      "finding": "家系の社会的名声と観光地の地域・集団別評判。尺度を共用しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 191,
+          "section": "### Family — 家系"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 590,
+          "section": "### TourismDestination"
+        }
+      ]
+    },
+    {
+      "field": "founderId",
+      "finding": "王朝・軍事組織・学術機関の創設者。参照型と複数創設者の扱いを対象別に確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 202,
+          "section": "### Dynasty — 王朝"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 296,
+          "section": "### MilitaryOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 206,
+          "section": "### ResearchInstitution"
+        }
+      ]
+    },
+    {
+      "field": "recognitionRelations",
+      "finding": "王朝の正統性、宗派承認、権威承認、非国家主体の外交承認。承認主体・対象・制度を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0534-assistant.txt",
+          "line": 205,
+          "section": "### Dynasty — 王朝"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 199,
+          "section": "### Denomination"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 442,
+          "section": "### Authority"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 635,
+          "section": "### NonStateActor"
+        }
+      ]
+    },
+    {
+      "field": "originTime",
+      "finding": "民族・思想・宗教・産業成立、通貨発行開始。出来事の種類と不確実な成立時点を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 188,
+          "section": "### EthnicGroup"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 45,
+          "section": "### Idea"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 87,
+          "section": "### Religion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 69,
+          "section": "### Industry"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 69,
+          "section": "### Currency"
+        }
+      ]
+    },
+    {
+      "field": "originRegionIds",
+      "finding": "民族の形成地域と言語の発祥地域。関連はあり得るが一致や相互依存を強制しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 189,
+          "section": "### EthnicGroup"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 241,
+          "section": "### Language"
+        }
+      ]
+    },
+    {
+      "field": "languageId",
+      "finding": "LanguageのIDを作品の版が参照。原作品・版・翻訳を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 239,
+          "section": "### Language"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 343,
+          "section": "### ArtifactVersion"
+        }
+      ]
+    },
+    {
+      "field": "originLocationId",
+      "finding": "移動・輸送・旅行の出発地と思想・宗教・知識・疾病・災害・作品の起源地。出来事の種類を保持。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 453,
+          "section": "### MigrationFlow"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 46,
+          "section": "### Idea"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 88,
+          "section": "### Religion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 557,
+          "section": "### Shipment"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 96,
+          "section": "### Knowledge"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 340,
+          "section": "### Disease"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 727,
+          "section": "### DisasterEvent"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 246,
+          "section": "### Artifact"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 604,
+          "section": "### TravelCohort"
+        }
+      ]
+    },
+    {
+      "field": "destinationId",
+      "finding": "移住先への参照と観光地の永久ID。移住先が観光地であることを条件にしない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 454,
+          "section": "### MigrationFlow"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 581,
+          "section": "### TourismDestination"
+        }
+      ]
+    },
+    {
+      "field": "routeId",
+      "finding": "移住フローと貨物の経路参照。共通交通網を利用できるが対象物・容量予約は別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 455,
+          "section": "### MigrationFlow"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 559,
+          "section": "### Shipment"
+        }
+      ]
+    },
+    {
+      "field": "departureTime",
+      "finding": "移住と貨物の出発時点。世界時間は共通、同時発生しても別イベント。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 456,
+          "section": "### MigrationFlow"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 560,
+          "section": "### Shipment"
+        }
+      ]
+    },
+    {
+      "field": "relatedEventIds",
+      "finding": "移住原因、作品関連事件、LEGACY関連事件。原因と単なる関連の方向を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 463,
+          "section": "### MigrationFlow"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 248,
+          "section": "### Artifact"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 355,
+          "section": "### Legacy"
+        }
+      ]
+    },
+    {
+      "field": "Occupation",
+      "finding": "管理主体カタログ。職業の定義と産業別雇用・コホート所属を対応付ける。属性ではない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0536-assistant.txt",
+          "line": 605,
+          "section": "## 23. 管理主体と更新責任"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 878,
+          "section": "## 30. 管理主体とデータ構造"
+        }
+      ]
+    },
+    {
+      "field": "ideaId",
+      "finding": "Ideaの永久IDをIdeaAdherenceが参照。支持人数と思想の同一性は独立。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 43,
+          "section": "### Idea"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 159,
+          "section": "### IdeaAdherence"
+        }
+      ]
+    },
+    {
+      "field": "foundationEventIds",
+      "finding": "思想と権威の成立背景。共通事件を参照可能だが同一の成立条件にしない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 50,
+          "section": "### Idea"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 441,
+          "section": "### Authority"
+        }
+      ]
+    },
+    {
+      "field": "artifactRelations",
+      "finding": "思想関連著作と聖地の聖遺物・作品。共通作品IDへの別の関係。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 51,
+          "section": "### Idea"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 381,
+          "section": "### HolySite"
+        }
+      ]
+    },
+    {
+      "field": "publicExpression",
+      "finding": "思想と宗教の公的表明。私的支持・信仰と区別し、相互に代入しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 163,
+          "section": "### IdeaAdherence"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 241,
+          "section": "### ReligiousAffiliation"
+        }
+      ]
+    },
+    {
+      "field": "organizationId",
+      "finding": "政治・宗教・軍事組織それぞれの永久ID。同一主体が役割を兼ねる場合のリンクは別途設計。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 228,
+          "section": "### PoliticalOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 274,
+          "section": "### ReligiousOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 295,
+          "section": "### MilitaryOrganization"
+        }
+      ]
+    },
+    {
+      "field": "leadershipRelations",
+      "finding": "政治組織の執行部と宗教組織の評議会。人物参照と任命・承認制度を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 231,
+          "section": "### PoliticalOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 277,
+          "section": "### ReligiousOrganization"
+        }
+      ]
+    },
+    {
+      "field": "ideaRelations",
+      "finding": "政治組織と派閥の支持思想。派閥ごとに方針が異なり、組織全体の支持に自動集約しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 232,
+          "section": "### PoliticalOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 313,
+          "section": "### Faction"
+        }
+      ]
+    },
+    {
+      "field": "jurisdictionRelations",
+      "finding": "政治組織の活動地域・合法性と宗教組織の活動地域。地理と法的許可を分離。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 236,
+          "section": "### PoliticalOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 284,
+          "section": "### ReligiousOrganization"
+        }
+      ]
+    },
+    {
+      "field": "loyaltyRelations",
+      "finding": "派閥の党本部への忠誠と軍事組織の忠誠。対象と行為の帰結が異なる。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0538-assistant.txt",
+          "line": 317,
+          "section": "### Faction"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 302,
+          "section": "### MilitaryOrganization"
+        }
+      ]
+    },
+    {
+      "field": "religionId",
+      "finding": "Religionの永久IDをReligiousAffiliationが参照。所属人数や宗派は別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 85,
+          "section": "### Religion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 235,
+          "section": "### ReligiousAffiliation"
+        }
+      ]
+    },
+    {
+      "field": "organizationRelations",
+      "finding": "宗教と宗派の所属組織。宗派組織を宗教全体の組織数に集計する際の重複を確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 94,
+          "section": "### Religion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 197,
+          "section": "### Denomination"
+        }
+      ]
+    },
+    {
+      "field": "historicalEventIds",
+      "finding": "宗教史の関連事件と外交関係を形成した事件。因果と履歴リンクを区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 96,
+          "section": "### Religion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 42,
+          "section": "### DiplomaticRelation"
+        }
+      ]
+    },
+    {
+      "field": "denominationId",
+      "finding": "DenominationのIDを所属レコードが参照。宗教総数を宗派数から二重計上しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 191,
+          "section": "### Denomination"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 236,
+          "section": "### ReligiousAffiliation"
+        }
+      ]
+    },
+    {
+      "field": "authorityRelations",
+      "finding": "宗派が承認する権威と宗教組織に関わる権威。承認・所属・委任を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 198,
+          "section": "### Denomination"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 285,
+          "section": "### ReligiousOrganization"
+        }
+      ]
+    },
+    {
+      "field": "religionRelations",
+      "finding": "宗教組織の所属、聖地との関連、非国家主体の宗教。主体の属性や宗教組織化を同一視しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 275,
+          "section": "### ReligiousOrganization"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 379,
+          "section": "### HolySite"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 629,
+          "section": "### NonStateActor"
+        }
+      ]
+    },
+    {
+      "field": "locationId",
+      "finding": "多主体の所在・事件の発生地。占有・保管・所在地と事件発生地域の参照を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 378,
+          "section": "### HolySite"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 282,
+          "section": "### ProductionFacility"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 436,
+          "section": "### Inventory"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 748,
+          "section": "### DiplomaticIncident"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 207,
+          "section": "### ResearchInstitution"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 435,
+          "section": "### HealthcareFacility"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 363,
+          "section": "### ArtifactInstance"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 582,
+          "section": "### TourismDestination"
+        }
+      ]
+    },
+    {
+      "field": "originEventIds",
+      "finding": "聖地・文化成立の背景と開戦原因。原文が定める因果役割を個別に保持。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 380,
+          "section": "### HolySite"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 224,
+          "section": "### War"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 80,
+          "section": "### Culture"
+        }
+      ]
+    },
+    {
+      "field": "holderRelations",
+      "finding": "権威・債券・持分の保有者。権威承認と財産権は異なる関係。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 437,
+          "section": "### Authority"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 545,
+          "section": "### DebtInstrument"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 640,
+          "section": "### EquityInstrument"
+        }
+      ]
+    },
+    {
+      "field": "LiberationMovement",
+      "finding": "管理主体カタログ。解放運動の実体と権威所在地の判断材料を対応付ける。属性ではない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0540-assistant.txt",
+          "line": 884,
+          "section": "## 25. 権威所在地の選択"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 875,
+          "section": "## 43. 管理主体とデータ構造"
+        }
+      ]
+    },
+    {
+      "field": "categoryId",
+      "finding": "産業分類と商品分類は異なる語彙体系。コード値の一致で結合しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 68,
+          "section": "### Industry"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 99,
+          "section": "### Commodity"
+        }
+      ]
+    },
+    {
+      "field": "productionRecipeIds",
+      "finding": "産業の工程、商品を作る方法、設備で実行可能な工程。工程IDを参照し、一覧を独立の工程定義にしない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 71,
+          "section": "### Industry"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 106,
+          "section": "### Commodity"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 288,
+          "section": "### ProductionFacility"
+        }
+      ]
+    },
+    {
+      "field": "commodityId",
+      "finding": "CommodityのIDを在庫・輸送貨物が参照。数量と単位は商品参照に紐づけて検証。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 98,
+          "section": "### Commodity"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 434,
+          "section": "### Inventory"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 553,
+          "section": "### Shipment"
+        }
+      ]
+    },
+    {
+      "field": "enterpriseId",
+      "finding": "EnterpriseのIDを金融機関・持分が参照。発行体と金融機関の実体を無条件に同一にしない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 208,
+          "section": "### Enterprise"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 221,
+          "section": "### FinancialInstitution"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 637,
+          "section": "### EquityInstrument"
+        }
+      ]
+    },
+    {
+      "field": "facilityId",
+      "finding": "生産設備と医療施設のID。同一建物の共有や転用は役割・物理資産の関係で追跡する候補。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 281,
+          "section": "### ProductionFacility"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 434,
+          "section": "### HealthcareFacility"
+        }
+      ]
+    },
+    {
+      "field": "operatorId",
+      "finding": "工場と医療施設の実運営主体。法的所有者から独立して管理。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 284,
+          "section": "### ProductionFacility"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 436,
+          "section": "### HealthcareFacility"
+        }
+      ]
+    },
+    {
+      "field": "custodianId",
+      "finding": "商品在庫管理者と文化財管理者。所有者・保管場所・アクセス管理を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 441,
+          "section": "### Inventory"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 365,
+          "section": "### ArtifactInstance"
+        }
+      ]
+    },
+    {
+      "field": "marketId",
+      "finding": "MarketのID、為替市場への参照。為替市場が共通Marketの型か別型かは追跡対象。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 501,
+          "section": "### Market"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 398,
+          "section": "### ExchangeRateObservation"
+        }
+      ]
+    },
+    {
+      "field": "SkillProfile",
+      "finding": "管理主体カタログ。人口技能と学術専門技能の重なりを抽出。属性と扱わず同義・部分集合を別途審査。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0542-assistant.txt",
+          "line": 879,
+          "section": "## 30. 管理主体とデータ構造"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 881,
+          "section": "## 45. 管理主体とデータ構造"
+        }
+      ]
+    },
+    {
+      "field": "institutionType",
+      "finding": "金融機関と学術機関の分類。異なる分類語彙と遷移条件。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 222,
+          "section": "### FinancialInstitution"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 208,
+          "section": "### ResearchInstitution"
+        }
+      ]
+    },
+    {
+      "field": "jurisdictionIds",
+      "finding": "金融機関の営業管轄と中央銀行の管轄。営業範囲から通貨政策権限を推定しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 223,
+          "section": "### FinancialInstitution"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0544-assistant.txt",
+          "line": 346,
+          "section": "### CentralBank"
+        }
+      ]
+    },
+    {
+      "field": "participantIds",
+      "finding": "条約締約・参戦・和平交渉・事件関与。特に同盟加入から参戦を自動推定しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 101,
+          "section": "### Treaty"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 226,
+          "section": "### War"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 515,
+          "section": "### PeaceSettlement"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 56,
+          "section": "### HistoricalEvent"
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "path": "docs/approved_sources/transcript/0532-assistant.txt",
+          "lines": [
+            346,
+            360
+          ],
+          "blob": "9b9a10637fab6c8a376c3a5802fb51d2b7ac77ae"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "lines": [
+            95,
+            112
+          ],
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "lines": [
+            218,
+            234
+          ],
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "lines": [
+            836,
+            851
+          ],
+          "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0578-assistant.txt",
+          "lines": [
+            258,
+            272
+          ],
+          "blob": "9e2bf840bf2851b9f7473f1f7a784ae6f3e6f9ca"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0580-assistant.txt",
+          "lines": [
+            446,
+            454
+          ],
+          "blob": "d93faf1693cce3c53dce1f05fa56f63c1263aa52"
+        }
+      ]
+    },
+    {
+      "field": "warId",
+      "finding": "WarのIDをPeaceSettlementが参照。戦争の同一性と複数の講和交渉を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 222,
+          "section": "### War"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 514,
+          "section": "### PeaceSettlement"
+        }
+      ]
+    },
+    {
+      "field": "objectiveIds",
+      "finding": "戦争目的と非国家主体の政治・社会目標。関連付けても主体の目的を戦争の目的で上書きしない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 227,
+          "section": "### War"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 627,
+          "section": "### NonStateActor"
+        }
+      ]
+    },
+    {
+      "field": "startedAt",
+      "finding": "開戦・災害発生・事件発生・LEGACY条件成立の時点。発生契機や記録確定時点を分ける。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 229,
+          "section": "### War"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 730,
+          "section": "### DisasterEvent"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 53,
+          "section": "### HistoricalEvent"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 351,
+          "section": "### Legacy"
+        }
+      ]
+    },
+    {
+      "field": "founderIds",
+      "finding": "非国家主体の創設者と文化の創始者・創始集団。集団創発を単独の創始者に還元しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 624,
+          "section": "### NonStateActor"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 81,
+          "section": "### Culture"
+        }
+      ]
+    },
+    {
+      "field": "responseIds",
+      "finding": "外交対応と災害対応。複合事象では相互参照できるが、事象別の応答を独立追跡。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0546-assistant.txt",
+          "line": 754,
+          "section": "### DiplomaticIncident"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 734,
+          "section": "### DisasterEvent"
+        }
+      ]
+    },
+    {
+      "field": "knowledgeId",
+      "finding": "KnowledgeのIDをKnowledgeHoldingが参照。知識の定義と主体ごとの保有・喪失を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 92,
+          "section": "### Knowledge"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 113,
+          "section": "### KnowledgeHolding"
+        }
+      ]
+    },
+    {
+      "field": "disciplineIds",
+      "finding": "知識が属する分野と研究機関が扱う分野。共通学術分野を参照する別の関係。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 93,
+          "section": "### Knowledge"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 211,
+          "section": "### ResearchInstitution"
+        }
+      ]
+    },
+    {
+      "field": "artifactIds",
+      "finding": "知識の根拠となる作品と文化を特徴付ける作品。共通作品を参照し関係の目的を保持。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 99,
+          "section": "### Knowledge"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 85,
+          "section": "### Culture"
+        }
+      ]
+    },
+    {
+      "field": "awareness",
+      "finding": "特定の知識の存在認知と集団の記憶・社会的認知度。値域・更新条件を独立に確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 114,
+          "section": "### KnowledgeHolding"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 576,
+          "section": "### CollectiveMemory"
+        }
+      ]
+    },
+    {
+      "field": "emergedAt",
+      "finding": "疾病の発生と文化成立。最初の観測時点や後世の推定との区別を確認。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0548-assistant.txt",
+          "line": 339,
+          "section": "### Disease"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 87,
+          "section": "### Culture"
+        }
+      ]
+    },
+    {
+      "field": "categoryIds",
+      "finding": "文化・作品・事件・LEGACYの分類。重複分類を許す場合にも分類体系を明示。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 78,
+          "section": "### Culture"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 243,
+          "section": "### Artifact"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 52,
+          "section": "### HistoricalEvent"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 348,
+          "section": "### Legacy"
+        }
+      ]
+    },
+    {
+      "field": "artifactId",
+      "finding": "ArtifactのIDを版と関連史料が参照。作品・版・史料を一つに統合しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 241,
+          "section": "### Artifact"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 340,
+          "section": "### ArtifactVersion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 551,
+          "section": "### HistoricalSource"
+        }
+      ]
+    },
+    {
+      "field": "title",
+      "finding": "原作品の原題とHistoriaVolumeの書名。改名や翻訳の名称は別途保持。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 242,
+          "section": "### Artifact"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 722,
+          "section": "### HistoriaVolume"
+        }
+      ]
+    },
+    {
+      "field": "interpretationIds",
+      "finding": "作品の社会的解釈と集団記憶の歴史解釈。同じ解釈IDへの別の関係である可能性。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 252,
+          "section": "### Artifact"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 575,
+          "section": "### CollectiveMemory"
+        }
+      ]
+    },
+    {
+      "field": "versionId",
+      "finding": "ArtifactVersionのIDをArtifactInstanceが参照。版と複製物の個別状態を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 339,
+          "section": "### ArtifactVersion"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 361,
+          "section": "### ArtifactInstance"
+        }
+      ]
+    },
+    {
+      "field": "accessibility",
+      "finding": "作品・史料の閲覧可能性と観光地の交通利便性。両者が関連しても値域を共用しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 368,
+          "section": "### ArtifactInstance"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 587,
+          "section": "### TourismDestination"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 556,
+          "section": "### HistoricalSource"
+        }
+      ]
+    },
+    {
+      "field": "HistoricalEvent",
+      "finding": "管理主体カタログ。同一HistoricalEvent概念への相互参照候補。事実の記録と史料・伝承は別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 378,
+          "section": "## 20. 歴史的事実と伝承"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 945,
+          "section": "## 52. データ構造一覧"
+        }
+      ]
+    },
+    {
+      "field": "HistoricalSource",
+      "finding": "管理主体カタログ。同一HistoricalSource概念への相互参照候補。史料と事件の同一視を避ける。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 379,
+          "section": "## 20. 歴史的事実と伝承"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 965,
+          "section": "## 52. データ構造一覧"
+        }
+      ]
+    },
+    {
+      "field": "Tradition",
+      "finding": "管理主体カタログ。同じ伝承概念の文化・歴史上の役割を照合。伝承内容と元の事件は別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 380,
+          "section": "## 20. 歴史的事実と伝承"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 876,
+          "section": "## 48. 管理構造一覧"
+        }
+      ]
+    },
+    {
+      "field": "Interpretation",
+      "finding": "管理主体カタログ。解釈が何を対象とするか確認し、社会的解釈と事件の事実記録を分離。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 381,
+          "section": "## 20. 歴史的事実と伝承"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 877,
+          "section": "## 48. 管理構造一覧"
+        }
+      ]
+    },
+    {
+      "field": "HistoricalClaim",
+      "finding": "管理主体カタログ。根拠となる事件・史料と政治的主張を独立で保持。属性ではない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 382,
+          "section": "## 20. 歴史的事実と伝承"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0550-assistant.txt",
+          "line": 878,
+          "section": "## 48. 管理構造一覧"
+        }
+      ]
+    },
+    {
+      "field": "originSystem",
+      "finding": "歴史事件を生成したモデルと変更要求の送信元。要求が却下された場合に事件発生と混同しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 65,
+          "section": "### HistoricalEvent"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 252,
+          "section": "### ChangeRequest"
+        }
+      ]
+    },
+    {
+      "field": "subjectIds",
+      "finding": "LEGACYを成し遂げた主体と歴史書の対象主体。執筆・当事者・観測関係を区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 349,
+          "section": "### Legacy"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 723,
+          "section": "### HistoriaVolume"
+        }
+      ]
+    },
+    {
+      "field": "authorIds",
+      "finding": "史料記録者とHistoriaVolume執筆者。引用・編集と一次史料の作成を別役割にする。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 552,
+          "section": "### HistoricalSource"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0552-assistant.txt",
+          "line": 727,
+          "section": "### HistoriaVolume"
+        }
+      ]
+    },
+    {
+      "field": "worldId",
+      "finding": "Worldの永久IDを分岐と保存が参照。復元で異なる世界の保存データを混ぜない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 69,
+          "section": "### World"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 466,
+          "section": "### WorldBranch"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 636,
+          "section": "### SaveManifest"
+        }
+      ]
+    },
+    {
+      "field": "rootSeed",
+      "finding": "World初期シードとRandomStateの世界基本シードは重複候補。個別乱数系列や現在状態と区別。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 72,
+          "section": "### World"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 368,
+          "section": "### RandomState"
+        }
+      ]
+    },
+    {
+      "field": "engineVersion",
+      "finding": "Worldの実行バージョンと保存時の記録。保存履歴を現行バージョンで上書きしない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 77,
+          "section": "### World"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 635,
+          "section": "### SaveManifest"
+        }
+      ]
+    },
+    {
+      "field": "schemaVersion",
+      "finding": "Worldの実行スキーマと保存時の記録。移行で旧バージョンを解釈できるようにする。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 78,
+          "section": "### World"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 634,
+          "section": "### SaveManifest"
+        }
+      ]
+    },
+    {
+      "field": "parameterSetId",
+      "finding": "世界の数理係数と分岐適用係数。既定値継承と分岐固有設定を区別し、変更履歴を残す。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 80,
+          "section": "### World"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 472,
+          "section": "### WorldBranch"
+        }
+      ]
+    },
+    {
+      "field": "branchId",
+      "finding": "WorldBranchのIDを介入と保存が参照。分岐を越えた誤適用を避ける。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 465,
+          "section": "### WorldBranch"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 547,
+          "section": "### Intervention"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 637,
+          "section": "### SaveManifest"
+        }
+      ]
+    },
+    {
+      "field": "worldTime",
+      "finding": "介入時点と保存時点。世界時間の単位は共通だが同じ出来事や時点を要求しない。",
+      "occurrences": [
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 548,
+          "section": "### Intervention"
+        },
+        {
+          "path": "docs/approved_sources/transcript/0554-assistant.txt",
+          "line": 638,
+          "section": "### SaveManifest"
+        }
+      ]
+    }
+  ]
+}
