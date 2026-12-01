@@ -1,0 +1,41 @@
+{
+  "status": "PAUSED_FOR_WORK",
+  "phase": "5-00C",
+  "workBaseline": "6ca3749ed64bea5873aac2a5427eadadd70f204b",
+  "mainBaseline": "534d5fe0919ea25c854e64ad8f42a44dd50916d0",
+  "handoverCommit": "9eaf6774bffea1b78918c9f885ee4ea768f5ec3e",
+  "documents": {
+    "WORK-HANDOVER.md": "16560dc33dbc3ef5fbec8975ce05c728aa528dd4",
+    "WORK-INSTRUCTIONS.md": "19145a58557621a3cef68d75c423a3c22e4bbdd7"
+  },
+  "verified": {
+    "manifestMessages": 154,
+    "priorCumulativeOriginalAudit": 154,
+    "attributeEvidenceRows": 936,
+    "triageRows": 936,
+    "domainOwnerEvidenceRows": 7,
+    "formalWriteOwners": 0,
+    "lastBoundaryEvidenceSources": 4
+  },
+  "unregisteredKnownWork": [],
+  "unverified": [
+    "complete historical conversation coverage",
+    "approval copies 42 and supplemental integrity",
+    "semantic owner and duplicate resolution",
+    "coefficient validation",
+    "runtime tests",
+    "full repository tree"
+  ],
+  "next": {
+    "action": "Compare complete SM04/SM05/SM16/IM03/IM04 responsibility sections for OWNER-001 and soil/resource boundaries",
+    "sources": [
+      "0562",
+      "0564",
+      "0586",
+      "0596",
+      "0598"
+    ],
+    "startRegistry": "docs/audit/registry/owner-boundary-evidence-002.json"
+  },
+  "resumeOnlyOnExplicitWorkInstruction": true
+}
