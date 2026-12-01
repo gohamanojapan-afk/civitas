@@ -102,6 +102,37 @@ def choice_list(number, variable):
     return json.loads(re.sub(r'([{,])(n|o|q):', r'\1"\2":', match.group(1)))
 
 
+def verify_specific_choices(choices, user):
+    remaining = transcript(user, "user").split("：", 1)[1].split("。", 1)[0]
+    for choice in choices:
+        label, options = (choice["n"], choice["o"]) if isinstance(choice, dict) else (choice[0], choice[1:])
+        matches = []
+        for option in options:
+            candidate = f"{label}={option}"
+            if remaining == candidate or remaining.startswith(candidate + "、"):
+                matches.append(candidate)
+        require(bool(matches), f"{user}: invalid selection for {label}")
+        remaining = remaining[len(max(matches, key=len)):].removeprefix("、")
+    require(not remaining, f"{user}: unaccounted selection text")
+    return len(choices)
+
+
+def verify_standalone_specs():
+    arrays = (469, 471, 473, 481, 483, 493, 505, 511, 513, 515)
+    selections = sum(verify_specific_choices(choice_list(design, "qs"), design + 1) for design in arrays)
+
+    for design, user in ((451, 452), (455, 456), (457, 458), (459, 460), (461, 462)):
+        template, = [line for line in transcript(design, "assistant").splitlines()
+                     if "GenUI.issueNewTurn" in line and "選択：" in line]
+        choices = []
+        for label, options in re.findall(r'"(?:[^"：]*[：、])?([^"：、=]+)="\+\(\{([^}]+)\}', template):
+            choices.append([label, *re.findall(r':"([^"]*)"', options)])
+        require(bool(choices), f"{design}: selection template is empty")
+        selections += verify_specific_choices(choices, user)
+    return {"sections": [1, 2, 3, 4, 6, 7, 8, 10, 11, 13, 16, 18, 19, 20],
+            "explicitSelectionsMatched": selections}
+
+
 def verify_integrated_specs():
     pairs = (
         (465, 466, "questions"), (467, 468, "qs"),
@@ -109,16 +140,10 @@ def verify_integrated_specs():
         (489, 490, "qs"), (497, 498, "qs"),
         (503, 504, "qs"), (509, 510, "qs"),
     )
-    selections = 0
-    for design, user, variable in pairs:
-        choices = choice_list(design, variable)
-        adoption = transcript(user, "user").split("：", 1)[1].split("。", 1)[0]
-        items = [item.split("=", 1) for item in adoption.split("、")]
-        require(len(items) == len(choices), f"{user}: selection count mismatch")
-        for choice, (name, value) in zip(choices, items):
-            label, options = (choice["n"], choice["o"]) if isinstance(choice, dict) else (choice[0], choice[1:])
-            require(label == name and value in options, f"{user}: invalid selection for {name}")
-        selections += len(items)
+    selections = sum(
+        verify_specific_choices(choice_list(design, variable), user)
+        for design, user, variable in pairs
+    )
 
     groups = choice_list(491, "groups")
     extra_12 = choice_list(491, "extra")
@@ -169,6 +194,7 @@ def main():
         "matches": dict(Counter(record["match"] for record in records)),
         "commonRules": verify_common_rules(),
         "integratedSpecifications": verify_integrated_specs(),
+        "standaloneSpecifications": verify_standalone_specs(),
     }
     if args.locations:
         summary["locations"] = records

@@ -49,7 +49,9 @@
       17
     ],
     "integratedFormalExactSelections": 96,
-    "integratedFormalExactAdditions": 11
+    "integratedFormalExactAdditions": 11,
+    "formalSectionsAdoptionRecordsChecked": 20,
+    "formalExplicitSelectionsMatched": 326
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -61,8 +63,8 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Expand SPEC individual-choice verification to the remaining 14 sections, then revisit variable ownership, embedded parameter conflicts, and IM-10 foundation readiness.",
-    "startRegistry": "docs/SPECIFICATION_REGISTRY.md"
+    "action": "Continue semantic ownership and duplicate review, prioritizing shipment quantities, religious membership, and finance. Inspect embedded model and integration parameters and recheck IM-10 foundation readiness.",
+    "startRegistry": "docs/audit/registry/field-semantic-review-003.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
   "lastAuditedInputCommit": "c6a226b21d67b0c78a412aff65b56d9b902fe7c7",
@@ -73,7 +75,7 @@
     "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
     "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
   },
-  "previousRemoteCheckpoint": "c6a226b21d67b0c78a412aff65b56d9b902fe7c7",
+  "previousRemoteCheckpoint": "9d79cdcc6ab003eaf81e912379d33f34f9f113fd",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -106,9 +108,15 @@
     },
     {
       "measure": "Formal sections checked for adoption scope",
-      "done": 6,
+      "done": 20,
       "total": 20,
-      "basis": "05, 09, 12, 14, 15, 17; semantic completeness still under audit"
+      "basis": "All 20 SPEC sections; explicit selections and recorded group adoption, semantic completeness still under audit."
+    },
+    {
+      "measure": "Same-name groups with supplemental contextual review",
+      "done": 6,
+      "total": 120,
+      "basis": "field-name-review-queue and contextualFollowup in field-semantic-review-003"
     },
     {
       "measure": "CIVITAS 4.0 models recorded as implemented",
