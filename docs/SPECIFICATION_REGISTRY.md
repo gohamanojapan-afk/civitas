@@ -45,3 +45,33 @@ Recover full approved source texts, resolve conflicts explicitly, register and v
 | 地下資源 | IM-04-028、SM-16-044 | 採掘による地下残量の減少が採掘量に一致する。探査で確認量が変わっても地下の実残量は変わらない。 |
 
 対象外の正式仕様・統合原則・MDについても、承認範囲と原文出典を結び付ける。特に、仕様の競合解決と属性ごとの唯一の更新責任を確認してから共通基盤の実装ゲートを再判定する。
+
+## 正式仕様01–20・統合原則・共通規則の原文索引
+
+設計原文には例示や未採用の選択肢が含まれる。適用範囲は対応ユーザー原文と照合する。以下は資料単位の索引であり、各項目の恒久IDや意味的整合の判定は未完了。
+
+| 範囲 | 設計原文 | ユーザー原文 | 適用範囲の注記 |
+|---|---|---|---|
+| 01 世界地理・土地構造 | [0451](approved_sources/transcript/0451-assistant.txt), [0455](approved_sources/transcript/0455-assistant.txt) | [0452](approved_sources/transcript/0452-user.txt), [0456](approved_sources/transcript/0456-user.txt) | 0451は初回選択の背景。0455・0456で詳細を確定。 |
+| 02 原初六都市国家 | [0457](approved_sources/transcript/0457-assistant.txt) | [0458](approved_sources/transcript/0458-user.txt) |  |
+| 03 国家形成 | [0459](approved_sources/transcript/0459-assistant.txt) | [0460](approved_sources/transcript/0460-user.txt) |  |
+| 04 都市・州・辺境 | [0461](approved_sources/transcript/0461-assistant.txt) | [0462](approved_sources/transcript/0462-user.txt) |  |
+| 05 政治思想・制度 | [0465](approved_sources/transcript/0465-assistant.txt), [0467](approved_sources/transcript/0467-assistant.txt) | [0466](approved_sources/transcript/0466-user.txt), [0468](approved_sources/transcript/0468-user.txt) | 0463は改訂前の背景。0466・0468の選択を優先。 |
+| 06 社会階級・政党・議会 | [0469](approved_sources/transcript/0469-assistant.txt) | [0470](approved_sources/transcript/0470-user.txt) |  |
+| 07 王朝・継承・官位 | [0471](approved_sources/transcript/0471-assistant.txt) | [0472](approved_sources/transcript/0472-user.txt) |  |
+| 08 権威・任命権 | [0473](approved_sources/transcript/0473-assistant.txt) | [0474](approved_sources/transcript/0474-user.txt) |  |
+| 09 宗教・宗派・思想 | [0477](approved_sources/transcript/0477-assistant.txt), [0479](approved_sources/transcript/0479-assistant.txt) | [0478](approved_sources/transcript/0478-user.txt), [0480](approved_sources/transcript/0480-user.txt) | 0475は統合前の提案。09-Bと統合版を参照。 |
+| 10 外交 | [0481](approved_sources/transcript/0481-assistant.txt) | [0482](approved_sources/transcript/0482-user.txt) |  |
+| 11 戦争・内戦 | [0483](approved_sources/transcript/0483-assistant.txt) | [0484](approved_sources/transcript/0484-user.txt) |  |
+| 12 国家統合・帰属・法的身分 | [0485](approved_sources/transcript/0485-assistant.txt), [0487](approved_sources/transcript/0487-assistant.txt), [0489](approved_sources/transcript/0489-assistant.txt), [0491](approved_sources/transcript/0491-assistant.txt) | [0490](approved_sources/transcript/0490-user.txt), [0492](approved_sources/transcript/0492-user.txt) | 0492の統合選択を参照。先行提案を一括採用扱いしない。 |
+| 13 国家分裂・独立 | [0493](approved_sources/transcript/0493-assistant.txt) | [0494](approved_sources/transcript/0494-user.txt) |  |
+| 14 都市陥落・亡命・文化遺産 | [0495](approved_sources/transcript/0495-assistant.txt), [0497](approved_sources/transcript/0497-assistant.txt), [0499](approved_sources/transcript/0499-assistant.txt) | [0498](approved_sources/transcript/0498-user.txt), [0500](approved_sources/transcript/0500-user.txt) | 0500は14-A全20、14-B全13と統合追加仕様を採用。 |
+| 15 人口・移住・旅行 | [0501](approved_sources/transcript/0501-assistant.txt), [0503](approved_sources/transcript/0503-assistant.txt) | [0502](approved_sources/transcript/0502-user.txt), [0504](approved_sources/transcript/0504-user.txt) | 0504は15-A全22、15-B全14を確定。 |
+| 16 食糧・産業・金融 | [0505](approved_sources/transcript/0505-assistant.txt) | [0506](approved_sources/transcript/0506-user.txt) |  |
+| 17 辺境・介入・資源権益 | [0507](approved_sources/transcript/0507-assistant.txt), [0509](approved_sources/transcript/0509-assistant.txt) | [0508](approved_sources/transcript/0508-user.txt), [0510](approved_sources/transcript/0510-user.txt) | 0510は17-A全23、17-B全12を確定。 |
+| 18 技術・疫病・気候 | [0511](approved_sources/transcript/0511-assistant.txt) | [0512](approved_sources/transcript/0512-user.txt) |  |
+| 19 画面・地図・介入 | [0513](approved_sources/transcript/0513-assistant.txt) | [0514](approved_sources/transcript/0514-user.txt) |  |
+| 20 歴史保存・表示 | [0515](approved_sources/transcript/0515-assistant.txt) | [0516](approved_sources/transcript/0516-user.txt) |  |
+| 統合基本原則 | [0518](approved_sources/transcript/0518-assistant.txt) | [0519](approved_sources/transcript/0519-user.txt) | |
+| IR-01〜09 | [0522](approved_sources/transcript/0522-assistant.txt) | [0523](approved_sources/transcript/0523-user.txt) | |
+| MD-01〜18 | [0526](approved_sources/transcript/0526-assistant.txt) | [0527](approved_sources/transcript/0527-user.txt) | |
