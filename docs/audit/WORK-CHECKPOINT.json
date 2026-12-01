@@ -63,8 +63,8 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Continue owner-boundary review for shipment and religious affiliation; check embedded model coefficients and tie finance settlement and collateral test obligations to the foundation gate.",
-    "startRegistry": "docs/audit/phase-5-00c-state-boundaries.md"
+    "action": "Audit embedded SM and IM parameters and their units; continue additional same-name and cross-schema owner reviews. Recheck the foundation gate once semantic conflicts and responsibility assignments are documented.",
+    "startRegistry": "docs/audit/registry/parameter-review.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
   "lastAuditedInputCommit": "1aaab015cfd445b12682e6606788a8e53068d4b8",
@@ -73,9 +73,20 @@
     "soil": "C-008 confirmed",
     "undergroundActualReserve": "SM-16 source-supported",
     "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
-    "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
+    "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved",
+    "finance": {
+      "contextualGroupsAdded": 8,
+      "occurrencesAdded": 20,
+      "record": "docs/audit/phase-5-00c-state-boundaries.md",
+      "status": "domain responsibilities and future transaction tests cross-checked"
+    },
+    "shipmentAndAffiliation": {
+      "candidateContracts": 2,
+      "writerIds": "unresolved",
+      "runtimeTests": "not run"
+    }
   },
-  "previousRemoteCheckpoint": "1aaab015cfd445b12682e6606788a8e53068d4b8",
+  "previousRemoteCheckpoint": "1089def8c5f99a0eba364d7df617dcb8f416cb16",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
