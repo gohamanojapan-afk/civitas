@@ -1,0 +1,53 @@
+{
+  "scope": "first eight transcript blob identifiers; SHA256 not recomputed",
+  "rows": [
+    {
+      "path": "docs/approved_sources/transcript/0451-assistant.txt",
+      "blob_sha": "e7e722dc139015fba1dc3b7f5fbf2ab85edc27ff",
+      "expected_sha256": "e4efe90a89ced0c565a3e556a8363e81dc911ac94f4ad19af951bb3117d02c6e",
+      "characters_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0452-user.txt",
+      "blob_sha": "c70f74a9f37a40945d45f708a6e024ccb46aa696",
+      "expected_sha256": "62b3691248c2bdfb053ab29a6aea35fa55f89480b477aaeab80f210c2cec55f9",
+      "characters_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0455-assistant.txt",
+      "blob_sha": "44ffcf9c9de1c004f89bf465af206864e8759425",
+      "expected_sha256": "71c6d537e169a29f60a12c3af119c410d0d26beb5fb306984325eb5799be935f",
+      "characters_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0456-user.txt",
+      "blob_sha": "0deac556e9b1912b68d73d7571bf795ef6324f67",
+      "expected_sha256": "98c4a26cdb36413a8eedb16a23f83141037dc713cb016dc33f6f131584b8c860",
+      "characters_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0457-assistant.txt",
+      "blob_sha": "b059c9d693994b2ab2de2ee0b2f0e6ed6488b7ca",
+      "expected_sha256": "bdb0501b2ca25a61b41cde6ebc8a8e3fdf2cbdcb5cc2754da6d8eef1f28da8f1",
+      "characters_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0458-user.txt",
+      "blob_sha": "0d1853ff08ed2fad3d5b42d065a28931cceedfd2",
+      "expected_sha256": "7c95675112c972b377fbecfc7ec55709f57a4ae0d23552cc4985d544bc1f51e5",
+      "characters_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0459-assistant.txt",
+      "blob_sha": "4fc0973cd5bea8919f936669a43ea0ef6d23be0c",
+      "expected_sha256": "262d012d5b3b2a98b0051faef16f0868c15a21a31401a5913e1a5782e9175630",
+      "characters_match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0460-user.txt",
+      "blob_sha": "fc8946895d7f2eecaadd509c582bc4099b1e5e87",
+      "expected_sha256": "2b5600ed7ef349656f0738b5c675bee2d60d75a4984d38551c9a04c64212badb",
+      "characters_match": true
+    }
+  ]
+}
