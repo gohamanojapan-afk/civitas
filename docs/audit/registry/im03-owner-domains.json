@@ -1,0 +1,133 @@
+{
+  "baseline": "8da01d5474bb4e07c2b824a403f95784274fc2ac",
+  "source": "docs/approved_sources/transcript/0596-assistant.txt",
+  "blob": "bf4d3f66391eba691675708090ae71a5a4762827",
+  "rows": [
+    {
+      "domain": "人口・死亡・出生",
+      "owner": "SM-03",
+      "line": 74,
+      "text": "| 人口・死亡・出生 | SM-03 |"
+    },
+    {
+      "domain": "土地・地理・交通網",
+      "owner": "SM-02",
+      "line": 75,
+      "text": "| 土地・地理・交通網 | SM-02 |"
+    },
+    {
+      "domain": "食糧生産・在庫",
+      "owner": "SM-04",
+      "line": 76,
+      "text": "| 食糧生産・在庫 | SM-04 |"
+    },
+    {
+      "domain": "産業・設備・生産物",
+      "owner": "SM-05",
+      "line": 77,
+      "text": "| 産業・設備・生産物 | SM-05 |"
+    },
+    {
+      "domain": "貨幣・資産・債務",
+      "owner": "SM-06",
+      "line": 78,
+      "text": "| 貨幣・資産・債務 | SM-06 |"
+    },
+    {
+      "domain": "国家・行政制度",
+      "owner": "SM-07",
+      "line": 79,
+      "text": "| 国家・行政制度 | SM-07 |"
+    },
+    {
+      "domain": "思想・政党",
+      "owner": "SM-08",
+      "line": 80,
+      "text": "| 思想・政党 | SM-08 |"
+    },
+    {
+      "domain": "宗教・信仰",
+      "owner": "SM-09",
+      "line": 81,
+      "text": "| 宗教・信仰 | SM-09 |"
+    },
+    {
+      "domain": "人物・王朝・権威",
+      "owner": "SM-10",
+      "line": 82,
+      "text": "| 人物・王朝・権威 | SM-10 |"
+    },
+    {
+      "domain": "国家統合・共同体",
+      "owner": "SM-11",
+      "line": 83,
+      "text": "| 国家統合・共同体 | SM-11 |"
+    },
+    {
+      "domain": "外交・条約",
+      "owner": "SM-12",
+      "line": 84,
+      "text": "| 外交・条約 | SM-12 |"
+    },
+    {
+      "domain": "軍事組織・戦争",
+      "owner": "SM-13",
+      "line": 85,
+      "text": "| 軍事組織・戦争 | SM-13 |"
+    },
+    {
+      "domain": "非国家主体・辺境",
+      "owner": "SM-14",
+      "line": 86,
+      "text": "| 非国家主体・辺境 | SM-14 |"
+    },
+    {
+      "domain": "科学・医療・疾病",
+      "owner": "SM-15",
+      "line": 87,
+      "text": "| 科学・医療・疾病 | SM-15 |"
+    },
+    {
+      "domain": "動的環境・災害",
+      "owner": "SM-16",
+      "line": 88,
+      "text": "| 動的環境・災害 | SM-16 |"
+    },
+    {
+      "domain": "文化・観光",
+      "owner": "SM-17",
+      "line": 89,
+      "text": "| 文化・観光 | SM-17 |"
+    },
+    {
+      "domain": "歴史・LEGACY",
+      "owner": "SM-18",
+      "line": 90,
+      "text": "| 歴史・LEGACY | SM-18 |"
+    }
+  ],
+  "commonRule": {
+    "line": 92,
+    "text": "SM-01は共通計算規則を提供します。"
+  },
+  "conflicts": [
+    {
+      "id": "OWNER-001",
+      "domain": "food inventory",
+      "status": "unresolved",
+      "evidence": [
+        {
+          "source": "transcript/0562-assistant.txt",
+          "sectionLine": 851,
+          "claim": "実体経済: 食糧在庫・加工・消費"
+        },
+        {
+          "source": "transcript/0596-assistant.txt",
+          "line": 76,
+          "claim": "食糧生産・在庫: SM-04"
+        }
+      ]
+    }
+  ],
+  "scope": "Domain-level evidence; no field assignments or precedence resolution"
+}
