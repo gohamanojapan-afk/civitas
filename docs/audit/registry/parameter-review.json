@@ -2475,5 +2475,87 @@
         "scope": "行政の資金・設備充足率。固定値を仮定しない。"
       }
     ]
+  },
+  "conservationAndEquationReview": {
+    "scope": "Additional semantic review triggered by executable conservation paths. Rows include invariants and required constants, rather than treating all numbers as tunable parameters.",
+    "rows": [
+      {
+        "id": "population.globalFlowCancellation",
+        "source": "docs/approved_sources/transcript/0560-assistant.txt",
+        "line": 47,
+        "disposition": "INVARIANT",
+        "scope": "純世界人口変化は出生−死亡。流入出は世界集計で相殺。"
+      },
+      {
+        "id": "population.deathTotalHazard",
+        "source": "docs/approved_sources/transcript/0560-assistant.txt",
+        "line": 156,
+        "disposition": "MATHEMATICAL_CONDITION",
+        "scope": "一定率区間の競合ハザード。原因別期待値と実際の整数死亡者を区別。"
+      },
+      {
+        "id": "food.localStockBalance",
+        "source": "docs/approved_sources/transcript/0562-assistant.txt",
+        "line": 361,
+        "disposition": "INVARIANT",
+        "scope": "地域・品目・期間を共通にした現物収支。輸送中は別勘定。"
+      },
+      {
+        "id": "finance.balanceSheetIdentity",
+        "source": "docs/approved_sources/transcript/0566-assistant.txt",
+        "line": 169,
+        "disposition": "INVARIANT",
+        "scope": "同一通貨・記帳単位で資産=負債+純資産。緩和係数なし。"
+      },
+      {
+        "id": "funds.loanWriteOff",
+        "source": "docs/approved_sources/transcript/0566-assistant.txt",
+        "line": 219,
+        "disposition": "DISTINCT_TRANSACTION",
+        "scope": "貸倒と元本返済で預金への効果を分離。"
+      },
+      {
+        "id": "religion.transitionRowSum",
+        "source": "docs/approved_sources/transcript/0572-assistant.txt",
+        "line": 220,
+        "disposition": "INVARIANT",
+        "scope": "移行行列の各行の確率和1。無所属を含む人口を保存。"
+      },
+      {
+        "id": "integration.sovereigntyDimensions",
+        "source": "docs/approved_sources/transcript/0576-assistant.txt",
+        "line": 136,
+        "disposition": "STRUCTURAL_CONSTANT",
+        "scope": "8主権分野。重みは別設定で、合意から実効委任への係数ではない。"
+      },
+      {
+        "id": "climate.seasonPeriod",
+        "source": "docs/approved_sources/transcript/0586-assistant.txt",
+        "line": 85,
+        "disposition": "STRUCTURAL_CONSTANT",
+        "scope": "時刻を年、位相をラジアンで入力した場合の年周期。振幅は地域別。"
+      },
+      {
+        "id": "resources.finiteReserve",
+        "source": "docs/approved_sources/transcript/0586-assistant.txt",
+        "line": 299,
+        "disposition": "INVARIANT",
+        "scope": "採掘量と実地下残量は同単位。推定埋蔵量の更新は別。"
+      },
+      {
+        "id": "assets.depreciationFlow",
+        "source": "docs/approved_sources/transcript/0582-assistant.txt",
+        "line": 263,
+        "disposition": "MODEL_PARAMETER",
+        "scope": "設備劣化率と修復投資を分ける。式中の率は時間単位と整合が必要。"
+      },
+      {
+        "id": "hazard.previewDailyCalendar",
+        "source": "docs/approved_sources/transcript/0556-assistant.txt",
+        "line": 384,
+        "disposition": "ILLUSTRATION",
+        "scope": "日割り例。4.0内部暦の初期値360日を上書きしない。"
+      }
+    ]
   }
 }

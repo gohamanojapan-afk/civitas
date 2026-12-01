@@ -178,5 +178,11 @@
     "symbol": "newsSignificance",
     "implementation": "src/models/sm18.mjs",
     "designLine": 134
+  },
+  {
+    "requirement": "SM-04-021",
+    "symbol": "foodAfterFlows",
+    "implementation": "src/models/sm04.mjs",
+    "designLine": 359
   }
 ]
