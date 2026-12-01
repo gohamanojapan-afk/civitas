@@ -1,0 +1,2308 @@
+{
+  "scope": "exact duplicate detection; same name across contexts is not merged",
+  "input": 1344,
+  "unique": 1344,
+  "collisions": [
+    {
+      "field": "name",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 2. 全主体に共通する基本属性",
+          "line": 41
+        },
+        {
+          "schema": "DS-14",
+          "section": "### World",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "field": "createdAt",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 2. 全主体に共通する基本属性",
+          "line": 42
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Artifact",
+          "line": 245
+        },
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactVersion",
+          "line": 344
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalSource",
+          "line": 553
+        },
+        {
+          "schema": "DS-14",
+          "section": "### World",
+          "line": 71
+        },
+        {
+          "schema": "DS-14",
+          "section": "### SaveManifest",
+          "line": 639
+        }
+      ]
+    },
+    {
+      "field": "endedAt",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 2. 全主体に共通する基本属性",
+          "line": 43
+        },
+        {
+          "schema": "DS-03",
+          "section": "### State",
+          "line": 59
+        },
+        {
+          "schema": "DS-10",
+          "section": "### War",
+          "line": 230
+        },
+        {
+          "schema": "DS-11",
+          "section": "### DisasterEvent",
+          "line": 731
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalEvent",
+          "line": 54
+        },
+        {
+          "schema": "DS-13",
+          "section": "### Legacy",
+          "line": 353
+        }
+      ]
+    },
+    {
+      "field": "status",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 2. 全主体に共通する基本属性",
+          "line": 44
+        },
+        {
+          "schema": "DS-03",
+          "section": "### State",
+          "line": 58
+        },
+        {
+          "schema": "DS-04",
+          "section": "### Dynasty — 王朝",
+          "line": 207
+        },
+        {
+          "schema": "DS-05",
+          "section": "### EthnicGroup",
+          "line": 198
+        },
+        {
+          "schema": "DS-05",
+          "section": "### Language",
+          "line": 247
+        },
+        {
+          "schema": "DS-06",
+          "section": "### Idea",
+          "line": 54
+        },
+        {
+          "schema": "DS-06",
+          "section": "### Legislature",
+          "line": 429
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Religion",
+          "line": 97
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Denomination",
+          "line": 200
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Authority",
+          "line": 446
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Industry",
+          "line": 75
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Enterprise",
+          "line": 220
+        },
+        {
+          "schema": "DS-08",
+          "section": "### ProductionFacility",
+          "line": 294
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Shipment",
+          "line": 565
+        },
+        {
+          "schema": "DS-09",
+          "section": "### Currency",
+          "line": 78
+        },
+        {
+          "schema": "DS-09",
+          "section": "### Asset",
+          "line": 139
+        },
+        {
+          "schema": "DS-09",
+          "section": "### FinancialAccount",
+          "line": 184
+        },
+        {
+          "schema": "DS-09",
+          "section": "### FinancialInstitution",
+          "line": 230
+        },
+        {
+          "schema": "DS-09",
+          "section": "### LoanContract",
+          "line": 300
+        },
+        {
+          "schema": "DS-10",
+          "section": "### Treaty",
+          "line": 110
+        },
+        {
+          "schema": "DS-10",
+          "section": "### War",
+          "line": 233
+        },
+        {
+          "schema": "DS-10",
+          "section": "### MilitaryOrganization",
+          "line": 305
+        },
+        {
+          "schema": "DS-10",
+          "section": "### NonStateActor",
+          "line": 636
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Culture",
+          "line": 88
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Artifact",
+          "line": 254
+        },
+        {
+          "schema": "DS-13",
+          "section": "### Legacy",
+          "line": 357
+        },
+        {
+          "schema": "DS-14",
+          "section": "### ChangeRequest",
+          "line": 260
+        },
+        {
+          "schema": "DS-14",
+          "section": "### WorldBranch",
+          "line": 475
+        }
+      ]
+    },
+    {
+      "field": "originEventId",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 2. 全主体に共通する基本属性",
+          "line": 45
+        },
+        {
+          "schema": "DS-01",
+          "section": "## 6. 関係データの共通構造",
+          "line": 169
+        },
+        {
+          "schema": "DS-06",
+          "section": "### Faction",
+          "line": 319
+        },
+        {
+          "schema": "DS-09",
+          "section": "### Asset",
+          "line": 138
+        },
+        {
+          "schema": "DS-09",
+          "section": "### LedgerTransaction",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "field": "relationId",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 6. 関係データの共通構造",
+          "line": 160
+        },
+        {
+          "schema": "DS-10",
+          "section": "### DiplomaticRelation",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "field": "sourceId",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 6. 関係データの共通構造",
+          "line": 161
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalSource",
+          "line": 550
+        }
+      ]
+    },
+    {
+      "field": "targetId",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 6. 関係データの共通構造",
+          "line": 162
+        },
+        {
+          "schema": "DS-10",
+          "section": "### IntelligenceAssessment",
+          "line": 178
+        }
+      ]
+    },
+    {
+      "field": "validFrom",
+      "locations": [
+        {
+          "schema": "DS-01",
+          "section": "## 6. 関係データの共通構造",
+          "line": 164
+        },
+        {
+          "schema": "DS-07",
+          "section": "### RecognitionRelation",
+          "line": 494
+        }
+      ]
+    },
+    {
+      "field": "tileId",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "### Tile — 基本データスキーマ",
+          "line": 56
+        },
+        {
+          "schema": "DS-02",
+          "section": "### LandUse — 土地利用データ",
+          "line": 153
+        },
+        {
+          "schema": "DS-02",
+          "section": "### ResourceDeposit — 資源鉱床",
+          "line": 210
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ClimateProfile",
+          "line": 566
+        },
+        {
+          "schema": "DS-11",
+          "section": "### EcosystemState",
+          "line": 624
+        }
+      ]
+    },
+    {
+      "field": "latitude",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "### Tile — 基本データスキーマ",
+          "line": 58
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ClimateProfile",
+          "line": 567
+        }
+      ]
+    },
+    {
+      "field": "elevation",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "### Tile — 基本データスキーマ",
+          "line": 62
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ClimateProfile",
+          "line": 568
+        }
+      ]
+    },
+    {
+      "field": "utilization",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "### LandUse — 土地利用データ",
+          "line": 157
+        },
+        {
+          "schema": "DS-11",
+          "section": "### HealthcareFacility",
+          "line": 444
+        }
+      ]
+    },
+    {
+      "field": "condition",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "### LandUse — 土地利用データ",
+          "line": 158
+        },
+        {
+          "schema": "DS-02",
+          "section": "### TransportLink — 交通接続",
+          "line": 300
+        },
+        {
+          "schema": "DS-08",
+          "section": "### ProductionFacility",
+          "line": 290
+        },
+        {
+          "schema": "DS-11",
+          "section": "### HealthcareFacility",
+          "line": 445
+        },
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactInstance",
+          "line": 366
+        }
+      ]
+    },
+    {
+      "field": "maintenanceCost",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "### LandUse — 土地利用データ",
+          "line": 161
+        },
+        {
+          "schema": "DS-02",
+          "section": "### TransportLink — 交通接続",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "field": "transportCost",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "### TransportLink — 交通接続",
+          "line": 299
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Shipment",
+          "line": 563
+        }
+      ]
+    },
+    {
+      "field": "accessRights",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "### TransportLink — 交通接続",
+          "line": 304
+        },
+        {
+          "schema": "DS-07",
+          "section": "### HolySite",
+          "line": 383
+        }
+      ]
+    },
+    {
+      "field": "ClimateProfile",
+      "locations": [
+        {
+          "schema": "DS-02",
+          "section": "## 14. 地理関連の独立管理主体",
+          "line": 406
+        },
+        {
+          "schema": "DS-11",
+          "section": "## 45. 管理主体とデータ構造",
+          "line": 899
+        }
+      ]
+    },
+    {
+      "field": "foundationEventId",
+      "locations": [
+        {
+          "schema": "DS-03",
+          "section": "### State",
+          "line": 50
+        },
+        {
+          "schema": "DS-03",
+          "section": "### Union — 国際組織",
+          "line": 349
+        }
+      ]
+    },
+    {
+      "field": "successorIds",
+      "locations": [
+        {
+          "schema": "DS-03",
+          "section": "### State",
+          "line": 54
+        },
+        {
+          "schema": "DS-03",
+          "section": "### Union — 国際組織",
+          "line": 358
+        }
+      ]
+    },
+    {
+      "field": "institutionId",
+      "locations": [
+        {
+          "schema": "DS-03",
+          "section": "### State",
+          "line": 57
+        },
+        {
+          "schema": "DS-03",
+          "section": "### Government",
+          "line": 111
+        },
+        {
+          "schema": "DS-09",
+          "section": "### FinancialAccount",
+          "line": 182
+        },
+        {
+          "schema": "DS-09",
+          "section": "### FinancialInstitution",
+          "line": 220
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ResearchInstitution",
+          "line": 205
+        }
+      ]
+    },
+    {
+      "field": "governmentId",
+      "locations": [
+        {
+          "schema": "DS-03",
+          "section": "### Government",
+          "line": 106
+        },
+        {
+          "schema": "DS-03",
+          "section": "### AdministrativeUnit",
+          "line": 259
+        },
+        {
+          "schema": "DS-09",
+          "section": "### FiscalAccount",
+          "line": 466
+        }
+      ]
+    },
+    {
+      "field": "seatLocationId",
+      "locations": [
+        {
+          "schema": "DS-03",
+          "section": "### Government",
+          "line": 110
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Authority",
+          "line": 439
+        }
+      ]
+    },
+    {
+      "field": "charterId",
+      "locations": [
+        {
+          "schema": "DS-03",
+          "section": "### Union — 国際組織",
+          "line": 352
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousOrganization",
+          "line": 276
+        }
+      ]
+    },
+    {
+      "field": "membershipRelations",
+      "locations": [
+        {
+          "schema": "DS-03",
+          "section": "### Union — 国際組織",
+          "line": 353
+        },
+        {
+          "schema": "DS-06",
+          "section": "### PoliticalOrganization",
+          "line": 234
+        },
+        {
+          "schema": "DS-06",
+          "section": "### Faction",
+          "line": 315
+        }
+      ]
+    },
+    {
+      "field": "residenceId",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Person",
+          "line": 47
+        },
+        {
+          "schema": "DS-05",
+          "section": "### PopulationCohort",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "field": "currentLocationId",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Person",
+          "line": 48
+        },
+        {
+          "schema": "DS-12",
+          "section": "### TravelCohort",
+          "line": 606
+        }
+      ]
+    },
+    {
+      "field": "cohortId",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Person",
+          "line": 49
+        },
+        {
+          "schema": "DS-05",
+          "section": "### PopulationCohort",
+          "line": 46
+        },
+        {
+          "schema": "DS-06",
+          "section": "### IdeaAdherence",
+          "line": 160
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousAffiliation",
+          "line": 234
+        }
+      ]
+    },
+    {
+      "field": "familyRelations",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Person",
+          "line": 50
+        },
+        {
+          "schema": "DS-04",
+          "section": "### Dynasty — 王朝",
+          "line": 201
+        }
+      ]
+    },
+    {
+      "field": "healthProfile",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Person",
+          "line": 53
+        },
+        {
+          "schema": "DS-05",
+          "section": "### PopulationCohort",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "field": "educationRelations",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Person",
+          "line": 54
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousOrganization",
+          "line": 282
+        }
+      ]
+    },
+    {
+      "field": "assetAccountId",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Person",
+          "line": 57
+        },
+        {
+          "schema": "DS-05",
+          "section": "### PopulationCohort",
+          "line": 62
+        },
+        {
+          "schema": "DS-06",
+          "section": "### PoliticalOrganization",
+          "line": 237
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousOrganization",
+          "line": 281
+        }
+      ]
+    },
+    {
+      "field": "founderRelations",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Family — 家系",
+          "line": 187
+        },
+        {
+          "schema": "DS-06",
+          "section": "### Idea",
+          "line": 44
+        },
+        {
+          "schema": "DS-06",
+          "section": "### PoliticalOrganization",
+          "line": 230
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Religion",
+          "line": 86
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Denomination",
+          "line": 194
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Enterprise",
+          "line": 209
+        }
+      ]
+    },
+    {
+      "field": "reputationProfile",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Family — 家系",
+          "line": 191
+        },
+        {
+          "schema": "DS-12",
+          "section": "### TourismDestination",
+          "line": 590
+        }
+      ]
+    },
+    {
+      "field": "founderId",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Dynasty — 王朝",
+          "line": 202
+        },
+        {
+          "schema": "DS-10",
+          "section": "### MilitaryOrganization",
+          "line": 296
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ResearchInstitution",
+          "line": 206
+        }
+      ]
+    },
+    {
+      "field": "recognitionRelations",
+      "locations": [
+        {
+          "schema": "DS-04",
+          "section": "### Dynasty — 王朝",
+          "line": 205
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Denomination",
+          "line": 199
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Authority",
+          "line": 442
+        },
+        {
+          "schema": "DS-10",
+          "section": "### NonStateActor",
+          "line": 635
+        }
+      ]
+    },
+    {
+      "field": "populationCount",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### PopulationCohort",
+          "line": 47
+        },
+        {
+          "schema": "DS-05",
+          "section": "### MigrationFlow",
+          "line": 458
+        }
+      ]
+    },
+    {
+      "field": "originTime",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### EthnicGroup",
+          "line": 188
+        },
+        {
+          "schema": "DS-06",
+          "section": "### Idea",
+          "line": 45
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Religion",
+          "line": 87
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Industry",
+          "line": 69
+        },
+        {
+          "schema": "DS-09",
+          "section": "### Currency",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "field": "originRegionIds",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### EthnicGroup",
+          "line": 189
+        },
+        {
+          "schema": "DS-05",
+          "section": "### Language",
+          "line": 241
+        }
+      ]
+    },
+    {
+      "field": "languageId",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### Language",
+          "line": 239
+        },
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactVersion",
+          "line": 343
+        }
+      ]
+    },
+    {
+      "field": "originLocationId",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### MigrationFlow",
+          "line": 453
+        },
+        {
+          "schema": "DS-06",
+          "section": "### Idea",
+          "line": 46
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Religion",
+          "line": 88
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Shipment",
+          "line": 557
+        },
+        {
+          "schema": "DS-11",
+          "section": "### Knowledge",
+          "line": 96
+        },
+        {
+          "schema": "DS-11",
+          "section": "### Disease",
+          "line": 340
+        },
+        {
+          "schema": "DS-11",
+          "section": "### DisasterEvent",
+          "line": 727
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Artifact",
+          "line": 246
+        },
+        {
+          "schema": "DS-12",
+          "section": "### TravelCohort",
+          "line": 604
+        }
+      ]
+    },
+    {
+      "field": "destinationId",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### MigrationFlow",
+          "line": 454
+        },
+        {
+          "schema": "DS-12",
+          "section": "### TourismDestination",
+          "line": 581
+        }
+      ]
+    },
+    {
+      "field": "routeId",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### MigrationFlow",
+          "line": 455
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Shipment",
+          "line": 559
+        }
+      ]
+    },
+    {
+      "field": "departureTime",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### MigrationFlow",
+          "line": 456
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Shipment",
+          "line": 560
+        }
+      ]
+    },
+    {
+      "field": "relatedEventIds",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "### MigrationFlow",
+          "line": 463
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Artifact",
+          "line": 248
+        },
+        {
+          "schema": "DS-13",
+          "section": "### Legacy",
+          "line": 355
+        }
+      ]
+    },
+    {
+      "field": "Occupation",
+      "locations": [
+        {
+          "schema": "DS-05",
+          "section": "## 23. 管理主体と更新責任",
+          "line": 605
+        },
+        {
+          "schema": "DS-08",
+          "section": "## 30. 管理主体とデータ構造",
+          "line": 878
+        }
+      ]
+    },
+    {
+      "field": "ideaId",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### Idea",
+          "line": 43
+        },
+        {
+          "schema": "DS-06",
+          "section": "### IdeaAdherence",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "field": "foundationEventIds",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### Idea",
+          "line": 50
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Authority",
+          "line": 441
+        }
+      ]
+    },
+    {
+      "field": "artifactRelations",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### Idea",
+          "line": 51
+        },
+        {
+          "schema": "DS-07",
+          "section": "### HolySite",
+          "line": 381
+        }
+      ]
+    },
+    {
+      "field": "publicExpression",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### IdeaAdherence",
+          "line": 163
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousAffiliation",
+          "line": 241
+        }
+      ]
+    },
+    {
+      "field": "organizationId",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### PoliticalOrganization",
+          "line": 228
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousOrganization",
+          "line": 274
+        },
+        {
+          "schema": "DS-10",
+          "section": "### MilitaryOrganization",
+          "line": 295
+        }
+      ]
+    },
+    {
+      "field": "leadershipRelations",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### PoliticalOrganization",
+          "line": 231
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousOrganization",
+          "line": 277
+        }
+      ]
+    },
+    {
+      "field": "ideaRelations",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### PoliticalOrganization",
+          "line": 232
+        },
+        {
+          "schema": "DS-06",
+          "section": "### Faction",
+          "line": 313
+        }
+      ]
+    },
+    {
+      "field": "jurisdictionRelations",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### PoliticalOrganization",
+          "line": 236
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousOrganization",
+          "line": 284
+        }
+      ]
+    },
+    {
+      "field": "loyaltyRelations",
+      "locations": [
+        {
+          "schema": "DS-06",
+          "section": "### Faction",
+          "line": 317
+        },
+        {
+          "schema": "DS-10",
+          "section": "### MilitaryOrganization",
+          "line": 302
+        }
+      ]
+    },
+    {
+      "field": "religionId",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### Religion",
+          "line": 85
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousAffiliation",
+          "line": 235
+        }
+      ]
+    },
+    {
+      "field": "organizationRelations",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### Religion",
+          "line": 94
+        },
+        {
+          "schema": "DS-07",
+          "section": "### Denomination",
+          "line": 197
+        }
+      ]
+    },
+    {
+      "field": "historicalEventIds",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### Religion",
+          "line": 96
+        },
+        {
+          "schema": "DS-10",
+          "section": "### DiplomaticRelation",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "field": "denominationId",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### Denomination",
+          "line": 191
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousAffiliation",
+          "line": 236
+        }
+      ]
+    },
+    {
+      "field": "authorityRelations",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### Denomination",
+          "line": 198
+        },
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousOrganization",
+          "line": 285
+        }
+      ]
+    },
+    {
+      "field": "religionRelations",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### ReligiousOrganization",
+          "line": 275
+        },
+        {
+          "schema": "DS-07",
+          "section": "### HolySite",
+          "line": 379
+        },
+        {
+          "schema": "DS-10",
+          "section": "### NonStateActor",
+          "line": 629
+        }
+      ]
+    },
+    {
+      "field": "locationId",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### HolySite",
+          "line": 378
+        },
+        {
+          "schema": "DS-08",
+          "section": "### ProductionFacility",
+          "line": 282
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Inventory",
+          "line": 436
+        },
+        {
+          "schema": "DS-10",
+          "section": "### DiplomaticIncident",
+          "line": 748
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ResearchInstitution",
+          "line": 207
+        },
+        {
+          "schema": "DS-11",
+          "section": "### HealthcareFacility",
+          "line": 435
+        },
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactInstance",
+          "line": 363
+        },
+        {
+          "schema": "DS-12",
+          "section": "### TourismDestination",
+          "line": 582
+        }
+      ]
+    },
+    {
+      "field": "originEventIds",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### HolySite",
+          "line": 380
+        },
+        {
+          "schema": "DS-10",
+          "section": "### War",
+          "line": 224
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Culture",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "field": "holderRelations",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "### Authority",
+          "line": 437
+        },
+        {
+          "schema": "DS-09",
+          "section": "### DebtInstrument",
+          "line": 545
+        },
+        {
+          "schema": "DS-09",
+          "section": "### EquityInstrument",
+          "line": 640
+        }
+      ]
+    },
+    {
+      "field": "LiberationMovement",
+      "locations": [
+        {
+          "schema": "DS-07",
+          "section": "## 25. 権威所在地の選択",
+          "line": 884
+        },
+        {
+          "schema": "DS-10",
+          "section": "## 43. 管理主体とデータ構造",
+          "line": 875
+        }
+      ]
+    },
+    {
+      "field": "categoryId",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### Industry",
+          "line": 68
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Commodity",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "field": "productionRecipeIds",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### Industry",
+          "line": 71
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Commodity",
+          "line": 106
+        },
+        {
+          "schema": "DS-08",
+          "section": "### ProductionFacility",
+          "line": 288
+        }
+      ]
+    },
+    {
+      "field": "commodityId",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### Commodity",
+          "line": 98
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Inventory",
+          "line": 434
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Shipment",
+          "line": 553
+        }
+      ]
+    },
+    {
+      "field": "enterpriseId",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### Enterprise",
+          "line": 208
+        },
+        {
+          "schema": "DS-09",
+          "section": "### FinancialInstitution",
+          "line": 221
+        },
+        {
+          "schema": "DS-09",
+          "section": "### EquityInstrument",
+          "line": 637
+        }
+      ]
+    },
+    {
+      "field": "facilityId",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### ProductionFacility",
+          "line": 281
+        },
+        {
+          "schema": "DS-11",
+          "section": "### HealthcareFacility",
+          "line": 434
+        }
+      ]
+    },
+    {
+      "field": "ownerId",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### ProductionFacility",
+          "line": 283
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Inventory",
+          "line": 435
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Shipment",
+          "line": 555
+        },
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactInstance",
+          "line": 364
+        }
+      ]
+    },
+    {
+      "field": "operatorId",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### ProductionFacility",
+          "line": 284
+        },
+        {
+          "schema": "DS-11",
+          "section": "### HealthcareFacility",
+          "line": 436
+        }
+      ]
+    },
+    {
+      "field": "quantity",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### Inventory",
+          "line": 437
+        },
+        {
+          "schema": "DS-08",
+          "section": "### Shipment",
+          "line": 554
+        }
+      ]
+    },
+    {
+      "field": "custodianId",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### Inventory",
+          "line": 441
+        },
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactInstance",
+          "line": 365
+        }
+      ]
+    },
+    {
+      "field": "marketId",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### Market",
+          "line": 501
+        },
+        {
+          "schema": "DS-09",
+          "section": "### ExchangeRateObservation",
+          "line": 398
+        }
+      ]
+    },
+    {
+      "field": "currencyRelations",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "### Market",
+          "line": 505
+        },
+        {
+          "schema": "DS-09",
+          "section": "### CentralBank",
+          "line": 345
+        }
+      ]
+    },
+    {
+      "field": "SkillProfile",
+      "locations": [
+        {
+          "schema": "DS-08",
+          "section": "## 30. 管理主体とデータ構造",
+          "line": 879
+        },
+        {
+          "schema": "DS-11",
+          "section": "## 45. 管理主体とデータ構造",
+          "line": 881
+        }
+      ]
+    },
+    {
+      "field": "currencyId",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### Currency",
+          "line": 67
+        },
+        {
+          "schema": "DS-09",
+          "section": "### FinancialAccount",
+          "line": 180
+        },
+        {
+          "schema": "DS-09",
+          "section": "### LoanContract",
+          "line": 291
+        },
+        {
+          "schema": "DS-09",
+          "section": "### FiscalAccount",
+          "line": 467
+        },
+        {
+          "schema": "DS-09",
+          "section": "### DebtInstrument",
+          "line": 546
+        }
+      ]
+    },
+    {
+      "field": "issuerId",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### Currency",
+          "line": 68
+        },
+        {
+          "schema": "DS-09",
+          "section": "### DebtInstrument",
+          "line": 544
+        }
+      ]
+    },
+    {
+      "field": "collateralRelations",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### Asset",
+          "line": 136
+        },
+        {
+          "schema": "DS-09",
+          "section": "### DebtInstrument",
+          "line": 550
+        }
+      ]
+    },
+    {
+      "field": "holderId",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### FinancialAccount",
+          "line": 178
+        },
+        {
+          "schema": "DS-11",
+          "section": "### KnowledgeHolding",
+          "line": 112
+        },
+        {
+          "schema": "DS-13",
+          "section": "### CollectiveMemory",
+          "line": 573
+        }
+      ]
+    },
+    {
+      "field": "time",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### LedgerTransaction",
+          "line": 191
+        },
+        {
+          "schema": "DS-09",
+          "section": "### ExchangeRateObservation",
+          "line": 402
+        }
+      ]
+    },
+    {
+      "field": "institutionType",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### FinancialInstitution",
+          "line": 222
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ResearchInstitution",
+          "line": 208
+        }
+      ]
+    },
+    {
+      "field": "jurisdictionIds",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### FinancialInstitution",
+          "line": 223
+        },
+        {
+          "schema": "DS-09",
+          "section": "### CentralBank",
+          "line": 346
+        }
+      ]
+    },
+    {
+      "field": "maturityTime",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### LoanContract",
+          "line": 295
+        },
+        {
+          "schema": "DS-09",
+          "section": "### DebtInstrument",
+          "line": 549
+        }
+      ]
+    },
+    {
+      "field": "seniority",
+      "locations": [
+        {
+          "schema": "DS-09",
+          "section": "### LoanContract",
+          "line": 299
+        },
+        {
+          "schema": "DS-09",
+          "section": "### DebtInstrument",
+          "line": 551
+        }
+      ]
+    },
+    {
+      "field": "participantIds",
+      "locations": [
+        {
+          "schema": "DS-10",
+          "section": "### Treaty",
+          "line": 101
+        },
+        {
+          "schema": "DS-10",
+          "section": "### War",
+          "line": 226
+        },
+        {
+          "schema": "DS-10",
+          "section": "### PeaceSettlement",
+          "line": 515
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalEvent",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "field": "warId",
+      "locations": [
+        {
+          "schema": "DS-10",
+          "section": "### War",
+          "line": 222
+        },
+        {
+          "schema": "DS-10",
+          "section": "### PeaceSettlement",
+          "line": 514
+        }
+      ]
+    },
+    {
+      "field": "objectiveIds",
+      "locations": [
+        {
+          "schema": "DS-10",
+          "section": "### War",
+          "line": 227
+        },
+        {
+          "schema": "DS-10",
+          "section": "### NonStateActor",
+          "line": 627
+        }
+      ]
+    },
+    {
+      "field": "startedAt",
+      "locations": [
+        {
+          "schema": "DS-10",
+          "section": "### War",
+          "line": 229
+        },
+        {
+          "schema": "DS-11",
+          "section": "### DisasterEvent",
+          "line": 730
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalEvent",
+          "line": 53
+        },
+        {
+          "schema": "DS-13",
+          "section": "### Legacy",
+          "line": 351
+        }
+      ]
+    },
+    {
+      "field": "fundingAccountIds",
+      "locations": [
+        {
+          "schema": "DS-10",
+          "section": "### MilitaryOrganization",
+          "line": 301
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ResearchInstitution",
+          "line": 213
+        },
+        {
+          "schema": "DS-11",
+          "section": "### HealthcareFacility",
+          "line": 442
+        }
+      ]
+    },
+    {
+      "field": "founderIds",
+      "locations": [
+        {
+          "schema": "DS-10",
+          "section": "### NonStateActor",
+          "line": 624
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Culture",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "field": "responseIds",
+      "locations": [
+        {
+          "schema": "DS-10",
+          "section": "### DiplomaticIncident",
+          "line": 754
+        },
+        {
+          "schema": "DS-11",
+          "section": "### DisasterEvent",
+          "line": 734
+        }
+      ]
+    },
+    {
+      "field": "knowledgeId",
+      "locations": [
+        {
+          "schema": "DS-11",
+          "section": "### Knowledge",
+          "line": 92
+        },
+        {
+          "schema": "DS-11",
+          "section": "### KnowledgeHolding",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "field": "disciplineIds",
+      "locations": [
+        {
+          "schema": "DS-11",
+          "section": "### Knowledge",
+          "line": 93
+        },
+        {
+          "schema": "DS-11",
+          "section": "### ResearchInstitution",
+          "line": 211
+        }
+      ]
+    },
+    {
+      "field": "artifactIds",
+      "locations": [
+        {
+          "schema": "DS-11",
+          "section": "### Knowledge",
+          "line": 99
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Culture",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "field": "awareness",
+      "locations": [
+        {
+          "schema": "DS-11",
+          "section": "### KnowledgeHolding",
+          "line": 114
+        },
+        {
+          "schema": "DS-13",
+          "section": "### CollectiveMemory",
+          "line": 576
+        }
+      ]
+    },
+    {
+      "field": "emergedAt",
+      "locations": [
+        {
+          "schema": "DS-11",
+          "section": "### Disease",
+          "line": 339
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Culture",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "field": "serviceCapacity",
+      "locations": [
+        {
+          "schema": "DS-11",
+          "section": "### HealthcareFacility",
+          "line": 439
+        },
+        {
+          "schema": "DS-12",
+          "section": "### TourismDestination",
+          "line": 589
+        }
+      ]
+    },
+    {
+      "field": "categoryIds",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "### Culture",
+          "line": 78
+        },
+        {
+          "schema": "DS-12",
+          "section": "### Artifact",
+          "line": 243
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalEvent",
+          "line": 52
+        },
+        {
+          "schema": "DS-13",
+          "section": "### Legacy",
+          "line": 348
+        }
+      ]
+    },
+    {
+      "field": "artifactId",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "### Artifact",
+          "line": 241
+        },
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactVersion",
+          "line": 340
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalSource",
+          "line": 551
+        }
+      ]
+    },
+    {
+      "field": "title",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "### Artifact",
+          "line": 242
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoriaVolume",
+          "line": 722
+        }
+      ]
+    },
+    {
+      "field": "interpretationIds",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "### Artifact",
+          "line": 252
+        },
+        {
+          "schema": "DS-13",
+          "section": "### CollectiveMemory",
+          "line": 575
+        }
+      ]
+    },
+    {
+      "field": "versionId",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactVersion",
+          "line": 339
+        },
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactInstance",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "field": "accessibility",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "### ArtifactInstance",
+          "line": 368
+        },
+        {
+          "schema": "DS-12",
+          "section": "### TourismDestination",
+          "line": 587
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalSource",
+          "line": 556
+        }
+      ]
+    },
+    {
+      "field": "HistoricalEvent",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "## 20. 歴史的事実と伝承",
+          "line": 378
+        },
+        {
+          "schema": "DS-13",
+          "section": "## 52. データ構造一覧",
+          "line": 945
+        }
+      ]
+    },
+    {
+      "field": "HistoricalSource",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "## 20. 歴史的事実と伝承",
+          "line": 379
+        },
+        {
+          "schema": "DS-13",
+          "section": "## 52. データ構造一覧",
+          "line": 965
+        }
+      ]
+    },
+    {
+      "field": "Tradition",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "## 20. 歴史的事実と伝承",
+          "line": 380
+        },
+        {
+          "schema": "DS-12",
+          "section": "## 48. 管理構造一覧",
+          "line": 876
+        }
+      ]
+    },
+    {
+      "field": "Interpretation",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "## 20. 歴史的事実と伝承",
+          "line": 381
+        },
+        {
+          "schema": "DS-12",
+          "section": "## 48. 管理構造一覧",
+          "line": 877
+        }
+      ]
+    },
+    {
+      "field": "HistoricalClaim",
+      "locations": [
+        {
+          "schema": "DS-12",
+          "section": "## 20. 歴史的事実と伝承",
+          "line": 382
+        },
+        {
+          "schema": "DS-12",
+          "section": "## 48. 管理構造一覧",
+          "line": 878
+        }
+      ]
+    },
+    {
+      "field": "originSystem",
+      "locations": [
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalEvent",
+          "line": 65
+        },
+        {
+          "schema": "DS-14",
+          "section": "### ChangeRequest",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "field": "subjectIds",
+      "locations": [
+        {
+          "schema": "DS-13",
+          "section": "### Legacy",
+          "line": 349
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoriaVolume",
+          "line": 723
+        }
+      ]
+    },
+    {
+      "field": "authorIds",
+      "locations": [
+        {
+          "schema": "DS-13",
+          "section": "### HistoricalSource",
+          "line": 552
+        },
+        {
+          "schema": "DS-13",
+          "section": "### HistoriaVolume",
+          "line": 727
+        }
+      ]
+    },
+    {
+      "field": "worldId",
+      "locations": [
+        {
+          "schema": "DS-14",
+          "section": "### World",
+          "line": 69
+        },
+        {
+          "schema": "DS-14",
+          "section": "### WorldBranch",
+          "line": 466
+        },
+        {
+          "schema": "DS-14",
+          "section": "### SaveManifest",
+          "line": 636
+        }
+      ]
+    },
+    {
+      "field": "rootSeed",
+      "locations": [
+        {
+          "schema": "DS-14",
+          "section": "### World",
+          "line": 72
+        },
+        {
+          "schema": "DS-14",
+          "section": "### RandomState",
+          "line": 368
+        }
+      ]
+    },
+    {
+      "field": "engineVersion",
+      "locations": [
+        {
+          "schema": "DS-14",
+          "section": "### World",
+          "line": 77
+        },
+        {
+          "schema": "DS-14",
+          "section": "### SaveManifest",
+          "line": 635
+        }
+      ]
+    },
+    {
+      "field": "schemaVersion",
+      "locations": [
+        {
+          "schema": "DS-14",
+          "section": "### World",
+          "line": 78
+        },
+        {
+          "schema": "DS-14",
+          "section": "### SaveManifest",
+          "line": 634
+        }
+      ]
+    },
+    {
+      "field": "parameterSetId",
+      "locations": [
+        {
+          "schema": "DS-14",
+          "section": "### World",
+          "line": 80
+        },
+        {
+          "schema": "DS-14",
+          "section": "### WorldBranch",
+          "line": 472
+        }
+      ]
+    },
+    {
+      "field": "branchId",
+      "locations": [
+        {
+          "schema": "DS-14",
+          "section": "### WorldBranch",
+          "line": 465
+        },
+        {
+          "schema": "DS-14",
+          "section": "### Intervention",
+          "line": 547
+        },
+        {
+          "schema": "DS-14",
+          "section": "### SaveManifest",
+          "line": 637
+        }
+      ]
+    },
+    {
+      "field": "worldTime",
+      "locations": [
+        {
+          "schema": "DS-14",
+          "section": "### Intervention",
+          "line": 548
+        },
+        {
+          "schema": "DS-14",
+          "section": "### SaveManifest",
+          "line": 638
+        }
+      ]
+    }
+  ],
+  "ownership": "not inferred from name"
+}
