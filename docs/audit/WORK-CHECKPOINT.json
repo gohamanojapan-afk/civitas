@@ -99,11 +99,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Continue full embedded coefficient semantics and track implementation/tests for every model. Use review_required numeric candidates and preserve the ordered gate before further model implementation.",
-    "startRegistry": "docs/audit/registry/parameter-review.json"
+    "action": "Continue embedded coefficient semantic review and implement the shared world transaction/tick pipeline. Wire model computations to state with registered ownership, tests and source constraints.",
+    "startRegistry": "docs/audit/model-entrypoints.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "1be8b6a30f45582c3137ee725ad1cf40206d475c",
+  "lastAuditedInputCommit": "aa4c64640adbb0555575f933d3406166019252ca",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -122,7 +122,7 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "1be8b6a30f45582c3137ee725ad1cf40206d475c",
+  "previousRemoteCheckpoint": "aa4c64640adbb0555575f933d3406166019252ca",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -175,7 +175,7 @@
       "measure": "CIVITAS 4.0 models recorded as implemented",
       "done": 0,
       "total": 18,
-      "basis": "Fully implemented models; partial SM-01 is tracked separately"
+      "basis": "Full per-model and world integration completion. All 18 model entry points are partial."
     },
     {
       "measure": "CIVITAS 4.0 validation categories completed",
@@ -233,9 +233,9 @@
     },
     {
       "measure": "CIVITAS 4.0 models with implementation started",
-      "done": 1,
+      "done": 18,
       "total": 18,
-      "basis": "SM-01 partial computation functions; seven unit cases pass"
+      "basis": "Independent approved calculations implemented and tested in SM-01 through SM-18"
     },
     {
       "measure": "Targeted embedded values with units and scopes reviewed",
@@ -265,5 +265,12 @@
       "integrationTestsPassed": 1,
       "browserVerified": false
     }
+  },
+  "modelEntrypoints": {
+    "started": 18,
+    "fullyImplemented": 0,
+    "record": "docs/audit/model-entrypoints.md",
+    "testsPassed": 16,
+    "worldIntegrationComplete": false
   }
 }
