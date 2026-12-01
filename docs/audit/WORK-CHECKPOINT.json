@@ -90,16 +90,16 @@
     "complete historical conversation coverage",
     "semantic owner and duplicate resolution",
     "coefficient validation",
-    "runtime tests",
     "external or untracked supplementary material",
-    "embedded SM parameters and IM parameter inventory"
+    "embedded SM parameters and IM parameter inventory",
+    "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Continue field-level semantic review for 734 structure routes, starting with social and economic model boundaries. Continue equation-level embedded parameter review and verify downstream contracts.",
-    "startRegistry": "docs/audit/build_foundation_review.py"
+    "action": "Continue independent SM-01 computations and design integration against the foundation contracts. Resolve remaining mutable-field writers and embedded coefficients before implementing dependent world updates.",
+    "startRegistry": "docs/audit/sm01-implementation.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "974de461eee58475010b446a1c01e1195235c2b2",
+  "lastAuditedInputCommit": "b893852ed4d81857e71529e6663f2a3d7946a18d",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -118,7 +118,7 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "974de461eee58475010b446a1c01e1195235c2b2",
+  "previousRemoteCheckpoint": "b893852ed4d81857e71529e6663f2a3d7946a18d",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -171,13 +171,13 @@
       "measure": "CIVITAS 4.0 models recorded as implemented",
       "done": 0,
       "total": 18,
-      "basis": "IM-10, implementation has not begun"
+      "basis": "Fully implemented models; partial SM-01 is tracked separately"
     },
     {
-      "measure": "CIVITAS 4.0 required test categories recorded as executed",
+      "measure": "CIVITAS 4.0 validation categories completed",
       "done": 0,
       "total": 8,
-      "basis": "IM-10; audit checks and legacy syntax checks are tracked separately"
+      "basis": "IM-10; partial SM-01 unit run does not complete a full project validation category"
     },
     {
       "measure": "Field writer candidates indexed",
@@ -226,6 +226,28 @@
       "done": 25,
       "total": 25,
       "basis": "Targeted table in parameter-review; not the denominator of all embedded values"
+    },
+    {
+      "measure": "CIVITAS 4.0 models with implementation started",
+      "done": 1,
+      "total": 18,
+      "basis": "SM-01 partial computation functions; seven unit cases pass"
     }
-  ]
+  ],
+  "scopedImplementation": {
+    "model": "SM-01",
+    "state": "partial implementation with unit verification",
+    "requirements": [
+      "SM-01-012",
+      "SM-01-013",
+      "SM-01-014",
+      "SM-01-018"
+    ],
+    "source": "src/models/sm01.mjs",
+    "tests": "tests/sm01.test.mjs",
+    "unitTestsPassed": 7,
+    "testCommand": "node --test tests/sm01.test.mjs",
+    "record": "docs/audit/sm01-implementation.md",
+    "worldIntegration": false
+  }
 }
