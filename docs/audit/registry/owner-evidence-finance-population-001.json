@@ -1,0 +1,245 @@
+{
+  "baseline": "b60982a83fb1eb2af3fd2a32ec38718144f1d516",
+  "scope": "Domain authority supported; concrete write mechanism and derived status pending",
+  "rows": [
+    {
+      "schema": "DS-09",
+      "section": "### FinancialAccount",
+      "field": "balance",
+      "source": "transcript/0544-assistant.txt",
+      "line": 181,
+      "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+      "candidates": [
+        "SM-06"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "source_supported_domain_owner",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+        "text": "| `balance` | 残高 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "domainOwner": "SM-06",
+      "implementationRolePending": true,
+      "authority": {
+        "path": "docs/approved_sources/transcript/0566-assistant.txt",
+        "blob": "3cef5cb319e435d2f88e9cde6d141be45aec6272",
+        "start": 759,
+        "end": 763,
+        "text": "金融モデルは通貨、預金、貸出、債務、決済、金融資産の台帳を管理します。\n\n実体経済モデルは物資、設備、生産、雇用を管理し、政治モデルは財政・金融政策の決定を担当します。\n\n資金の支出と物資の移転は、DS-14に従って整合性のある取引として確定します。"
+      }
+    },
+    {
+      "schema": "DS-09",
+      "section": "### LedgerTransaction",
+      "field": "postingEntries",
+      "source": "transcript/0544-assistant.txt",
+      "line": 192,
+      "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+      "candidates": [
+        "SM-06"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "source_supported_domain_owner",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+        "text": "| `postingEntries` | 借方・貸方の記帳 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "domainOwner": "SM-06",
+      "implementationRolePending": true,
+      "authority": {
+        "path": "docs/approved_sources/transcript/0566-assistant.txt",
+        "blob": "3cef5cb319e435d2f88e9cde6d141be45aec6272",
+        "start": 759,
+        "end": 763,
+        "text": "金融モデルは通貨、預金、貸出、債務、決済、金融資産の台帳を管理します。\n\n実体経済モデルは物資、設備、生産、雇用を管理し、政治モデルは財政・金融政策の決定を担当します。\n\n資金の支出と物資の移転は、DS-14に従って整合性のある取引として確定します。"
+      }
+    },
+    {
+      "schema": "DS-09",
+      "section": "### LedgerTransaction",
+      "field": "settlementStatus",
+      "source": "transcript/0544-assistant.txt",
+      "line": 195,
+      "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+      "candidates": [
+        "SM-06"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "source_supported_domain_owner",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+        "text": "| `settlementStatus` | 決済状態 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "domainOwner": "SM-06",
+      "implementationRolePending": true,
+      "authority": {
+        "path": "docs/approved_sources/transcript/0566-assistant.txt",
+        "blob": "3cef5cb319e435d2f88e9cde6d141be45aec6272",
+        "start": 759,
+        "end": 763,
+        "text": "金融モデルは通貨、預金、貸出、債務、決済、金融資産の台帳を管理します。\n\n実体経済モデルは物資、設備、生産、雇用を管理し、政治モデルは財政・金融政策の決定を担当します。\n\n資金の支出と物資の移転は、DS-14に従って整合性のある取引として確定します。"
+      }
+    },
+    {
+      "schema": "DS-09",
+      "section": "### LoanContract",
+      "field": "outstandingPrincipal",
+      "source": "transcript/0544-assistant.txt",
+      "line": 293,
+      "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+      "candidates": [
+        "SM-06"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "source_supported_domain_owner",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+        "text": "| `outstandingPrincipal` | 未返済元本 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "domainOwner": "SM-06",
+      "implementationRolePending": true,
+      "authority": {
+        "path": "docs/approved_sources/transcript/0566-assistant.txt",
+        "blob": "3cef5cb319e435d2f88e9cde6d141be45aec6272",
+        "start": 759,
+        "end": 763,
+        "text": "金融モデルは通貨、預金、貸出、債務、決済、金融資産の台帳を管理します。\n\n実体経済モデルは物資、設備、生産、雇用を管理し、政治モデルは財政・金融政策の決定を担当します。\n\n資金の支出と物資の移転は、DS-14に従って整合性のある取引として確定します。"
+      }
+    },
+    {
+      "schema": "DS-05",
+      "section": "### PopulationCohort",
+      "field": "populationCount",
+      "source": "transcript/0536-assistant.txt",
+      "line": 47,
+      "blob": "50f82372b038136fc4acd976205cb749f7213805",
+      "candidates": [
+        "SM-03"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "source_supported_domain_owner",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "50f82372b038136fc4acd976205cb749f7213805",
+        "text": "| `populationCount` | 所属人口 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "domainOwner": "SM-03",
+      "implementationRolePending": true,
+      "authority": {
+        "path": "docs/approved_sources/transcript/0560-assistant.txt",
+        "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+        "start": 39,
+        "end": 53,
+        "text": "## 1. 人口保存則\n\n地域ごとの人口変化は、出生・死亡・流入・流出によって決定します。\n\n\\[\nP_{t+\\Delta t}=P_t+B-D+I-E\n\\]\n\n世界全体では移住による人口増減は相殺されます。\n\n\\[\n\\Delta P_{\\mathrm{world}}=B_{\\mathrm{world}}-D_{\\mathrm{world}}\n\\]\n\n移動中の人口も世界人口に含めます。国家の分裂、統合、革命、民族変更などによって人口が突然生成・消滅することは禁止します。"
+      }
+    },
+    {
+      "schema": "DS-05",
+      "section": "### PopulationCohort",
+      "field": "ageSexDistribution",
+      "source": "transcript/0536-assistant.txt",
+      "line": 48,
+      "blob": "50f82372b038136fc4acd976205cb749f7213805",
+      "candidates": [
+        "SM-03"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "source_supported_domain_owner",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "50f82372b038136fc4acd976205cb749f7213805",
+        "text": "| `ageSexDistribution` | 年齢・性別構成 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "domainOwner": "SM-03",
+      "implementationRolePending": true,
+      "authority": {
+        "path": "docs/approved_sources/transcript/0560-assistant.txt",
+        "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+        "start": 55,
+        "end": 74,
+        "text": "## 2. 人口集団モデル\n\n個人全員をシミュレーションするのではなく、共通属性を持つ人口集団を管理します。\n\n| 属性 | 管理内容 |\n|---|---|\n| 人口 | 整数人数 |\n| 年齢 | 年齢分布 |\n| 性別 | 人口構成 |\n| 民族 | 民族所属・系譜 |\n| 言語 | 母語・使用言語 |\n| 宗教 | 所属・信仰強度 |\n| 思想 | 支持思想・支持強度 |\n| 階級 | 職業・社会階級 |\n| 法的身分 | 市民権・自由・権利 |\n| 経済 | 所得・資産・債務 |\n| 健康 | 栄養・疾患・免疫 |\n| 帰属意識 | 国家・地域・文明など |\n| 技能 | 教育・職業能力 |\n| 所在地 | 居住地・現在地 |"
+      }
+    },
+    {
+      "schema": "DS-05",
+      "section": "### MigrationFlow",
+      "field": "populationCount",
+      "source": "transcript/0536-assistant.txt",
+      "line": 458,
+      "blob": "50f82372b038136fc4acd976205cb749f7213805",
+      "candidates": [
+        "SM-03"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "source_supported_domain_owner",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "50f82372b038136fc4acd976205cb749f7213805",
+        "text": "| `populationCount` | 移動人口 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "domainOwner": "SM-03",
+      "implementationRolePending": true,
+      "authority": {
+        "path": "docs/approved_sources/transcript/0560-assistant.txt",
+        "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+        "start": 39,
+        "end": 53,
+        "text": "## 1. 人口保存則\n\n地域ごとの人口変化は、出生・死亡・流入・流出によって決定します。\n\n\\[\nP_{t+\\Delta t}=P_t+B-D+I-E\n\\]\n\n世界全体では移住による人口増減は相殺されます。\n\n\\[\n\\Delta P_{\\mathrm{world}}=B_{\\mathrm{world}}-D_{\\mathrm{world}}\n\\]\n\n移動中の人口も世界人口に含めます。国家の分裂、統合、革命、民族変更などによって人口が突然生成・消滅することは禁止します。"
+      }
+    }
+  ],
+  "invariants": [
+    {
+      "id": "POP-001",
+      "rule": "world population delta = births - deaths; include transit population",
+      "source": "docs/approved_sources/transcript/0560-assistant.txt",
+      "lines": [
+        39,
+        53
+      ]
+    },
+    {
+      "id": "FIN-001",
+      "rule": "financial and goods transfers commit consistently under DS-14",
+      "source": "docs/approved_sources/transcript/0566-assistant.txt",
+      "lines": [
+        759,
+        763
+      ]
+    },
+    {
+      "id": "FIN-002",
+      "rule": "principal repayment and default are distinct; default alone does not destroy circulating deposits",
+      "source": "docs/approved_sources/transcript/0566-assistant.txt",
+      "lines": [
+        219,
+        221
+      ]
+    }
+  ]
+}
