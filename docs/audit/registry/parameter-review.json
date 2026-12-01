@@ -226,5 +226,184 @@
       "line": 749,
       "status": "REVIEW_FIXED"
     }
+  ],
+  "sourceAudit": {
+    "baseline": "5109614e176e7d03b799b52b62307355d93500fc",
+    "candidateBlobs": {
+      "docs/audit/registry/parameters-sm02-10.json": "9a4fa62ac915a3ba0623a5cf7a2834825f28e5a0",
+      "docs/audit/registry/parameters-sm11-18.json": "1ce6385297678338f1bc43efa00607f5eaa1815a"
+    },
+    "candidateRows": 175,
+    "exactNameValueMatches": 175,
+    "statusCounts": {
+      "PROVISIONAL": 153,
+      "REVIEW_FIXED": 22
+    },
+    "sources": [
+      {
+        "path": "docs/approved_sources/transcript/0558-assistant.txt",
+        "blob": "e06910b08a6259a3b406bd082425b502aec8c897",
+        "approval": "docs/approved_sources/transcript/0559-user.txt",
+        "approvalBlob": "835a6124ec0a8f596d6946ed96914dd66fa323ab"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0560-assistant.txt",
+        "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+        "approval": "docs/approved_sources/transcript/0561-user.txt",
+        "approvalBlob": "81569ca90f3ce95212e7a41df7c24289f6904b42"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0562-assistant.txt",
+        "blob": "172c0564ffd21100d81d57f4fb000864ffdb2ed4",
+        "approval": "docs/approved_sources/transcript/0563-user.txt",
+        "approvalBlob": "1b5cc7f18b0e962902f5ee3f560add5b55901bb4"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0564-assistant.txt",
+        "blob": "e721bf2b9d95ab2b34f5732a8fdae3fbade26942",
+        "approval": "docs/approved_sources/transcript/0565-user.txt",
+        "approvalBlob": "201f223fe0be43b3c6100a90658aad33707b9005"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0566-assistant.txt",
+        "blob": "3cef5cb319e435d2f88e9cde6d141be45aec6272",
+        "approval": "docs/approved_sources/transcript/0567-user.txt",
+        "approvalBlob": "dec670d1d7ec2a00ce33793a33437aa7724e75a0"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0568-assistant.txt",
+        "blob": "93bd21acafe1caa81716511204513de991c7382d",
+        "approval": "docs/approved_sources/transcript/0569-user.txt",
+        "approvalBlob": "55dc5c7dd64bc76ac12fc8af0cea9567341b476a"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0570-assistant.txt",
+        "blob": "9cc3d0d7bf22609fef83d90b5b236dad7e49d2ab",
+        "approval": "docs/approved_sources/transcript/0571-user.txt",
+        "approvalBlob": "a24a5634e1b36f467e033770da54ec39a9a25ef5"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0572-assistant.txt",
+        "blob": "1ce2ae6ead07a51016d74ce6d52407cc782090bb",
+        "approval": "docs/approved_sources/transcript/0573-user.txt",
+        "approvalBlob": "e55307cba6475bfec7d0d5f5b44b1410dbb775b3"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0574-assistant.txt",
+        "blob": "7fdd8f766f63f60e740ac7983439c27ac7d650c9",
+        "approval": "docs/approved_sources/transcript/0575-user.txt",
+        "approvalBlob": "37f049a4c3c95209a045920bed64cea535927dfe"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0576-assistant.txt",
+        "blob": "c26d88ebe99e175e6f3e7ecaa2a9646573f5a550",
+        "approval": "docs/approved_sources/transcript/0577-user.txt",
+        "approvalBlob": "f48e11e2cac137f05974fdc8529fe6435ea68c7a"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0578-assistant.txt",
+        "blob": "9e2bf840bf2851b9f7473f1f7a784ae6f3e6f9ca",
+        "approval": "docs/approved_sources/transcript/0579-user.txt",
+        "approvalBlob": "bf7134f57889529323bfcccc29121dd02960f315"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0580-assistant.txt",
+        "blob": "d93faf1693cce3c53dce1f05fa56f63c1263aa52",
+        "approval": "docs/approved_sources/transcript/0581-user.txt",
+        "approvalBlob": "90c619f4a585fe22162a0982690c7f734e97f0e0"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0582-assistant.txt",
+        "blob": "8d4fde92b386cbea58d4a8709e976add950d8736",
+        "approval": "docs/approved_sources/transcript/0583-user.txt",
+        "approvalBlob": "288f22561b6e3af2bf92c75f28070bf51da6e44e"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0584-assistant.txt",
+        "blob": "669f3280c882f4728d94f2bb10a98a31bcb8374a",
+        "approval": "docs/approved_sources/transcript/0585-user.txt",
+        "approvalBlob": "b00ee2dddb1a4208898f1b732c5e6a79c20d049a"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0586-assistant.txt",
+        "blob": "093fcbebef2a87f81f8b300cb04563f2c3f303c7",
+        "approval": "docs/approved_sources/transcript/0587-user.txt",
+        "approvalBlob": "c1ccc0f74891a3691d578cf58c7efedd533dca56"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0588-assistant.txt",
+        "blob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+        "approval": "docs/approved_sources/transcript/0589-user.txt",
+        "approvalBlob": "6e847c2d2a86e8c6c5b7587ea30d3163b664b186"
+      },
+      {
+        "path": "docs/approved_sources/transcript/0590-assistant.txt",
+        "blob": "c85b7a5b7e05aba1338530e1f7f0871dbd683059",
+        "approval": "docs/approved_sources/transcript/0591-user.txt",
+        "approvalBlob": "31d98acc8d26a310245132272b882f0f2426873a"
+      }
+    ],
+    "scope": "Extracted SM-02–18 candidate tables. Embedded coefficients and IM parameters are outside this row count. Approval files were located, and their full semantic scope was not inferred from the adoption marker."
+  },
+  "contextualDecisions": [
+    {
+      "name": "生産性改善の持続確認",
+      "disposition": "distinct_provisional_parameters",
+      "evidence": [
+        "0562-assistant.txt:875–890",
+        "0564-assistant.txt:697–708"
+      ],
+      "finding": "SM-04農業とSM-05産業の持続確認は評価対象が異なる。同じ10年でも連動設定にはしない。両方とも暫定候補。"
+    },
+    {
+      "name": "自動世俗化係数",
+      "disposition": "single_fixed_condition",
+      "evidence": [
+        "0572-assistant.txt:432–443",
+        "0584-assistant.txt:694–703,746"
+      ],
+      "finding": "SM-09の0をSM-15が明示的に継承。時間や科学技術だけによる自動世俗化を無効化する同一条件。社会的原因による信仰の変化は許容。"
+    },
+    {
+      "name": "原初文明の歴史的系譜数",
+      "disposition": "single_fixed_condition",
+      "evidence": [
+        "0574-assistant.txt:915–923",
+        "0582-assistant.txt:584–590,640",
+        "0610-assistant.txt:95–109"
+      ],
+      "finding": "六系譜は固定条件。後発文明や国家の数に適用する上限ではない。"
+    },
+    {
+      "name": "解放戦争失敗による方針転換",
+      "disposition": "single_fixed_condition",
+      "evidence": [
+        "0574-assistant.txt:736以降,921–923",
+        "0580-assistant.txt:569,624,665"
+      ],
+      "finding": "SM-13はSM-10の三度の失敗規則を継承する。同一規則の重複発火を避け、発火条件と遷移の実装は原文で追跡する。"
+    },
+    {
+      "name": "土壌自然回復",
+      "disposition": "approved_provisional_override",
+      "evidence": [
+        "decisions/C-008.md",
+        "registry/effective-overrides.json",
+        "0562-assistant.txt:877",
+        "0586-assistant.txt:628"
+      ],
+      "finding": "SM-16の年0.01を暫定使用。SM-04の年0.02は同じ土壌に適用しない。"
+    },
+    {
+      "name": "完全チェックポイント",
+      "disposition": "approved_provisional_override",
+      "evidence": [
+        "decisions/C-001.md",
+        "registry/effective-overrides.json",
+        "0594-assistant.txt:358",
+        "0604-assistant.txt:113"
+      ],
+      "finding": "250シミュレーション年を適応型処理の初期値とする。適応条件と性能は未検証。"
+    }
   ]
 }
