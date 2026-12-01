@@ -4520,5 +4520,431 @@
         ]
       }
     ]
+  },
+  "financialContextualFollowup": {
+    "baseline": "1aaab015cfd445b12682e6606788a8e53068d4b8",
+    "queueBlob": "8c638e772873b8a854fb5d3afddaccb01d049a2e",
+    "groups": [
+      {
+        "field": "currencyRelations",
+        "classification": "separate_relation_roles",
+        "finding": "市場の利用通貨と中央銀行の管理対象通貨は別関係。外国通貨の流通だけで発行・管理権限を作らない。",
+        "unresolved": "共通の通貨IDを参照する。複数通貨を扱う市場の更新担当は別途確定。",
+        "occurrences": [
+          {
+            "schema": "DS-08",
+            "section": "### Market",
+            "source": "transcript/0542-assistant.txt",
+            "line": 505,
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### CentralBank",
+            "source": "transcript/0544-assistant.txt",
+            "line": 345,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0542-assistant.txt",
+            "lines": [
+              497,
+              509
+            ],
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+            "approval": "docs/approved_sources/transcript/0543-user.txt",
+            "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              338,
+              350
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          }
+        ]
+      },
+      {
+        "field": "currencyId",
+        "classification": "identity_and_references",
+        "finding": "Currencyでは通貨そのものの永久ID。勘定・融資・財政・債券では、記帳・借入・会計・発行通貨への参照。",
+        "unresolved": "会計通貨や決済通貨が異なる場合の評価と換算は取引設計で確認。IDの出現を通貨発行件数として集計しない。",
+        "occurrences": [
+          {
+            "schema": "DS-09",
+            "section": "### Currency",
+            "source": "transcript/0544-assistant.txt",
+            "line": 67,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FinancialAccount",
+            "source": "transcript/0544-assistant.txt",
+            "line": 180,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### LoanContract",
+            "source": "transcript/0544-assistant.txt",
+            "line": 291,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### FiscalAccount",
+            "source": "transcript/0544-assistant.txt",
+            "line": 467,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "source": "transcript/0544-assistant.txt",
+            "line": 546,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              63,
+              78
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              175,
+              184
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              287,
+              300
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              461,
+              474
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              541,
+              553
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          }
+        ]
+      },
+      {
+        "field": "issuerId",
+        "classification": "separate_issuance_roles",
+        "finding": "通貨の発行主体と債券の発行主体は、同じ主体が兼ねても別の発行行為。",
+        "unresolved": "債券発行を通貨発行として処理しない。公債購入時の貸借と決済を試験で確認する。",
+        "occurrences": [
+          {
+            "schema": "DS-09",
+            "section": "### Currency",
+            "source": "transcript/0544-assistant.txt",
+            "line": 68,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "source": "transcript/0544-assistant.txt",
+            "line": 544,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              63,
+              78
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              541,
+              557
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          }
+        ]
+      },
+      {
+        "field": "collateralRelations",
+        "classification": "candidate_shared_legal_relation",
+        "finding": "Assetの担保権とDebtInstrumentの担保は同じ権利を双方から参照する場合がある。資産の所有権、利用権、担保権は別。",
+        "unresolved": "同じ担保権を二重登録しない方向を採る。共有担保、複数債務、順位競合を扱う関係IDと書き込み契約は未確定。",
+        "occurrences": [
+          {
+            "schema": "DS-09",
+            "section": "### Asset",
+            "source": "transcript/0544-assistant.txt",
+            "line": 136,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "source": "transcript/0544-assistant.txt",
+            "line": 550,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              122,
+              142
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              541,
+              553
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          }
+        ]
+      },
+      {
+        "field": "holderId",
+        "classification": "separate_subject_roles",
+        "finding": "金融勘定の名義主体、知識保有主体、記憶を継承する主体は別の関係。",
+        "unresolved": "語の一致を理由に共通属性として統合しない。各関係の対象型と有効期間を実装設計で確認。",
+        "occurrences": [
+          {
+            "schema": "DS-09",
+            "section": "### FinancialAccount",
+            "source": "transcript/0544-assistant.txt",
+            "line": 178,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-11",
+            "section": "### KnowledgeHolding",
+            "source": "transcript/0548-assistant.txt",
+            "line": 112,
+            "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee"
+          },
+          {
+            "schema": "DS-13",
+            "section": "### CollectiveMemory",
+            "source": "transcript/0552-assistant.txt",
+            "line": 573,
+            "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              175,
+              184
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0548-assistant.txt",
+            "lines": [
+              108,
+              116
+            ],
+            "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+            "approval": "docs/approved_sources/transcript/0549-user.txt",
+            "approvalBlob": "568bea17e187fcc31b34a82c89d4fe9364e91236"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0552-assistant.txt",
+            "lines": [
+              570,
+              580
+            ],
+            "blob": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+            "approval": "docs/approved_sources/transcript/0553-user.txt",
+            "approvalBlob": "5387c86807b90e680cdaf85db3c2044f40f3d316"
+          }
+        ]
+      },
+      {
+        "field": "time",
+        "classification": "separate_event_times",
+        "finding": "台帳取引の時点と為替レートの観測時点は共通世界時間上の別の出来事。",
+        "unresolved": "取引日・決済日・参考レートの時点差を許容する。台帳の換算根拠を試験で追跡する。",
+        "occurrences": [
+          {
+            "schema": "DS-09",
+            "section": "### LedgerTransaction",
+            "source": "transcript/0544-assistant.txt",
+            "line": 191,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### ExchangeRateObservation",
+            "source": "transcript/0544-assistant.txt",
+            "line": 402,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              186,
+              198
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              396,
+              408
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          }
+        ]
+      },
+      {
+        "field": "maturityTime",
+        "classification": "distinct_contract_terms",
+        "finding": "貸付の満期と債券の償還期限は別契約。それぞれの契約を起点に期日処理を判定する。",
+        "unresolved": "同一の経済的債権を別の表現で持つ場合の対応付けは未確定。期限が同じだけでは同一債務と判定しない。",
+        "occurrences": [
+          {
+            "schema": "DS-09",
+            "section": "### LoanContract",
+            "source": "transcript/0544-assistant.txt",
+            "line": 295,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "source": "transcript/0544-assistant.txt",
+            "line": 549,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              287,
+              300
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              541,
+              553
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          }
+        ]
+      },
+      {
+        "field": "seniority",
+        "classification": "distinct_terms_shared_ordering",
+        "finding": "両契約とも弁済順位だが、同じ順位値は同じ債務を意味しない。比較に使う法的範囲と優先規則が必要。",
+        "unresolved": "担保順位と破綻時の弁済順位を型・適用条件で照合する。単一の順序として無条件に共用しない。",
+        "occurrences": [
+          {
+            "schema": "DS-09",
+            "section": "### LoanContract",
+            "source": "transcript/0544-assistant.txt",
+            "line": 299,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          },
+          {
+            "schema": "DS-09",
+            "section": "### DebtInstrument",
+            "source": "transcript/0544-assistant.txt",
+            "line": 551,
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              287,
+              300
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "lines": [
+              541,
+              553
+            ],
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          }
+        ]
+      }
+    ]
   }
 }

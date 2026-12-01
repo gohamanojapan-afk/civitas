@@ -25,8 +25,8 @@
       "scripts": 1,
       "exitCode": 0
     },
-    "contextualSameNameGroups": 6,
-    "contextualSameNameOccurrences": 17,
+    "contextualSameNameGroups": 14,
+    "contextualSameNameOccurrences": 37,
     "targetedDifferentNameComparisons": 4,
     "parameterCandidateExactSourceMatches": 175,
     "contextualParameterDecisions": 6,
@@ -63,11 +63,11 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Continue semantic ownership and duplicate review, prioritizing shipment quantities, religious membership, and finance. Inspect embedded model and integration parameters and recheck IM-10 foundation readiness.",
-    "startRegistry": "docs/audit/registry/field-semantic-review-003.json"
+    "action": "Continue owner-boundary review for shipment and religious affiliation; check embedded model coefficients and tie finance settlement and collateral test obligations to the foundation gate.",
+    "startRegistry": "docs/audit/phase-5-00c-state-boundaries.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "c6a226b21d67b0c78a412aff65b56d9b902fe7c7",
+  "lastAuditedInputCommit": "1aaab015cfd445b12682e6606788a8e53068d4b8",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -75,7 +75,7 @@
     "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
     "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
   },
-  "previousRemoteCheckpoint": "9d79cdcc6ab003eaf81e912379d33f34f9f113fd",
+  "previousRemoteCheckpoint": "1aaab015cfd445b12682e6606788a8e53068d4b8",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -114,7 +114,7 @@
     },
     {
       "measure": "Same-name groups with supplemental contextual review",
-      "done": 6,
+      "done": 14,
       "total": 120,
       "basis": "field-name-review-queue and contextualFollowup in field-semantic-review-003"
     },
