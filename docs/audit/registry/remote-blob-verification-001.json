@@ -1,0 +1,11 @@
+{
+  "scope": "first eight manifest entries",
+  "method": "Compare remote Git blob SHA against locally computed SHA1 of Git blob header and archived bytes; independently compare local SHA256 with manifest",
+  "results": {
+    "blob_matches": 8,
+    "local_sha256_matches": 8,
+    "remaining": 146
+  },
+  "source": "remote-blob-sample.json",
+  "direct_remote_sha256_recomputed": false
+}
