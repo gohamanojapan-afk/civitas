@@ -1,0 +1,2592 @@
+{
+  "baseline": "7a0409d7ff07e9ff20c20b5631b0a28a21c268ee",
+  "scope": "Domain grouping and twelve priority semantic reviews; no final owner assignment",
+  "sourceBlobs": [
+    "7812330bb7e0ce44e2f279cf3a7e292ff335e690",
+    "262b58752698f7bc81646ee61762990d38072678",
+    "2545b9fc25d576e30b573499dc1f5d77c8b41a6c",
+    "03dbc7884fd063896399994cfce062a0425c547c"
+  ],
+  "groups": [
+    {
+      "schema": "DS-03",
+      "section": "### Union — 国際組織",
+      "model": "SM-11",
+      "fields": [
+        {
+          "field": "unionId",
+          "line": 348,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "foundationEventId",
+          "line": 349,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "foundationAttributes",
+          "line": 350,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "integrationStage",
+          "line": 351,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "charterId",
+          "line": 352,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "membershipRelations",
+          "line": 353,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "institutionIds",
+          "line": 354,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "decisionRuleId",
+          "line": 355,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "sovereigntyRelations",
+          "line": 356,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "hegemonicRelations",
+          "line": 357,
+          "source": "transcript/0532-assistant.txt"
+        },
+        {
+          "field": "successorIds",
+          "line": 358,
+          "source": "transcript/0532-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-04",
+      "section": "### Person",
+      "model": "SM-10",
+      "fields": [
+        {
+          "field": "personId",
+          "line": 43,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "birthTime",
+          "line": 44,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "deathTime",
+          "line": 45,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "birthLocationId",
+          "line": 46,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "residenceId",
+          "line": 47,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "currentLocationId",
+          "line": 48,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "cohortId",
+          "line": 49,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "familyRelations",
+          "line": 50,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "abilityProfile",
+          "line": 51,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "personalityProfile",
+          "line": 52,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "healthProfile",
+          "line": 53,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "educationRelations",
+          "line": 54,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "affiliationRelations",
+          "line": 55,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "identityRelations",
+          "line": 56,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "assetAccountId",
+          "line": 57,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "lifeStatus",
+          "line": 58,
+          "source": "transcript/0534-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-04",
+      "section": "### Family — 家系",
+      "model": "SM-10",
+      "fields": [
+        {
+          "field": "familyId",
+          "line": 186,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "founderRelations",
+          "line": 187,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "parentFamilyIds",
+          "line": 188,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "branchRelations",
+          "line": 189,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "memberRelations",
+          "line": 190,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "reputationProfile",
+          "line": 191,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "traditionRelations",
+          "line": 192,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "collectiveAssetAccountId",
+          "line": 193,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "historicalClaimIds",
+          "line": 194,
+          "source": "transcript/0534-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-04",
+      "section": "### Dynasty — 王朝",
+      "model": "SM-10",
+      "fields": [
+        {
+          "field": "dynastyId",
+          "line": 200,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "familyRelations",
+          "line": 201,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "founderId",
+          "line": 202,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "reignRelations",
+          "line": 203,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "successionRuleIds",
+          "line": 204,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "recognitionRelations",
+          "line": 205,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "claimRelations",
+          "line": 206,
+          "source": "transcript/0534-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 207,
+          "source": "transcript/0534-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-05",
+      "section": "### PopulationCohort",
+      "model": "SM-03",
+      "fields": [
+        {
+          "field": "cohortId",
+          "line": 46,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "populationCount",
+          "line": 47,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "ageSexDistribution",
+          "line": 48,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "residenceId",
+          "line": 49,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "presenceRelations",
+          "line": 50,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "ancestryProfile",
+          "line": 51,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "ethnicRelations",
+          "line": 52,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "languageProfile",
+          "line": 53,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "religiousProfile",
+          "line": 54,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "ideologyProfile",
+          "line": 55,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "classProfile",
+          "line": 56,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "occupationProfile",
+          "line": 57,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "legalStatusRelations",
+          "line": 58,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "identityProfile",
+          "line": 59,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "educationProfile",
+          "line": 60,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "healthProfile",
+          "line": 61,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "assetAccountId",
+          "line": 62,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "originRelations",
+          "line": 63,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "lineageRelations",
+          "line": 64,
+          "source": "transcript/0536-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-05",
+      "section": "### EthnicGroup",
+      "model": "SM-03",
+      "fields": [
+        {
+          "field": "ethnicGroupId",
+          "line": 187,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "originTime",
+          "line": 188,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "originRegionIds",
+          "line": 189,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "parentGroupIds",
+          "line": 190,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "languageRelations",
+          "line": 191,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "cultureRelations",
+          "line": 192,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "ancestryRelations",
+          "line": 193,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "homelandClaims",
+          "line": 194,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "historicalMemoryIds",
+          "line": 195,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "diasporaRelations",
+          "line": 196,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "successorGroupIds",
+          "line": 197,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 198,
+          "source": "transcript/0536-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-05",
+      "section": "### Language",
+      "model": "SM-03",
+      "fields": [
+        {
+          "field": "languageId",
+          "line": 239,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "parentLanguageIds",
+          "line": 240,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "originRegionIds",
+          "line": 241,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "linguisticRelations",
+          "line": 242,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "writingSystemIds",
+          "line": 243,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "standardizationLevel",
+          "line": 244,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "literaryTraditionIds",
+          "line": 245,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "officialUseRelations",
+          "line": 246,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 247,
+          "source": "transcript/0536-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-05",
+      "section": "### MigrationFlow",
+      "model": "SM-03",
+      "fields": [
+        {
+          "field": "migrationId",
+          "line": 451,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "sourceCohortIds",
+          "line": 452,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "originLocationId",
+          "line": 453,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "destinationId",
+          "line": 454,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "routeId",
+          "line": 455,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "departureTime",
+          "line": 456,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "arrivalTime",
+          "line": 457,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "populationCount",
+          "line": 458,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "motivationProfile",
+          "line": 459,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "voluntariness",
+          "line": 460,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "assetTransferIds",
+          "line": 461,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "legalStatusChanges",
+          "line": 462,
+          "source": "transcript/0536-assistant.txt"
+        },
+        {
+          "field": "relatedEventIds",
+          "line": 463,
+          "source": "transcript/0536-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-06",
+      "section": "### Idea",
+      "model": "SM-08",
+      "fields": [
+        {
+          "field": "ideaId",
+          "line": 43,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "founderRelations",
+          "line": 44,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "originTime",
+          "line": 45,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "originLocationId",
+          "line": 46,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "parentIdeaIds",
+          "line": 47,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "domainTags",
+          "line": 48,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "doctrineProfile",
+          "line": 49,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "foundationEventIds",
+          "line": 50,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "artifactRelations",
+          "line": 51,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "schoolRelations",
+          "line": 52,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "revisionRelations",
+          "line": 53,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 54,
+          "source": "transcript/0538-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-06",
+      "section": "### PoliticalOrganization",
+      "model": "SM-08",
+      "fields": [
+        {
+          "field": "organizationId",
+          "line": 228,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "organizationTypes",
+          "line": 229,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "founderRelations",
+          "line": 230,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "leadershipRelations",
+          "line": 231,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "ideaRelations",
+          "line": 232,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "platformId",
+          "line": 233,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "membershipRelations",
+          "line": 234,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "factionRelations",
+          "line": 235,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "jurisdictionRelations",
+          "line": 236,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "assetAccountId",
+          "line": 237,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "organizationalCapacity",
+          "line": 238,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "traitProfile",
+          "line": 239,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "predecessorRelations",
+          "line": 240,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "successorRelations",
+          "line": 241,
+          "source": "transcript/0538-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-06",
+      "section": "### Faction",
+      "model": "SM-08",
+      "fields": [
+        {
+          "field": "factionId",
+          "line": 310,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "parentOrganizationId",
+          "line": 311,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "leaderRelations",
+          "line": 312,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "ideaRelations",
+          "line": 313,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "policyProfile",
+          "line": 314,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "membershipRelations",
+          "line": 315,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "resourceRelations",
+          "line": 316,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "loyaltyRelations",
+          "line": 317,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "rivalryRelations",
+          "line": 318,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "originEventId",
+          "line": 319,
+          "source": "transcript/0538-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-06",
+      "section": "### Legislature",
+      "model": "SM-08",
+      "fields": [
+        {
+          "field": "legislatureId",
+          "line": 420,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "jurisdictionId",
+          "line": 421,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "chamberIds",
+          "line": 422,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "representationRuleId",
+          "line": 423,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "legislativeAuthority",
+          "line": 424,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "effectiveInfluence",
+          "line": 425,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "votingRuleId",
+          "line": 426,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "termRelations",
+          "line": 427,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "coalitionRelations",
+          "line": 428,
+          "source": "transcript/0538-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 429,
+          "source": "transcript/0538-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### Currency",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "currencyId",
+          "line": 67,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "issuerId",
+          "line": 68,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "originTime",
+          "line": 69,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "currencyType",
+          "line": 70,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "unitName",
+          "line": 71,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "backingAssetRelations",
+          "line": 72,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "issuanceRuleId",
+          "line": 73,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "convertibilityRules",
+          "line": 74,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "legalTenderRelations",
+          "line": 75,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "acceptanceRelations",
+          "line": 76,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "parentCurrencyIds",
+          "line": 77,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 78,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### Asset",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "assetId",
+          "line": 130,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "assetType",
+          "line": 131,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "underlyingEntityId",
+          "line": 132,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "ownerRelations",
+          "line": 133,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "beneficiaryRelations",
+          "line": 134,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "usageRelations",
+          "line": 135,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "collateralRelations",
+          "line": 136,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "valuationRelations",
+          "line": 137,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "originEventId",
+          "line": 138,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 139,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### FinancialAccount",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "accountId",
+          "line": 177,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "holderId",
+          "line": 178,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "accountType",
+          "line": 179,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "currencyId",
+          "line": 180,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "balance",
+          "line": 181,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "institutionId",
+          "line": 182,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "restrictionRelations",
+          "line": 183,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 184,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### LedgerTransaction",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "transactionId",
+          "line": 190,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "time",
+          "line": 191,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "postingEntries",
+          "line": 192,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "counterpartyIds",
+          "line": 193,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "contractId",
+          "line": 194,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "settlementStatus",
+          "line": 195,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "originEventId",
+          "line": 196,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### FinancialInstitution",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "institutionId",
+          "line": 220,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "enterpriseId",
+          "line": 221,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "institutionType",
+          "line": 222,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "jurisdictionIds",
+          "line": 223,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "depositAccountIds",
+          "line": 224,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "loanContractIds",
+          "line": 225,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "reserveAccountIds",
+          "line": 226,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "capitalAccounts",
+          "line": 227,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "settlementRelations",
+          "line": 228,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "regulatoryRelations",
+          "line": 229,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 230,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### LoanContract",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "loanId",
+          "line": 288,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "lenderId",
+          "line": 289,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "borrowerId",
+          "line": 290,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "currencyId",
+          "line": 291,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "principal",
+          "line": 292,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "outstandingPrincipal",
+          "line": 293,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "interestRule",
+          "line": 294,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "maturityTime",
+          "line": 295,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "repaymentSchedule",
+          "line": 296,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "collateralIds",
+          "line": 297,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "guarantorIds",
+          "line": 298,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "seniority",
+          "line": 299,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 300,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### CentralBank",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "centralBankId",
+          "line": 344,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "currencyRelations",
+          "line": 345,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "jurisdictionIds",
+          "line": 346,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "mandateProfile",
+          "line": 347,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "independenceProfile",
+          "line": 348,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "policyRate",
+          "line": 349,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "reserveRequirements",
+          "line": 350,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "assetPortfolioIds",
+          "line": 351,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "foreignReserveIds",
+          "line": 352,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "emergencyLendingRules",
+          "line": 353,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### ExchangeRateObservation",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "baseCurrencyId",
+          "line": 396,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "quoteCurrencyId",
+          "line": 397,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "marketId",
+          "line": 398,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "exchangeRate",
+          "line": 399,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "transactionVolume",
+          "line": 400,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "spread",
+          "line": 401,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "time",
+          "line": 402,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "rateType",
+          "line": 403,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### FiscalAccount",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "fiscalAccountId",
+          "line": 465,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "governmentId",
+          "line": 466,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "currencyId",
+          "line": 467,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "revenueAccounts",
+          "line": 468,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "expenditureAccounts",
+          "line": 469,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "treasuryAssets",
+          "line": 470,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "debtRelations",
+          "line": 471,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "transferRelations",
+          "line": 472,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "budgetPolicyId",
+          "line": 473,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "fiscalPeriod",
+          "line": 474,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### DebtInstrument",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "instrumentId",
+          "line": 543,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "issuerId",
+          "line": 544,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "holderRelations",
+          "line": 545,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "currencyId",
+          "line": 546,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "faceValue",
+          "line": 547,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "couponRule",
+          "line": 548,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "maturityTime",
+          "line": 549,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "collateralRelations",
+          "line": 550,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "seniority",
+          "line": 551,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "marketPriceHistory",
+          "line": 552,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "defaultStatus",
+          "line": 553,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-09",
+      "section": "### EquityInstrument",
+      "model": "SM-06",
+      "fields": [
+        {
+          "field": "equityId",
+          "line": 636,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "enterpriseId",
+          "line": 637,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "shareClass",
+          "line": 638,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "issuedUnits",
+          "line": 639,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "holderRelations",
+          "line": 640,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "votingRights",
+          "line": 641,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "dividendRights",
+          "line": 642,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "transferRestrictions",
+          "line": 643,
+          "source": "transcript/0544-assistant.txt"
+        },
+        {
+          "field": "listingRelations",
+          "line": 644,
+          "source": "transcript/0544-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-10",
+      "section": "### DiplomaticRelation",
+      "model": "SM-12",
+      "fields": [
+        {
+          "field": "relationId",
+          "line": 38,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "sourceActorId",
+          "line": 39,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "targetActorId",
+          "line": 40,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "relationProfile",
+          "line": 41,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "historicalEventIds",
+          "line": 42,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "treatyIds",
+          "line": 43,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "perceivedProfile",
+          "line": 44,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "lastUpdatedAt",
+          "line": 45,
+          "source": "transcript/0546-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-10",
+      "section": "### Treaty",
+      "model": "SM-12",
+      "fields": [
+        {
+          "field": "treatyId",
+          "line": 100,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "participantIds",
+          "line": 101,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "signatories",
+          "line": 102,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "clauseIds",
+          "line": 103,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "signedAt",
+          "line": 104,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "effectiveFrom",
+          "line": 105,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "expiresAt",
+          "line": 106,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "ratificationStatus",
+          "line": 107,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "withdrawalRules",
+          "line": 108,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "enforcementRules",
+          "line": 109,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 110,
+          "source": "transcript/0546-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-10",
+      "section": "### War",
+      "model": "SM-13",
+      "fields": [
+        {
+          "field": "warId",
+          "line": 222,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "warTypeTags",
+          "line": 223,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "originEventIds",
+          "line": 224,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "coalitionIds",
+          "line": 225,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "participantIds",
+          "line": 226,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "objectiveIds",
+          "line": 227,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "theaterIds",
+          "line": 228,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "startedAt",
+          "line": 229,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "endedAt",
+          "line": 230,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "parentConflictIds",
+          "line": 231,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "peaceSettlementIds",
+          "line": 232,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 233,
+          "source": "transcript/0546-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-10",
+      "section": "### MilitaryOrganization",
+      "model": "SM-13",
+      "fields": [
+        {
+          "field": "organizationId",
+          "line": 295,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "founderId",
+          "line": 296,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "legalAuthorityId",
+          "line": 297,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "commanderId",
+          "line": 298,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "personnelCohortIds",
+          "line": 299,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "equipmentInventoryIds",
+          "line": 300,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "fundingAccountIds",
+          "line": 301,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "loyaltyRelations",
+          "line": 302,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "operationalRegions",
+          "line": 303,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "militaryProfile",
+          "line": 304,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 305,
+          "source": "transcript/0546-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-10",
+      "section": "### NonStateActor",
+      "model": "SM-14",
+      "fields": [
+        {
+          "field": "actorId",
+          "line": 622,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "actorTypeTags",
+          "line": 623,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "founderIds",
+          "line": 624,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "leaderIds",
+          "line": 625,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "parentActorIds",
+          "line": 626,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "objectiveIds",
+          "line": 627,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "ideologyRelations",
+          "line": 628,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "religionRelations",
+          "line": 629,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "supportRelations",
+          "line": 630,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "governanceRelations",
+          "line": 631,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "financialAccountIds",
+          "line": 632,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "militaryOrganizationIds",
+          "line": 633,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "externalSupportIds",
+          "line": 634,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "recognitionRelations",
+          "line": 635,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 636,
+          "source": "transcript/0546-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-10",
+      "section": "### DiplomaticIncident",
+      "model": "SM-12",
+      "fields": [
+        {
+          "field": "incidentId",
+          "line": 747,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "locationId",
+          "line": 748,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "affectedActorIds",
+          "line": 749,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "legalTerritorialOwnerId",
+          "line": 750,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "effectiveControllerIds",
+          "line": 751,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "responsibleActorIds",
+          "line": 752,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "evidenceIds",
+          "line": 753,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "responseIds",
+          "line": 754,
+          "source": "transcript/0546-assistant.txt"
+        },
+        {
+          "field": "resolutionStatus",
+          "line": 755,
+          "source": "transcript/0546-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-11",
+      "section": "### DisasterEvent",
+      "model": "SM-16",
+      "fields": [
+        {
+          "field": "disasterId",
+          "line": 725,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "disasterType",
+          "line": 726,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "originLocationId",
+          "line": 727,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "affectedRegionIds",
+          "line": 728,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "hazardMagnitude",
+          "line": 729,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "startedAt",
+          "line": 730,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "endedAt",
+          "line": 731,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "exposureProfile",
+          "line": 732,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "impactIds",
+          "line": 733,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "responseIds",
+          "line": 734,
+          "source": "transcript/0548-assistant.txt"
+        },
+        {
+          "field": "recoveryProgramIds",
+          "line": 735,
+          "source": "transcript/0548-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-13",
+      "section": "### HistoricalEvent",
+      "model": "SM-18",
+      "fields": [
+        {
+          "field": "eventId",
+          "line": 51,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "categoryIds",
+          "line": 52,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "startedAt",
+          "line": 53,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "endedAt",
+          "line": 54,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "locationIds",
+          "line": 55,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "participantIds",
+          "line": 56,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "affectedEntityIds",
+          "line": 57,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "causeEventIds",
+          "line": 58,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "parentEventId",
+          "line": 59,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "outcomeRefs",
+          "line": 60,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "severityAtOccurrence",
+          "line": 61,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "impactProfile",
+          "line": 62,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "sourceRefs",
+          "line": 63,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "visibility",
+          "line": 64,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "originSystem",
+          "line": 65,
+          "source": "transcript/0552-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-13",
+      "section": "### Legacy",
+      "model": "SM-18",
+      "fields": [
+        {
+          "field": "legacyId",
+          "line": 346,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "ruleId",
+          "line": 347,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "categoryIds",
+          "line": 348,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "subjectIds",
+          "line": 349,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "scopeIds",
+          "line": 350,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "startedAt",
+          "line": 351,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "achievedAt",
+          "line": 352,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "endedAt",
+          "line": 353,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "metricValues",
+          "line": 354,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "relatedEventIds",
+          "line": 355,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "predecessorLegacyIds",
+          "line": 356,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "status",
+          "line": 357,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "historicalAssessments",
+          "line": 358,
+          "source": "transcript/0552-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-13",
+      "section": "### HistoricalSource",
+      "model": "SM-18",
+      "fields": [
+        {
+          "field": "sourceId",
+          "line": 550,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "artifactId",
+          "line": 551,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "authorIds",
+          "line": 552,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "createdAt",
+          "line": 553,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "describedEventIds",
+          "line": 554,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "sourceType",
+          "line": 555,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "accessibility",
+          "line": 556,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "preservationStatus",
+          "line": 557,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "provenanceRefs",
+          "line": 558,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "authenticity",
+          "line": 559,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "assessmentRefs",
+          "line": 560,
+          "source": "transcript/0552-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-13",
+      "section": "### CollectiveMemory",
+      "model": "SM-18",
+      "fields": [
+        {
+          "field": "memoryId",
+          "line": 572,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "holderId",
+          "line": 573,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "eventIds",
+          "line": 574,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "interpretationIds",
+          "line": 575,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "awareness",
+          "line": 576,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "emotionalValence",
+          "line": 577,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "transmissionStrength",
+          "line": 578,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "politicalSalience",
+          "line": 579,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "commemorationIds",
+          "line": 580,
+          "source": "transcript/0552-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    },
+    {
+      "schema": "DS-13",
+      "section": "### HistoriaVolume",
+      "model": "SM-18",
+      "fields": [
+        {
+          "field": "volumeId",
+          "line": 721,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "title",
+          "line": 722,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "subjectIds",
+          "line": 723,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "periodStart",
+          "line": 724,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "periodEnd",
+          "line": 725,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "perspectiveType",
+          "line": 726,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "authorIds",
+          "line": 727,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "chapterIds",
+          "line": 728,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "sourceEventIds",
+          "line": 729,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "sourceArtifactIds",
+          "line": 730,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "snapshotRefs",
+          "line": 731,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "generatedAt",
+          "line": 732,
+          "source": "transcript/0552-assistant.txt"
+        },
+        {
+          "field": "generatorVersion",
+          "line": 733,
+          "source": "transcript/0552-assistant.txt"
+        }
+      ],
+      "status": "domain_supported_not_field_confirmed"
+    }
+  ],
+  "reviewed": [
+    {
+      "schema": "DS-05",
+      "section": "### PopulationCohort",
+      "field": "populationCount",
+      "source": "transcript/0536-assistant.txt",
+      "line": 47,
+      "blob": "50f82372b038136fc4acd976205cb749f7213805",
+      "candidates": [
+        "SM-03"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "supported_candidate_not_final",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "50f82372b038136fc4acd976205cb749f7213805",
+        "text": "| `populationCount` | 所属人口 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "proposedOwner": "SM-03",
+      "reason": "人口正本",
+      "domainEvidence": {
+        "domain": "人口・死亡・出生",
+        "owner": "SM-03",
+        "line": 74,
+        "text": "| 人口・死亡・出生 | SM-03 |"
+      }
+    },
+    {
+      "schema": "DS-05",
+      "section": "### MigrationFlow",
+      "field": "populationCount",
+      "source": "transcript/0536-assistant.txt",
+      "line": 458,
+      "blob": "50f82372b038136fc4acd976205cb749f7213805",
+      "candidates": [
+        "SM-03"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "supported_candidate_not_final",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "50f82372b038136fc4acd976205cb749f7213805",
+        "text": "| `populationCount` | 移動人口 |",
+        "match": true
+      },
+      "review": "single_domain_candidate_reviewed",
+      "engineFunction": null,
+      "proposedOwner": "SM-03",
+      "reason": "移動人口; SM-08責任表にも移住",
+      "domainEvidence": {
+        "domain": "人口・死亡・出生",
+        "owner": "SM-03",
+        "line": 74,
+        "text": "| 人口・死亡・出生 | SM-03 |"
+      }
+    },
+    {
+      "schema": "DS-02",
+      "section": "### Tile — 基本データスキーマ",
+      "field": "latitude",
+      "source": "transcript/0530-assistant.txt",
+      "line": 58,
+      "blob": "a16e08964e2c2622679db42475d9594407888971",
+      "candidates": [
+        "SM-02",
+        "SM-16"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "boundary_or_lifecycle_review",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "a16e08964e2c2622679db42475d9594407888971",
+        "text": "| `latitude` | 緯度 | 固定 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "固定地理属性; 初期化責任は別",
+      "domainEvidence": {
+        "domain": "土地・地理・交通網",
+        "owner": "SM-02",
+        "line": 75,
+        "text": "| 土地・地理・交通網 | SM-02 |"
+      }
+    },
+    {
+      "schema": "DS-02",
+      "section": "### Tile — 基本データスキーマ",
+      "field": "elevation",
+      "source": "transcript/0530-assistant.txt",
+      "line": 62,
+      "blob": "a16e08964e2c2622679db42475d9594407888971",
+      "candidates": [
+        "SM-02",
+        "SM-16"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "boundary_or_lifecycle_review",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "a16e08964e2c2622679db42475d9594407888971",
+        "text": "| `elevation` | 標高分布 | 原則固定 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "原則固定; 地形変更責任は別",
+      "domainEvidence": {
+        "domain": "土地・地理・交通網",
+        "owner": "SM-02",
+        "line": 75,
+        "text": "| 土地・地理・交通網 | SM-02 |"
+      }
+    },
+    {
+      "schema": "DS-11",
+      "section": "### ClimateProfile",
+      "field": "latitude",
+      "source": "transcript/0548-assistant.txt",
+      "line": 567,
+      "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+      "candidates": [
+        "SM-16",
+        "SM-02"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "explicit_reference",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+        "text": "| `latitude` | 緯度参照 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "DS-02参照",
+      "domainEvidence": {
+        "domain": "土地・地理・交通網",
+        "owner": "SM-02",
+        "line": 75,
+        "text": "| 土地・地理・交通網 | SM-02 |"
+      }
+    },
+    {
+      "schema": "DS-11",
+      "section": "### ClimateProfile",
+      "field": "elevation",
+      "source": "transcript/0548-assistant.txt",
+      "line": 568,
+      "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+      "candidates": [
+        "SM-16",
+        "SM-02"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "explicit_reference",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+        "text": "| `elevation` | 標高参照 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "DS-02参照",
+      "domainEvidence": {
+        "domain": "土地・地理・交通網",
+        "owner": "SM-02",
+        "line": 75,
+        "text": "| 土地・地理・交通網 | SM-02 |"
+      }
+    },
+    {
+      "schema": "DS-02",
+      "section": "### ResourceDeposit — 資源鉱床",
+      "field": "actualReserve",
+      "source": "transcript/0530-assistant.txt",
+      "line": 211,
+      "blob": "a16e08964e2c2622679db42475d9594407888971",
+      "candidates": [
+        "SM-02",
+        "SM-16"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "supported_candidate_not_final",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "a16e08964e2c2622679db42475d9594407888971",
+        "text": "| `actualReserve` | 実際の残存量 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": "SM-16",
+      "reason": "SM-16第51節に資源残存量明示; SM-02地理との境界要確認",
+      "domainEvidence": {
+        "domain": "動的環境・災害",
+        "owner": "SM-16",
+        "line": 88,
+        "text": "| 動的環境・災害 | SM-16 |"
+      }
+    },
+    {
+      "schema": "DS-11",
+      "section": "### EcosystemState",
+      "field": "soilFertility",
+      "source": "transcript/0548-assistant.txt",
+      "line": 626,
+      "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+      "candidates": [
+        "SM-16",
+        "SM-04"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "boundary_or_lifecycle_review",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+        "text": "| `soilFertility` | 土壌肥沃度 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "SM-04/16境界未解決",
+      "domainEvidence": {
+        "domain": "動的環境・災害",
+        "owner": "SM-16",
+        "line": 88,
+        "text": "| 動的環境・災害 | SM-16 |"
+      }
+    },
+    {
+      "schema": "DS-08",
+      "section": "### Inventory",
+      "field": "quantity",
+      "source": "transcript/0542-assistant.txt",
+      "line": 437,
+      "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+      "candidates": [
+        "SM-04",
+        "SM-05"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "boundary_or_lifecycle_review",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+        "text": "| `quantity` | 保有数量 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "食糧在庫のSM-04/05競合",
+      "domainEvidence": {
+        "domain": "食糧生産・在庫",
+        "owner": "SM-04",
+        "line": 76,
+        "text": "| 食糧生産・在庫 | SM-04 |"
+      }
+    },
+    {
+      "schema": "DS-08",
+      "section": "### Shipment",
+      "field": "quantity",
+      "source": "transcript/0542-assistant.txt",
+      "line": 554,
+      "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+      "candidates": [
+        "SM-05",
+        "SM-02"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "boundary_or_lifecycle_review",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+        "text": "| `quantity` | 輸送数量 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "物流責任の詳細未確定",
+      "domainEvidence": {
+        "domain": "産業・設備・生産物",
+        "owner": "SM-05",
+        "line": 77,
+        "text": "| 産業・設備・生産物 | SM-05 |"
+      }
+    },
+    {
+      "schema": "DS-06",
+      "section": "### IdeaAdherence",
+      "field": "supporterCount",
+      "source": "transcript/0538-assistant.txt",
+      "line": 161,
+      "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+      "candidates": [
+        "SM-08",
+        "SM-03"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "boundary_or_lifecycle_review",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+        "text": "| `supporterCount` | 支持人口 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "DS-06原文613行は人口システム正本、SM-08は思想支持を担当",
+      "domainEvidence": {
+        "domain": "思想・政党",
+        "owner": "SM-08",
+        "line": 80,
+        "text": "| 思想・政党 | SM-08 |"
+      }
+    },
+    {
+      "schema": "DS-07",
+      "section": "### ReligiousAffiliation",
+      "field": "primaryAffiliationCount",
+      "source": "transcript/0540-assistant.txt",
+      "line": 237,
+      "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+      "candidates": [
+        "SM-09",
+        "SM-03"
+      ],
+      "kind": "attribute_unclassified",
+      "status": "boundary_or_lifecycle_review",
+      "writeOwner": null,
+      "evidence": {
+        "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+        "text": "| `primaryAffiliationCount` | 主要所属人口 |",
+        "match": true
+      },
+      "review": "multi_domain_candidate_reviewed",
+      "proposedOwner": null,
+      "reason": "人口と信仰の境界要確認",
+      "domainEvidence": {
+        "domain": "宗教・信仰",
+        "owner": "SM-09",
+        "line": 81,
+        "text": "| 宗教・信仰 | SM-09 |"
+      }
+    }
+  ]
+}
