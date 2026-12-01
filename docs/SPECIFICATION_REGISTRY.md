@@ -2,7 +2,7 @@
 
 2026-11-30: PHASE 1–4 approved by user; PHASE 5 initiated.
 
-Status: registry scaffold only. Full approved texts must be recovered and checked before this registry becomes the normative specification. Summaries must not substitute for approved texts.
+Status: PHASE 5-00C. The [manifest](approved_sources/manifest.json) identifies the recovered transcript. The fixed-commit audit verified 154 transcript hashes, 42 DS/SM/IM approval copies and six supplemental copies. Historical coverage, semantic consistency and permanent requirement-to-test traceability are still under review. The table tracks consolidated specification deliverables.
 
 | Document | Scope | Registration |
 |---|---|---|

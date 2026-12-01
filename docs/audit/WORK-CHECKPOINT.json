@@ -19,7 +19,12 @@
     "manifestSha256AtInputCommit": 154,
     "approvalCopyByteMatches": 42,
     "supplementaryCopyByteMatches": 6,
-    "trackedFilesAtInputCommit": 266
+    "trackedFilesAtInputCommit": 266,
+    "legacyInlineScriptSyntaxCheck": {
+      "node": "v24.22.3",
+      "scripts": 1,
+      "exitCode": 0
+    }
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -30,8 +35,8 @@
     "external or untracked supplementary material"
   ],
   "next": {
-    "action": "Resolve shipment writer and religious membership count writer from approved sources; continue population/finance boundaries and semantic duplicate review; check IM-10 traceability and coefficient requirements before implementation",
-    "startRegistry": "docs/audit/registry/state-ownership.json"
+    "action": "Continue semantic review using field-name-review-queue and field-semantic-review-001–003; link evidence to approved items and resolve remaining ownership boundaries before checking the IM-10 foundation gate",
+    "startRegistry": "docs/audit/registry/field-name-review-queue.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
   "lastAuditedInputCommit": "9b151e9cd7213bbead242a39fa9a18d191888d38",
@@ -41,5 +46,16 @@
     "undergroundActualReserve": "SM-16 source-supported",
     "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
     "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
+  },
+  "previousRemoteCheckpoint": "84474752faaadc2345837a462b7f575e99a27e66",
+  "phaseGate": {
+    "advanceTo": "5-01",
+    "ready": false,
+    "source": "docs/approved_sources/transcript/0610-assistant.txt",
+    "missing": [
+      "semantic ownership and duplicate decisions",
+      "parameter conflicts and validation status",
+      "complete specification traceability"
+    ]
   }
 }
