@@ -29,7 +29,10 @@
     "contextualSameNameOccurrences": 17,
     "targetedDifferentNameComparisons": 4,
     "parameterCandidateExactSourceMatches": 175,
-    "contextualParameterDecisions": 6
+    "contextualParameterDecisions": 6,
+    "approvalTraceModules": 42,
+    "approvalTraceExactItems": 3752,
+    "plannedTestAreasLinked": 8
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -41,11 +44,11 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Link fixed and provisional conditions to approved requirement IDs, review remaining parameter candidates and embedded constants, and continue finance and legal-ownership boundaries. Recheck the IM-10 foundation gate after traceability and conflict review.",
-    "startRegistry": "docs/audit/registry/parameter-review.json"
+    "action": "Extend approval trace to SPEC/IR/MD without inventing approval IDs. Continue authoritative-write and coefficient review for the foundation scope, then recheck IM-10 gate.",
+    "startRegistry": "docs/SPECIFICATION_REGISTRY.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "5109614e176e7d03b799b52b62307355d93500fc",
+  "lastAuditedInputCommit": "06e998dac26d192330e2af27e2dd0023acd2d417",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -53,7 +56,7 @@
     "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
     "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
   },
-  "previousRemoteCheckpoint": "5109614e176e7d03b799b52b62307355d93500fc",
+  "previousRemoteCheckpoint": "06e998dac26d192330e2af27e2dd0023acd2d417",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
