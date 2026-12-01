@@ -1,0 +1,685 @@
+{
+  "scope": "explicit initial candidate tables SM11–18; classification review required",
+  "rows": [
+    {
+      "model": "SM-11",
+      "name": "国家統合基本倍率",
+      "value": "1.5",
+      "source": "transcript/0576-assistant.txt",
+      "line": 885,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-11",
+      "name": "国家分裂基本倍率",
+      "value": "1.0",
+      "source": "transcript/0576-assistant.txt",
+      "line": 886,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-11",
+      "name": "覇権形成基本倍率",
+      "value": "1.0",
+      "source": "transcript/0576-assistant.txt",
+      "line": 887,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-11",
+      "name": "経済統合による帰属意識形成係数",
+      "value": "0.025／年",
+      "source": "transcript/0576-assistant.txt",
+      "line": 888,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-11",
+      "name": "社会統合による帰属意識形成係数",
+      "value": "0.04／年",
+      "source": "transcript/0576-assistant.txt",
+      "line": 889,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-11",
+      "name": "国家帰属意識の記憶半減期",
+      "value": "100年",
+      "source": "transcript/0576-assistant.txt",
+      "line": 890,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-11",
+      "name": "統合後の制度調整期間",
+      "value": "5〜20年",
+      "source": "transcript/0576-assistant.txt",
+      "line": 891,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-11",
+      "name": "分裂後の産業再編期間",
+      "value": "5〜30年",
+      "source": "transcript/0576-assistant.txt",
+      "line": 892,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-11",
+      "name": "国家数上限",
+      "value": "なし",
+      "source": "transcript/0576-assistant.txt",
+      "line": 893,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-11",
+      "name": "国際共同体数上限",
+      "value": "なし",
+      "source": "transcript/0576-assistant.txt",
+      "line": 894,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-11",
+      "name": "帝国領土上限",
+      "value": "なし",
+      "source": "transcript/0576-assistant.txt",
+      "line": 895,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-11",
+      "name": "世界統一後のゲーム終了",
+      "value": "なし",
+      "source": "transcript/0576-assistant.txt",
+      "line": 896,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-12",
+      "name": "外交関係調整係数",
+      "value": "0.15／年",
+      "source": "transcript/0578-assistant.txt",
+      "line": 677,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "軽度事件の記憶半減期",
+      "value": "20年",
+      "source": "transcript/0578-assistant.txt",
+      "line": 678,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "重大事件の記憶半減期",
+      "value": "100年",
+      "source": "transcript/0578-assistant.txt",
+      "line": 679,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "共通脅威による協力倍率",
+      "value": "1.5",
+      "source": "transcript/0578-assistant.txt",
+      "line": 680,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "思想親和性基本倍率",
+      "value": "1.0",
+      "source": "transcript/0578-assistant.txt",
+      "line": 681,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "宗教親和性基本倍率",
+      "value": "1.0",
+      "source": "transcript/0578-assistant.txt",
+      "line": 682,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "経済依存基本倍率",
+      "value": "1.0",
+      "source": "transcript/0578-assistant.txt",
+      "line": 683,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "歴史的怨恨基本倍率",
+      "value": "1.0",
+      "source": "transcript/0578-assistant.txt",
+      "line": 684,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "外交的恩義基本倍率",
+      "value": "1.0",
+      "source": "transcript/0578-assistant.txt",
+      "line": 685,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-12",
+      "name": "外交主体数上限",
+      "value": "なし",
+      "source": "transcript/0578-assistant.txt",
+      "line": 686,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-12",
+      "name": "同盟数上限",
+      "value": "なし",
+      "source": "transcript/0578-assistant.txt",
+      "line": 687,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-12",
+      "name": "国際陣営数上限",
+      "value": "なし",
+      "source": "transcript/0578-assistant.txt",
+      "line": 688,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-13",
+      "name": "戦争疲労基本倍率",
+      "value": "1.0",
+      "source": "transcript/0580-assistant.txt",
+      "line": 618,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-13",
+      "name": "軍事財政負担倍率",
+      "value": "1.0",
+      "source": "transcript/0580-assistant.txt",
+      "line": 619,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-13",
+      "name": "占領行政費用倍率",
+      "value": "1.0",
+      "source": "transcript/0580-assistant.txt",
+      "line": 620,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-13",
+      "name": "戦後復興基本倍率",
+      "value": "1.0",
+      "source": "transcript/0580-assistant.txt",
+      "line": 621,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-13",
+      "name": "軍事組織忠誠調整倍率",
+      "value": "1.0",
+      "source": "transcript/0580-assistant.txt",
+      "line": 622,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-13",
+      "name": "外国介入基本倍率",
+      "value": "1.0",
+      "source": "transcript/0580-assistant.txt",
+      "line": 623,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-13",
+      "name": "解放戦争方針転換",
+      "value": "3回（確定仕様）",
+      "source": "transcript/0580-assistant.txt",
+      "line": 624,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-13",
+      "name": "軍事組織数上限",
+      "value": "なし",
+      "source": "transcript/0580-assistant.txt",
+      "line": 625,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-13",
+      "name": "戦争参加国数上限",
+      "value": "なし",
+      "source": "transcript/0580-assistant.txt",
+      "line": 626,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-13",
+      "name": "戦争陣営数上限",
+      "value": "なし",
+      "source": "transcript/0580-assistant.txt",
+      "line": 627,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-14",
+      "name": "辺境化速度",
+      "value": "0.12/年",
+      "source": "transcript/0582-assistant.txt",
+      "line": 632,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-14",
+      "name": "統治回復速度",
+      "value": "0.08/年",
+      "source": "transcript/0582-assistant.txt",
+      "line": 633,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-14",
+      "name": "辺境組織成立倍率",
+      "value": "1.0",
+      "source": "transcript/0582-assistant.txt",
+      "line": 634,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-14",
+      "name": "辺境経済復興倍率",
+      "value": "1.0",
+      "source": "transcript/0582-assistant.txt",
+      "line": 635,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-14",
+      "name": "地方自治発展倍率",
+      "value": "1.0",
+      "source": "transcript/0582-assistant.txt",
+      "line": 636,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-14",
+      "name": "国内統治負担倍率",
+      "value": "1.0",
+      "source": "transcript/0582-assistant.txt",
+      "line": 637,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-14",
+      "name": "非国家主体数上限",
+      "value": "なし",
+      "source": "transcript/0582-assistant.txt",
+      "line": 638,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-14",
+      "name": "辺境国家数上限",
+      "value": "なし",
+      "source": "transcript/0582-assistant.txt",
+      "line": 639,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-14",
+      "name": "原初文明系譜数",
+      "value": "6（確定）",
+      "source": "transcript/0582-assistant.txt",
+      "line": 640,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-15",
+      "name": "原初文明初期研究倍率",
+      "value": "3〜5",
+      "source": "transcript/0584-assistant.txt",
+      "line": 738,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-15",
+      "name": "研究限界収益指数",
+      "value": "0.7",
+      "source": "transcript/0584-assistant.txt",
+      "line": 739,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-15",
+      "name": "研究人材指数",
+      "value": "0.5",
+      "source": "transcript/0584-assistant.txt",
+      "line": 740,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-15",
+      "name": "研究資金指数",
+      "value": "0.3",
+      "source": "transcript/0584-assistant.txt",
+      "line": 741,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-15",
+      "name": "研究設備指数",
+      "value": "0.2",
+      "source": "transcript/0584-assistant.txt",
+      "line": 742,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-15",
+      "name": "技術初期普及係数",
+      "value": "0.015/年",
+      "source": "transcript/0584-assistant.txt",
+      "line": 743,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-15",
+      "name": "社会的普及係数",
+      "value": "0.30/年",
+      "source": "transcript/0584-assistant.txt",
+      "line": 744,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-15",
+      "name": "技術利用喪失率",
+      "value": "0.02/年",
+      "source": "transcript/0584-assistant.txt",
+      "line": 745,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-15",
+      "name": "自動世俗化係数",
+      "value": "0（確定）",
+      "source": "transcript/0584-assistant.txt",
+      "line": 746,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-15",
+      "name": "学術知識量上限",
+      "value": "なし",
+      "source": "transcript/0584-assistant.txt",
+      "line": 747,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-15",
+      "name": "技術数上限",
+      "value": "なし",
+      "source": "transcript/0584-assistant.txt",
+      "line": 748,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-15",
+      "name": "疾病数上限",
+      "value": "なし",
+      "source": "transcript/0584-assistant.txt",
+      "line": 749,
+      "status": "REVIEW_FIXED"
+    },
+    {
+      "model": "SM-16",
+      "name": "自然森林再生率",
+      "value": "0.03/年",
+      "source": "transcript/0586-assistant.txt",
+      "line": 627,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-16",
+      "name": "土壌自然回復率",
+      "value": "0.01/年",
+      "source": "transcript/0586-assistant.txt",
+      "line": 628,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-16",
+      "name": "基礎インフラ復興係数",
+      "value": "0.12/年",
+      "source": "transcript/0586-assistant.txt",
+      "line": 629,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-16",
+      "name": "環境汚染自然減衰率",
+      "value": "汚染種類別",
+      "source": "transcript/0586-assistant.txt",
+      "line": 630,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-16",
+      "name": "自然災害発生率",
+      "value": "地域・災害種類別",
+      "source": "transcript/0586-assistant.txt",
+      "line": 631,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-16",
+      "name": "気候適合性",
+      "value": "作物・産業別",
+      "source": "transcript/0586-assistant.txt",
+      "line": 632,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-16",
+      "name": "資源再生率",
+      "value": "資源・生態系別",
+      "source": "transcript/0586-assistant.txt",
+      "line": 633,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-16",
+      "name": "気候応答速度",
+      "value": "気候モデル別",
+      "source": "transcript/0586-assistant.txt",
+      "line": 634,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-16",
+      "name": "環境難民発生係数",
+      "value": "暫定調整対象",
+      "source": "transcript/0586-assistant.txt",
+      "line": 635,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "文化創造係数",
+      "value": "1.0",
+      "source": "transcript/0588-assistant.txt",
+      "line": 653,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "文化伝播係数",
+      "value": "1.0",
+      "source": "transcript/0588-assistant.txt",
+      "line": 654,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "文化融合係数",
+      "value": "1.0",
+      "source": "transcript/0588-assistant.txt",
+      "line": 655,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "文化的嗜好の半減期",
+      "value": "20年",
+      "source": "transcript/0588-assistant.txt",
+      "line": 656,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "民族的文化記憶の半減期",
+      "value": "150年",
+      "source": "transcript/0588-assistant.txt",
+      "line": 657,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "文化的権威の半減期",
+      "value": "50年",
+      "source": "transcript/0588-assistant.txt",
+      "line": 658,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "旅行費用感応度",
+      "value": "3.0",
+      "source": "transcript/0588-assistant.txt",
+      "line": 659,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "観光魅力弾性",
+      "value": "1.3",
+      "source": "transcript/0588-assistant.txt",
+      "line": 660,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "文化黄金時代の持続条件",
+      "value": "30年",
+      "source": "transcript/0588-assistant.txt",
+      "line": 661,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-17",
+      "name": "原初文明の文化形成優位",
+      "value": "2.0倍",
+      "source": "transcript/0588-assistant.txt",
+      "line": 662,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "歴史的重要性の当時重大性比重",
+      "value": "20%",
+      "source": "transcript/0590-assistant.txt",
+      "line": 672,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "後続事件への因果的影響",
+      "value": "30%",
+      "source": "transcript/0590-assistant.txt",
+      "line": 673,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "影響持続期間",
+      "value": "20%",
+      "source": "transcript/0590-assistant.txt",
+      "line": 674,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "集団記憶",
+      "value": "15%",
+      "source": "transcript/0590-assistant.txt",
+      "line": 675,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "歴史的独自性",
+      "value": "15%",
+      "source": "transcript/0590-assistant.txt",
+      "line": 676,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "黄金時代持続条件",
+      "value": "30年",
+      "source": "transcript/0590-assistant.txt",
+      "line": 677,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "暗黒時代持続条件",
+      "value": "30年",
+      "source": "transcript/0590-assistant.txt",
+      "line": 678,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "時代区分の評価窓",
+      "value": "25年",
+      "source": "transcript/0590-assistant.txt",
+      "line": 679,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "百年平和条件",
+      "value": "100年",
+      "source": "transcript/0590-assistant.txt",
+      "line": 680,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "歴史評価更新",
+      "value": "10年ごと",
+      "source": "transcript/0590-assistant.txt",
+      "line": 681,
+      "status": "PROVISIONAL"
+    },
+    {
+      "model": "SM-18",
+      "name": "LEGACY再成立解除比率",
+      "value": "成立閾値の80%",
+      "source": "transcript/0590-assistant.txt",
+      "line": 682,
+      "status": "PROVISIONAL"
+    }
+  ]
+}
