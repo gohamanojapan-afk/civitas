@@ -1,0 +1,161 @@
+{
+  "scope": "domain registry and selected fields; not exhaustive",
+  "domains": [
+    {
+      "name": "人口・死亡・出生",
+      "owner": "SM-03",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "土地・地理・交通網",
+      "owner": "SM-02",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "食糧生産・在庫",
+      "owner": "SM-04",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "産業・設備・生産物",
+      "owner": "SM-05",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "貨幣・資産・債務",
+      "owner": "SM-06",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "国家・行政制度",
+      "owner": "SM-07",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "思想・政党",
+      "owner": "SM-08",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "宗教・信仰",
+      "owner": "SM-09",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "人物・王朝・権威",
+      "owner": "SM-10",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "国家統合・共同体",
+      "owner": "SM-11",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "外交・条約",
+      "owner": "SM-12",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "軍事組織・戦争",
+      "owner": "SM-13",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "非国家主体・辺境",
+      "owner": "SM-14",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "科学・医療・疾病",
+      "owner": "SM-15",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "動的環境・災害",
+      "owner": "SM-16",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "文化・観光",
+      "owner": "SM-17",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    },
+    {
+      "name": "歴史・LEGACY",
+      "owner": "SM-18",
+      "granularity": "domain",
+      "source": "transcript/0596-assistant.txt"
+    }
+  ],
+  "fields": [
+    {
+      "id": "soilFertility",
+      "owner": "SM-16",
+      "dependencies": [
+        "SM-04"
+      ],
+      "status": "approved",
+      "source": "C-008"
+    },
+    {
+      "id": "population",
+      "owner": "SM-03",
+      "dependencies": [
+        "SM-10",
+        "SM-13",
+        "SM-15",
+        "SM-16"
+      ],
+      "status": "source_supported",
+      "source": "IM-03"
+    },
+    {
+      "id": "foodStock",
+      "owner": "SM-04",
+      "dependencies": [
+        "SM-05",
+        "SM-06"
+      ],
+      "status": "source_supported",
+      "source": "IM-03"
+    },
+    {
+      "id": "shipmentQuantity",
+      "owner": null,
+      "dependencies": [
+        "SM-02",
+        "SM-04",
+        "SM-05"
+      ],
+      "status": "unresolved",
+      "source": "A-001"
+    },
+    {
+      "id": "legalOwnership",
+      "owner": null,
+      "dependencies": [
+        "SM-05",
+        "SM-06"
+      ],
+      "status": "unresolved",
+      "source": "A-002"
+    }
+  ]
+}
