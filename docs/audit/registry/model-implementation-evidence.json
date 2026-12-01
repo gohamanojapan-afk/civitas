@@ -79,6 +79,12 @@
     "designLine": 43
   },
   {
+    "requirement": "SM-04-002",
+    "symbol": "cropOutput",
+    "implementation": "src/models/sm04.mjs",
+    "designLine": 81
+  },
+  {
     "requirement": "SM-04-005",
     "symbol": "agriculturalInputFactor",
     "implementation": "src/models/sm04.mjs",
@@ -107,6 +113,12 @@
     "symbol": "storedFoodRemaining",
     "implementation": "src/models/sm04.mjs",
     "designLine": 397
+  },
+  {
+    "requirement": "SM-04-027",
+    "symbol": "foodTradeMargin",
+    "implementation": "src/models/sm04.mjs",
+    "designLine": 428
   },
   {
     "requirement": "SM-04-032",

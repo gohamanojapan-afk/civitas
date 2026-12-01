@@ -2567,5 +2567,15 @@
       "source": "0566-assistant.txt:315",
       "scope": "The statutory rate, compliance and collection capacity are distinct. Compliance and capacity are fractions. Aggregate tax bases only through the computed revenue in one currency and period. No new default."
     }
+  ],
+  "foodProductionAndTradeInputs": [
+    {
+      "source": "0562-assistant.txt:81",
+      "scope": "Potential yield is per unit area for the harvest period. Suitability, fertility and input sufficiency are dimensionless constraints, supplied by the relevant domains. No new defaults."
+    },
+    {
+      "source": "0562-assistant.txt:428",
+      "scope": "Prices, transport and risk costs use the same currency and commodity unit. Positive margin alone does not authorize a trade."
+    }
   ]
 }

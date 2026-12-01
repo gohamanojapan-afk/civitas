@@ -1,5 +1,5 @@
 // SM-04 §5. Each input is its available-to-required supply ratio.
-import { finite, nonnegative } from './numeric.mjs'
+import { finite, fraction, nonnegative } from './numeric.mjs'
 
 export function agriculturalInputFactor({ labor, water, seed, energy, materials }) {
   return Math.min(1, ...[labor, water, seed, energy, materials].map(x => nonnegative(x, 'supply ratio')))
@@ -43,4 +43,22 @@ export function grainDemand(baseDemand, price, basePrice, elasticityMagnitude) {
   }
   if (baseDemand === 0 || elasticityMagnitude === 0) return baseDemand
   return finite(baseDemand * Math.exp(-elasticityMagnitude * (Math.log(price) - Math.log(basePrice))), 'grain demand')
+}
+
+// SM-04 §2. Potential yield is output per unit area for the harvest period.
+export function cropOutput({ area, potentialYield, suitability, fertility, inputFactor }) {
+  const factors = [
+    nonnegative(area, 'area'), nonnegative(potentialYield, 'potential yield'),
+    fraction(suitability, 'suitability'), fraction(fertility, 'fertility'),
+    fraction(inputFactor, 'input factor'),
+  ]
+  if (factors.includes(0)) return 0
+  return finite(factors.reduce((output, value) => output * value, 1), 'crop output')
+}
+
+// SM-04 §27. All money inputs are per unit of the same commodity.
+export function foodTradeMargin({ destinationPrice, originPrice, transportCost, riskCost }) {
+  return finite(nonnegative(destinationPrice, 'destination price') -
+    nonnegative(originPrice, 'origin price') - nonnegative(transportCost, 'transport cost') -
+    nonnegative(riskCost, 'risk cost'), 'trade margin')
 }

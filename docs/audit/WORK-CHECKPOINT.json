@@ -89,7 +89,7 @@
     "embeddedModelContextReviewed": 11,
     "numericDisplayOnlyLines": 195,
     "modelApprovalItemsTracked": 1767,
-    "modelApprovalItemsWithCalculationEvidence": 45,
+    "modelApprovalItemsWithCalculationEvidence": 47,
     "additionalContextualNumericDispositions": 8,
     "conservationEquationReviewRows": 11,
     "independentlyTestedStandaloneItems": 7
@@ -104,11 +104,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Connect fiscal calculations to the authorized ledger, continue the requirement-level implementation and embedded coefficient review, and validate full world integration.",
+    "action": "Connect harvest output and authorized trade to inventories; preserve commodity units and check transport, demand and funding before dispatch. Continue model implementation and full coefficient review.",
     "startRegistry": "docs/audit/registry/model-implementation-evidence.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "lastAuditedInputCommit": "01e3d6206c962ce17833151c87893f949344f1fe",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -281,7 +281,7 @@
     "started": 18,
     "fullyImplemented": 0,
     "record": "docs/audit/model-entrypoints.md",
-    "testsPassed": 36,
+    "testsPassed": 38,
     "worldIntegrationComplete": false,
     "coverageRecord": "docs/audit/registry/model-implementation-evidence.json"
   },
