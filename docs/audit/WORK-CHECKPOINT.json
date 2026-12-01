@@ -53,7 +53,11 @@
     "formalSectionsAdoptionRecordsChecked": 20,
     "formalExplicitSelectionsMatched": 326,
     "differentNameReviewUnits": 99,
-    "differentNameSourceAttributesScanned": 936
+    "differentNameSourceAttributesScanned": 936,
+    "writerRoutingQueueFields": 936,
+    "numericScanDocuments": 28,
+    "numericScanCandidateLines": 5443,
+    "writerBoundaryApprovedOrSourceSupported": 6
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -65,11 +69,11 @@
     "embedded SM parameters and IM parameter inventory"
   ],
   "next": {
-    "action": "Review concrete write-owner contracts and embedded SM/IM parameters; preserve remaining conflict candidates and recheck the IM-10 foundation gate.",
-    "startRegistry": "docs/audit/registry/state-ownership.json"
+    "action": "Resolve per-field writer contracts starting from the runtime framework and contested Inventory/Shipment/ReligiousAffiliation fields. Classify numeric candidates by normative scope, units and conflicts, continuing beyond the initial calendar and storage values; then recheck the foundation gate.",
+    "startRegistry": "docs/audit/phase-5-00c-cross-model.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "ae106600545a1296a3687fa575dcd3dfeb608047",
+  "lastAuditedInputCommit": "5ad105df078f8cffdf13e9fd1cd7e22d56dc9321",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -88,7 +92,7 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "ae106600545a1296a3687fa575dcd3dfeb608047",
+  "previousRemoteCheckpoint": "5ad105df078f8cffdf13e9fd1cd7e22d56dc9321",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -148,6 +152,24 @@
       "done": 0,
       "total": 8,
       "basis": "IM-10; audit checks and legacy syntax checks are tracked separately"
+    },
+    {
+      "measure": "Field writer candidates indexed",
+      "done": 936,
+      "total": 936,
+      "basis": "build_foundation_review.py; structure routes, source-supported and unresolved entries"
+    },
+    {
+      "measure": "Field-level boundaries approved or source-supported in new queue",
+      "done": 6,
+      "total": 936,
+      "basis": "approved_boundary and source_supported_boundary; not code review"
+    },
+    {
+      "measure": "SM and IM numerical source scan",
+      "done": 28,
+      "total": 28,
+      "basis": "mechanical numeric line scan; semantic coefficient review outstanding"
     }
   ]
 }
