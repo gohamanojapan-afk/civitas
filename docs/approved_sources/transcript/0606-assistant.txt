@@ -1,0 +1,424 @@
+IM-07の全168項目を正式採用します。
+
+これで、世界の生成から歴史の進行、保存、復元、分岐、数万年にわたる歴史資料の管理まで、統合実装の基本構造が確定しました。
+
+# CIVITAS IM-08
+## 計算性能・長期実行最適化の設計
+
+今回の基本原則は、**歴史の複雑性を削るのではなく、計算上の無駄を削る**ことです。
+
+CIVITASは、一般的な文明シミュレーションゲームよりも、多くの独立した社会現象を扱います。
+
+国家が滅亡しても宗教は残り、宗教が衰退しても文化は残り、経済が崩壊しても学術が発展する可能性があります。
+
+こうした独立性を維持しながら、長期間の計算を実現する構造を設計します。
+
+## 1. 計算規模の確認
+
+<card gap={3}>
+<caption>正式仕様に基づく初期世界</caption>
+<grid columns={2}>
+<grid-item>
+<caption>陸地タイル</caption>
+<title size="2xl" tabularNums={true}>約3,000</title>
+</grid-item>
+<grid-item>
+<caption>初期世界人口</caption>
+<title size="2xl" tabularNums={true}>500万人</title>
+</grid-item>
+<grid-item>
+<caption>数理モデル</caption>
+<title size="2xl">18</title>
+</grid-item>
+<grid-item>
+<caption>原初文明系譜</caption>
+<title size="2xl">6</title>
+</grid-item>
+<grid-item>
+<caption>最大一括進行操作</caption>
+<title size="2xl">10,000年</title>
+</grid-item>
+<grid-item>
+<caption>世界時間の上限</caption>
+<title size="2xl">なし</title>
+</grid-item>
+</grid>
+</card>
+
+特に計算負荷が大きくなると予想されるのは、人口コホート、国際交易、金融取引、感染症、思想・宗教伝播、外交関係、歴史アーカイブです。
+
+単純にすべての主体について、毎日すべてのモデルを計算する方式は採用しません。
+
+## 2. 全世界計算から必要部分計算へ
+
+例えば、ヨーロッパのある都市で王位継承戦争が発生したとします。
+
+<card gap={2}>
+<svg viewBox="0 0 340 275" width="100%">
+{#each Array.from({length:150},(_,i)=>i) as i}
+<rect x={20+(i%15)*20} y={12+Math.floor(i/15)*20} width="17" height="17" rx="2" fill={([66,67,68,81,82,83,96,97,98].includes(i))?"#c76d68":([50,51,52,53,65,69,80,84,95,99,110,111,112,113].includes(i))?"#c3a06a":"#7896b5"} fillOpacity={([66,67,68,81,82,83,96,97,98].includes(i))?1:.55}/>
+{/each}
+<circle cx="167" cy="100" r="5" fill="#fff"/>
+<g fill="none" stroke="#c3a06a" strokeWidth="1.5" strokeDasharray="4 3">
+<path d="M167 100 Q210 20 290 40"/>
+<path d="M167 100 Q60 100 50 170"/>
+<path d="M167 100 Q240 150 290 190"/>
+</g>
+<g fontSize="10" fill="currentColor">
+<rect x="20" y="225" width="10" height="10" fill="#c76d68"/><text x="37" y="234">直接影響地域：詳細計算</text>
+<rect x="20" y="241" width="10" height="10" fill="#c3a06a"/><text x="37" y="250">周辺・関連地域：波及計算</text>
+<rect x="20" y="257" width="10" height="10" fill="#7896b5"/><text x="37" y="266">その他：通常計算</text>
+</g>
+</svg>
+<caption>局所計算の概念図。地理的に離れていても、交易・金融・外交関係を通じて影響が波及します。</caption>
+</card>
+
+戦争が発生した地域では軍事・人口・経済・政治モデルの更新が必要です。
+
+しかし、無関係な大陸の政治制度を即座に再計算する必要はありません。
+
+一方で、遠隔地の国家が戦争当事国の主要債権国であれば、金融モデルの再評価は必要になります。
+
+つまり、地理的距離だけでなく、**実際の依存関係によって計算対象を決定する**方式です。
+
+## 3. 計算量の削減
+
+特に重要なのが、全主体間の総当たり計算を回避することです。
+
+{@body const [n,setN]=DIL.useState(3000)}
+{@body const [k,setK]=DIL.useState(12)}
+{@body const dense=n*(n-1)}
+{@body const sparse=n*Math.min(k,n-1)}
+<card gap={3}>
+<title>関係計算量シミュレーター</title>
+<row><label>計算対象主体数</label><spacer/>**{n.toLocaleString()}**</row>
+<slider min={100} max={10000} step={100} value={n} onChange={setN}/>
+<row><label>主体当たりの平均関連主体数</label><spacer/>**{k}**</row>
+<slider min={2} max={100} step={2} value={k} onChange={setK}/>
+<divider/>
+<caption>全主体間の方向性を持つ関係計算</caption>
+<title size="2xl" tabularNums={true}>{dense.toLocaleString()}回</title>
+<box height="16px" background="#c76d68" radius="sm"/>
+<caption>実在する関係を中心とした計算</caption>
+<title size="2xl" tabularNums={true}>{sparse.toLocaleString()}回</title>
+<box height="16px" background="surface-tertiary" radius="sm"><box height="100%" width={`${sparse/dense*100}%`} background="#7896b5" radius="sm"/></box>
+<divider/>
+<caption>関係評価回数の理論上の削減率</caption>
+<title size="2xl" color="success">{((1-sparse/dense)*100).toFixed(2)}%</title>
+<caption>実行時間の実測値ではありません。新規関係の探索や世界全体の評価に必要な計算は別途発生します。</caption>
+</card>
+
+ただし、既存の関係だけを計算すると、新しい交易路や外交関係が成立しなくなります。
+
+そこで、既存関係の更新と新規関係候補の探索を分離します。
+
+新規候補は、交通網、地理、宗教、思想、資源需要、外交的利益などから抽出します。遠隔地との偶発的な接触も排除しません。
+
+## 4. 多重時間刻みによる最適化
+
+IM-02で採用した多重時間刻みを、性能面から具体化します。
+
+| 計算対象 | 通常時の更新間隔案 |
+|---|---|
+| 軍事作戦・戦闘 | 事件駆動・日単位 |
+| 感染症 | 日〜月単位 |
+| 金融市場・決済 | 日〜月単位 |
+| 交易・輸送 | 日〜月単位 |
+| 生産・消費 | 月単位 |
+| 農業 | 月・季節単位 |
+| 人口動態 | 四半期 |
+| 政治的支持 | 四半期 |
+| 思想・宗教伝播 | 四半期〜年単位 |
+| 教育・科学技術 | 年単位 |
+| 民族・文化形成 | 年単位 |
+| 長期気候変動 | 年単位 |
+| 歴史再評価 | 年単位・事件駆動 |
+
+感染症が急速に拡大している地域では計算間隔を短縮しますが、安定した地域では通常間隔を維持します。
+
+計算速度を上げるためだけに、シミュレーション上の時間刻みや確率を変更することは禁止します。
+
+## 5. 人口コホートの最適化
+
+世界人口が数十億人に達しても、全住民を個別の人物データとして管理する必要はありません。
+
+<card gap={3}>
+<title>人口管理の階層構造</title>
+<box border radius="md" padding={3} align="center">
+<icon name="users" size="2xl"/>
+<title size="xl">100万人</title>
+<caption>ある国家の総人口（例）</caption>
+</box>
+<row justify="center"><icon name="arrow-down"/></row>
+<grid columns={3}>
+{#each [{name:"農民",p:"60万人"},{name:"労働者",p:"30万人"},{name:"その他",p:"10万人"}] as p}
+<grid-item><box border radius="md" padding={2} align="center"><caption>{p.name}</caption>**{p.p}**</box></grid-item>
+{/each}
+</grid>
+<row justify="center"><icon name="arrow-down"/></row>
+<box background="surface" radius="md" padding={3}>
+**人口コホート**
+
+<caption>年齢・性別・民族・宗教・言語・思想・階級・法的身分などによる集団管理</caption>
+</box>
+<row justify="center"><icon name="arrow-down"/></row>
+<grid columns={3}>
+{#each [{n:"国王",i:"crown"},{n:"思想家",i:"book-open"},{n:"科学者",i:"flask-conical"}] as p}
+<grid-item><box border radius="md" padding={2} align="center"><icon name={p.i} size="xl"/>{p.n}</box></grid-item>
+{/each}
+</grid>
+<caption>歴史的に重要な人物は個別管理し、人口コホートとの二重計上を防止します。</caption>
+</card>
+
+属性が完全に一致するコホートは統合できます。
+
+ただし、計算負荷を軽減する目的で少数民族や少数宗派を消滅させたり、異なる思想の支持者を一律に統合したりすることは禁止します。
+
+人数の少ない集団から、後世の世界宗教や新思想が生まれる可能性を維持します。
+
+## 6. データ構造の最適化
+
+JavaScriptの通常オブジェクトだけで全世界を管理すると、メモリ消費やデータ参照の負荷が増大する可能性があります。
+
+そこで、データの性質に応じて構造を使い分けます。
+
+| データ | 実装候補 |
+|---|---|
+| タイルの人口・面積・気温 | TypedArray |
+| 土地利用・資源量 | 数値配列 |
+| 国家・人物・宗教 | ID付き構造化データ |
+| 外交・交易関係 | 疎グラフ |
+| 将来の処理予約 | 優先度付きキュー |
+| 地理的探索 | 空間インデックス |
+| 歴史イベント | 追記型データブロック |
+| 長期統計 | 列指向データ |
+| 保存資料 | IndexedDB・圧縮ファイル |
+
+すべてを同じデータ構造に押し込めるのではなく、用途別に最適化します。
+
+## 7. Web Workerによる計算分離
+
+<card gap={2}>
+<box border radius="md" padding={3} align="center">
+<icon name="monitor-smartphone" size="2xl"/>
+**メインスレッド**
+<caption>地図・ボタン・グラフ・百科事典・操作受付</caption>
+</box>
+<row justify="center"><icon name="arrow-down-up" color="secondary"/><caption>操作命令・確定状態・進捗</caption></row>
+<box border radius="md" padding={3} gap={2}>
+<row><icon name="cpu" size="xl" color="#7896b5"/><title>Simulation Worker</title></row>
+<grid columns={3} gap={1}>
+{#each ["人口","経済","金融","政治","宗教","軍事","外交","科学","環境","文化","歴史","その他"] as p}
+<grid-item><box background="surface-tertiary" radius="sm" padding={2}><text size="xs" textAlign="center">{p}</text></box></grid-item>
+{/each}
+</grid>
+<caption>18モデル・統合エンジン・トランザクション管理</caption>
+</box>
+<row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+<grid columns={2}>
+<grid-item><box border radius="md" padding={3} align="center"><icon name="archive" size="xl"/>保存・圧縮処理</box></grid-item>
+<grid-item><box border radius="md" padding={3} align="center"><icon name="database" size="xl"/>歴史検索処理</box></grid-item>
+</grid>
+</card>
+
+以前のCIVITASでは、ゲーム画面が表示されてもボタンが反応しない問題がありました。
+
+今回は世界計算と操作画面を分離することで、長期計算中でも停止命令や画面操作を受け付けられる構造にします。
+
+ただし、Web Workerの導入だけで操作不能が完全に解消するわけではありません。通信量、メモリ消費、例外処理、Worker内部の計算分割も検証対象とします。
+
+## 8. 計算性能の目標
+
+実際の性能測定に先立ち、以下を暫定的な開発目標として提案します。
+
+| 評価項目 | 暫定目標 |
+|---|---:|
+| 通常操作の応答 | 100ms以内 |
+| 計算中の停止応答 | 原則1秒以内 |
+| 初期世界生成 | 10秒以内 |
+| 地図描画 | 30fps以上 |
+| 進捗通知 | 0.5〜1秒間隔 |
+| 1000年進行 | 60秒以内を目指す |
+| 10000年進行 | 10分以内を目指す |
+
+長期進行の目標は、初期世界に近い標準的な負荷条件での開発目標です。文明の複雑化によって計算量が増えることは許容します。
+
+性能目標を達成できない場合でも、歴史的な主体や現象を無断で削除しません。
+
+### 長期進行時間シミュレーター
+
+{@body const [speed,setSpeed]=DIL.useState(20)}
+{@body const [duration,setDuration]=DIL.useState("10000")}
+{@body const seconds=Number(duration)/speed}
+<card gap={3}>
+<caption>仮定した計算速度による所要時間</caption>
+<segmented-control options={[{"label":"100年","value":"100"},{"label":"1000年","value":"1000"},{"label":"1万年","value":"10000"}]} value={duration} onChange={setDuration}/>
+<row><label>1秒当たりの進行年数</label><spacer/>**{speed}年/秒**</row>
+<slider min={1} max={200} step={1} value={speed} onChange={setSpeed} marks={[{"value":1,"label":"1"},{"value":100,"label":"100"},{"value":200,"label":"200"}]}/>
+<divider/>
+<caption>推定所要時間</caption>
+<title size="2xl" tabularNums={true}>{seconds>=60?`${Math.floor(seconds/60)}分 ${Math.round(seconds%60)}秒`:`${seconds.toFixed(1)}秒`}</title>
+<caption>一定の計算速度を仮定した計算例です。実際のCIVITASの処理速度ではありません。</caption>
+</card>
+
+## 9. 長期実行モード
+
+通常観測と長期一括進行では、画面更新の必要性が異なります。
+
+| 機能 | 通常観測 | 長期一括進行 |
+|---|---|---|
+| 数理モデル | 全モデル | 全モデル |
+| 確率判定 | 同一 | 同一 |
+| 歴史イベント | 全保存 | 全保存 |
+| LEGACY | 全評価 | 全評価 |
+| 地図描画 | 随時 | 必要時のみ |
+| グラフ再描画 | 随時 | 原則終了時 |
+| ニュース | 随時表示 | 保存・必要時通知 |
+| 歴史書生成 | 要求時 | 要求時 |
+
+長期一括進行を選択しても、歴史の精度は低下しません。
+
+削減するのは描画や表示用集計など、世界の進行結果に影響しない処理です。
+
+## 10. 文明の複雑化への対応
+
+CIVITASでは、歴史が進むにつれて新しい主体が増加します。
+
+<box border radius="lg" padding={3}>
+<svg viewBox="0 0 330 200" width="100%">
+<g stroke="currentColor" strokeOpacity=".15">
+{#each [30,65,100,135,170] as y}
+<line x1="36" y1={y} x2="310" y2={y}/>
+{/each}
+</g>
+<path d="M36 165 C85 155 100 130 145 112 S220 80 310 15" fill="none" stroke="#c3a06a" strokeWidth="2.5"/>
+<path d="M36 165 C70 160 90 137 125 143 S165 105 200 125 S250 94 310 110" fill="none" stroke="#7896b5" strokeWidth="2.5"/>
+<g fill="currentColor" fontSize="10">
+<text x="36" y="187">0年</text><text x="135" y="187">5000年</text><text x="270" y="187">10000年</text>
+<text x="195" y="24" fill="#c3a06a">累積歴史主体</text>
+<text x="200" y="145" fill="#7896b5">活動中の主体</text>
+</g>
+</svg>
+<caption>長期世界の概念図。実際のシミュレーション結果ではありません。</caption>
+</box>
+
+例えば、歴史上100万人の重要人物が存在していたとしても、現在の世界で活動している人物だけを通常の人物行動計算の対象とします。
+
+死亡人物の思想的影響や王朝の歴史的正統性は、著作、学派、子孫、文化財、集団記憶などを通じて評価します。
+
+過去の人物全員について、毎年行動計算を行う必要はありません。
+
+## 11. 性能低下時の対応
+
+最適化の優先順位は次の通りとします。
+
+<box border radius="lg" padding={3}>
+<list connector="solid" marker="number" gap={2}>
+<list-item>不要な画面描画を削減</list-item>
+<list-item>再生成可能なキャッシュを整理</list-item>
+<list-item>未変更状態の再計算を省略</list-item>
+<list-item>局所計算・疎グラフを最適化</list-item>
+<list-item>数値配列・メモリ配置を最適化</list-item>
+<list-item>歴史資料を圧縮・遅延読込</list-item>
+<list-item>独立処理の並列化</list-item>
+<list-item>必要に応じて実行速度を低下</list-item>
+</list>
+</box>
+
+端末の能力を超えた場合は、安全停止や実行速度低下を許容します。
+
+**高速化のために歴史結果を改変することは認めません。**
+
+## 12. 性能測定と検証
+
+性能測定は、単に世界歴1000年まで進められるかどうかだけでは不十分です。
+
+以下のような異なる世界状態を用意します。
+
+| ベンチマーク | 主な検証対象 |
+|---|---|
+| 原初世界 | 初期化・地理・人口 |
+| 多数の小国家が存在する世界 | 外交・国家管理 |
+| 世界帝国成立後 | 大規模行政・経済 |
+| 世界大戦中 | 軍事・物流・財政 |
+| 世界的感染症流行中 | 疾病・人口・医療 |
+| 高度金融文明 | 金融取引・市場 |
+| 大規模文明崩壊 | 移民・辺境・国家分裂 |
+| 世界歴10000年以上 | 歴史保存・検索・復元 |
+
+最適化前後の世界ハッシュを比較し、計算結果が一致することも確認します。
+
+---
+
+## 13. IM-08 正式仕様選択
+
+{@body const groups=[
+["A 基本原則",["性能非干渉=最適化による歴史結果変化禁止","仕様維持=性能目的の正式仕様無断削除禁止","モデル維持=全18モデルの独立性維持","創発性維持=少数主体と偶発的歴史現象の維持","性能独立性=端末性能と世界結果の分離","時間独立性=計算速度と世界時間の分離","性能測定優先=実測に基づく最適化","性能版管理=最適化方式と実装版の管理"]],
+["B 計算対象最適化",["活動主体=活動中主体を中心とした状態更新","休眠主体=休眠主体の必要時再評価","消滅主体=消滅主体の通常行動計算除外","歴史影響=消滅主体の歴史的影響維持","変更検知=状態変更箇所の識別","差分計算=変更された状態に基づく再計算","依存更新=依存関係による再評価対象決定","局所計算=地域的変化の局所処理","遠隔波及=交易・金融・外交による遠隔影響処理","全体評価=世界規模変化に必要な全体再評価","計算省略=結果一致を保証できる不要処理の省略","再活性化=休眠主体の状態変化による再計算"]],
+["C 関係・探索最適化",["疎グラフ=実在する主体間関係の疎グラフ管理","関係方向性=方向性を持つ主体間関係の維持","関係更新=既存関係の効率的更新","新規関係探索=新規外交・交易・文化関係の候補探索","探索独立性=既存関係以外の成立可能性維持","空間索引=地理的探索の空間インデックス利用","交通探索=交通網に基づく到達可能性評価","経路キャッシュ=有効な輸送経路の再利用","経路無効化=交通網変化による経路再評価","関係索引=国家・民族・宗教・思想別の関係索引","候補決定論=候補探索の決定論的処理","遠隔接触=遠隔地域との新規接触可能性維持"]],
+["D 時間計算最適化",["多重時間刻み=IM-02の処理別更新間隔利用","適応計算=状態変化に応じた計算間隔調整","局所時間刻み=地域・主体別の適応型更新","事件駆動=重要事件による即時処理","予約キュー=優先度付きキューによる処理予約管理","空白期間省略=不要な時間刻みの整合的省略","累積確率=累積ハザードによる確率整合","時間分割整合=計算分割による結果変化禁止","時間集約=結果一致が確認された期間処理の集約","危機解除=安定化後の通常計算間隔復帰","時間精度=数値積分精度と計算負荷の管理"]],
+["E 人口・主体管理",["コホート管理=一般人口の集団単位管理","人物個別管理=重要人物の個別管理","コホート統合=同一属性コホートの整合的統合","コホート分割=属性変化によるコホート分割","人口保存=コホート最適化前後の人口保存","少数集団保護=計算負荷を理由とする少数集団消去禁止","属性保存=民族・宗教・思想・階級などの属性保存","系譜保存=統合分割前後の人口系譜維持","人物二重計上防止=個別人物とコホートの整合","主体休眠=活動停止主体の休眠管理","主体復活=休眠・消滅主体の復活可能性維持","主体上限禁止=計算性能を理由とする主体数の固定上限禁止"]],
+["F データ構造・メモリ",["数値配列=大量数値データのTypedArray等による管理","構造化主体=複雑な主体情報の構造化管理","ID索引=永久IDによる高速参照","メモリ配置=データ参照効率を考慮した配置","一時領域再利用=一時計算領域の安全な再利用","不要参照解除=不要なメモリ参照の解放","疎データ管理=存在しない関係の不要保存禁止","列指向統計=長期統計の列指向管理","履歴ブロック=追記型歴史データブロック","メモリ監視=使用可能な範囲でのメモリ使用量監視","メモリ警告=メモリ不足兆候の通知","メモリ安全停止=継続不能時の安全停止","精度維持=メモリ削減による保存則・数値精度破壊禁止"]],
+["G Worker・並列処理",["計算分離=世界計算とUIの分離","Worker実行=Web Workerによる世界計算","計算分割=停止命令を処理可能な計算単位への分割","通信形式=WorkerとUIの共通通信形式","差分通信=変更状態を中心とした通信","転送最適化=利用可能な転送方式による通信負荷削減","正本維持=Worker間通信による正本重複防止","並列処理=独立処理群の並列実行","並列決定論=並列数と実行順による歴史変化禁止","並列競合=資源競合の共通統合エンジン処理","保存処理分離=保存・圧縮処理の非同期化","検索処理分離=大規模歴史検索の非同期化","Worker障害=Worker異常時の診断と復旧","互換実行=対応環境に応じた決定論的代替実行"]],
+["H 描画・観測最適化",["描画独立性=描画処理と世界計算の分離","描画方式=Canvas・WebGL等の性能比較","表示範囲=画面内を中心とした描画","描画詳細度=拡大率に応じた表示詳細度変更","地図集約=縮小表示時の表示用地理集約","地図正本維持=表示集約による計算地理変更禁止","差分描画=変更領域を中心とした描画","描画キャッシュ=地図・文字・凡例の再利用","集計遅延=表示要求時の派生統計計算","百科遅延読込=百科事典の必要項目読込","一覧仮想化=大量一覧の表示範囲限定描画","固定画面=ニュース更新による画面上下動防止","観測非干渉=閲覧操作による世界状態変化禁止"]],
+["I 長期実行モード",["通常観測=通常の逐次観測モード","一括進行=1・10・100・1000・10000年進行","一括モデル維持=一括進行中の全モデル維持","一括歴史維持=一括進行中の永久歴史保存","一括LEGACY=一括進行中のLEGACY評価維持","描画抑制=一括進行中の不要描画抑制","表示集計抑制=不要な表示用集計の抑制","進捗通知=確定世界時刻と進行率の通知","残時間推定=実測速度による残時間推定","途中停止=確定状態での安全な途中停止","重大事件停止=任意の重大事件停止設定維持","途中保存=長期実行中の確定状態保存","終了更新=一括進行終了時の表示再構築","実行整合=逐次実行と一括実行の世界ハッシュ一致"]],
+["J 長期歴史・保存性能",["四層連携=HOT・WARM・COLD・CACHEとの連携","歴史圧縮=永久歴史の可逆圧縮","歴史遅延読込=必要な歴史資料のみの読込","歴史索引=大規模歴史資料の検索索引","歴史分割=容量と参照頻度による保存分割","履歴参照=重複記録を避けた永久ID参照","歴史計算分離=過去の主体と現在の行動計算分離","歴史影響集約=集団記憶などの正本に基づく影響評価","計算必須履歴=必要履歴の利用可能性維持","保存負荷管理=保存と世界計算の資源競合管理","容量安全性=永久歴史の無断削除禁止","復元性能=長期世界の復元時間測定"]],
+["K 端末・性能目標",["端末適応=端末能力に応じた表示・処理方式調整","端末結果独立性=端末能力による歴史結果変化禁止","操作応答=操作応答時間の測定","停止応答=停止命令から安全停止までの時間測定","初期化性能=世界生成時間の測定","描画性能=地図描画速度の測定","長期速度=世界年数当たりの計算時間測定","通信性能=Worker通信時間と通信量測定","保存性能=保存・圧縮・復元時間測定","負荷適応=過負荷時の表示負荷軽減","速度低下許容=歴史精度維持のための実行速度低下許容","端末制約明示=端末能力と保存容量の制約明示","性能目標管理=暫定性能目標と実測値の分離"]],
+["L ベンチマーク・検証",["基準実装=最適化前の検証用基準実装保持","性能計測=処理項目別の計算時間測定","負荷特定=主要計算負荷の特定","初期世界試験=原初世界の性能試験","多国家試験=多数国家存在時の性能試験","世界帝国試験=大規模統治経済の性能試験","戦争試験=世界大戦時の性能試験","疾病試験=世界的感染症流行時の性能試験","金融試験=高度金融文明の性能試験","文明崩壊試験=大規模移民・国家分裂時の性能試験","長期試験=数万年規模の計算・保存試験","ハッシュ検証=最適化前後の世界ハッシュ比較","順序検証=実行順変更による結果一致","並列検証=並列処理数変更による結果一致","メモリ検証=長期実行時のメモリ増加と解放検証","端末検証=スマートフォン・PC・対応ブラウザ試験","異常診断=性能異常・計算停止時の診断保存","係数管理=性能関連設定と数理係数の分離","更新責任=性能管理と各モデルの責任分離","モデル接続=SM-01〜SM-18の最適化基盤接続","回帰試験=操作不能・画面変動・歴史結果変化の再発防止"]]
+]}
+{@body const all=groups.flatMap(g=>g[1])}
+{@body const [selected,setSelected]=DIL.useState(all)}
+{@body const [expanded,setExpanded]=DIL.useState([])}
+<card gap={3}>
+<row><title size="lg">IM-08 採用項目</title><spacer/><text tabularNums={true}>{selected.length} / {all.length}</text></row>
+<box height="7px" radius="full" background="surface-tertiary"><box height="100%" radius="full" background="#7896b5" width={`${selected.length/all.length*100}%`}/></box>
+<row wrap="wrap">
+<button size="sm" variant="outline" onClick={()=>setSelected(all)}>全項目採用</button>
+<button size="sm" variant="outline" onClick={()=>setSelected([])}>全解除</button>
+<button size="sm" variant="ghost" onClick={()=>setExpanded(expanded.length===groups.length?[]:groups.map(g=>g[0]))}>{expanded.length===groups.length?"折りたたむ":"すべて展開"}</button>
+</row>
+{#each groups as g}
+<divider/>
+<row align="center">
+<checkbox checked={g[1].every(p=>selected.includes(p))} onChange={v=>setSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+<pressable flex={1} onClick={()=>setExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+<row><box flex={1} gap={1}>**{g[0]}**<caption>{g[1].filter(p=>selected.includes(p)).length} / {g[1].length} 項目</caption></box><icon name={expanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/></row>
+</pressable>
+</row>
+{#if expanded.includes(g[0])}
+<box padding={2} gap={2}>
+{#each g[1] as p}
+<checkbox checked={selected.includes(p)} onChange={v=>setSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p.split("=")[0]}<caption>{p.split("=")[1]}</caption></checkbox>
+{/each}
+</box>
+{/if}
+{/each}
+<divider/>
+<button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-08："+all.filter(p=>selected.includes(p)).join("、")+"。"+(selected.length===all.length?"全":"選択した")+selected.length+"項目を採用し、IM-09 UI・地図・観測インターフェースの設計に進みましょう。")}>{selected.length}項目を採用してIM-09へ進む</button>
+</card>
+
+今回の性能目標、データ構造、並列処理方式は設計段階の提案です。実際の端末でのベンチマーク、数万年の実行試験、メモリ測定はまだ行っていません。GitHub上のコードも変更していません。
+
+---
+
+## PHASE 4 進捗状況
+
+<box border radius="lg" padding={3} gap={2}>
+<row><caption>統合実装設計</caption><spacer/>**70%**</row>
+<box height="8px" radius="full" background="surface-tertiary"><box width="70%" height="100%" radius="full" background="#729d91"/></box>
+{#each ["全体統合アーキテクチャ","時間管理・実行スケジューラー","モデル間依存関係・循環処理","資源配分・保存則・トランザクション","世界初期化・地理データ生成","乱数・決定論・再現性","データ保存・歴史アーカイブ","計算性能・長期実行最適化","UI・地図・観測インターフェース","検証・実装工程・リリース管理"] as p,i}
+<row align="center">
+<icon name={i<7?"check-circle-filled":i===7?"circle-dot":"circle"} color={i<7?"success":i===7?"#7896b5":"secondary"}/>
+<caption>IM-{String(i+1).padStart(2,"0")}</caption>
+<box flex={1}><text color={i>7?"secondary":"default"}>{p}</text></box>
+{#if i===7}<caption>承認待ち</caption>{/if}
+</row>
+{/each}
+<caption>承認済み7 / 10。実装進捗とは別です。</caption>
+</box>
+
+次のIM-09では、いよいよ利用者が直接触れるCIVITASの画面を設計します。
+
+北極中心の世界地図、国家・宗教・思想・民族・経済の表示切替、文明的権威の影響圏、王朝系譜、歴史百科事典、金融市場、歴史地図、世界分岐比較などを、一つの観測インターフェースに統合します。
+
+単なるゲーム画面ではなく、**生きている世界を観測するための文明観測所**を目指します。

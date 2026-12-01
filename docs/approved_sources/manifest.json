@@ -1,0 +1,1239 @@
+{
+  "conversation_id": "6b0b8308-157c-83ee-b2d0-cf8c8a1014cb",
+  "source": "Conversations/conversations-024.json",
+  "scope": "active branch messages 451–611; assistant proposals are not automatically approved",
+  "messages": [
+    {
+      "path": "docs/approved_sources/transcript/0451-assistant.txt",
+      "message_id": "cd5c39f9-9d6e-43b5-87b6-1d17f65f4f8f",
+      "role": "assistant",
+      "create_time": 1796023195.775881,
+      "sha256": "e4efe90a89ced0c565a3e556a8363e81dc911ac94f4ad19af951bb3117d02c6e",
+      "characters": 6595
+    },
+    {
+      "path": "docs/approved_sources/transcript/0452-user.txt",
+      "message_id": "bbb21b9f-6669-44ea-922f-291ebb340243",
+      "role": "user",
+      "create_time": 1796023414.841875,
+      "sha256": "62b3691248c2bdfb053ab29a6aea35fa55f89480b477aaeab80f210c2cec55f9",
+      "characters": 79
+    },
+    {
+      "path": "docs/approved_sources/transcript/0455-assistant.txt",
+      "message_id": "88717cae-1235-47e4-93a6-3baca26c8cb2",
+      "role": "assistant",
+      "create_time": 1796023419.196872,
+      "sha256": "71c6d537e169a29f60a12c3af119c410d0d26beb5fb306984325eb5799be935f",
+      "characters": 6630
+    },
+    {
+      "path": "docs/approved_sources/transcript/0456-user.txt",
+      "message_id": "bbb21afb-5d24-4676-8ac5-dc8916b08b38",
+      "role": "user",
+      "create_time": 1796023561.78865,
+      "sha256": "98c4a26cdb36413a8eedb16a23f83141037dc713cb016dc33f6f131584b8c860",
+      "characters": 83
+    },
+    {
+      "path": "docs/approved_sources/transcript/0457-assistant.txt",
+      "message_id": "93b50899-d3c6-4eab-8b1c-2f027008df3a",
+      "role": "assistant",
+      "create_time": 1796023566.097897,
+      "sha256": "bdb0501b2ca25a61b41cde6ebc8a8e3fdf2cbdcb5cc2754da6d8eef1f28da8f1",
+      "characters": 9903
+    },
+    {
+      "path": "docs/approved_sources/transcript/0458-user.txt",
+      "message_id": "bbb21b41-cbbb-40c0-b59f-482d30f2bef5",
+      "role": "user",
+      "create_time": 1796023693.322325,
+      "sha256": "7c95675112c972b377fbecfc7ec55709f57a4ae0d23552cc4985d544bc1f51e5",
+      "characters": 138
+    },
+    {
+      "path": "docs/approved_sources/transcript/0459-assistant.txt",
+      "message_id": "7075abfe-42c0-44a6-91cd-32522a7fdaf9",
+      "role": "assistant",
+      "create_time": 1796023700.372437,
+      "sha256": "262d012d5b3b2a98b0051faef16f0868c15a21a31401a5913e1a5782e9175630",
+      "characters": 10141
+    },
+    {
+      "path": "docs/approved_sources/transcript/0460-user.txt",
+      "message_id": "bbb210af-e064-45f9-be8d-e9cba720eee5",
+      "role": "user",
+      "create_time": 1796023852.410288,
+      "sha256": "2b5600ed7ef349656f0738b5c675bee2d60d75a4984d38551c9a04c64212badb",
+      "characters": 145
+    },
+    {
+      "path": "docs/approved_sources/transcript/0461-assistant.txt",
+      "message_id": "068def2a-c675-44e4-bcc4-97f246c86f23",
+      "role": "assistant",
+      "create_time": 1796023855.195403,
+      "sha256": "cb2b2079b3a07b5b40918a5088bca46138ca228de4097aafc5951b492de02caa",
+      "characters": 12755
+    },
+    {
+      "path": "docs/approved_sources/transcript/0462-user.txt",
+      "message_id": "bbb21fe6-786b-4aeb-a485-ee285a765349",
+      "role": "user",
+      "create_time": 1796024041.119167,
+      "sha256": "8463bba0213efb522773ac90a82fc7f8e4408304cea071f9da954c017470b5c8",
+      "characters": 140
+    },
+    {
+      "path": "docs/approved_sources/transcript/0463-assistant.txt",
+      "message_id": "126fc0cd-6e33-4ed8-a293-243b3cb990f7",
+      "role": "assistant",
+      "create_time": 1796024044.687111,
+      "sha256": "77c4e80d2d4c47844d7e1bfd949abf9f795cb3b6ec6bd4a101a1c921f8fdbce5",
+      "characters": 12615
+    },
+    {
+      "path": "docs/approved_sources/transcript/0464-user.txt",
+      "message_id": "bbb21a7e-6d6f-47f1-8a84-25c62f7672da",
+      "role": "user",
+      "create_time": 1796024330.805444,
+      "sha256": "d23ab4d4c137e25963ec117eec2d583419a9879a1bfe46e2e2dab5ef5d4e15b2",
+      "characters": 118
+    },
+    {
+      "path": "docs/approved_sources/transcript/0465-assistant.txt",
+      "message_id": "6fd295ce-71e4-4c8c-9008-40df98c19262",
+      "role": "assistant",
+      "create_time": 1796024334.459201,
+      "sha256": "ebe4e5af3a89962766b9f0b296cc678ca5250f836cc640c9f1aa243f3e29dfb8",
+      "characters": 9394
+    },
+    {
+      "path": "docs/approved_sources/transcript/0466-user.txt",
+      "message_id": "bbb21d26-33a0-4f32-b5d0-76f8ef0d3aa9",
+      "role": "user",
+      "create_time": 1796024522.577888,
+      "sha256": "875cefbbf9c20e4b5737d1fde0fb8f77355ca9d129aa42d064c4bb25988494ba",
+      "characters": 211
+    },
+    {
+      "path": "docs/approved_sources/transcript/0467-assistant.txt",
+      "message_id": "470d7de0-be2f-4dfa-9cb7-6b411e794ae5",
+      "role": "assistant",
+      "create_time": 1796024525.240596,
+      "sha256": "fded408746d8f912ea66b9135175507ed725a025bbc604e430a3230284628865",
+      "characters": 12578
+    },
+    {
+      "path": "docs/approved_sources/transcript/0468-user.txt",
+      "message_id": "bbb212af-55d7-4a50-90e0-84d465cec3ed",
+      "role": "user",
+      "create_time": 1796024652.375008,
+      "sha256": "14d7a3b7fd5d2688f3dd0ab135009c63dc5a48738aff1b75f38f97275758c2b1",
+      "characters": 317
+    },
+    {
+      "path": "docs/approved_sources/transcript/0469-assistant.txt",
+      "message_id": "36a05668-cf01-49c8-81bb-33c55c9fa8a1",
+      "role": "assistant",
+      "create_time": 1796024657.20355,
+      "sha256": "229dec27e78aba2e2c4057f6ab8f12ad97246c257790a982e11d10baab1a5965",
+      "characters": 14813
+    },
+    {
+      "path": "docs/approved_sources/transcript/0470-user.txt",
+      "message_id": "bbb21bfa-8b3c-4bea-941c-2c4065478b0c",
+      "role": "user",
+      "create_time": 1796024804.495245,
+      "sha256": "96e30f1ccbedc51247aeb0a2b1deb1eb0dae0574b07a4cc4a1d71a33a717d2c0",
+      "characters": 372
+    },
+    {
+      "path": "docs/approved_sources/transcript/0471-assistant.txt",
+      "message_id": "4ff05e8c-d532-4e13-8358-6483c0b1d2a5",
+      "role": "assistant",
+      "create_time": 1796024819.549576,
+      "sha256": "6bebd6b33c1fb0c24c83a898978638c0516f1514c0f706bac07d51fe6bc83aa4",
+      "characters": 13741
+    },
+    {
+      "path": "docs/approved_sources/transcript/0472-user.txt",
+      "message_id": "bbb21534-9e9e-4a81-a0d0-5222c98fa4d1",
+      "role": "user",
+      "create_time": 1796025041.106311,
+      "sha256": "29c097059fc2d3863c3b95cf40df388e9f5594567bee652add7aab3162c7a7d0",
+      "characters": 356
+    },
+    {
+      "path": "docs/approved_sources/transcript/0473-assistant.txt",
+      "message_id": "6f3f112d-7d1c-46fd-9c03-792b5bb485b0",
+      "role": "assistant",
+      "create_time": 1796025043.863524,
+      "sha256": "a697f9cd2b3d7b3fbe37bbea521e1dabced746f430073705821c8497f91f0d48",
+      "characters": 15962
+    },
+    {
+      "path": "docs/approved_sources/transcript/0474-user.txt",
+      "message_id": "bbb21bf5-a195-4c4a-b2f4-f72f214742dd",
+      "role": "user",
+      "create_time": 1796025220.379989,
+      "sha256": "7e1fa99ec29852480e7e4588eb61db3f14dc9c7c27d65486f0430777086568e8",
+      "characters": 388
+    },
+    {
+      "path": "docs/approved_sources/transcript/0475-assistant.txt",
+      "message_id": "3895903c-edac-4dbf-888a-6e282b4373da",
+      "role": "assistant",
+      "create_time": 1796025225.91156,
+      "sha256": "b777a4197e697786949cf791445b8216e69c06c2403906ab186a3f1ef98aa29a",
+      "characters": 18246
+    },
+    {
+      "path": "docs/approved_sources/transcript/0476-user.txt",
+      "message_id": "bbb215f1-b869-4cec-bd7a-7bf20887a957",
+      "role": "user",
+      "create_time": 1796025595.017642,
+      "sha256": "f9a44ed52a6a0a49195148e324b8316ed0d64d8a74b64726c0152a2c66461a94",
+      "characters": 101
+    },
+    {
+      "path": "docs/approved_sources/transcript/0477-assistant.txt",
+      "message_id": "1aa75723-e2ec-46a1-943a-305f54d8eef1",
+      "role": "assistant",
+      "create_time": 1796025598.367617,
+      "sha256": "2d6514e366a8863d72a25b337c1839486e74c9bb11f5b978f3e9099789a0f958",
+      "characters": 9323
+    },
+    {
+      "path": "docs/approved_sources/transcript/0478-user.txt",
+      "message_id": "bbb212c6-96c0-4432-b966-83c80f5cb337",
+      "role": "user",
+      "create_time": 1796025716.981186,
+      "sha256": "f131c140e88fcbdc86ffb19ff59972d51f1c347718d7ccf72f8ef9cc0099dcd6",
+      "characters": 290
+    },
+    {
+      "path": "docs/approved_sources/transcript/0479-assistant.txt",
+      "message_id": "b1cfee85-9fe4-4e9b-aaad-5d34970f485a",
+      "role": "assistant",
+      "create_time": 1796025724.573554,
+      "sha256": "679a5c2ff21a825f57f1b8a5f90dfc91aced3cf318ad90a6fb217eb68114ce07",
+      "characters": 9471
+    },
+    {
+      "path": "docs/approved_sources/transcript/0480-user.txt",
+      "message_id": "bbb216be-ba27-4d0d-b828-7b2bcd80adf5",
+      "role": "user",
+      "create_time": 1796025806.211087,
+      "sha256": "7ee4ba591b32f8a183f92eda01f123b02488f8248fcd251682add28e564de316",
+      "characters": 565
+    },
+    {
+      "path": "docs/approved_sources/transcript/0481-assistant.txt",
+      "message_id": "342536e5-1cdf-491f-b9e5-27362f1c8f4c",
+      "role": "assistant",
+      "create_time": 1796025813.587857,
+      "sha256": "d55a111ef3cc63083394d532ca8f9b8a345013727ea790efe76803fa4e64807c",
+      "characters": 21933
+    },
+    {
+      "path": "docs/approved_sources/transcript/0482-user.txt",
+      "message_id": "bbb21943-d152-4536-80e7-54b85cac0944",
+      "role": "user",
+      "create_time": 1796026046.726157,
+      "sha256": "216da4f17b0b51c93cb680229a8ebaf4a4548f8a826b2344f90bb919a29c46af",
+      "characters": 525
+    },
+    {
+      "path": "docs/approved_sources/transcript/0483-assistant.txt",
+      "message_id": "c3a64edb-f74e-4de9-8118-b917c3a55489",
+      "role": "assistant",
+      "create_time": 1796026054.163846,
+      "sha256": "9d48b716fe0260c1686152bf3d0fd5fb33a8ddeed029ad33392dafa209a9baff",
+      "characters": 16531
+    },
+    {
+      "path": "docs/approved_sources/transcript/0484-user.txt",
+      "message_id": "bbb2120a-1b0b-4505-8f46-89e183561ee3",
+      "role": "user",
+      "create_time": 1796026190.368574,
+      "sha256": "a9c9099908e635e2dcfa7d7ebb6d543dc764736a61c551293e13ca2d14fe39f9",
+      "characters": 565
+    },
+    {
+      "path": "docs/approved_sources/transcript/0485-assistant.txt",
+      "message_id": "ca75eaa2-9136-41fd-b98f-ca3bb8c38be3",
+      "role": "assistant",
+      "create_time": 1796026199.266882,
+      "sha256": "23ab336617e82400108f5fde660b5c48370d3db0dda21af726ad2ba699d421aa",
+      "characters": 24756
+    },
+    {
+      "path": "docs/approved_sources/transcript/0486-user.txt",
+      "message_id": "bbb21723-a07d-441a-9527-6c25cf51adbf",
+      "role": "user",
+      "create_time": 1796026585.466908,
+      "sha256": "27903553cb08907ec586e03973a4708dc66a7ec7183528e72c8cb3949d064b77",
+      "characters": 213
+    },
+    {
+      "path": "docs/approved_sources/transcript/0487-assistant.txt",
+      "message_id": "57bc23ef-cedf-4533-bf2c-8b7f2505ec4c",
+      "role": "assistant",
+      "create_time": 1796026589.650908,
+      "sha256": "c50e495d2e6daeddb29843313a6a72678fdecfb71d949810ccabe7409e8eb80a",
+      "characters": 10410
+    },
+    {
+      "path": "docs/approved_sources/transcript/0488-user.txt",
+      "message_id": "bbb211f7-7dbd-446b-845f-e297dc5ae08a",
+      "role": "user",
+      "create_time": 1796026882.388377,
+      "sha256": "769174a97fd34c061dfc39f26381a1cd8a82e5bdd2fa9c92f434558e006529e7",
+      "characters": 261
+    },
+    {
+      "path": "docs/approved_sources/transcript/0489-assistant.txt",
+      "message_id": "b5f2c30f-6c0c-47c2-b938-f625e29922ee",
+      "role": "assistant",
+      "create_time": 1796026886.121433,
+      "sha256": "92a584281ad92636afec15983fb3f669a8750decd3eb299be6b1477080aaa8d2",
+      "characters": 10962
+    },
+    {
+      "path": "docs/approved_sources/transcript/0490-user.txt",
+      "message_id": "bbb21349-9b18-4507-ae42-b2aa7c803852",
+      "role": "user",
+      "create_time": 1796027026.100305,
+      "sha256": "8facb5e20dc66d287cdf959065bb5ddb8b681a03129e87ccd743f1a638161400",
+      "characters": 467
+    },
+    {
+      "path": "docs/approved_sources/transcript/0491-assistant.txt",
+      "message_id": "18c73512-1173-43ce-a5c3-c7469d59413a",
+      "role": "assistant",
+      "create_time": 1796027031.161026,
+      "sha256": "d7b4b52b4f5eba71af0d4e8b36fd3f07e80bd38f846c1f7f1ada2e0cbf4e156b",
+      "characters": 12548
+    },
+    {
+      "path": "docs/approved_sources/transcript/0492-user.txt",
+      "message_id": "bbb21f4f-a80b-4dca-a89c-9dc016c99d3f",
+      "role": "user",
+      "create_time": 1796027192.983887,
+      "sha256": "cca013f255a202bfa9448bd9771e844f5a81b3589491db5fbba744a5578eff8b",
+      "characters": 224
+    },
+    {
+      "path": "docs/approved_sources/transcript/0493-assistant.txt",
+      "message_id": "e12b6bd6-dbcc-4d92-91f9-f966914ae618",
+      "role": "assistant",
+      "create_time": 1796027197.445343,
+      "sha256": "cd16fe3646bbab377e04b1bc4c48f1dcf6af694e9101648c923d9e312a2948e4",
+      "characters": 22675
+    },
+    {
+      "path": "docs/approved_sources/transcript/0494-user.txt",
+      "message_id": "bbb21fd5-2257-4e0c-a0a6-c13b5c1b93f0",
+      "role": "user",
+      "create_time": 1796027399.899188,
+      "sha256": "679d42f1484c8c2ee7ba9377e621c063f05aa4e297da0997d3e33742463811b9",
+      "characters": 641
+    },
+    {
+      "path": "docs/approved_sources/transcript/0495-assistant.txt",
+      "message_id": "b26fc4dd-56d2-43f1-9b53-e2770dac8226",
+      "role": "assistant",
+      "create_time": 1796027408.63988,
+      "sha256": "2fb57c4d181e5cf5ef4d289a80131b7216b6efae8bdcc5d8d40d3498ca985d25",
+      "characters": 20885
+    },
+    {
+      "path": "docs/approved_sources/transcript/0496-user.txt",
+      "message_id": "bbb212ee-dd73-4ac7-a69e-29ea8ad182d5",
+      "role": "user",
+      "create_time": 1796027725.53679,
+      "sha256": "b40fe5db735091044f707e6031a8a65f55ec2df8e3be75564bac68903f2b644d",
+      "characters": 178
+    },
+    {
+      "path": "docs/approved_sources/transcript/0497-assistant.txt",
+      "message_id": "d4215bc2-42d7-475b-9347-842f07a63b04",
+      "role": "assistant",
+      "create_time": 1796027729.731227,
+      "sha256": "833fd240b753603f85b6be3ebe6d078d014af9f4598de1763455b303caf32378",
+      "characters": 11310
+    },
+    {
+      "path": "docs/approved_sources/transcript/0498-user.txt",
+      "message_id": "bbb212fa-4462-459a-8f88-6933757f0faf",
+      "role": "user",
+      "create_time": 1796027896.252701,
+      "sha256": "05d1ce42b448578852dc4b9d19706d7aa64f166f492098b4d9a62bdb2ab8e0b1",
+      "characters": 455
+    },
+    {
+      "path": "docs/approved_sources/transcript/0499-assistant.txt",
+      "message_id": "20b0a263-85ed-451e-88f2-c5525872d0d6",
+      "role": "assistant",
+      "create_time": 1796027900.173056,
+      "sha256": "13b6ed417d4ea4f6b5de1e76a95e504e192931edad9189b6341b00aac50e3210",
+      "characters": 12079
+    },
+    {
+      "path": "docs/approved_sources/transcript/0500-user.txt",
+      "message_id": "bbb21bd5-76da-4052-9b03-dace9bdbd082",
+      "role": "user",
+      "create_time": 1796027993.137931,
+      "sha256": "a3c141151cfb1f504e9b707e8eb688fd6144d20a90ed913aad3900a7f05ff899",
+      "characters": 324
+    },
+    {
+      "path": "docs/approved_sources/transcript/0501-assistant.txt",
+      "message_id": "6ef24861-3e3a-4aa2-8b75-fa912e72f34f",
+      "role": "assistant",
+      "create_time": 1796028004.765052,
+      "sha256": "1944cb60e70b34887fdbbbf4d26d3b794ede80b5fa0d7a2e68f5c37177a199cd",
+      "characters": 22583
+    },
+    {
+      "path": "docs/approved_sources/transcript/0502-user.txt",
+      "message_id": "bbb21ff6-9874-41b8-bedd-d63d8a5f5e5a",
+      "role": "user",
+      "create_time": 1796028312.868719,
+      "sha256": "ed9d934391c6fa0122575e3f0937bebf0faa218ed253c29b74f6cec2158a6d88",
+      "characters": 176
+    },
+    {
+      "path": "docs/approved_sources/transcript/0503-assistant.txt",
+      "message_id": "9d47d1b4-dbf7-48ac-8cad-5deb03851abd",
+      "role": "assistant",
+      "create_time": 1796028316.538869,
+      "sha256": "ae692a37f70852d51b88c0fef273d5b12f65edcd441c44375267cd57dd4715ed",
+      "characters": 11979
+    },
+    {
+      "path": "docs/approved_sources/transcript/0504-user.txt",
+      "message_id": "bbb21cc1-9e04-4022-87e3-2bc92234ece9",
+      "role": "user",
+      "create_time": 1796028420.7442,
+      "sha256": "974ae979fedf6019d47b238b5f9c15fa10b05a5e14e00259585311276b65f4e8",
+      "characters": 511
+    },
+    {
+      "path": "docs/approved_sources/transcript/0505-assistant.txt",
+      "message_id": "73379707-22b9-486e-930c-55193e6ed08b",
+      "role": "assistant",
+      "create_time": 1796028426.99571,
+      "sha256": "e683178b6f77b6dd486df6cb5dda5415f2bf47c4056dd6783401799258ef05ad",
+      "characters": 22651
+    },
+    {
+      "path": "docs/approved_sources/transcript/0506-user.txt",
+      "message_id": "bbb219a4-e28e-49dd-846c-63a895044fd6",
+      "role": "user",
+      "create_time": 1796028594.610922,
+      "sha256": "79079a4d783f6681b2a6765f103d7ee04124c5489caa642df3cd495b813b271b",
+      "characters": 866
+    },
+    {
+      "path": "docs/approved_sources/transcript/0507-assistant.txt",
+      "message_id": "6be34ee6-9ca0-468a-85e8-7cc9dd100bd7",
+      "role": "assistant",
+      "create_time": 1796028603.553706,
+      "sha256": "a49829830b8d1740db25cb807847d3915b86434e707217c306d59348c49a981c",
+      "characters": 23136
+    },
+    {
+      "path": "docs/approved_sources/transcript/0508-user.txt",
+      "message_id": "bbb212e9-760e-4f48-9108-a3a33d5c33b3",
+      "role": "user",
+      "create_time": 1796028886.975852,
+      "sha256": "d7e28845a478aa00434ff888ed159299b1d9a7440e478bd32638b5b8ab79462c",
+      "characters": 143
+    },
+    {
+      "path": "docs/approved_sources/transcript/0509-assistant.txt",
+      "message_id": "d6d070db-d23a-4eeb-a278-f6ebb8f204c9",
+      "role": "assistant",
+      "create_time": 1796028890.023511,
+      "sha256": "3169669fcf0471fc2ee40d9a5bc6baf27519345dc45afb028ceaed254d43b2cc",
+      "characters": 11189
+    },
+    {
+      "path": "docs/approved_sources/transcript/0510-user.txt",
+      "message_id": "bbb21ca1-64fe-4812-be30-747cdb824a01",
+      "role": "user",
+      "create_time": 1796029068.312234,
+      "sha256": "dc5636b09421089e69ac831aeb5b6395155317427aff40b56f71b31a0a4a3bcb",
+      "characters": 470
+    },
+    {
+      "path": "docs/approved_sources/transcript/0511-assistant.txt",
+      "message_id": "8e40ce3d-af7a-48e9-b3fb-c2d9351dfc32",
+      "role": "assistant",
+      "create_time": 1796029072.080691,
+      "sha256": "98dbb592a382ff3c90a08babcdbfc0a686a96bc615edc592bc8c3f05ddb2af4c",
+      "characters": 23084
+    },
+    {
+      "path": "docs/approved_sources/transcript/0512-user.txt",
+      "message_id": "bbb21138-b70f-4e7a-91d0-4c7c287709fd",
+      "role": "user",
+      "create_time": 1796029248.475153,
+      "sha256": "9b0923b67e057efff744a9736e3ee0bd0a912ae52d06e317c1ee6c4f7dac5da5",
+      "characters": 949
+    },
+    {
+      "path": "docs/approved_sources/transcript/0513-assistant.txt",
+      "message_id": "f553bbec-4b4a-4b0a-841a-080da7d19ea6",
+      "role": "assistant",
+      "create_time": 1796029257.117224,
+      "sha256": "14b621d6e32f177f4677367d913257e563831968787064ccf1ab4853d3bba9a3",
+      "characters": 22586
+    },
+    {
+      "path": "docs/approved_sources/transcript/0514-user.txt",
+      "message_id": "bbb21672-8cef-402a-a66c-ac70e9978791",
+      "role": "user",
+      "create_time": 1796029480.962094,
+      "sha256": "e74d52137db31d89f3256f0837196a91b235ce79e5cf7de5fe749e5dcf55cbb7",
+      "characters": 905
+    },
+    {
+      "path": "docs/approved_sources/transcript/0515-assistant.txt",
+      "message_id": "88b54bae-b940-4c4c-a83b-7f801203f9fa",
+      "role": "assistant",
+      "create_time": 1796029485.241859,
+      "sha256": "2eb615ca9047d22108dc28865dd209690d0effa3fa22aa405c949bd8464f447b",
+      "characters": 20682
+    },
+    {
+      "path": "docs/approved_sources/transcript/0516-user.txt",
+      "message_id": "bbb21ee4-394b-4674-8b29-42223ea1f67f",
+      "role": "user",
+      "create_time": 1796029621.969581,
+      "sha256": "156b265c917741841a165c263352a9ac1b701e2de504415f028740b990354319",
+      "characters": 987
+    },
+    {
+      "path": "docs/approved_sources/transcript/0518-assistant.txt",
+      "message_id": "7f7b5972-e14e-4cd8-b6fc-9010ddf816af",
+      "role": "assistant",
+      "create_time": 1796029639.475412,
+      "sha256": "4d5cda42ba2a7860fd9ecd5ea12bb1975034330c96997f897afc046802472b26",
+      "characters": 13957
+    },
+    {
+      "path": "docs/approved_sources/transcript/0519-user.txt",
+      "message_id": "bbb2194e-1d59-480b-80e7-fdd03e12f6a0",
+      "role": "user",
+      "create_time": 1796029734.154644,
+      "sha256": "c4527104ea7c4656d28650a67d86828c302e400f65e975fecb478238f2dda626",
+      "characters": 387
+    },
+    {
+      "path": "docs/approved_sources/transcript/0522-assistant.txt",
+      "message_id": "0517cfbc-51f5-4485-bd4e-0c7e4bb63668",
+      "role": "assistant",
+      "create_time": 1796029743.170537,
+      "sha256": "6a5383e4c097424beba0d11e788c6ab8f9e32c7e40861ce9bfba6a03d1154ccb",
+      "characters": 12865
+    },
+    {
+      "path": "docs/approved_sources/transcript/0523-user.txt",
+      "message_id": "bbb211c1-fe3d-4fe8-b29f-cd45fa2ad34e",
+      "role": "user",
+      "create_time": 1796029835.49063,
+      "sha256": "e3f2b1c0ae8dc22d05cdacefdf10ad5ace1c5b2dcf0b87ff36c82474d2c701ef",
+      "characters": 367
+    },
+    {
+      "path": "docs/approved_sources/transcript/0526-assistant.txt",
+      "message_id": "bbf99de1-d1bc-493c-a967-91f6a80502f3",
+      "role": "assistant",
+      "create_time": 1796029844.131452,
+      "sha256": "f2c90bd6485b9ca727a30f5174979854f5236979ab5b67f0e4afce3a0aea84f1",
+      "characters": 18191
+    },
+    {
+      "path": "docs/approved_sources/transcript/0527-user.txt",
+      "message_id": "bbb21aee-8df0-4c3b-bdda-be9279536d77",
+      "role": "user",
+      "create_time": 1796029963.341423,
+      "sha256": "5c8c6412130a16591aa045d5834b90ffc2a0383da99a381823d75243f8a5df75",
+      "characters": 633
+    },
+    {
+      "path": "docs/approved_sources/transcript/0528-assistant.txt",
+      "message_id": "7f9ba8c2-ed03-49bd-89b0-968cb01ff96a",
+      "role": "assistant",
+      "create_time": 1796029970.249917,
+      "sha256": "8f1611d1e0d2f5b065409d8b1848643b9adcc83959283bdf6a72099a6f6c77bf",
+      "characters": 10785
+    },
+    {
+      "path": "docs/approved_sources/transcript/0529-user.txt",
+      "message_id": "bbb2167a-2c54-4b32-b56c-603ecac6e028",
+      "role": "user",
+      "create_time": 1796030047.459514,
+      "sha256": "6952a9fb565535a282c7b2b8035d9e8be829d97253b2be2f0c0e640df2c482fd",
+      "characters": 476
+    },
+    {
+      "path": "docs/approved_sources/transcript/0530-assistant.txt",
+      "message_id": "881442c0-4688-43c5-9e8e-4c4b62db2054",
+      "role": "assistant",
+      "create_time": 1796030055.19793,
+      "sha256": "b49f16cc3673bc72552c1afda7ff045c62f14d574d99f2b577cdd625cce475ce",
+      "characters": 16204
+    },
+    {
+      "path": "docs/approved_sources/transcript/0531-user.txt",
+      "message_id": "bbb21cc2-1a35-4341-9f85-ca1d73bdf79c",
+      "role": "user",
+      "create_time": 1796030174.481214,
+      "sha256": "3e53c7c5df10219324ba69c7e2e2a983e7dbbe9d5ff2cdf7b4cb29f215a47df4",
+      "characters": 741
+    },
+    {
+      "path": "docs/approved_sources/transcript/0532-assistant.txt",
+      "message_id": "cc44a85b-4c5c-4da3-bb19-b05abccc39db",
+      "role": "assistant",
+      "create_time": 1796030180.679143,
+      "sha256": "0f98f8399eadad75dc64709839e538d32b3aa97caf365029d719793d72b62e64",
+      "characters": 22908
+    },
+    {
+      "path": "docs/approved_sources/transcript/0533-user.txt",
+      "message_id": "bbb21807-7c08-428e-a8de-0192588420b6",
+      "role": "user",
+      "create_time": 1796030317.242052,
+      "sha256": "909d448e7f72e355adb0f9bccf47951d42ea8ec3c168aa0a7024040b978ceedc",
+      "characters": 893
+    },
+    {
+      "path": "docs/approved_sources/transcript/0534-assistant.txt",
+      "message_id": "bd53446e-3b88-496e-bee6-a3f02ee9f814",
+      "role": "assistant",
+      "create_time": 1796030335.03772,
+      "sha256": "000644b963f4a37212541602b79bfc486feb5302aaab93b335c925edfc182e94",
+      "characters": 18540
+    },
+    {
+      "path": "docs/approved_sources/transcript/0535-user.txt",
+      "message_id": "bbb21983-9a48-4cb0-a260-43f89de5a023",
+      "role": "user",
+      "create_time": 1796030453.023106,
+      "sha256": "32a1ac3cb6842dc86441408238b34df7c6f10b431ae1f6d9f70e7283a91e0b35",
+      "characters": 945
+    },
+    {
+      "path": "docs/approved_sources/transcript/0536-assistant.txt",
+      "message_id": "438038a5-0a68-43f0-95de-16363ce6866c",
+      "role": "assistant",
+      "create_time": 1796030466.050867,
+      "sha256": "87fee624f6c375776ae6ba423a1fb6e443b722522b7eee6a42b04e52fc1f9da6",
+      "characters": 22814
+    },
+    {
+      "path": "docs/approved_sources/transcript/0537-user.txt",
+      "message_id": "bbb219e6-9a55-45ce-8412-dcbdd1ac943e",
+      "role": "user",
+      "create_time": 1796030602.470635,
+      "sha256": "d8782ce856a0a54b142f0177c1cecae328459e300d1db4ea081239d518bc607a",
+      "characters": 1023
+    },
+    {
+      "path": "docs/approved_sources/transcript/0538-assistant.txt",
+      "message_id": "5f05bb22-37f9-41ad-9318-78c6093b7d57",
+      "role": "assistant",
+      "create_time": 1796030613.739784,
+      "sha256": "26bff5b6746a53d8911a6f0da7bb0be70e33bb5c2e88e558cdb35958a1571d4b",
+      "characters": 25713
+    },
+    {
+      "path": "docs/approved_sources/transcript/0539-user.txt",
+      "message_id": "bbb21c2f-2bc0-43c5-93c3-291bf8f60431",
+      "role": "user",
+      "create_time": 1796031103.928649,
+      "sha256": "b79dae3b5ad54afe70c3406055c65bba6e0594f7dc4df34a649cf672edaf965b",
+      "characters": 1250
+    },
+    {
+      "path": "docs/approved_sources/transcript/0540-assistant.txt",
+      "message_id": "0f1b73f3-a437-4f89-be76-70158b183a15",
+      "role": "assistant",
+      "create_time": 1796031106.756915,
+      "sha256": "0844bd7e614d374b269d02b2afd21cafc38ed6b0c10d51e0692b505a44b44977",
+      "characters": 31131
+    },
+    {
+      "path": "docs/approved_sources/transcript/0541-user.txt",
+      "message_id": "bbb2161c-7df2-4dad-be82-d0de7b31d99d",
+      "role": "user",
+      "create_time": 1796031330.070232,
+      "sha256": "7052b1d116b25348cf7dded94f743a23fae5d92137e73a5477bc6ddde9da6156",
+      "characters": 1331
+    },
+    {
+      "path": "docs/approved_sources/transcript/0542-assistant.txt",
+      "message_id": "4bff4f57-e4ec-4c69-8ab7-987229648084",
+      "role": "assistant",
+      "create_time": 1796031333.107141,
+      "sha256": "ca388ad2b13467d004dfe8fbed449dd263cda59568fe4144e2713f3ae3541de6",
+      "characters": 30918
+    },
+    {
+      "path": "docs/approved_sources/transcript/0543-user.txt",
+      "message_id": "bbb2104b-6b18-44e7-b4f1-62207d0948a3",
+      "role": "user",
+      "create_time": 1796031548.213357,
+      "sha256": "6320c8b5c66beec28165b1a037e793b59aa114b5c81d158e4042ba8ae689d60e",
+      "characters": 1459
+    },
+    {
+      "path": "docs/approved_sources/transcript/0544-assistant.txt",
+      "message_id": "c89412dc-a1a4-4985-a406-a51834d639d2",
+      "role": "assistant",
+      "create_time": 1796031554.431857,
+      "sha256": "a69c109b827a6bb8daa760403117b6dcd82926926c2c78e5588de4b45231cdde",
+      "characters": 34848
+    },
+    {
+      "path": "docs/approved_sources/transcript/0545-user.txt",
+      "message_id": "bbb21e6f-746f-4f0d-89d5-420de828259f",
+      "role": "user",
+      "create_time": 1796031988.343041,
+      "sha256": "ebcbd1919644bfb980e8bd7b8fe3677755e1ca7847205c2d62e7e170343489a7",
+      "characters": 1867
+    },
+    {
+      "path": "docs/approved_sources/transcript/0546-assistant.txt",
+      "message_id": "cdb3d359-41ee-46da-aa50-b1a81773d553",
+      "role": "assistant",
+      "create_time": 1796031991.202262,
+      "sha256": "8deeab01625491814536a0f2c28d853a682f1e7455ce4307b1a4ab456a01e8a4",
+      "characters": 30197
+    },
+    {
+      "path": "docs/approved_sources/transcript/0547-user.txt",
+      "message_id": "bbb21465-5e7e-448f-9ec1-7affe8f5620f",
+      "role": "user",
+      "create_time": 1796032218.219537,
+      "sha256": "769454cd7cc94bd0ac09650deb88711d1842d68f4a7ee81746dcdccc14421d71",
+      "characters": 1791
+    },
+    {
+      "path": "docs/approved_sources/transcript/0548-assistant.txt",
+      "message_id": "a697985c-109e-4b45-a835-016da7adbb43",
+      "role": "assistant",
+      "create_time": 1796032226.206342,
+      "sha256": "ff684c0d30ac74888f69b1825ebbb1cc594d4fa518fc12d4073ed312886f0ce9",
+      "characters": 33335
+    },
+    {
+      "path": "docs/approved_sources/transcript/0549-user.txt",
+      "message_id": "bbb215d4-b167-4aff-972f-18b451fde22b",
+      "role": "user",
+      "create_time": 1796032484.416395,
+      "sha256": "782df16105d4075ed64f53c5642257760d3c8a5b3745749d6adc88d12541e5d0",
+      "characters": 1913
+    },
+    {
+      "path": "docs/approved_sources/transcript/0550-assistant.txt",
+      "message_id": "c29c4080-c570-4f09-a6a3-d74e6890363f",
+      "role": "assistant",
+      "create_time": 1796032490.215801,
+      "sha256": "3028202a92a4cb239cee2ac9c04fa94a7cca10f58f432171ec7510b536874a9f",
+      "characters": 30618
+    },
+    {
+      "path": "docs/approved_sources/transcript/0551-user.txt",
+      "message_id": "bbb21890-77ce-4de7-8afb-5ff570843489",
+      "role": "user",
+      "create_time": 1796032703.763476,
+      "sha256": "351d4f9e30fcd76926e2e717a8a3f1168f99228639d61e619d591c024009c551",
+      "characters": 1948
+    },
+    {
+      "path": "docs/approved_sources/transcript/0552-assistant.txt",
+      "message_id": "aedb2492-1e0b-44e2-8fb1-2c70896c2065",
+      "role": "assistant",
+      "create_time": 1796032709.41454,
+      "sha256": "a74ddee4ed68143bcf80e4d02a5f154efe8fd057ec642553d484b0392389922a",
+      "characters": 38517
+    },
+    {
+      "path": "docs/approved_sources/transcript/0553-user.txt",
+      "message_id": "bbb21aad-aa88-4c20-9e02-30ea91928e38",
+      "role": "user",
+      "create_time": 1796033054.950163,
+      "sha256": "a13269332ea792c70acfa93537fe6a819cdea08b6daf636ff4effd33b5c06e83",
+      "characters": 1920
+    },
+    {
+      "path": "docs/approved_sources/transcript/0554-assistant.txt",
+      "message_id": "b9715f16-6539-4ec9-bb81-e1028ff4123c",
+      "role": "assistant",
+      "create_time": 1796033058.310028,
+      "sha256": "e6158020b4cf2bc692dbad531e0f3a518b7bfdf74dace0185c3e847750c2003b",
+      "characters": 40479
+    },
+    {
+      "path": "docs/approved_sources/transcript/0555-user.txt",
+      "message_id": "bbb21091-72af-483a-8295-11b2540aee15",
+      "role": "user",
+      "create_time": 1796033307.32578,
+      "sha256": "3cf03f048211dbd0d32a45448f953417898a28a794c497c83989d618fcf8ee82",
+      "characters": 1997
+    },
+    {
+      "path": "docs/approved_sources/transcript/0556-assistant.txt",
+      "message_id": "8b4ffff4-38ba-4700-a6ae-f2c0f8c2e4ba",
+      "role": "assistant",
+      "create_time": 1796033321.452723,
+      "sha256": "b6023e586d3467da5bd29ddd5c6ce06481ecc4cfe19cd4d8b2b1cfebe387f3bd",
+      "characters": 26057
+    },
+    {
+      "path": "docs/approved_sources/transcript/0557-user.txt",
+      "message_id": "bbb215c7-f622-472c-bf45-a143d9a25c48",
+      "role": "user",
+      "create_time": 1796033478.466488,
+      "sha256": "07501fc598d178d2b0b409ba03f6b28b004ed063be33ff2d8bd6e747cf3ec7e8",
+      "characters": 923
+    },
+    {
+      "path": "docs/approved_sources/transcript/0558-assistant.txt",
+      "message_id": "dc1594e9-2c48-4670-8948-8b63df3ae36e",
+      "role": "assistant",
+      "create_time": 1796033484.945995,
+      "sha256": "75d93aaa86a9c39837e1f07dcbf8fa2a008462c45dd37322a6186d67ff7ed078",
+      "characters": 28165
+    },
+    {
+      "path": "docs/approved_sources/transcript/0559-user.txt",
+      "message_id": "bbb21084-1007-41cf-9a12-3cc24a7ae102",
+      "role": "user",
+      "create_time": 1796033663.560526,
+      "sha256": "5105cf9e298841b402093d4b08a43ce1607495048a2001700c21010eb6c3859b",
+      "characters": 1106
+    },
+    {
+      "path": "docs/approved_sources/transcript/0560-assistant.txt",
+      "message_id": "9141c144-73a0-4e55-9344-0cc5d6d44c65",
+      "role": "assistant",
+      "create_time": 1796033670.358167,
+      "sha256": "7c8012d00d369c9570f991ed189e42fd0a80ae7d961a4b48198388de96f869de",
+      "characters": 29242
+    },
+    {
+      "path": "docs/approved_sources/transcript/0561-user.txt",
+      "message_id": "bbb2150e-4cae-4878-80c9-1103c5119295",
+      "role": "user",
+      "create_time": 1796034140.018773,
+      "sha256": "9208cb62b17abade152f2f77527b3792d1dd01de9911370585dfee39aacefbd4",
+      "characters": 1558
+    },
+    {
+      "path": "docs/approved_sources/transcript/0562-assistant.txt",
+      "message_id": "a9423a0b-9573-4b96-889b-b1be5a68a145",
+      "role": "assistant",
+      "create_time": 1796034145.297045,
+      "sha256": "d597325a89fa8f1110416eb7d019c29118eed2e44b068c6a6f66c857d5d2050d",
+      "characters": 29339
+    },
+    {
+      "path": "docs/approved_sources/transcript/0563-user.txt",
+      "message_id": "bbb21dd0-21c9-4833-8a5f-cdd1f6971763",
+      "role": "user",
+      "create_time": 1796034373.669197,
+      "sha256": "b12e1d0a101a4c65ffebe295e09fa86d4a510a723050867f865843d05f63f1f0",
+      "characters": 1576
+    },
+    {
+      "path": "docs/approved_sources/transcript/0564-assistant.txt",
+      "message_id": "c3bfe5fd-338a-4053-8b42-359d0097e930",
+      "role": "assistant",
+      "create_time": 1796034384.664657,
+      "sha256": "772767191713711d252497e93a5a068ce0c302646e58bdea5324a5e1bff784ae",
+      "characters": 28088
+    },
+    {
+      "path": "docs/approved_sources/transcript/0565-user.txt",
+      "message_id": "bbb21881-ac6d-4ffa-a4bd-eb3f8c61a46b",
+      "role": "user",
+      "create_time": 1796034666.891034,
+      "sha256": "87fb7eaaa6c17727e17e032762d6d65b9d9d9939dfabe2e882d0746757542432",
+      "characters": 2121
+    },
+    {
+      "path": "docs/approved_sources/transcript/0566-assistant.txt",
+      "message_id": "421b8257-b916-4be0-a7a2-478978bfc092",
+      "role": "assistant",
+      "create_time": 1796034674.615068,
+      "sha256": "145d9c9a44f3d77b8eb195de2755e0200df0539564717e55a4aa2da9532e6ccb",
+      "characters": 29780
+    },
+    {
+      "path": "docs/approved_sources/transcript/0567-user.txt",
+      "message_id": "bbb21ef4-6cc9-461c-8495-3741eb960325",
+      "role": "user",
+      "create_time": 1796035005.476824,
+      "sha256": "1e105ec47716ca850fe91d3258992e354bcf6995236a751879675ca69e5576aa",
+      "characters": 2737
+    },
+    {
+      "path": "docs/approved_sources/transcript/0568-assistant.txt",
+      "message_id": "5fed80dd-951c-4cd3-ae0e-4a7bf288811c",
+      "role": "assistant",
+      "create_time": 1796035009.769491,
+      "sha256": "407ccc662396d409d1f84a2afc5cbe6e7a2c87ca6edc46ea267f20a7d33dea49",
+      "characters": 24944
+    },
+    {
+      "path": "docs/approved_sources/transcript/0569-user.txt",
+      "message_id": "bbb21c60-5215-4562-b6d4-b0f6186da18f",
+      "role": "user",
+      "create_time": 1796035365.860604,
+      "sha256": "3ac9d2283e3bf5f8f95d6fbe3e7667e531488bc1d6bc974bcfd952e0a3de8d10",
+      "characters": 2643
+    },
+    {
+      "path": "docs/approved_sources/transcript/0570-assistant.txt",
+      "message_id": "8594dd31-4c8f-4243-a918-5329818717a5",
+      "role": "assistant",
+      "create_time": 1796035370.244204,
+      "sha256": "91f5ebd65104bfaafbc08a330821c8bceec1d29db833438afb8f108b0ba8b36f",
+      "characters": 30722
+    },
+    {
+      "path": "docs/approved_sources/transcript/0571-user.txt",
+      "message_id": "bbb213a4-f33e-4e07-b334-de9dbb4b30a5",
+      "role": "user",
+      "create_time": 1796035688.398011,
+      "sha256": "e0bd32466d138881c0d42e6eac9f2f8e9cf2607c48c308bbfe6946c2ad04572b",
+      "characters": 3377
+    },
+    {
+      "path": "docs/approved_sources/transcript/0572-assistant.txt",
+      "message_id": "af2f134f-03bd-4304-8e1d-6e5e0ce894f3",
+      "role": "assistant",
+      "create_time": 1796035692.998551,
+      "sha256": "6851dda335511057b872d7d39cffe91ba1aea534a4deb3a39e1d3e6eff8862d7",
+      "characters": 27772
+    },
+    {
+      "path": "docs/approved_sources/transcript/0573-user.txt",
+      "message_id": "bbb2187f-0c23-48dd-b940-0b5087a37346",
+      "role": "user",
+      "create_time": 1796035932.085721,
+      "sha256": "c22259879a76a30387832a71583466db5a74b82ad8a8f7a121f61cc7bdd18382",
+      "characters": 2913
+    },
+    {
+      "path": "docs/approved_sources/transcript/0574-assistant.txt",
+      "message_id": "b3a62dea-05cc-4771-b840-69f97f74e27b",
+      "role": "assistant",
+      "create_time": 1796035935.895672,
+      "sha256": "fcdacfb64bdbaef58c01fe40a7d3a24742857532d00278211ed197aa89d9ebfb",
+      "characters": 30491
+    },
+    {
+      "path": "docs/approved_sources/transcript/0575-user.txt",
+      "message_id": "bbb21dc9-69e7-49ec-892c-908a56ee8189",
+      "role": "user",
+      "create_time": 1796036184.684863,
+      "sha256": "5075717ddb1a3e07a09e92c716fcb70a022c556c1daae83d97a07309aed3843e",
+      "characters": 3185
+    },
+    {
+      "path": "docs/approved_sources/transcript/0576-assistant.txt",
+      "message_id": "79f94738-a98c-4b4e-8f80-9dd8d3a03b1d",
+      "role": "assistant",
+      "create_time": 1796036196.232767,
+      "sha256": "d8a34a7fbb3e4258b585710a2a5ba06ba1c2a2a37c6e709405b708fb6d878b22",
+      "characters": 31714
+    },
+    {
+      "path": "docs/approved_sources/transcript/0577-user.txt",
+      "message_id": "bbb21245-0180-4afa-836d-8c4c026959fa",
+      "role": "user",
+      "create_time": 1796036435.469335,
+      "sha256": "fcce57c5effab37e023a4fa893b3a4a1fa11edd7d91529b3ff1e9ad6fa8dc789",
+      "characters": 3132
+    },
+    {
+      "path": "docs/approved_sources/transcript/0578-assistant.txt",
+      "message_id": "a275c4c4-be99-43df-935c-20046177716f",
+      "role": "assistant",
+      "create_time": 1796036446.947619,
+      "sha256": "7a75a391f14319ee04a273836842d49a61ccd7aaa5ab2934bb22c8891b626077",
+      "characters": 23223
+    },
+    {
+      "path": "docs/approved_sources/transcript/0579-user.txt",
+      "message_id": "bbb21a5d-15ea-4dea-87b8-6030b554a6ab",
+      "role": "user",
+      "create_time": 1796036800.220516,
+      "sha256": "467356a152dc857ec0ecb86379db7fe64a52b2dbfeacc6a29c6e3a588ae5c2bb",
+      "characters": 2752
+    },
+    {
+      "path": "docs/approved_sources/transcript/0580-assistant.txt",
+      "message_id": "b27f879c-77c3-4f12-9677-680281148956",
+      "role": "assistant",
+      "create_time": 1796036808.384408,
+      "sha256": "3d7ce0b0537d97bb791c9a1303c77d9410efe3d50b565f71a4bfbc646a8fe28f",
+      "characters": 21448
+    },
+    {
+      "path": "docs/approved_sources/transcript/0581-user.txt",
+      "message_id": "bbb21e10-7d3b-4228-9384-c7ec3a3fbadb",
+      "role": "user",
+      "create_time": 1796037000.635829,
+      "sha256": "a1efa99a96a9f97e5ce6c330e178d7ce3202b8daabf51342fa0a6a2317c7a925",
+      "characters": 3062
+    },
+    {
+      "path": "docs/approved_sources/transcript/0582-assistant.txt",
+      "message_id": "09dd4fff-d3c6-46a0-86c7-8ece494cc4b7",
+      "role": "assistant",
+      "create_time": 1796037007.978809,
+      "sha256": "848638eb239c21211bbacb72f5e57a366d4dc243415ff6817e242784983264dd",
+      "characters": 19891
+    },
+    {
+      "path": "docs/approved_sources/transcript/0583-user.txt",
+      "message_id": "bbb21623-b106-4d86-8391-ed76a5eb0dd2",
+      "role": "user",
+      "create_time": 1796037184.649276,
+      "sha256": "687e447bbcbbdf19c5f379f9dc5e210402dc7a1f4b530831823b7f3a2114bb72",
+      "characters": 2992
+    },
+    {
+      "path": "docs/approved_sources/transcript/0584-assistant.txt",
+      "message_id": "627a5714-25e4-4dfb-a502-89b6b3897ce5",
+      "role": "assistant",
+      "create_time": 1796037192.470687,
+      "sha256": "e1a9049a613a14f00aa90dde55494a108b660bc6d8d74813cbfd9a8d804bf71b",
+      "characters": 25323
+    },
+    {
+      "path": "docs/approved_sources/transcript/0585-user.txt",
+      "message_id": "bbb21cbe-8d1b-4aac-bec1-f1e8c6d0a7cb",
+      "role": "user",
+      "create_time": 1796037555.004567,
+      "sha256": "b8db43b90a40e4e61c71028a6ed34b0360ca7654d39b215f8aac1105552273c0",
+      "characters": 3495
+    },
+    {
+      "path": "docs/approved_sources/transcript/0586-assistant.txt",
+      "message_id": "bbf19196-6e7b-4626-9299-1b662d38693a",
+      "role": "assistant",
+      "create_time": 1796037561.721333,
+      "sha256": "8ce99d8dadefd5b7649060a2fcd1cb6b8c098312863ebec3dfed20f92426d743",
+      "characters": 22716
+    },
+    {
+      "path": "docs/approved_sources/transcript/0587-user.txt",
+      "message_id": "bbb21c2c-7b2f-417d-98a7-6baaa440e916",
+      "role": "user",
+      "create_time": 1796037776.721619,
+      "sha256": "6d0eee6b4f7d819f8527567cbd04c87b95a1dc8cab6838dd71927845b8ca6a98",
+      "characters": 3051
+    },
+    {
+      "path": "docs/approved_sources/transcript/0588-assistant.txt",
+      "message_id": "fe663543-0484-45f1-92a7-450518a8d347",
+      "role": "assistant",
+      "create_time": 1796037780.715873,
+      "sha256": "1b898e233c5c2eea292d35fdf6b731e1426b2090e804a3101d945e94c18921ef",
+      "characters": 22086
+    },
+    {
+      "path": "docs/approved_sources/transcript/0589-user.txt",
+      "message_id": "bbb218cb-1ccd-4aa6-b29e-adea8b166608",
+      "role": "user",
+      "create_time": 1796038805.449225,
+      "sha256": "9664b2d0030b2e30d047861efd87007c5b9df69e76ab69b17ee9317c64a43b32",
+      "characters": 2940
+    },
+    {
+      "path": "docs/approved_sources/transcript/0590-assistant.txt",
+      "message_id": "888d4087-287b-4081-b654-06717b2f8f24",
+      "role": "assistant",
+      "create_time": 1796038812.975518,
+      "sha256": "083efa74f5b81b881e5416de7f931ce568a2591a91e61835c9ff140ab97ac9d4",
+      "characters": 29249
+    },
+    {
+      "path": "docs/approved_sources/transcript/0591-user.txt",
+      "message_id": "bbb213ba-4fa0-4ce4-a116-8c1b2dd71704",
+      "role": "user",
+      "create_time": 1796039030.934615,
+      "sha256": "0c62867c84dba9a1cc7bdef70d9c50d2d2d664b7e50b0f2ca8b1f09cb189462c",
+      "characters": 3407
+    },
+    {
+      "path": "docs/approved_sources/transcript/0592-assistant.txt",
+      "message_id": "1d8b6e9f-5b8b-463a-8534-5b7f82d39f33",
+      "role": "assistant",
+      "create_time": 1796039038.160128,
+      "sha256": "7e081d75f8c4c153732cd707369350ea3e2d4535d442e605a1db573474bf6525",
+      "characters": 13781
+    },
+    {
+      "path": "docs/approved_sources/transcript/0593-user.txt",
+      "message_id": "bbb212ca-174b-40e6-9974-7ab5cfd1e82e",
+      "role": "user",
+      "create_time": 1796039093.454801,
+      "sha256": "83dc2b1f2009030e73ffff8f1470b45d62a2a83d6ee19ec426d4c7c1da90351f",
+      "characters": 613
+    },
+    {
+      "path": "docs/approved_sources/transcript/0594-assistant.txt",
+      "message_id": "120bfbbc-3c2a-4746-8af6-605ebc276076",
+      "role": "assistant",
+      "create_time": 1796039101.445677,
+      "sha256": "a74050bdb970f152cab73131d51af1a1d0fd494303dc6baeafa670c5a362627a",
+      "characters": 15763
+    },
+    {
+      "path": "docs/approved_sources/transcript/0595-user.txt",
+      "message_id": "bbb21fac-e955-431c-acb0-88904892b9d9",
+      "role": "user",
+      "create_time": 1796039181.967117,
+      "sha256": "fdac8163084978357556301a10cfba2fe7aeccb91c02ff3035101d799c395738",
+      "characters": 1687
+    },
+    {
+      "path": "docs/approved_sources/transcript/0596-assistant.txt",
+      "message_id": "e38eead8-81ca-4f64-b32e-93b9696f5e24",
+      "role": "assistant",
+      "create_time": 1796039191.141952,
+      "sha256": "5f8f32f49f8c612f7305efe7fe82dbe83640ed0a81616b712180aa9eab209053",
+      "characters": 19165
+    },
+    {
+      "path": "docs/approved_sources/transcript/0597-user.txt",
+      "message_id": "bbb21771-11b6-406e-85b0-6a5a93c1fec2",
+      "role": "user",
+      "create_time": 1796039270.637667,
+      "sha256": "bac07649d3255531d035c90ea6878357f08249335745084b3507b971502707db",
+      "characters": 2290
+    },
+    {
+      "path": "docs/approved_sources/transcript/0598-assistant.txt",
+      "message_id": "eeb1935c-3b96-40b7-89ae-5cbb0a3caa04",
+      "role": "assistant",
+      "create_time": 1796039282.3262,
+      "sha256": "ac4ebeb3e005a0e27d8de30e2f0fbf50f2d294e260b1f767ef9f045898b8696d",
+      "characters": 14934
+    },
+    {
+      "path": "docs/approved_sources/transcript/0599-user.txt",
+      "message_id": "bbb21b5e-eed1-4acd-9d44-42807fb04f95",
+      "role": "user",
+      "create_time": 1796039346.998945,
+      "sha256": "1e38a6cd8d1ffd9cd059c7bbd32dee30ea5aeec3dff798f207a4781720ce1081",
+      "characters": 2799
+    },
+    {
+      "path": "docs/approved_sources/transcript/0600-assistant.txt",
+      "message_id": "bc5f6682-0546-47c7-939e-4d0aa5a3533c",
+      "role": "assistant",
+      "create_time": 1796039357.082808,
+      "sha256": "ad0696a89ad6605bfb1bac16feae939342d57c6ca30a28aa7e5f500d6715d3b1",
+      "characters": 18735
+    },
+    {
+      "path": "docs/approved_sources/transcript/0601-user.txt",
+      "message_id": "bbb21857-2558-41b5-a8e2-515246919429",
+      "role": "user",
+      "create_time": 1796039470.289016,
+      "sha256": "8e9cd76a899a58ee55b738d3da6d9c12c71baafd5ccbc230f9a4aaba13bbde23",
+      "characters": 3688
+    },
+    {
+      "path": "docs/approved_sources/transcript/0602-assistant.txt",
+      "message_id": "cabc24a8-d74c-4b70-837e-f414181ed78a",
+      "role": "assistant",
+      "create_time": 1796039475.245869,
+      "sha256": "c8a5427052b438d3ab0daf8b1a2c0d2e840a08680da48b246e7e923e5152357f",
+      "characters": 13488
+    },
+    {
+      "path": "docs/approved_sources/transcript/0603-user.txt",
+      "message_id": "bbb21c23-b504-476f-b576-78e1a7a01d7d",
+      "role": "user",
+      "create_time": 1796039536.259733,
+      "sha256": "59bbd71d288354be6714acad1acf34f1779952e873556db069810855fa4f7f0c",
+      "characters": 2640
+    },
+    {
+      "path": "docs/approved_sources/transcript/0604-assistant.txt",
+      "message_id": "d0645e68-e473-43d2-bc8c-5d717791bcb5",
+      "role": "assistant",
+      "create_time": 1796039544.969876,
+      "sha256": "50d5f49e2d1fc77fbb1a38edf36151a00667943096b0c20a38c0fde1301dd761",
+      "characters": 18949
+    },
+    {
+      "path": "docs/approved_sources/transcript/0605-user.txt",
+      "message_id": "bbb219d6-90c4-46bc-926b-104fd90c6a2f",
+      "role": "user",
+      "create_time": 1796039629.634311,
+      "sha256": "b25b4dad00d5a7dddbac8375d8cf595f9c6b8335e9ef868c0939b425eb1183c4",
+      "characters": 3642
+    },
+    {
+      "path": "docs/approved_sources/transcript/0606-assistant.txt",
+      "message_id": "11f3603d-d488-4157-af63-cdbb47a07640",
+      "role": "assistant",
+      "create_time": 1796039647.6288,
+      "sha256": "205e33195b9ec091399c8b2b1e3f1bdbb07bf3f7cf0956bc2d41798f8bceb3da",
+      "characters": 16931
+    },
+    {
+      "path": "docs/approved_sources/transcript/0607-user.txt",
+      "message_id": "bbb21841-479a-4c7b-9574-5510e1561f5a",
+      "role": "user",
+      "create_time": 1796039719.349497,
+      "sha256": "03caddd97b84e2d2ff5a4819d949fb7a9a9b86c73d2a454559e3c1e9f69d880d",
+      "characters": 3249
+    },
+    {
+      "path": "docs/approved_sources/transcript/0608-assistant.txt",
+      "message_id": "d0596edc-038a-4d94-84c1-d1eb700da355",
+      "role": "assistant",
+      "create_time": 1796039727.308488,
+      "sha256": "a592fbc6356c4b55dc7fa2aa33a12918d75102e45854eb488b5b52db5c824452",
+      "characters": 28838
+    },
+    {
+      "path": "docs/approved_sources/transcript/0609-user.txt",
+      "message_id": "bbb21964-ce14-4c86-886b-e23445db9f6a",
+      "role": "user",
+      "create_time": 1796039932.256102,
+      "sha256": "d961f9984f9d7340da6e1f0b450d47485b5c1f8f6a41d6ce2ea17d668f1a9e79",
+      "characters": 4263
+    },
+    {
+      "path": "docs/approved_sources/transcript/0610-assistant.txt",
+      "message_id": "fa16d18a-712c-460a-83bf-d387c54a96bb",
+      "role": "assistant",
+      "create_time": 1796039938.245822,
+      "sha256": "d1170356ae1e819f0ffe104217c7ffc82f191e0682ea21f51c2561a8b6138b86",
+      "characters": 22295
+    },
+    {
+      "path": "docs/approved_sources/transcript/0611-user.txt",
+      "message_id": "bbb2110d-a0a6-41bc-9449-89e5bb021e69",
+      "role": "user",
+      "create_time": 1796040057.548625,
+      "sha256": "37a8d75186ee6a1c94cb48a56d8d60edc9ab9357222d635d90068efc0af37fc4",
+      "characters": 4273
+    }
+  ]
+}

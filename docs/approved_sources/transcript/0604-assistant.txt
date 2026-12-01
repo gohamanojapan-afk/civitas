@@ -1,0 +1,458 @@
+IM-06の全121項目を正式採用します。
+
+これで、世界生成・時間管理・資源保存・モデル間相互作用・確率的歴史生成の統合設計が確定しました。
+
+# CIVITAS IM-07
+## データ保存・歴史アーカイブの設計
+
+今回は、CIVITASの長期的な運用において極めて重要な保存機構を設計します。
+
+例えば、世界歴8000年に滅亡した王朝について、世界歴20000年の時点から、その始祖、歴代君主、領土変遷、宗教的権威、滅亡原因、後世への文化的影響を調べられるようにします。
+
+**文明は滅亡しても、その歴史は消滅しない。**
+
+これを保存設計の基本原則とします。
+
+## 1. 保存データの四層構造
+
+すでに採用したHOT・WARM・COLD・CACHEの四層構造を具体化します。
+
+<box border radius="lg" padding={3} gap={2}>
+<box background="surface" border radius="md" padding={3}>
+<row><icon name="cpu" color="#cf826b" size="xl"/><title>HOT — 現在の世界</title></row>
+現在の人口、国家、経済、戦争、人物、予約処理
+<caption>メモリ上で高速に読み書き</caption>
+</box>
+<row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+<box background="surface" border radius="md" padding={3}>
+<row><icon name="database" color="#c3a06a" size="xl"/><title>WARM — 参照頻度の高い歴史</title></row>
+近年の事件、存続王朝、外交履歴、活動中の歴史的主張
+<caption>必要に応じて読み込み</caption>
+</box>
+<row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+<box background="surface" border radius="md" padding={3}>
+<row><icon name="archive" color="#7896b5" size="xl"/><title>COLD — 永久歴史資料</title></row>
+古代国家、死亡人物、過去の地図、文化財、歴史統計
+<caption>可逆圧縮された長期アーカイブ</caption>
+</box>
+<divider/>
+<box border radius="md" padding={3}>
+<row><icon name="layers" color="secondary" size="lg"/><title>CACHE — 再生成可能情報</title></row>
+描画データ、検索結果、集計表、グラフ、生成済み年代記
+<caption>必要に応じて削除・再生成可能</caption>
+</box>
+</box>
+
+重要なのは、古い歴史を削除するのではなく、参照頻度に応じて保存場所を変更することです。
+
+例えば、3000年前の宗教戦争が新たな民族運動の根拠になった場合、その歴史資料は再びWARM領域へ読み込まれます。
+
+## 2. 永久保存する情報
+
+| 情報 | 保存方針 |
+|---|---|
+| 歴史イベント | 永久保存 |
+| 国家・民族・文明のID | 永久保存 |
+| 死亡した重要人物 | 永久保存 |
+| 王朝・宗教・思想の系譜 | 永久保存 |
+| 領土・制度の変更履歴 | 永久保存 |
+| LEGACY | 永久保存 |
+| 文化財・歴史資料 | 永久保存 |
+| 歴史的因果関係 | 永久保存 |
+| 神視点介入 | 永久保存 |
+| 世界分岐履歴 | 永久保存 |
+| 毎回の中間計算 | 原則として再生成 |
+| 描画・検索キャッシュ | 削除可能 |
+
+ただし、永久保存とは、すべての瞬間の世界状態を丸ごと保存することではありません。
+
+歴史的事実と、それを復元するために必要な情報を保存します。
+
+## 3. チェックポイントと差分保存
+
+世界歴10000年まで進行した場合、10000年分の完全な世界状態を保存すると、データ量が膨大になります。
+
+そこで、完全チェックポイントと差分記録を組み合わせます。
+
+<box border radius="lg" padding={3}>
+<svg viewBox="0 0 340 215" width="100%">
+<g fontSize="10" fill="currentColor" textAnchor="middle">
+<line x1="30" y1="65" x2="310" y2="65" stroke="currentColor" strokeOpacity=".4"/>
+{#each [0,1,2,3,4] as i}
+<rect x={18+i*70} y="49" width="24" height="32" rx="4" fill="#7896b5"/>
+<text x={30+i*70} y="35">{i*250}年</text>
+<text x={30+i*70} y="99">完全保存</text>
+{/each}
+{#each [0,1,2,3] as i}
+{#each [1,2,3,4] as j}
+<circle cx={30+i*70+j*14} cy="65" r="3" fill="#c3a06a"/>
+{/each}
+{/each}
+<path d="M170 108 V130 H226 V145" fill="none" stroke="#729d91" strokeWidth="2" strokeDasharray="4 3"/>
+<rect x="158" y="145" width="136" height="42" rx="6" fill="#729d91" fillOpacity=".16" stroke="#729d91"/>
+<text x="226" y="162">世界歴700年の復元</text>
+<text x="226" y="177">500年の保存＋差分</text>
+</g>
+</svg>
+<row><box size="10px" background="#7896b5" radius="sm"/><caption>完全チェックポイント</caption><spacer/><box size="10px" background="#c3a06a" radius="full"/><caption>差分記録</caption></row>
+</box>
+
+完全チェックポイントには、現在の世界状態に加えて、将来の計算に必要な乱数判定状態、予約処理、未決済取引なども含めます。
+
+差分記録だけで目的時点を復元できない場合には、決定論的な再実行を組み合わせます。
+
+### 暫定保存間隔
+
+| 保存対象 | 初期設定案 |
+|---|---:|
+| 歴史イベント | 発生時 |
+| 重要な状態変更 | 確定時 |
+| 世界統計 | 1年 |
+| 国家統計 | 10年 |
+| 地域統計 | 25年 |
+| 完全チェックポイント | 250年 |
+| 自動保存 | 現実時間5分ごとを目安 |
+| 手動保存 | 任意 |
+
+これらの間隔は調整可能とします。保存間隔を変更しても、永久歴史記録は失われません。
+
+## 4. 保存ファイルの種類
+
+従来のCIVITASでは、保存テキストの途中切断やJSONファイルの復元に問題がありました。
+
+今回は、用途別に保存形式を分離します。
+
+<box gap={2}>
+{#each [{ext:".civitas",name:"完全世界保存",desc:"世界状態・歴史・乱数・予約処理を含む完全復元用",i:"globe"},{ext:".historia",name:"歴史専用アーカイブ",desc:"年代記・人物・国家・文化財・歴史統計の閲覧用",i:"library-big"},{ext:".json",name:"構造化データ",desc:"外部プログラムやAIによる分析用",i:"file-json"},{ext:".csv",name:"統計データ",desc:"人口・GDP・宗教・思想などの時系列分析用",i:"table"},{ext:".txt",name:"歴史書・復元用テキスト",desc:"文章としての歴史書、または分割された復元コード",i:"file-text"},{ext:".html",name:"閲覧用歴史書",desc:"ブラウザで閲覧可能な年代記・百科事典",i:"book-open"},{ext:".png",name:"歴史地図",desc:"任意時代の領土・宗教・民族などの地図",i:"map"}] as p}
+<row align="center">
+<box background="surface-tertiary" radius="md" size="48px" align="center" justify="center"><icon name={p.i} size="xl"/></box>
+<box flex={1} gap={1}>
+**{p.ext} — {p.name}**
+<caption>{p.desc}</caption>
+</box>
+</row>
+{/each}
+</box>
+
+`.historia` は今回の新規提案です。
+
+歴史専用ファイルを利用すれば、ゲーム本体を復元せずに、過去の文明史だけを閲覧・分析できます。
+
+## 5. 完全世界保存ファイルの内部構造
+
+```text
+WORLD-000001.civitas
+│
+├── manifest.json
+├── parameters.json
+├── geography-reference.json
+│
+├── state/
+│   ├── population.bin
+│   ├── geography.bin
+│   ├── states.bin
+│   ├── persons.bin
+│   ├── economy.bin
+│   ├── finance.bin
+│   ├── religion.bin
+│   └── ...
+│
+├── scheduler/
+│   ├── pending-events.bin
+│   ├── hazards.bin
+│   └── transactions.bin
+│
+├── history/
+│   ├── events/
+│   ├── legacy/
+│   ├── genealogies/
+│   ├── statistics/
+│   ├── checkpoints/
+│   └── deltas/
+│
+└── integrity/
+    ├── checksums.json
+    └── world-hash.json
+```
+
+実際には、これらを一つの圧縮コンテナにまとめます。
+
+初期実装ではZIP互換のコンテナとDEFLATE圧縮を候補とし、内部データはバージョン管理されたバイナリ形式とJSONを併用します。
+
+## 6. 長期保存容量の推定
+
+保存容量は、単純な経過年数だけでなく、世界の人口規模、国家数、事件発生頻度、統計記録密度によって変化します。
+
+以下は歴史イベント部分だけの容量推定です。
+
+{@body const [years,setYears]=DIL.useState(10000)}
+{@body const [events,setEvents]=DIL.useState(200)}
+{@body const [bytes,setBytes]=DIL.useState(400)}
+{@body const [ratio,setRatio]=DIL.useState(25)}
+{@body const raw=years*events*bytes}
+{@body const compressed=raw*ratio/100}
+<card gap={3}>
+<title>歴史アーカイブ容量シミュレーター</title>
+<row><label>経過年数</label><spacer/>**{years.toLocaleString()}年**</row>
+<slider min={1000} max={50000} step={1000} value={years} onChange={setYears}/>
+<row><label>年間イベント数</label><spacer/>**{events.toLocaleString()}件**</row>
+<slider min={20} max={2000} step={20} value={events} onChange={setEvents}/>
+<row><label>1イベント当たり平均容量</label><spacer/>{bytes} B</row>
+<slider min={100} max={2000} step={100} value={bytes} onChange={setBytes}/>
+<row><label>圧縮後の容量比率</label><spacer/>{ratio}%</row>
+<slider min={10} max={80} step={5} value={ratio} onChange={setRatio}/>
+<divider/>
+<caption>累積イベント数</caption>
+<title size="2xl" tabularNums={true}>{(years*events).toLocaleString()}件</title>
+<grid columns={2}>
+<grid-item><caption>圧縮前</caption><title size="xl">{(raw/1000000).toLocaleString(undefined,{maximumFractionDigits:1})} MB</title></grid-item>
+<grid-item><caption>圧縮後</caption><title size="xl">{(compressed/1000000).toLocaleString(undefined,{maximumFractionDigits:1})} MB</title></grid-item>
+</grid>
+<caption>圧縮前</caption>
+<box height="12px" background="#9ca3af" radius="sm"/>
+<caption>圧縮後</caption>
+<box height="12px" background="surface-tertiary" radius="sm"><box width={`${ratio}%`} height="100%" background="#7896b5" radius="sm"/></box>
+<caption>仮定に基づく推定です。実測値ではなく、世界状態・統計・チェックポイントなどの容量も含みません。</caption>
+</card>
+
+数万年規模になると、スマートフォンだけで無制限に保存することは現実的ではありません。
+
+したがって、歴史アーカイブの分割保存と外部ファイルへの退避を正式な機能とします。
+
+## 7. 歴史アーカイブの分割管理
+
+例えば、世界歴20000年の歴史を次のように分割できます。
+
+<box border radius="lg" padding={3} gap={2}>
+{#each [{n:"第1巻",y:"0〜2499年",s:"COLD"},{n:"第2巻",y:"2500〜4999年",s:"COLD"},{n:"第3巻",y:"5000〜7499年",s:"COLD"},{n:"第4巻",y:"7500〜9999年",s:"COLD"},{n:"第5巻",y:"10000〜12499年",s:"COLD"},{n:"第6巻",y:"12500〜14999年",s:"COLD"},{n:"第7巻",y:"15000〜17499年",s:"WARM"},{n:"第8巻",y:"17500〜20000年",s:"WARM"}] as p}
+<row>
+<icon name="book" color={p.s==="COLD"?"#7896b5":"#c3a06a"} size="lg"/>
+<box flex={1} gap={0}><text weight="medium">{p.n}</text><caption>世界歴 {p.y}</caption></box>
+<caption>{p.s}</caption>
+</row>
+{/each}
+<divider/>
+<row><icon name="globe" color="#729d91"/><box flex={1}>現在の世界状態</box><caption>HOT</caption></row>
+</box>
+
+2500年単位は説明例です。実際にはデータ容量と検索性能によって分割します。
+
+外部退避された歴史資料についても、永久ID、保存先情報、チェックサム、参照関係を保持します。
+
+ただし、退避先のファイルが利用できない場合は、その詳細情報を閲覧できないことを明示します。また、現在のシミュレーションに必要な歴史的記憶や外交上の因果情報は、退避対象から除外します。
+
+## 8. 歴史情報の圧縮方法
+
+単純なファイル圧縮に加え、データ構造自体を効率化します。
+
+| 圧縮方法 | 対象 |
+|---|---|
+| 辞書圧縮 | 国家名・人物名・事件分類 |
+| ID参照 | 同一人物・国家・宗教の重複記録 |
+| 差分符号化 | 人口・経済・領土変化 |
+| 可変長整数 | 年代・ID・数量 |
+| 疎データ管理 | 外交関係・宗教分布 |
+| 列指向保存 | 長期統計 |
+| DEFLATE等 | 保存ブロック全体 |
+| 内容ハッシュ | 同一データの重複保存防止 |
+
+例えば、同一の王朝名を100万件の歴史記録に繰り返し保存する必要はありません。
+
+王朝IDを参照すれば、名称変更の履歴を含めて一元管理できます。
+
+ただし、歴史的な名称を表示する際には、事件発生当時の名称を復元します。
+
+## 9. スマートフォンでの保存・復元
+
+ブラウザ内保存にはIndexedDBを利用する方針とします。
+
+<box border radius="lg" padding={3} gap={2}>
+<box border radius="md" padding={3} align="center">
+<icon name="smartphone" size="2xl"/>
+**CIVITAS実行画面**
+</box>
+<row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+<box border radius="md" padding={3} align="center">
+<icon name="database" size="xl" color="#7896b5"/>
+**IndexedDB**
+<caption>自動保存・世界一覧・歴史アーカイブ</caption>
+</box>
+<row justify="center"><icon name="arrow-down-up" color="secondary"/></row>
+<grid columns={2}>
+<grid-item><box border radius="md" padding={3} align="center"><icon name="file-down" size="xl"/><text size="sm">外部ファイル保存</text></box></grid-item>
+<grid-item><box border radius="md" padding={3} align="center"><icon name="file-up" size="xl"/><text size="sm">ファイルから復元</text></box></grid-item>
+</grid>
+</box>
+
+GitHub Pagesはプログラムと地理データの配信場所として利用します。
+
+個別の世界データは、原則として利用者の端末内に保存し、公開GitHubリポジトリには自動送信しません。
+
+ブラウザ内保存は、サイトデータの削除やOSの容量管理によって失われる可能性があります。そのため、外部ファイルへのバックアップも重要です。
+
+## 10. 保存容量不足への対応
+
+{@body const [used,setUsed]=DIL.useState(780)}
+{@body const quota=1000}
+<card gap={3}>
+<title>保存管理画面の設計例</title>
+<caption>仮想的な利用可能容量：1,000 MB</caption>
+<row align="end"><title size="2xl" tabularNums={true}>{used} MB</title><spacer/><text color="secondary">{(used/quota*100).toFixed(0)}% 使用</text></row>
+<box height="15px" radius="full" background="surface-tertiary"><box height="100%" radius="full" width={`${used/quota*100}%`} background={used>=900?"#c76d68":used>=750?"#c3a06a":"#729d91"}/></box>
+<slider min={100} max={1000} step={10} value={used} onChange={setUsed}/>
+{#if used>=950}
+<row><icon name="alert-circle" color="danger"/><text color="danger">新規計算の安全停止を検討する段階</text></row>
+{:else if used>=900}
+<row><icon name="alert-triangle" color="warning"/><text>歴史アーカイブの外部退避を推奨</text></row>
+{:else if used>=750}
+<row><icon name="info" color="secondary"/><text>保存容量に注意</text></row>
+{:else}
+<row><icon name="check-circle" color="success"/><text>保存容量に余裕あり</text></row>
+{/if}
+<caption>警告閾値は暫定案です。実際のブラウザ保存容量を測定しているわけではありません。</caption>
+</card>
+
+容量不足時の処理順序は、再生成可能なキャッシュの削除、圧縮、保存間隔の調整、歴史資料の外部退避、安全停止とします。
+
+永久歴史記録を無断で削除する処理は禁止します。
+
+## 11. 保存中の障害と復元
+
+保存中にアプリを閉じたり、スマートフォンの電源が切れたりしても、直前の正常な保存データを失わないようにします。
+
+<box border radius="lg" padding={3}>
+<list connector="solid" marker="number" gap={2}>
+<list-item>**確定済み世界状態の取得**<caption>計算途中の不完全な状態を除外</caption></list-item>
+<list-item>**一時保存領域への書き込み**<caption>旧保存データを維持</caption></list-item>
+<list-item>**圧縮・チェックサム計算**</list-item>
+<list-item>**保存データの整合性検証**</list-item>
+<list-item>**新保存データの確定**<caption>原子的に保存先を切り替える</caption></list-item>
+<list-item>**旧保存データの世代管理**</list-item>
+</list>
+</box>
+
+初期設定では、最新の正常保存と、その直前2世代の自動保存を保持する方式を提案します。
+
+これは復旧用保存世代の設定であり、永久歴史記録の保存数を制限するものではありません。
+
+## 12. テキストによる復元機能
+
+ファイル保存が利用できない環境に備えて、以前検討した分割テキスト方式も継承します。
+
+```text
+CIVITAS-SAVE/1
+WORLD: WORLD-000001
+CHUNK: 001/024
+ENCODING: BASE64URL
+COMPRESSION: DEFLATE
+CHECKSUM: ...
+DATA: ...
+```
+
+各チャンクに番号とチェックサムを付けます。
+
+順序が入れ替わっても再構成でき、不足しているチャンクや破損したチャンクを識別できるようにします。
+
+ただし、大規模世界ではテキスト方式の利便性が低いため、完全世界ファイルを標準とします。
+
+## 13. HISTORIAとの統合
+
+歴史書は保存済みの世界データから生成します。
+
+<box border radius="lg" padding={4} gap={3}>
+<box align="center" gap={2}>
+<icon name="book-open" size="3xl" color="#c3a06a"/>
+<caption>HISTORIA CIVITATIS</caption>
+<title size="2xl" textAlign="center">サクラ文明二万年史</title>
+<caption>世界歴0年 — 20000年</caption>
+</box>
+<divider/>
+**目次**
+{#each ["第一部　原初都市の成立","第二部　王朝国家の誕生","第三部　宗教と文明の拡大","第四部　帝国の成立と分裂","第五部　亡命権威と解放運動","第六部　文明の衰退と復興","第七部　後世への文化的遺産"] as p}
+<text size="sm">{p}</text>
+{/each}
+<divider/>
+<caption>付録：王朝系譜・歴史地図・人口統計・主要事件・LEGACY一覧</caption>
+<caption>架空の出力見本です。実際のシミュレーション結果ではありません。</caption>
+</box>
+
+歴史書そのものは再生成可能ですが、歴史書の根拠となる事件、資料、評価、統計は永久保存します。
+
+歴史書の生成規則や視点、参照時点も記録することで、同じ歴史から異なる時代の歴史観を比較できます。
+
+---
+
+## 14. IM-07 正式仕様選択
+
+{@body const groups=[
+["A 保存基本原則",["保存独立性=現在世界・歴史・表示情報の分離","四層保存=HOT・WARM・COLD・CACHEの四層管理","永久歴史=消滅主体を含む永久歴史保存","正本保存=状態正本の完全保存","派生保存=派生情報と正本の分離","保存非干渉=保存処理による歴史結果変化禁止","保存単位=世界・分岐・実験別の保存管理","保存永久ID=保存データの永久識別","保存版管理=保存形式のバージョン管理","保存時刻=世界時刻と現実保存時刻の分離"]],
+["B 四層データ管理",["HOT管理=現在の世界状態と計算必須情報の高速管理","WARM管理=参照頻度の高い歴史情報管理","COLD管理=低頻度参照の永久歴史情報管理","CACHE管理=再生成可能情報の管理","層間移動=参照頻度と計算必要性による保存層移動","歴史再読込=必要な過去情報の動的読込","歴史再活性化=過去の事件が現在に影響する際の再読込","計算必須履歴=将来計算に必要な履歴の常時利用可能性","保存層独立性=保存層変更による歴史結果変化禁止","キャッシュ削除=再生成可能情報のみの自動削除","キャッシュ検証=再生成結果と正本の整合検証"]],
+["C 完全世界保存",["完全世界=全18モデルの確定状態保存","世界マニフェスト=世界ID・シード・時刻・版情報の保存","地理保存=地理データと動的地理変化の保存","地理参照=地理データ参照先と内容ハッシュの保存","自己完結保存=必要地理データを含む完全保存方式","人口保存=人口コホートと重要人物の整合保存","金融保存=金融台帳・未決済取引・資金予約の保存","資源保存=物資・設備・土地・資源予約の保存","乱数保存=乱数キー・累積ハザード・判定機会の保存","予約保存=将来事件・処理予約の保存","係数保存=全モデル係数と設定の保存","介入保存=神視点介入履歴の保存","世界分岐保存=親世界と分岐履歴の保存","状態ハッシュ=復元前後の世界ハッシュ一致検証"]],
+["D チェックポイント・差分",["完全チェックポイント=定期的な完全世界状態保存","差分保存=確定状態変更の差分記録","差分時刻=差分変更の時刻と処理順序管理","差分原子性=不可分取引の一括差分保存","差分依存=基準チェックポイントと差分依存関係管理","過去復元=チェックポイント・差分・決定論再実行による過去復元","復元可能範囲=復元可能な歴史時点の明示","差分検証=差分適用前後の状態検証","保存間隔=完全チェックポイント間隔の設定","適応保存=容量と復元性能による保存間隔調整","歴史保持=保存間隔変更による永久歴史消失禁止","分岐共有=分岐以前の不変チェックポイント共有","分岐独立性=分岐後の変更による元世界上書き禁止"]],
+["E 永久歴史アーカイブ",["事件永久保存=全確定歴史イベントの永久保存","因果保存=事件間因果関係の永久保存","主体永久保存=消滅国家・死亡人物・消滅組織の永久保存","系譜保存=国家・民族・宗教・思想・王朝・文化の永久系譜","LEGACY保存=成立済みLEGACYと状態変化の永久保存","文化財保存=文化財・資料・伝承・解釈の永久記録","歴史評価保存=歴史評価と評価変更の永久保存","時代保存=時代区分と後世の再評価の保存","名称履歴=主体の歴史的名称と改称履歴保存","歴史地図保存=過去の地理・領土・文化分布の復元情報保存","歴史統計保存=世界・国家・地域別時系列統計","記録間隔=統計対象別の記録間隔設定","歴史視点=神視点と同時代認識の分離保存","歴史索引=永久ID・時刻・地域・分類別索引","歴史相互参照=複数歴史資料による同一事件参照","歴史欠損明示=利用不能資料と復元不能範囲の明示"]],
+["F 圧縮・分割・容量",["可逆圧縮=永久歴史情報の可逆圧縮","辞書圧縮=名称・分類・共通文字列の辞書管理","参照圧縮=永久ID参照による重複削減","差分符号化=時系列数値の差分符号化","整数圧縮=可変長整数などによる数量圧縮","疎データ=実在関係中心の疎データ保存","列指向保存=統計情報の列指向管理","内容重複排除=内容ハッシュによる同一データ重複排除","圧縮版管理=圧縮方式のバージョン管理","分割保存=年代・容量・分類別のアーカイブ分割","分割独立性=個別アーカイブの独立読込","分割索引=分割ファイルと永久IDの対応管理","外部退避=古い歴史資料の外部ファイル退避","退避参照=退避先とチェックサムの管理","退避検証=外部退避ファイルの整合確認","容量推定=保存容量と将来増加量の推定","容量警告=保存容量不足の段階的警告","容量非削除=容量不足による永久歴史無断削除禁止","容量安全停止=保存不能時の安全な計算停止"]],
+["G 保存形式・外部出力",["CIVITAS形式=完全世界復元用保存形式","HISTORIA形式=歴史専用アーカイブ形式","JSON出力=外部分析用構造化データ出力","CSV出力=時系列統計出力","TXT出力=歴史書と復元用テキスト出力","HTML出力=閲覧用歴史書・百科事典出力","PNG出力=歴史地図画像出力","保存コンテナ=複数保存データの単一圧縮コンテナ化","保存目録=内部ファイルと依存関係の目録管理","形式識別=拡張子と内部形式の検証","歴史専用独立性=ゲーム復元なしの歴史閲覧","部分出力=国家・人物・年代・分野別の選択出力","外部AI連携=歴史資料の外部AI分析用出力","出力非干渉=外部出力による世界状態変化禁止"]],
+["H ブラウザ保存・自動保存",["IndexedDB保存=ブラウザ内永続データ管理","世界一覧=複数保存世界の一覧管理","保存スロット=世界別手動保存管理","自動保存=現実時間を基準とする自動保存","自動保存調整=自動保存間隔の設定","確定状態保存=確定済み状態のみの保存","非同期保存=世界計算と保存処理の分離","保存スナップショット=保存中の状態変更からの分離","保存進捗=保存・圧縮・読込進捗表示","保存世代=正常保存データの複数世代保持","端末保存=個別世界の端末内保存","公開送信禁止=個別世界の公開リポジトリへの自動送信禁止","保存容量取得=ブラウザ保存容量推定の利用","永続化要求=対応環境での永続ストレージ要求","外部バックアップ=ブラウザデータ消失に備えた外部保存","複数タブ整合=同一世界の同時書込競合防止"]],
+["I 障害・復元・整合性",["一時保存=確定前の一時保存領域管理","保存原子性=保存完了後の原子的切替","旧保存維持=新保存検証完了まで旧保存保持","チェックサム=保存ブロック別チェックサム管理","内容ハッシュ=保存データ全体の内容ハッシュ管理","破損検出=破損・欠損・不正形式の検出","破損隔離=破損保存データの隔離と診断","復元前検証=復元前の版・形式・依存関係検証","復元原子性=完全検証後の世界状態切替","復元失敗=復元失敗時の現行世界維持","部分復旧=利用可能な歴史資料の部分救出","部分復旧識別=不完全世界と正常世界の明確な区別","旧版移行=保存スキーマの段階的移行","移行履歴=保存データ移行の永久記録","旧版保持=移行前保存データの保持","入力安全性=不正保存ファイルと過大展開の検証","復元コード非実行=保存データ内の任意コード実行禁止","障害診断=保存・復元失敗の診断情報保存"]],
+["J テキスト復元",["テキスト復元=ファイル保存不能時の代替復元方式","Base64URL=バイナリ保存データのテキスト符号化","チャンク分割=復元テキストの分割管理","チャンク番号=分割番号と総チャンク数管理","チャンク検証=チャンク単位のチェックサム検証","順序復元=順不同チャンクの再構成","欠損検出=不足チャンクの識別","重複検出=同一チャンクの重複管理","途中切断検出=不完全な復元テキストの検出","段階入力=複数回入力による復元データ構築","完全性検証=全チャンク統合後の完全性検証"]],
+["K HISTORIA・歴史閲覧",["歴史書根拠=永久歴史資料に基づく歴史書生成","歴史書再生成=保存データからの歴史書再生成","歴史書版管理=生成規則・視点・参照時点の管理","歴史書キャッシュ=生成済み歴史書と根拠資料の分離","歴史検索=年代・主体・分類・地域別検索","遅延読込=必要な歴史資料のみの読込","百科参照=永久IDによる歴史百科事典相互参照","歴史地図復元=過去の世界地図の復元と閲覧","歴史比較=複数時代・世界・分岐の比較","歴史非捏造=欠損資料からの架空事件生成禁止"]],
+["L 検証・運用",["保存則検証=保存復元前後の人口・土地・資源・金融整合","再現性検証=保存復元後の同一歴史継続","差分検証=チェックポイントと差分の復元整合","分割検証=分割アーカイブの独立読込と統合","圧縮検証=圧縮展開前後の完全一致","障害検証=中断・電源断・容量不足時の復旧試験","破損検証=欠損・改変・破損データの検出試験","移行検証=旧保存形式からの移行試験","分岐検証=共通履歴共有と分岐独立性の検証","長期保存検証=数万年規模の保存・復元試験","性能検証=保存時間・復元時間・メモリ・容量測定","端末検証=スマートフォン・PCの保存復元試験","係数管理=保存間隔・圧縮・容量警告関連設定の独立管理","更新責任=保存エンジンと各モデルの責任分離","モデル接続=SM-01〜SM-18の保存基盤接続","回帰試験=従来のファイル復元不能・テキスト切断の再発防止"]]
+]}
+{@body const all=groups.flatMap(g=>g[1])}
+{@body const [selected,setSelected]=DIL.useState(all)}
+{@body const [expanded,setExpanded]=DIL.useState([])}
+<card gap={3}>
+<row><title size="lg">IM-07 採用項目</title><spacer/><text tabularNums={true}>{selected.length} / {all.length}</text></row>
+<box height="7px" radius="full" background="surface-tertiary"><box height="100%" radius="full" background="#7896b5" width={`${selected.length/all.length*100}%`}/></box>
+<row wrap="wrap">
+<button size="sm" variant="outline" onClick={()=>setSelected(all)}>全項目採用</button>
+<button size="sm" variant="outline" onClick={()=>setSelected([])}>全解除</button>
+<button size="sm" variant="ghost" onClick={()=>setExpanded(expanded.length===groups.length?[]:groups.map(g=>g[0]))}>{expanded.length===groups.length?"折りたたむ":"すべて展開"}</button>
+</row>
+{#each groups as g}
+<divider/>
+<row align="center">
+<checkbox checked={g[1].every(p=>selected.includes(p))} onChange={v=>setSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+<pressable flex={1} onClick={()=>setExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+<row><box flex={1} gap={1}>**{g[0]}**<caption>{g[1].filter(p=>selected.includes(p)).length} / {g[1].length} 項目</caption></box><icon name={expanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/></row>
+</pressable>
+</row>
+{#if expanded.includes(g[0])}
+<box padding={2} gap={2}>
+{#each g[1] as p}
+<checkbox checked={selected.includes(p)} onChange={v=>setSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p.split("=")[0]}<caption>{p.split("=")[1]}</caption></checkbox>
+{/each}
+</box>
+{/if}
+{/each}
+<divider/>
+<button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-07："+all.filter(p=>selected.includes(p)).join("、")+"。"+(selected.length===all.length?"全":"選択した")+selected.length+"項目を採用し、IM-08 計算性能・長期実行最適化の設計に進みましょう。")}>{selected.length}項目を採用してIM-08へ進む</button>
+</card>
+
+今回の保存間隔、`.historia`形式、ZIP互換コンテナ、自動保存世代数、容量警告閾値は新規設計提案です。実際の圧縮率、端末別保存容量、長期復元性能は未検証です。GitHub上のプログラムもまだ変更していません。
+
+---
+
+## PHASE 4 進捗状況
+
+<box border radius="lg" padding={3} gap={2}>
+<row><caption>統合実装設計</caption><spacer/>**60%**</row>
+<box height="8px" radius="full" background="surface-tertiary"><box width="60%" height="100%" radius="full" background="#729d91"/></box>
+{#each ["全体統合アーキテクチャ","時間管理・実行スケジューラー","モデル間依存関係・循環処理","資源配分・保存則・トランザクション","世界初期化・地理データ生成","乱数・決定論・再現性","データ保存・歴史アーカイブ","計算性能・長期実行最適化","UI・地図・観測インターフェース","検証・実装工程・リリース管理"] as p,i}
+<row align="center">
+<icon name={i<6?"check-circle-filled":i===6?"circle-dot":"circle"} color={i<6?"success":i===6?"#7896b5":"secondary"}/>
+<caption>IM-{String(i+1).padStart(2,"0")}</caption>
+<box flex={1}><text color={i>6?"secondary":"default"}>{p}</text></box>
+{#if i===6}<caption>承認待ち</caption>{/if}
+</row>
+{/each}
+<caption>承認済み6 / 10。実装進捗とは別です。</caption>
+</box>
+
+次回のIM-08は、これまで設計してきた巨大なシミュレーションを、実際に動作可能なものにするための重要な工程です。
+
+約3000陸地タイル、18数理モデル、数百万から数十億人規模の人口、数万年の文明史を扱いながら、スマートフォンでも操作可能な計算構造を検討します。
+
+**歴史の複雑性を削るのではなく、計算上の無駄を削る。**
+
+これをIM-08の基本原則とします。

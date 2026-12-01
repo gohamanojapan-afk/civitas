@@ -1,0 +1,414 @@
+IM-04の全132項目を正式採用します。
+
+# CIVITAS IM-05
+## 世界初期化・地理データ生成
+
+今回は、数万年にわたる文明史の舞台となる、世界の初期状態を設計します。
+
+CIVITASでは、**地理は現実の地球を基礎とし、歴史は完全に創発させる**という原則を採用します。
+
+現実のエジプトやローマ、中国が必ず誕生するわけではありません。しかし、ナイル川流域の農業適性、地中海の交易上の優位性、ヒマラヤ山脈の地理的障壁などは存在します。
+
+同じ地球から、全く異なる文明史が生まれる仕組みです。
+
+{@body const groups=[
+["A 世界地理・座標系",["地球地理=現実の地球を基礎とした世界地理","北極中心=北極中心の正距方位図法","球面座標=緯度・経度による地理的正本","投影分離=画面座標と物理的地理座標の分離","地球半径=地球半径6371kmを基準とする距離計算","球面距離=大圏距離による地域間距離計算","面積補正=投影による面積歪みの補正","世界範囲=全大陸・全海洋・南極を含む世界","地理解像度=約3000陸地タイルを初期目標とする","解像度変更=地理データ生成時の解像度変更を許容","地理永久ID=タイルの永久IDと地理的連続性","地理表示独立性=拡大縮小による世界状態変化の禁止"]],
+["B 地理データ取得・前処理",["地理データ独立性=地理データとゲームプログラムの分離","公開地理データ=利用条件を満たす公開地理データの採用","地理出典=データ出典・取得日・ライセンスの管理","地理版管理=地理データのバージョン管理","海岸線=実際の大陸・島嶼・海岸線データ","標高=標高データのタイル別集約","地形分布=平地・丘陵・山地などの面積割合","河川データ=主要河川・流域・流向の管理","気候データ=地域別気温・降水・季節性の基礎データ","土壌データ=土壌・肥沃度・農業適性の基礎データ","資源データ=公開情報に基づく天然資源分布","欠損管理=地理データ欠損と推定値の明示","推定再現性=欠損補完の決定論的処理","地理前処理=実行前の地理データ集約・軽量化","地理検証=面積・座標・地形・流域の整合性検証"]],
+["C タイル・地域構造",["タイル構造=球面地理を基礎とするタイル構造","陸海混在=沿岸タイル内部の陸地・海洋割合","タイル面積=タイルごとの実面積管理","標高分布=タイル内部の標高分布","地形混在=単一タイル内の複数地形の共存","隣接関係=地理的境界に基づく隣接グラフ","極域整合=北極・南極付近の隣接関係整合","経度境界=経度180度境界の連続性","島嶼管理=島嶼と大陸の地理的分離","大陸管理=大陸・島嶼群・海洋地域の独立ID","自然地域=流域・気候帯・生態地域の重複管理","行政境界独立性=自然地域と将来の行政境界の分離","タイル内部変化=海面・地形変動によるタイル内部面積変化"]],
+["D 気候・水・生態系初期化",["気候初期値=地域別の基礎気候状態","気候基準年代=初期気候の基準年代を設定可能とする","季節初期化=緯度・半球・世界暦による季節設定","気候変動初期化=自然気候変動状態の初期設定","河川流量=降水・流域面積・地形による基礎流量","水資源初期化=地表水・地下水・土壌水分の初期設定","流域接続=上流・下流関係の初期構築","森林初期化=気候・土壌に基づく森林分布","生態系初期化=地域環境に応じた生態系","農業適性=気温・降水・土壌・地形による作物適性","災害リスク=地質・気象に基づく地域別災害リスク","汚染初期化=初期文明活動と自然環境に整合した汚染状態","環境履歴=初期環境状態と生成根拠の保存"]],
+["E 天然資源・土地利用初期化",["資源分類=枯渇性・再生可能・フロー型資源の初期化","資源実在量=天然資源の実際の初期埋蔵量","資源認識=実際の埋蔵量と初期文明の認識を分離","資源不確実性=推定埋蔵量の不確実性管理","資源発見非固定性=現実の資源発見年代を再現しない","採掘可能性=初期技術に応じた資源利用可能性","エネルギー資源=動力・燃料資源の地域別初期化","土地利用=正式仕様01の八種類の土地利用","土地初期状態=自然環境と初期人口による土地利用設定","土地保存=排他的土地利用面積の保存","初期未開発地=人口・技術・交通に応じた未開発地","初期荒廃地=未開発地と荒廃地の分離","初期辺境=国家未成立地域と政治的辺境の分離"]],
+["F 先住民・人口初期化",["先住民存在=原初六文明以外にも先住民集団を配置","人口分布=食糧・水・気候・地形による初期人口分布","居住確率=地域適性による確率的居住配置","人口非均等性=地域別人口密度の差を許容","人口総量=初期世界人口を設定可能とする","人口保存=初期人口配分の総人口整合","人口コホート=年齢・性別・文化・宗教・階級・身分の初期化","年齢構成=初期出生率・死亡率に整合した年齢分布","初期健康=栄養・衛生・疾病に応じた健康状態","民族生成=地理・人口・交流による架空民族の生成","言語生成=地域的交流と隔離による架空言語の生成","民族言語独立性=民族と言語の一対一対応を禁止","初期文化=地域環境・生活様式による文化形成","初期信仰=祖霊・自然・精霊などの初期信仰","世界宗教未成立=初期世界宗教の強制配置を禁止","思想未成立=初期の体系的政治思想の強制配置を禁止","先住民自律性=先住民共同体の独立した発展","無人地域=自然条件による無人地域の存在"]],
+["G 原初六文明の生成",["六文明固定=原初文明系譜を六つに固定","文明永久ID=六文明の永久系譜ID","原初都市=六文明それぞれの原初都市生成","都市配置適性=水・食糧・交通・防御・環境による配置評価","都市確率配置=地理適性に基づく確率的配置","都市間距離=過度な初期集中を抑制する距離評価","大陸分散=大陸分散を促進するが強制しない","原初都市名称=サクラ・リベルタ・アカデミア・ポルト・フォルム・コンコルディア","文明属性=正式仕様02の八種類の文明属性","属性初期化=シードによる文明属性の確率的生成","属性非固定性=都市名称による文明属性の固定を禁止","文明複合性=複数の文明的権威を持つ都市を許容","文明初期優位=学術・組織・権威形成上の初期優位性","文明優位可逆性=原初文明の永久的優位を禁止","原初都市人口=周辺人口からの整合的な都市人口形成","原初都市経済=食糧・住宅・設備・労働による初期経済","原初都市統治=初期行政・司法・治安・公共サービス","原初都市権威=六種類の文明的権威の初期設定","文明所在地=原初所在地と将来の権威所在地の分離","原初憲章=八種類の建国理念を基礎とする初期憲章","憲章非固定性=都市名称と建国理念の固定的対応を禁止","文明数整合=原初六系譜と将来の文明中心地数を分離"]],
+["H 初期社会・国家・経済",["現代国家禁止=現実の国家・国境・都市の初期配置禁止","初期国家=原初都市以外の領域国家を強制配置しない","衛星国家未成立=初期衛星国家の強制配置を禁止","地域共同体=先住民の自治共同体・集落の初期化","初期制度=人口規模・社会環境に応じた初期統治制度","初期人物=指導者・聖職者・商人・知識人などの生成","初期王朝=実際の初期統治制度に応じた王朝生成","初期階級=職業・財産・制度に応じた階級構成","初期身分=社会制度に整合した法的身分","初期人権=法的権利と実際の権利の初期化","初期食糧=人口・農業能力に応じた食糧在庫","初期設備=初期技術に整合した住宅・農業・生産設備","初期産業=利用可能技術と資源による産業構成","初期交易=近隣共同体間の初期交換関係","初期交通=地形・人口・交易に応じた初期交通網","初期金融=初期経済に応じた物々交換・貨幣・信用","金融初期整合=初期金融資産・負債の複式簿記整合","初期知識=初期生活・生産に必要な科学技術知識","初期疾病=地域環境・人口に応じた疾病状態","初期外交=接触・交易・文化関係による外交初期化","初期戦争非強制性=初期戦争の強制配置を禁止"]],
+["I 世界生成・初期条件",["生成シード=世界生成専用のシード管理","乱数分離=地理・人口・文明・人物などの乱数系列分離","生成順序=依存関係に基づく初期化順序","生成原子性=初期世界の一括検証と確定","生成失敗=初期化失敗時の診断と再生成","生成マニフェスト=地理・シード・係数・初期設定の記録","生成モード=現実地理・将来的な架空地理への拡張","初期条件設定=人口・技術・気候・文明属性などの設定","初期条件非強制性=特定の歴史結果を目的とする初期条件操作禁止","世界再生成=同一条件による同一初期世界生成","世界比較=異なるシード・初期条件による比較","初期世界保存=世界時刻0の完全チェックポイント","初期介入=手動初期条件変更と自然生成の識別","初期歴史=世界生成時点の主体・資源・制度の歴史登録"]],
+["J 地理実装・検証",["地理形式=軽量な地理データ形式の採用","地理圧縮=地理データの可逆圧縮と精度管理","地理配信=GitHub Pagesからの静的地理データ配信","地理読込=非同期読込と初期化進捗表示","地理キャッシュ=版管理された地理データキャッシュ","地理描画=計算用地理と描画用地理の分離","地理障害=データ欠損・破損時の安全停止","地理係数管理=配置・人口・環境関連係数の独立管理","地理検証=距離・面積・隣接・流域の検証","人口初期検証=人口・コホート・都市人口の整合検証","資源初期検証=土地・物資・設備・金融の整合検証","文明初期検証=六文明系譜・都市・権威の整合検証","生成再現検証=同一シードによる初期世界ハッシュ一致","生成多様性検証=複数シードによる文明配置と初期状態の多様性検証","地理性能検証=初期化時間・メモリ・描画性能の検証","長期地理検証=海面・気候・土地変化の長期整合検証","回帰試験=世界初期化と既存正式仕様の回帰試験"]]
+]}
+{@body const all=groups.flatMap(g=>g[1])}
+{@body const [selected,setSelected]=DIL.useState(all)}
+{@body const [expanded,setExpanded]=DIL.useState([])}
+
+## 1. 世界地図の基本構造
+
+<AsyncImageGroup query={["north pole centered azimuthal equidistant world map full earth continents Antarctica outer ring","global earth physical relief map mountains rivers continents","world terrestrial biomes climate vegetation map"]} aspectRatio="5:4" layout="bento"/>
+
+<caption>地図構造・地形・自然環境の参考資料。CIVITASの実装済み地図ではありません。</caption>
+
+| 項目 | 初期仕様 |
+|---|---|
+| 世界 | 地球全域 |
+| 投影法 | 北極中心正距方位図法 |
+| 陸地タイル | 約3,000 |
+| 海洋 | 海上交通・交易・移住に利用 |
+| 地形 | 現実の地形を基礎とする |
+| 国家・民族 | 架空 |
+| 原初文明 | 六系譜 |
+| 歴史 | 終了年なし |
+
+正距方位図法は中心からの距離を正しく表現しますが、面積を保存する投影法ではありません。
+
+したがって、画面上のタイルの大きさをそのまま農業面積や人口収容能力として利用することは禁止します。
+
+<box border radius="lg" padding={3}>
+<svg viewBox="0 0 340 285" width="100%">
+{#each [35,70,105,133] as r}
+<circle cx="170" cy="142" r={r} fill="none" stroke="currentColor" strokeOpacity=".23" strokeDasharray="3 3"/>
+{/each}
+{#each Array.from({length:12},(_,i)=>i*Math.PI/6) as a}
+<line x1="170" y1="142" x2={170+133*Math.cos(a)} y2={142+133*Math.sin(a)} stroke="currentColor" strokeOpacity=".15"/>
+{/each}
+<path d="M170 9 A133 133 0 0 1 170 275 A133 133 0 0 1 170 9" fill="none" stroke="#7896b5" strokeWidth="12" strokeOpacity=".25"/>
+<path d="M153 113 L126 84 L90 71 L60 93 L68 129 L105 147 L123 131Z M105 149 L83 166 L91 201 L118 239 L134 215 L126 179Z" fill="#729d91" fillOpacity=".65" stroke="#729d91"/>
+<path d="M184 109 L195 68 L229 43 L271 64 L285 107 L249 138 L221 129 L203 147 L180 132Z M180 144 L218 148 L235 181 L205 220 L178 191 L163 164Z M262 155 L290 160 L305 188 L278 202 L254 183Z" fill="#729d91" fillOpacity=".65" stroke="#729d91"/>
+<circle cx="170" cy="142" r="4" fill="currentColor"/>
+<g fontSize="10" fill="currentColor" textAnchor="middle">
+<text x="170" y="132">北極</text><text x="98" y="107">北米</text><text x="108" y="192">南米</text><text x="239" y="98">ユーラシア</text><text x="201" y="178">アフリカ</text><text x="278" y="180">豪州</text><text x="170" y="272">南極</text>
+</g>
+</svg>
+<caption>北極中心の世界配置概念図。実際の海岸線や大陸形状を正確に投影した地図ではありません。</caption>
+</box>
+
+## 2. 地理データの取得方針
+
+実装時には、以下の公開データを候補とします。
+
+| データ候補 | 利用目的 |
+|---|---|
+| [Natural Earth](https://www.naturalearthdata.com/) | 海岸線・大陸・島嶼 |
+| [GEBCO](https://www.gebco.net/) | 標高・海底地形 |
+| [HydroSHEDS](https://www.hydrosheds.org/) | 河川・流域 |
+| [WorldClim](https://www.worldclim.org/) | 気温・降水 |
+| [SoilGrids](https://soilgrids.org/) | 土壌特性 |
+| [USGS](https://www.usgs.gov/) | 鉱物資源の分布資料 |
+
+これらを事前に処理して、ゲームに必要な情報だけをタイル単位に集約します。
+
+なお、現代の気候・植生・確認埋蔵量は、文明成立以前の地球環境と同一ではありません。初期世界向けの補正と推定が必要です。データの取得・利用条件・精度は実装前に確認します。
+
+## 3. 一つのタイルが持つ情報
+
+<card gap={3}>
+<row>
+<AsyncImage query="aerial landscape fertile river valley farmland forest mountains" aspectRatio="1:1" maxWidth="100px"/>
+<box flex={1} gap={1}>
+<title>地理タイル #01842</title>
+<caption>仮想的な河川流域タイル</caption>
+**陸地面積 48,000 km²**
+<caption>初期人口 24,000人</caption>
+</box>
+</row>
+<divider/>
+**地形構成**
+{#each [{n:"平地",v:45,c:"#82a66b"},{n:"丘陵",v:30,c:"#b4a176"},{n:"山地",v:20,c:"#8b8580"},{n:"内陸水域",v:5,c:"#789ec4"}] as p}
+<row><text size="sm" width="72px">{p.n}</text><box flex={1} height="10px" background="surface-tertiary" radius="sm"><box height="100%" width={`${p.v}%`} background={p.c} radius="sm"/></box><text size="sm" tabularNums={true}>{p.v}%</text></row>
+{/each}
+<divider/>
+<grid columns={2}>
+{#each [{n:"年平均気温",v:"17.2℃"},{n:"年間降水量",v:"1,180 mm"},{n:"土壌肥沃度",v:"82 / 100"},{n:"農業適性",v:"86 / 100"},{n:"森林被覆率",v:"38%"},{n:"人口密度",v:"0.5人/km²"}] as p}
+<grid-item><caption>{p.n}</caption><title size="lg">{p.v}</title></grid-item>
+{/each}
+</grid>
+<divider/>
+**天然資源**
+<caption>神視点での資源存在評価</caption>
+{#each [{n:"鉄鉱石",v:78},{n:"銅",v:42},{n:"石炭",v:65},{n:"石油",v:12},{n:"木材",v:84}] as p}
+<row><text size="sm" width="72px">{p.n}</text><box flex={1} height="8px" background="surface-tertiary" radius="sm"><box height="100%" width={`${p.v}%`} background="#7896b5" radius="sm"/></box><text size="sm">{p.v}</text></row>
+{/each}
+<caption>すべて説明用の仮想データ。資源評価は埋蔵量そのものではありません。</caption>
+</card>
+
+このタイルには将来、複数の都市、民族、宗教、行政主体、企業、抵抗勢力が存在できます。
+
+タイルそのものを国家や都市と同一視しません。
+
+## 4. 先住民の初期配置
+
+原初六文明だけが存在する無人世界から始めるのではなく、世界各地に先住民集団が存在する状態から開始します。
+
+地域の居住適性を、例えば以下のように評価します。
+
+\[
+H_i=F_i^{0.30}W_i^{0.30}C_i^{0.20}T_i^{0.20}
+\]
+
+| 変数 | 評価対象 |
+|---|---|
+| F | 食糧獲得適性 |
+| W | 水資源 |
+| C | 気候適性 |
+| T | 地形・居住適性 |
+
+各変数は0〜1に正規化します。重みは暫定値です。
+
+初期人口は居住適性、利用可能面積、初期生活技術、確率的変動によって配分します。
+
+ただし、居住適性が低い地域でも、漁業、遊牧、狩猟採集などに適応した共同体が成立できます。
+
+### 初期人口の設定案
+
+{@body const [pop,setPop]=DIL.useState("5000000")}
+{@body const [tech,setTech]=DIL.useState("agriculture")}
+{@body const [distribution,setDistribution]=DIL.useState("natural")}
+<card gap={3}>
+<title>世界初期条件プレビュー</title>
+<label>初期世界人口</label>
+<radio-group direction="col" value={pop} onChange={setPop}>
+<radio value="1000000">100万人</radio>
+<radio value="5000000">500万人（暫定初期値）</radio>
+<radio value="10000000">1,000万人</radio>
+<radio value="30000000">3,000万人</radio>
+</radio-group>
+<label>初期生活技術</label>
+<radio-group direction="col" value={tech} onChange={setTech}>
+<radio value="hunter">狩猟採集中心</radio>
+<radio value="agriculture">初期農耕・牧畜</radio>
+<radio value="metal">初期金属器・農耕社会</radio>
+</radio-group>
+<label>原初六文明の配置</label>
+<radio-group direction="col" value={distribution} onChange={setDistribution}>
+<radio value="natural">地理適性と確率による自然配置</radio>
+<radio value="dispersed">大陸間の分散を強く促進</radio>
+<radio value="concentrated">高適性地域への集中を許容</radio>
+</radio-group>
+<divider/>
+<grid columns={2}>
+<grid-item><caption>世界人口</caption><title size="xl">{(Number(pop)/10000).toLocaleString()}万人</title></grid-item>
+<grid-item><caption>陸地タイル当たり平均人口</caption><title size="xl">{Math.round(Number(pop)/3000).toLocaleString()}人</title></grid-item>
+</grid>
+<caption>設定候補の比較用です。実際の人口配分や世界生成は行っていません。</caption>
+</card>
+
+初期人口は500万人、初期農耕・牧畜社会を暫定標準とすることを提案します。これらは歴史生成試験によって調整します。
+
+## 5. 原初六文明の配置
+
+原初六文明は、現実の文明発祥地に固定しません。
+
+<grid columns={2} gap={2}>
+{#each [{n:"サクラ",c:"#c47c83",id:"CIV-001"},{n:"リベルタ",c:"#759ecb",id:"CIV-002"},{n:"アカデミア",c:"#a48cc7",id:"CIV-003"},{n:"ポルト",c:"#69a89c",id:"CIV-004"},{n:"フォルム",c:"#c4a269",id:"CIV-005"},{n:"コンコルディア",c:"#8ba66f",id:"CIV-006"}] as p}
+<grid-item>
+<box border radius="lg" padding={3} gap={1}>
+<row><icon name="landmark" color={p.c} size="xl"/><spacer/><caption>{p.id}</caption></row>
+**{p.n}**
+<caption>所在地・属性・憲章は生成時に決定</caption>
+</box>
+</grid-item>
+{/each}
+</grid>
+
+原初都市の配置評価は、以下の六要素を基本とします。
+
+| 要素 | 暫定重み |
+|---|---:|
+| 食糧生産適性 | 25% |
+| 水資源 | 25% |
+| 交通・交易適性 | 20% |
+| 居住環境 | 15% |
+| 地理的防御性 | 10% |
+| 天然資源 | 5% |
+
+既に配置された都市との距離も評価しますが、各大陸に必ず一都市ずつ配置するような強制処理は行いません。
+
+結果として、アフリカに三文明、ユーラシアに二文明、南米に一文明が成立する世界もあり得ます。
+
+## 6. 文明属性の初期生成
+
+原初文明の名称と性格は固定的に結び付けません。
+
+{@body const [variant,setVariant]=DIL.useState(0)}
+{@body const attrs=["博愛性","寛容性","神秘性","科学性","商業性","正統性重視","独立志向","秩序志向"]}
+{@body const names=["サクラ","リベルタ","アカデミア","ポルト","フォルム","コンコルディア"]}
+{@body const [city,setCity]=DIL.useState("0")}
+{@body const vals=attrs.map((a,i)=>20+((Math.imul(variant+Number(city)*17+i+1,2654435761)>>>0)%71))}
+<card gap={3}>
+<title>文明属性生成イメージ</title>
+<select value={city} onChange={setCity} options={names.map((n,i)=>({label:n,value:String(i)}))}/>
+<svg viewBox="0 0 320 285" width="100%">
+{#each [25,50,75,100] as r}
+<polygon points={attrs.map((a,i)=>`${160+1.02*r*Math.sin(i*Math.PI/4)},${140-1.02*r*Math.cos(i*Math.PI/4)}`).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".18"/>
+{/each}
+{#each attrs as a,i}
+<line x1="160" y1="140" x2={160+102*Math.sin(i*Math.PI/4)} y2={140-102*Math.cos(i*Math.PI/4)} stroke="currentColor" strokeOpacity=".18"/>
+<text x={160+127*Math.sin(i*Math.PI/4)} y={144-123*Math.cos(i*Math.PI/4)} fontSize="10" textAnchor="middle" fill="currentColor">{a}</text>
+{/each}
+<polygon points={vals.map((v,i)=>`${160+1.02*v*Math.sin(i*Math.PI/4)},${140-1.02*v*Math.cos(i*Math.PI/4)}`).join(" ")} fill="#7896b5" fillOpacity=".25" stroke="#7896b5" strokeWidth="2"/>
+{#each vals as v,i}
+<circle cx={160+1.02*v*Math.sin(i*Math.PI/4)} cy={140-1.02*v*Math.cos(i*Math.PI/4)} r="3" fill="#7896b5"/>
+{/each}
+</svg>
+<grid columns={2} gap={1}>
+{#each attrs as a,i}
+<grid-item><row><caption>{a}</caption><spacer/><text tabularNums={true}>{vals[i]}</text></row></grid-item>
+{/each}
+</grid>
+<button variant="outline" block onClick={()=>setVariant(v=>v+1)}><icon name="refresh-cw" size="sm"/> 属性を再生成</button>
+<caption>説明用の属性生成例です。正式な世界生成用乱数エンジンではありません。</caption>
+</card>
+
+例えば、アカデミアが宗教的権威の中心となり、サクラが世界最大の商業文明となることも可能です。
+
+初期属性は文明の方向性に影響しますが、数百年後の文明の性格を決定するものではありません。
+
+## 7. 初期世界に存在するもの・存在しないもの
+
+| 存在するもの | 強制的には存在させないもの |
+|---|---|
+| 原初六都市 | 領域国家・衛星国家 |
+| 先住民共同体 | 現実の民族・国家 |
+| 集落・農地 | 大規模帝国 |
+| 自然信仰・祖霊信仰 | 体系化された世界宗教 |
+| 慣習・統治制度 | 近代的政治思想 |
+| 初期生活技術 | 高度工業技術 |
+| 物々交換・初期交易 | 中央銀行・証券市場 |
+| 地域的文化 | 世界的文化覇権 |
+
+宗教、政治思想、貨幣、銀行、国家、帝国は、それぞれの成立条件を満たしたときに自然に発生します。
+
+## 8. 世界初期化の実行順序
+
+<box border radius="lg" padding={3}>
+<list connector="solid" marker="number" gap={2}>
+<list-item>**地理データ読込**<caption>球面座標・大陸・海洋・標高</caption></list-item>
+<list-item>**自然環境生成**<caption>気候・河川・森林・土壌・資源</caption></list-item>
+<list-item>**先住民人口配置**<caption>居住適性・人口コホート・生活技術</caption></list-item>
+<list-item>**民族・言語・文化生成**<caption>地域的交流・隔離・生活環境</caption></list-item>
+<list-item>**原初六文明配置**<caption>都市・属性・憲章・文明系譜</caption></list-item>
+<list-item>**初期社会形成**<caption>人物・共同体・制度・信仰</caption></list-item>
+<list-item>**初期経済形成**<caption>食糧・設備・物資・交易・財政</caption></list-item>
+<list-item>**統合整合性検証**<caption>人口・土地・資源・金融・永久ID</caption></list-item>
+<list-item>**世界時刻0の確定**<caption>初期世界ハッシュ・完全チェックポイント</caption></list-item>
+</list>
+<divider/>
+<row justify="center"><icon name="globe" color="success" size="xl"/> **世界の歴史が始まる**</row>
+</box>
+
+初期世界の生成途中で整合性違反が発生した場合、部分的に生成された世界でゲームを開始することは禁止します。
+
+## 9. 世界生成マニフェスト
+
+世界を生成するたびに、以下の情報を保存します。
+
+```json
+{
+  "worldId": "WORLD-000001",
+  "worldSeed": "example-seed",
+  "engineVersion": "pending",
+  "schemaVersion": "pending",
+  "geographyVersion": "pending",
+  "calendarDaysPerYear": 360,
+  "projection": "north-polar-aeqd",
+  "targetLandTiles": 3000,
+  "initialPopulation": 5000000,
+  "originalCivilizations": 6,
+  "initialTechnology": "early-agriculture",
+  "initialWorldHash": null
+}
+```
+
+これはデータ形式の設計例です。
+
+同じ地理データ、シード、係数、プログラムバージョン、初期条件から、同一の初期世界を再生成できるようにします。
+
+## 10. 地理データの実装構成
+
+```text
+civitas/
+├── index.html
+├── engine/
+├── models/
+├── parameters/
+├── geography/
+│   ├── manifest.json
+│   ├── tiles.bin
+│   ├── adjacency.bin
+│   ├── coastlines.bin
+│   ├── rivers.bin
+│   ├── climate.bin
+│   └── resources.bin
+├── initialization/
+│   ├── worldGenerator.js
+│   ├── populationGenerator.js
+│   ├── civilizationGenerator.js
+│   └── initialValidator.js
+└── tests/
+```
+
+地理データを毎回外部サイトから取得するのではなく、事前処理した静的データをGitHub Pagesから読み込む方式を提案します。
+
+これにより、外部APIへの依存や地理データの予期しない変更を減らします。
+
+## 11. 世界初期化の検証条件
+
+| 検証対象 | 合格条件 |
+|---|---|
+| 地理 | 面積・距離・隣接関係が整合 |
+| 河川 | 流域・上流下流関係が整合 |
+| 人口 | コホート合計が世界人口と一致 |
+| 土地 | 排他的土地利用面積が陸地面積と一致 |
+| 資源 | 不正な負数・重複がない |
+| 文明 | 原初文明系譜が正確に六つ |
+| 金融 | 初期貸借対照表が整合 |
+| 再現性 | 同一条件で世界ハッシュが一致 |
+| 多様性 | 異なるシードから異なる世界が生成される |
+| 性能 | スマートフォンでも初期化・操作が可能 |
+
+特定のシードで六文明すべてが繁栄することは合格条件にしません。
+
+文明の滅亡、辺境からの新国家成立、原初文明を超える学術都市の出現なども、正当なシミュレーション結果です。
+
+---
+
+## IM-05 正式仕様選択
+
+<card gap={3}>
+<row><title size="lg">IM-05 採用項目</title><spacer/><text color="secondary" tabularNums={true}>{selected.length} / {all.length}</text></row>
+<box height="7px" background="surface-tertiary" radius="full"><box height="100%" width={`${selected.length/all.length*100}%`} background="#7896b5" radius="full"/></box>
+<row wrap="wrap">
+<button size="sm" variant="outline" onClick={()=>setSelected(all)}>全項目採用</button>
+<button size="sm" variant="outline" onClick={()=>setSelected([])}>全解除</button>
+<button size="sm" variant="ghost" onClick={()=>setExpanded(expanded.length===groups.length?[]:groups.map(g=>g[0]))}>{expanded.length===groups.length?"折りたたむ":"すべて展開"}</button>
+</row>
+{#each groups as g}
+<divider/>
+<row align="center">
+<checkbox checked={g[1].every(p=>selected.includes(p))} onChange={v=>setSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+<pressable flex={1} onClick={()=>setExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+<row><box flex={1} gap={1}>**{g[0]}**<caption>{g[1].filter(p=>selected.includes(p)).length} / {g[1].length} 項目</caption></box><icon name={expanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/></row>
+</pressable>
+</row>
+{#if expanded.includes(g[0])}
+<box padding={2} gap={2}>
+{#each g[1] as p}
+<checkbox checked={selected.includes(p)} onChange={v=>setSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p.split("=")[0]}<caption>{p.split("=")[1]}</caption></checkbox>
+{/each}
+</box>
+{/if}
+{/each}
+<divider/>
+<button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-05："+all.filter(p=>selected.includes(p)).join("、")+"。初期世界人口="+pop+"人、初期生活技術="+({hunter:"狩猟採集中心",agriculture:"初期農耕・牧畜",metal:"初期金属器・農耕社会"}[tech])+"、原初文明配置="+({natural:"地理適性と確率による自然配置",dispersed:"大陸間分散を強く促進",concentrated:"高適性地域への集中を許容"}[distribution])+"を暫定初期設定とする。"+(selected.length===all.length?"全":"選択した")+selected.length+"項目を採用し、IM-06 乱数・決定論・再現性の設計に進みましょう。")}>{selected.length}項目を採用してIM-06へ進む</button>
+</card>
+
+今回の初期人口500万人、都市配置評価の重み、地理データ候補、ファイル構成は新規提案です。地理データの取得・前処理・世界生成試験はまだ実施していません。GitHub上のゲームも変更していません。
+
+---
+
+## PHASE 4 進捗状況
+
+<box border radius="lg" padding={3} gap={2}>
+<row><caption>統合実装設計</caption><spacer/>**40%**</row>
+<box height="8px" radius="full" background="surface-tertiary"><box width="40%" height="100%" radius="full" background="#729d91"/></box>
+{#each [{n:"01",t:"全体統合アーキテクチャ",s:2},{n:"02",t:"時間管理・実行スケジューラー",s:2},{n:"03",t:"モデル間依存関係・循環処理",s:2},{n:"04",t:"資源配分・保存則・トランザクション",s:2},{n:"05",t:"世界初期化・地理データ生成",s:1},{n:"06",t:"乱数・決定論・再現性",s:0},{n:"07",t:"データ保存・歴史アーカイブ",s:0},{n:"08",t:"計算性能・長期実行最適化",s:0},{n:"09",t:"UI・地図・観測インターフェース",s:0},{n:"10",t:"検証・実装工程・リリース管理",s:0}] as p}
+<row align="center">
+<icon name={p.s===2?"check-circle-filled":p.s===1?"circle-dot":"circle"} color={p.s===2?"success":p.s===1?"#7896b5":"secondary"}/>
+<text size="xs" color="secondary">IM-{p.n}</text>
+<box flex={1}><text color={p.s===0?"secondary":"default"}>{p.t}</text></box>
+{#if p.s===1}<caption>承認待ち</caption>{/if}
+</row>
+{/each}
+<caption>承認済み4 / 10。実装進捗とは別です。</caption>
+</box>
+
+次回のIM-06では、CIVITASにおける偶然と必然を管理する仕組みを設計します。
+
+同じ世界を再現できるだけでなく、例えば世界歴1200年に発生した王位継承戦争の直前から分岐し、異なる政治判断によって、その後の2000年間の歴史がどう変化するのかを比較できる設計にします。
+
+CIVITASを文明観察ゲームから、**反実仮想の歴史実験が可能な文明シミュレーター**へ発展させるための重要な基盤になります。

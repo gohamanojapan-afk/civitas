@@ -1,0 +1,360 @@
+IM-03の全101項目を正式採用します。
+
+# CIVITAS IM-04
+## 資源配分・保存則・トランザクション管理
+
+今回の設計では、CIVITASの世界における人口、物資、土地、設備、貨幣を、18モデルを横断する共通の資源管理体系に統合します。
+
+基本理念は、**文明のあらゆる活動には、その活動を支える実際の資源が必要である**ということです。
+
+{@body const groups=[
+["A 資源管理基盤",["資源分類=人口・労働時間・土地・天然資源・物資・設備・輸送容量・金融資源の八分類","資源永久ID=資源種類と管理対象の識別","資源正本=資源ごとの唯一の正本","資源所在=資源の物理的所在地と管理主体の分離","資源所有=法的所有・実効管理・利用権の分離","資源単位=物理量・時間・貨幣単位の明示","資源状態=利用可能・予約済み・使用中・輸送中・利用不能の分離","資源品質=数量と品質の独立管理","資源時間=資源利用可能時刻と利用期間の管理","資源代替=技術と制度による資源代替可能性"]],
+["B 人口・労働保存",["人口保存=出生・死亡・移住による人口収支","世界人口保存=世界全体での移住人口収支の相殺","人物整合=重要人物と人口コホートの二重計上防止","滞在人口=居住地と現在地の分離","労働時間=人口数と利用可能労働時間の分離","労働能力=年齢・健康・技能による労働能力評価","職業配分=職業・産業・軍事・研究への労働配分","兼業許容=労働時間制約内での複数職業","労働移動=職業転換・教育・移住による労働再配分","死亡一元化=複数モデルの死亡要求をSM-03で統合","人口非負性=人口・労働時間の負数禁止"]],
+["C 土地・天然資源保存",["土地保存=利用可能陸地面積と土地利用面積の整合","土地転換=土地利用変更に伴う時間・費用・設備変化","土地重複=排他的土地利用の二重計上防止","土地多目的利用=両立可能な土地機能の重複許容","土地変動=海面・侵食・堆積による陸地面積変化","資源埋蔵=確認埋蔵量と実際の埋蔵量の分離","採掘保存=採掘量と地下資源減少量の整合","再生資源=自然再生・採取・損失の収支","フロー資源=太陽光・風力などの利用可能流量管理","水資源保存=流域別の水収支","資源再利用=廃棄物・回収資源・再生資源の収支"]],
+["D 物資・生産保存",["物資台帳=生産物別・地域別・主体別在庫管理","物資収支=生産・消費・輸入・輸出・損失の整合","生産レシピ=投入財と産出財の技術別管理","生産制約=必須投入財不足による生産制限","副産物=副産物・廃棄物の生成と管理","在庫劣化=保存期間・設備による在庫劣化","在庫予約=予約済み物資の重複利用禁止","備蓄管理=戦略備蓄・生活備蓄・企業在庫の分離","中間財=中間財と最終財の区別","付加価値=中間財のGDP二重計上防止","物資非負性=物資在庫の負数禁止"]],
+["E 設備・資本・物流",["設備永久ID=主要設備の独立識別と履歴","設備容量=設備保有量と稼働可能容量の分離","設備予約=設備利用時間と予約管理","設備建設=資材・労働・資金を消費する設備形成","建設途中=未完成設備と稼働設備の分離","設備維持=維持管理資源による稼働能力維持","設備劣化=経年・使用・災害による設備劣化","設備破壊=物理的破壊と評価損失の分離","設備再利用=放棄設備の再稼働と所有権管理","物流容量=交通網の期間別輸送容量","物流競合=旅客・民間貨物・軍事・救援の容量共有","輸送在庫=輸送中物資の独立管理","輸送損失=輸送中の物資損失と到着量の整合"]],
+["F 貨幣・金融保存",["複式簿記=全金融取引の借方貸方整合","貸借対照表=資産・負債・純資産の整合","通貨独立性=通貨別の貨幣残高管理","貨幣発行=正規発行主体による貨幣発行","信用創造=銀行貸出と預金の同時生成","信用消滅=貸出返済による信用貨幣の消滅","債務不履行=債権損失・債務処理・預金を分離","資金予約=支出予定資金の重複利用防止","決済管理=契約・約定・決済の分離","決済不履行=資金不足による決済失敗","金融流動性=資産保有と即時支払能力の分離","為替決済=異なる通貨間の取引整合","評価損益=市場価格変化と現金移動の分離","財政収支=徴税・支出・借入・返済の整合","国際収支=国際取引と対外資産負債の整合","貨幣非固定性=貨幣総量の固定保存を禁止"]],
+["G 資源要求と配分",["要求ID=全資源要求の一意識別","要求主体=資源要求主体と負担主体の分離","要求数量=必要量・最低必要量・希望量の管理","要求期限=資源要求の有効期限","要求優先度=制度・契約・政策による優先度","要求組合せ=複数必須資源の一括要求","配分可能性=全必須資源を考慮した実行可能量","市場配分=価格・所得・需要による資源配分","行政配分=予算・配給・政策による資源配分","共同体配分=慣習・相互扶助による資源配分","混合配分=複数配分制度の共存","比例配分=同等条件での比例配分","配分公平性=モデル実行順による優先を禁止","配分整数化=離散資源の決定論的端数処理","部分充足=実行可能な範囲での部分充足","未充足管理=不足・待機・代替・撤回の管理","資源価格=希少性と需要による価格調整","配分非強制性=固定的な産業別配分比率を禁止"]],
+["H トランザクション",["取引ID=全状態変更取引の一意識別","取引分類=移転・消費・生成・変換・予約・解除・損失・評価変更","取引提案=確定前の状態変更提案","取引権限=正本所有者と取引主体の権限検証","取引前提=残高・容量・時刻・状態バージョン検証","取引予約=確定前の必要資源予約","取引検証=保存則・制度・契約の整合検証","原子的確定=関連状態変更の一括確定","部分確定禁止=不可分取引の部分確定禁止","取引取消=未確定取引の安全な取り消し","補償取引=確定済み取引の訂正を新規取引として記録","取引冪等性=同一取引の重複確定防止","取引競合=同時取引間の競合解決","取引順序=決定論的な確定順序","取引耐障害性=中断・保存・復元後の取引整合","事件確定=取引確定後のイベント生成","取引監査=重要取引の原因・結果・主体の追跡"]],
+["I 不足・危機・制度変化",["不足独立性=物理不足・物流不足・資金不足・権利制約の分離","不足波及=供給網を介した不足の波及","代替調達=輸入・備蓄・代替財・技術転換","生活維持=食糧・水・医療などの最低需要評価","最低需要非保証=実在しない資源による最低需要充足を禁止","危機配分=緊急時の配給・価格・優先政策","配分格差=階級・地域・法的身分別の資源アクセス","制度評価=資源配分制度の効率・公平・安定性評価","制度転換=危機による配分制度の変化","危機非決定性=資源不足からの固定的歴史結果を禁止"]],
+["J 統合管理・検証",["保存則登録=資源種類別の保存則登録","単位整合=モデル間の数量単位検証","精度管理=整数・固定小数点・浮動小数点の使い分け","誤差管理=丸め誤差の追跡と整合処理","異常検出=負数・重複・不正残高・非有限値の検出","異常停止=保存則違反時の安全停止と診断","監査履歴=資源配分・取引・保存則検証履歴の管理","係数管理=資源配分・代替・維持関連係数の独立管理","更新責任=統合エンジンと各モデルの更新責任分離","モデル接続=SM-01〜SM-18との資源管理接続","競合検証=同時資源要求と配分順序独立性の検証","金融検証=信用創造・返済・破綻・為替の整合検証","障害検証=中断・重複・復元・取り消しの検証","長期保存検証=数万年規模の累積保存誤差検証","回帰試験=既存モデルの資源保存と創発性の検証"]]
+]}
+{@body const all=groups.flatMap(g=>g[1])}
+{@body const [selected,setSelected]=DIL.useState(all)}
+{@body const [expanded,setExpanded]=DIL.useState([])}
+{@body const [labor,setLabor]=DIL.useState(100)}
+{@body const [materials,setMaterials]=DIL.useState(80)}
+{@body const [energy,setEnergy]=DIL.useState(90)}
+{@body const [capital,setCapital]=DIL.useState(100)}
+{@body const inputs=[{n:"労働力",v:labor,r:100},{n:"原材料",v:materials,r:100},{n:"エネルギー",v:energy,r:100},{n:"資金",v:capital,r:100}]}
+{@body const output=Math.min(1,...inputs.map(p=>p.v/p.r))}
+{@body const [loan,setLoan]=DIL.useState(300)}
+{@body const [repay,setRepay]=DIL.useState(30)}
+
+## 1. 八種類の共通資源
+
+| 資源 | 管理対象 | 主な管理モデル |
+|---|---|---|
+| 人口 | 人間・人口コホート | SM-03 |
+| 労働時間 | 労働・研究・軍事活動 | SM-03 |
+| 土地 | 面積・土地利用権 | SM-02 |
+| 天然資源 | 鉱物・森林・水・エネルギー源 | SM-02・16 |
+| 物資 | 食糧・原材料・製品 | SM-04・05 |
+| 設備 | 工場・住宅・病院・学校 | SM-05 |
+| 輸送容量 | 道路・港湾・交通網 | SM-02 |
+| 金融資源 | 貨幣・預金・信用・債権 | SM-06 |
+
+ここで重要なのは、すべての資源に同じ保存則を適用しないことです。
+
+人口は出生によって増加します。森林は自然再生します。設備は建設によって増加します。貨幣は信用創造によって増加します。
+
+増加そのものを禁止するのではなく、**増減の原因が必ず説明できること**を要求します。
+
+## 2. 資源管理の全体構造
+
+<box border radius="lg" padding={3}>
+<svg viewBox="0 0 340 310" width="100%">
+<defs><marker id="im4arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#929292"/></marker></defs>
+{#each [{x:5,t:"国家・軍事"},{x:117,t:"産業・金融"},{x:229,t:"科学・医療"}] as p}
+<rect x={p.x} y="8" width="106" height="42" rx="6" fill="#7896b5" fillOpacity=".15" stroke="#7896b5"/>
+<text x={p.x+53} y="33" fontSize="12" textAnchor="middle" fill="currentColor">{p.t}</text>
+<path d={`M${p.x+53} 50 L170 83`} stroke="#929292" fill="none" markerEnd="url(#im4arr)"/>
+{/each}
+{#each [{y:83,t:"資源要求の収集",s:"必要量・期限・権限"},{y:143,t:"統合資源配分",s:"競合解決・予約・代替"},{y:203,t:"保存則・取引検証",s:"人口・物資・金融・設備"},{y:263,t:"世界状態の原子的確定",s:"COMMIT → EVENT"}] as p}
+<rect x="65" y={p.y} width="210" height="42" rx="7" fill="#729d91" fillOpacity=".12" stroke="#729d91"/>
+<text x="170" y={p.y+17} textAnchor="middle" fontSize="12" fontWeight="bold" fill="currentColor">{p.t}</text>
+<text x="170" y={p.y+32} textAnchor="middle" fontSize="10" fill="currentColor">{p.s}</text>
+{#if p.y<263}<line x1="170" y1={p.y+42} x2="170" y2={p.y+60} stroke="#929292" markerEnd="url(#im4arr)"/>{/if}
+{/each}
+</svg>
+<caption>すべてのモデルが共通の資源配分・取引確定機構を利用します。</caption>
+</box>
+
+## 3. 人口ではなく労働時間を配分する
+
+従来のCIVITASでは、人口が増加すると農業力、工業力、商業力、軍事力がそれぞれ増加する仕組みがありました。
+
+新設計では、同じ人口を複数の活動に無制限に利用できないようにします。
+
+\[
+L_{\mathrm{available}}=\sum_c N_c h_c a_c
+\]
+
+- \(N_c\)：人口コホートの人数
+- \(h_c\)：期間内の利用可能時間
+- \(a_c\)：健康・年齢などによる活動可能率
+
+各活動への配分は、
+
+\[
+\sum_i L_i\leq L_{\mathrm{available}}
+\]
+
+を満たす必要があります。
+
+農民が農閑期に軍務に就くことや、医師が診療と医学研究を兼務することも可能です。ただし、同一時間を二重に利用することはできません。
+
+大規模な軍事動員を行えば、農業や工業の労働力が不足する可能性が自然に生じます。
+
+## 4. 物資と生産の保存則
+
+物資ごとの在庫は以下の式で管理します。
+
+\[
+S_{t+1}=S_t+P+I-C-E-D
+\]
+
+| 記号 | 意味 |
+|---|---|
+| S | 在庫 |
+| P | 生産 |
+| I | 流入・輸入 |
+| C | 消費・生産投入 |
+| E | 流出・輸出 |
+| D | 腐敗・破壊・損失 |
+
+輸送中の物資も独立した在庫として管理します。
+
+例えば、ある国家が穀物100トンを輸出した場合、輸出元から100トンが減少し、輸送中在庫に100トンが加算されます。輸送中に5トンが失われれば、輸入国に到着するのは95トンです。
+
+## 5. 複数資源による生産制約
+
+工場が存在していても、労働力、原材料、エネルギー、資金のすべてが揃わなければ、最大能力で生産することはできません。
+
+必須投入財については、レオンチェフ型の生産制約を基本とします。
+
+\[
+Q=\min\left(K,\frac{X_1}{a_1},\ldots,\frac{X_n}{a_n}\right)
+\]
+
+<card gap={3}>
+<title>工業生産シミュレーター</title>
+<caption>最大生産能力100単位の仮想工場</caption>
+{#each [{n:"労働力",v:labor,f:setLabor},{n:"原材料",v:materials,f:setMaterials},{n:"エネルギー",v:energy,f:setEnergy},{n:"資金",v:capital,f:setCapital}] as p}
+<row><label>{p.n}</label><spacer/><text tabularNums={true}>{p.v}%</text></row>
+<slider min={0} max={150} step={5} value={p.v} onChange={p.f}/>
+{/each}
+<divider/>
+<caption>実際の生産量</caption>
+<row align="baseline"><title size="2xl" color="default" tabularNums={true}>{(output*100).toFixed(0)}</title><text color="secondary">/ 100単位</text></row>
+<box height="18px" radius="md" background="surface-tertiary" clip={true}><box height="100%" width={`${output*100}%`} background="#729d91"/></box>
+{#each inputs as p}
+<row>
+<text size="sm">{p.n}</text><spacer/>
+{#if p.v===output*100&&output<1}<text size="sm" color="danger">生産制約</text>{:else}<text size="sm" color="secondary">余力 {Math.max(0,p.v-output*100).toFixed(0)}%</text>{/if}
+</row>
+{/each}
+<button variant="outline" size="sm" onClick={()=>{setLabor(100);setMaterials(80);setEnergy(90);setCapital(100)}}>初期値に戻す</button>
+<caption>固定投入比率による説明用モデルです。実際には代替原料、技術革新、在庫、輸入なども考慮します。</caption>
+</card>
+
+これによって、例えば帝国が分裂した際に、工場も労働者も残っているにもかかわらず、原材料供給の途絶によって工業生産が停止する現象を再現できます。
+
+## 6. 貨幣は物資とは異なる保存則を持つ
+
+金融モデルでは、貨幣総量を一定にするのではなく、複式簿記による整合性を維持します。
+
+\[
+資産=負債+純資産
+\]
+
+銀行が企業に融資すれば、貸出債権と預金が同時に生成されます。
+
+<card gap={3}>
+<title>銀行の信用創造</title>
+<row><label>新規融資額</label><spacer/><text>{loan}万通貨</text></row>
+<slider min={0} max={1000} step={50} value={loan} onChange={setLoan}/>
+<row><label>元本返済割合</label><spacer/><text>{repay}%</text></row>
+<slider min={0} max={100} step={5} value={repay} onChange={setRepay}/>
+<grid columns={2}>
+<grid-item>
+<box border radius="md" padding={2}>
+<caption>銀行の資産増加</caption>
+<title size="xl">{(loan*(1-repay/100)).toFixed(0)}万</title>
+<text size="sm">貸出債権</text>
+</box>
+</grid-item>
+<grid-item>
+<box border radius="md" padding={2}>
+<caption>銀行の負債増加</caption>
+<title size="xl">{(loan*(1-repay/100)).toFixed(0)}万</title>
+<text size="sm">預金</text>
+</box>
+</grid-item>
+</grid>
+<row><caption>融資時の信用貨幣生成</caption><spacer/>+{loan}万</row>
+<row><caption>返済時の信用貨幣消滅</caption><spacer/>−{(loan*repay/100).toFixed(0)}万</row>
+<divider/>
+<row><text weight="medium">信用貨幣の純増加</text><spacer/>**{(loan*(1-repay/100)).toFixed(0)}万**</row>
+<caption>同一銀行内での元本返済を仮定した簡略例です。利息、他行決済、準備預金、貸倒れは省略しています。</caption>
+</card>
+
+また、株式や不動産の価格が上昇した場合、その評価額の増加を現金の増加として扱いません。
+
+信用創造、資産価格上昇、実物資本形成を独立させることで、バブル経済や金融恐慌も自然に発生し得る構造になります。
+
+## 7. 八種類のトランザクション
+
+| 種類 | 具体例 |
+|---|---|
+| TRANSFER | 商品・資金・資源の移転 |
+| CONSUME | 食糧・燃料の消費 |
+| CREATE | 出生・生産・正規の貨幣発行 |
+| CONVERT | 原材料から製品への変換 |
+| RESERVE | 資金・設備・物資の予約 |
+| RELEASE | 予約済み資源の解放 |
+| LOSS | 死亡・腐敗・物理的破壊 |
+| REVALUE | 株式・土地・設備の評価変更 |
+
+それぞれの取引には、固有ID、実行主体、対象資源、数量、時刻、原因、変更前後の状態を記録します。
+
+## 8. 原子的トランザクション
+
+例えば、国家が大学を建設する場合を考えます。
+
+<box border radius="lg" padding={3} gap={2}>
+<title>大学建設プロジェクト</title>
+<caption>仮想的な資源要求</caption>
+{#each [{n:"土地",v:"5 ha",i:"map"},{n:"建設労働",v:"50,000人時",i:"users"},{n:"建設資材",v:"2,000トン",i:"boxes"},{n:"建設資金",v:"500万通貨",i:"wallet"}] as p}
+<row><icon name={p.i} color="secondary"/><text>{p.n}</text><spacer/>**{p.v}**</row>
+{/each}
+<divider/>
+<list connector="solid" marker="number">
+<list-item>建設計画の提出</list-item>
+<list-item>土地・労働・物資・資金の確保</list-item>
+<list-item>権限・保存則・資源競合の検証</list-item>
+<list-item>着工に必要な取引の一括確定</list-item>
+<list-item>建設期間中の段階的な資源消費</list-item>
+<list-item>完成・設備登録・教育活動開始</list-item>
+</list>
+</box>
+
+必要な土地が確保できなかったにもかかわらず、資金だけが消費されるような不整合を防止します。
+
+ただし、建設開始後に戦争や財政破綻が発生して工事が中断されることは許容します。その場合、既に投入した資材や労働は消費済みであり、未完成の建物が世界に残ります。
+
+**プログラム上の取引失敗と、歴史上の事業失敗を区別します。**
+
+## 9. 資源配分制度の多様性
+
+資源配分方法は特定の経済思想に固定しません。
+
+| 配分制度 | 配分原理 |
+|---|---|
+| 市場経済 | 価格・所得・需要・供給 |
+| 計画経済 | 生産計画・行政判断 |
+| 封建経済 | 土地所有・身分・慣習 |
+| 共同体経済 | 相互扶助・共同体内合意 |
+| 戦時経済 | 軍事需要・配給・緊急政策 |
+| 混合経済 | 上記制度の組み合わせ |
+
+これらの制度は国家単位だけでなく、産業別、地域別にも異なることを許容します。
+
+例えば、民主国家が市場経済を採用しながら医療を公的配分し、戦時には食糧を配給することも可能です。
+
+## 10. 資源不足の原因を分離する
+
+同じ飢饉でも、その原因は異なります。
+
+<box border radius="lg" padding={3} gap={3}>
+  <row align="start">
+    <icon name="wheat" size="xl" color="secondary"/>
+    <box flex={1} gap={1}>**物理的不足**<text size="sm">干ばつによって食糧そのものが不足している。</text><caption>対策：農業技術・輸入・備蓄</caption></box>
+  </row>
+  <divider/>
+  <row align="start">
+    <icon name="truck" size="xl" color="secondary"/>
+    <box flex={1} gap={1}>**物流不足**<text size="sm">他地域には食糧が存在するが輸送できない。</text><caption>対策：交通復旧・代替輸送網</caption></box>
+  </row>
+  <divider/>
+  <row align="start">
+    <icon name="wallet" size="xl" color="secondary"/>
+    <box flex={1} gap={1}>**購買力不足**<text size="sm">市場には食糧があるが住民が購入できない。</text><caption>対策：所得支援・雇用・配給</caption></box>
+  </row>
+  <divider/>
+  <row align="start">
+    <icon name="scale" size="xl" color="secondary"/>
+    <box flex={1} gap={1}>**制度的アクセス制約**<text size="sm">身分・差別・法制度によって食糧へのアクセスが制限される。</text><caption>対策：権利保障・制度改革</caption></box>
+  </row>
+</box>
+
+単純に食糧生産量を増やせばすべて解決する、というモデルにはしません。
+
+## 11. 保存則の統合検証
+
+| 対象 | 検証内容 |
+|---|---|
+| 人口 | 出生・死亡・移住の整合 |
+| 労働 | 利用可能時間の超過防止 |
+| 土地 | 排他的利用面積の重複防止 |
+| 天然資源 | 採取・再生・損失の整合 |
+| 物資 | 在庫・生産・消費・輸送の整合 |
+| 設備 | 建設・劣化・破壊・移転の整合 |
+| 物流 | 輸送容量の超過防止 |
+| 金融 | 複式簿記・債権債務の整合 |
+| 取引 | 原子性・重複防止・再現性 |
+
+保存則違反が発生した場合は、単純に負数をゼロに補正して計算を続行するのではなく、異常の原因を記録し、安全に停止します。
+
+これにより、数千年後に原因不明の人口増加や資産増加が蓄積することを防ぎます。
+
+---
+
+## IM-04 正式仕様選択
+
+<card gap={3}>
+<row><title size="lg">IM-04 採用項目</title><spacer/><text color="secondary" tabularNums={true}>{selected.length} / {all.length}</text></row>
+<box height="7px" background="surface-tertiary" radius="full"><box height="100%" width={`${selected.length/all.length*100}%`} background="#7896b5" radius="full"/></box>
+<row wrap="wrap">
+<button size="sm" variant="outline" onClick={()=>setSelected(all)}>全項目採用</button>
+<button size="sm" variant="outline" onClick={()=>setSelected([])}>全解除</button>
+<button size="sm" variant="ghost" onClick={()=>setExpanded(expanded.length===groups.length?[]:groups.map(g=>g[0]))}>{expanded.length===groups.length?"折りたたむ":"すべて展開"}</button>
+</row>
+{#each groups as g}
+<divider/>
+<row align="center">
+<checkbox checked={g[1].every(p=>selected.includes(p))} onChange={v=>setSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+<pressable flex={1} onClick={()=>setExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+<row>
+<box flex={1} gap={1}>**{g[0]}**<caption>{g[1].filter(p=>selected.includes(p)).length} / {g[1].length} 項目</caption></box>
+<icon name={expanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/>
+</row>
+</pressable>
+</row>
+{#if expanded.includes(g[0])}
+<box padding={2} gap={2}>
+{#each g[1] as p}
+<checkbox checked={selected.includes(p)} onChange={v=>setSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p.split("=")[0]}<caption>{p.split("=")[1]}</caption></checkbox>
+{/each}
+</box>
+{/if}
+{/each}
+<divider/>
+<button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-04："+all.filter(p=>selected.includes(p)).join("、")+"。"+(selected.length===all.length?"全":"選択した")+selected.length+"項目を採用し、IM-05 世界初期化・地理データ生成の設計に進みましょう。")}>{selected.length}項目を採用してIM-05へ進む</button>
+</card>
+
+今回の八種類の資源分類、取引分類、資源予約方式は新規の統合実装設計案です。数理シミュレーターは説明用であり、実際の統合エンジンの検証はまだ行っていません。GitHub上のゲームも変更していません。
+
+---
+
+## PHASE 4 進捗状況
+
+<box border radius="lg" padding={3} gap={2}>
+<row><caption>統合実装設計</caption><spacer/>**30%**</row>
+<box height="8px" radius="full" background="surface-tertiary"><box width="30%" height="100%" radius="full" background="#729d91"/></box>
+{#each [{n:"01",t:"全体統合アーキテクチャ",s:2},{n:"02",t:"時間管理・実行スケジューラー",s:2},{n:"03",t:"モデル間依存関係・循環処理",s:2},{n:"04",t:"資源配分・保存則・トランザクション",s:1},{n:"05",t:"世界初期化・地理データ生成",s:0},{n:"06",t:"乱数・決定論・再現性",s:0},{n:"07",t:"データ保存・歴史アーカイブ",s:0},{n:"08",t:"計算性能・長期実行最適化",s:0},{n:"09",t:"UI・地図・観測インターフェース",s:0},{n:"10",t:"検証・実装工程・リリース管理",s:0}] as p}
+<row align="center">
+<icon name={p.s===2?"check-circle-filled":p.s===1?"circle-dot":"circle"} color={p.s===2?"success":p.s===1?"#7896b5":"secondary"}/>
+<text size="xs" color="secondary">IM-{p.n}</text>
+<box flex={1}><text color={p.s===0?"secondary":"default"} weight={p.s===1?"medium":"normal"}>{p.t}</text></box>
+{#if p.s===1}<caption>承認待ち</caption>{/if}
+</row>
+{/each}
+<caption>承認済み3 / 10。実装進捗とは別です。</caption>
+</box>
+
+次回のIM-05では、いよいよCIVITASの世界そのものを生成する仕組みを設計します。
+
+北極中心の正距方位図法、約3,000の陸地タイル、実際の地形・河川・気候・天然資源、先住民集団、原初六文明の配置を統合します。
+
+現実の地球に近い地理的条件を持ちながら、現実とは全く異なる文明史が生まれる世界の出発点になります。

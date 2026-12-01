@@ -1,0 +1,585 @@
+IM-08の全155項目を正式採用します。
+
+これで、統合実装設計も残り2段階となりました。今回は、これまで設計してきた18の数理モデルを、どのように観測し、理解し、歴史として楽しむかを決定します。
+
+# CIVITAS IM-09
+## UI・地図・観測インターフェースの設計
+
+CIVITASのUIは、国家を操作する一般的な戦略ゲームとは異なります。
+
+基本的には、プレイヤーは特定の国家に所属せず、世界全体の歴史を観測する存在です。
+
+そのため、UIの基本理念を次の五つとします。
+
+- **観測性**：世界で何が起きているか分かる。
+- **説明性**：なぜその現象が起きたのか分かる。
+- **歴史性**：現在だけでなく過去を観測できる。
+- **比較性**：国家・文明・時代・分岐世界を比較できる。
+- **非干渉性**：観測すること自体は歴史に影響しない。
+
+---
+
+## 1. メイン画面の構成
+
+以下は操作画面の構成案です。表示内容や数値は説明用の架空データです。
+
+{@body const [mode,setMode]=DIL.useState("政治")}
+{@body const [region,setRegion]=DIL.useState("サクラ帝国")}
+{@body const [panel,setPanel]=DIL.useState("概要")}
+<card gap={2}>
+<row align="center">
+<title size="xl">CIVITAS</title>
+<spacer/>
+<caption>世界歴 1284年</caption>
+<badge>停止中</badge>
+</row>
+<row gap={1} wrap="wrap">
+{#each ["政治","民族","宗教","思想","経済","文明","地形"] as m}
+<button size="sm" color={mode===m?"primary":"secondary"} variant={mode===m?"solid":"outline"} onClick={()=>setMode(m)}>{m}</button>
+{/each}
+</row>
+<box background="#101f30" radius="md" padding={1}>
+<svg viewBox="0 0 360 350" width="100%">
+<defs>
+<clipPath id="polar"><circle cx="180" cy="175" r="161"/></clipPath>
+</defs>
+<circle cx="180" cy="175" r="161" fill="#203c50" stroke="#607887"/>
+<g clipPath="url(#polar)">
+{#each [40,80,120,160] as r}
+<circle cx="180" cy="175" r={r} fill="none" stroke="#9fb5c3" strokeOpacity=".18"/>
+{/each}
+{#each Array.from({length:12},(_,i)=>i*Math.PI/6) as a}
+<line x1="180" y1="175" x2={180+161*Math.cos(a)} y2={175+161*Math.sin(a)} stroke="#9fb5c3" strokeOpacity=".15"/>
+{/each}
+<g stroke="#192f3c" strokeWidth="1.4" strokeLinejoin="round">
+<path d="M151 139 L124 120 100 121 88 141 69 133 49 146 60 164 49 183 66 198 87 191 99 205 121 190 126 171 143 160Z" fill={mode==="政治"?"#8a9b74":mode==="宗教"?"#a18bb8":mode==="経済"?"#7ea78b":"#a2a88a"}/>
+<path d="M100 205 L82 211 67 235 75 263 98 290 117 268 120 243 108 226Z" fill={mode==="政治"?"#bd9863":mode==="宗教"?"#a18bb8":mode==="経済"?"#547c72":"#8f9d78"}/>
+<path d="M142 117 L132 91 147 67 166 85 164 110 155 131Z" fill="#a5b8b9"/>
+<path d="M190 199 L174 183 180 164 200 156 216 167 225 191 209 207Z" fill={mode==="政治"?"#b77971":mode==="宗教"?"#b5a26b":mode==="経済"?"#9fc48b":"#a4ad8a"}/>
+<path d="M193 206 L177 224 181 252 201 284 221 262 235 235 222 211Z" fill={mode==="政治"?"#b6a272":mode==="宗教"?"#b5a26b":mode==="経済"?"#567c68":"#c0b38a"}/>
+<path d="M200 156 L207 129 226 107 250 95 271 111 290 105 307 131 300 151 317 169 292 187 268 180 250 201 225 191 216 167Z" fill={mode==="政治"?"#7796b4":mode==="宗教"?"#829fbc":mode==="経済"?"#9cc297":"#8d9e82"}/>
+<path d="M250 201 L268 180 283 197 275 215 288 226 272 234 260 218Z" fill={mode==="政治"?"#9e87b1":mode==="宗教"?"#829fbc":"#8d9e82"}/>
+<path d="M282 72 L299 61 322 76 316 94 294 99 278 88Z" fill={mode==="政治"?"#b6a272":mode==="宗教"?"#a18bb8":"#a5ad82"}/>
+<circle cx="180" cy="175" r="154" stroke="#aebfc5" strokeWidth="12" fill="none" strokeOpacity=".65"/>
+</g>
+{#each [[198,181],[238,138],[89,166],[93,244],[211,237],[300,80]] as p}
+<circle cx={p[0]} cy={p[1]} r="4" fill="#f7e6b0" stroke="#273642" strokeWidth="1.5"/>
+{/each}
+<circle cx="180" cy="175" r="2.5" fill="#dbe8ee"/>
+<g fill="#e3ebef" fontSize="9">
+<text x="66" y="154">アルビオン</text>
+<text x="214" y="125">オリエンス</text>
+<text x="179" y="221">サクラ</text>
+<text x="151" y="169">北極</text>
+</g>
+</g>
+</svg>
+<row justify="center" gap={3}>
+<caption color="#e0e9ee">{mode}地図</caption>
+<caption color="#e0e9ee">北極中心・正距方位図法</caption>
+</row>
+</box>
+<row wrap="wrap" gap={1}>
+{#each ["サクラ帝国","オリエンス連邦","アルビオン王国"] as r}
+<button size="sm" variant={region===r?"solid":"outline"} color={region===r?"primary":"secondary"} onClick={()=>setRegion(r)}>{r}</button>
+{/each}
+</row>
+<row><title>{region}</title><spacer/><caption>国家情報</caption></row>
+<segmented-control size="sm" options={["概要","社会","経済","歴史"].map(x=>({label:x,value:x}))} value={panel} onChange={setPanel}/>
+{#if panel==="概要"}
+<grid columns={3}>
+{#each [["人口",region==="サクラ帝国"?"824万人":region==="オリエンス連邦"?"612万人":"295万人"],["統治安定度","76"],["文明影響力","24.8%"]] as x}
+<grid-item><caption>{x[0]}</caption><title size="lg">{x[1]}</title></grid-item>
+{/each}
+</grid>
+{:else if panel==="社会"}
+<caption>政治思想支持率（例）</caption>
+{#each [["王権主義",42,"#b6a272"],["立憲主義",31,"#7896b5"],["民主主義",21,"#729d91"],["その他",6,"#9e87b1"]] as p}
+<row><box width="85px"><caption>{p[0]}</caption></box><box flex={1} height="8px" background="surface-tertiary" radius="full"><box width={`${p[1]}%`} height="100%" background={p[2]} radius="full"/></box><caption>{p[1]}%</caption></row>
+{/each}
+{:else if panel==="経済"}
+<grid columns={2}>
+<grid-item><caption>実質GDP成長率</caption><title size="lg">+2.8%</title></grid-item>
+<grid-item><caption>物価上昇率</caption><title size="lg">4.1%</title></grid-item>
+<grid-item><caption>食糧充足率</caption><title size="lg">96%</title></grid-item>
+<grid-item><caption>政府債務 / GDP</caption><title size="lg">62%</title></grid-item>
+</grid>
+{:else}
+<caption>1241年　王朝継承</caption>
+<caption>1268年　大陸自由貿易協定成立</caption>
+<caption>1283年　新宗派の成立</caption>
+{/if}
+<divider/>
+<box height="76px" gap={1}>
+<row><text color="danger" weight="medium" size="sm">BREAKING NEWS</text><spacer/><caption>1284年6月</caption></row>
+**オリエンス連邦、サクラ帝国との共同市場構想を発表**
+<caption>世界的重要度 82 / 100</caption>
+</box>
+</card>
+
+実際の画面では、ここに時間操作、地図の拡大縮小、主体選択、歴史閲覧などが加わります。地図は実際の地理データから生成します。
+
+## 2. 地図表示モード
+
+地図はCIVITASの中心的な観測装置です。
+
+従来の政治地図だけでなく、国家の国境とは一致しないさまざまな世界を表示します。
+
+| 分類 | 表示対象 |
+|---|---|
+| 自然地理 | 標高、地形、気候、降水、河川、森林、土壌、天然資源 |
+| 政治 | 国家、実効支配、占領、自治、辺境、行政区、政治思想、政党 |
+| 人口 | 人口密度、都市化、人口増減、年齢、移民、難民、階級、法的身分 |
+| 民族・宗教 | 民族、言語、宗教、宗派、信仰強度、文化、帰属意識 |
+| 経済 | GDP、所得、産業、農業、食糧、貿易、物流、物価、失業 |
+| 金融 | 通貨、金融中心地、債務、信用、金融依存、資本移動 |
+| 国際関係 | 同盟、敵対、国際連合、経済依存、戦争、軍事支配 |
+| 文明 | 文明影響圏、権威、科学技術、教育、文化的影響力 |
+| 社会・環境 | 医療、感染症、人権、生活水準、汚染、災害 |
+| 歴史 | 過去の国境、文明の変遷、歴史事件、文化財、旧国家領域 |
+
+表示対象は固定的な上限を設けず、各モデルの実装に合わせて拡張可能にします。
+
+### 国境と支配圏の分離
+
+<grid columns={2} gap={3}>
+{#each [{n:"法的領土",c:["#7896b5","#7896b5","#7896b5","#7896b5"]},{n:"実効支配",c:["#7896b5","#b77971","#7896b5","#777777"]},{n:"民族分布",c:["#b6a272","#b6a272","#9e87b1","#9e87b1"]},{n:"宗教分布",c:["#729d91","#9e87b1","#729d91","#9e87b1"]}] as p}
+<grid-item>
+<box border radius="md" padding={2} gap={1}>
+<svg viewBox="0 0 140 95" width="100%">
+{#each p.c as c,i}
+<rect x={20+(i%2)*50} y={7+Math.floor(i/2)*40} width="50" height="40" fill={c} stroke="currentColor" strokeOpacity=".15"/>
+{/each}
+<rect x="20" y="7" width="100" height="80" fill="none" stroke="currentColor" strokeWidth="2"/>
+</svg>
+<text textAlign="center" weight="medium" size="sm">{p.n}</text>
+</box>
+</grid-item>
+{/each}
+</grid>
+
+同じ国家の領域でも、実際には複数の統治勢力、民族、宗教が共存していることを表現します。
+
+地図上の色だけで単純に領土の帰属を判断しない設計です。
+
+## 3. 文明的権威の観測
+
+原初六文明の相対的影響力と、絶対的な文明的権威を分けて表示します。
+
+{@body const [authority,setAuthority]=DIL.useState("総合")}
+{@body const civilizations=["サクラ","リベルタ","アカデミア","ポルト","フォルム","コンコルディア"]}
+{@body const ac=["#b77971","#7896b5","#9e87b1","#b6a272","#729d91","#8d9caa"]}
+{@body const av={"総合":[28,19,21,14,11,7],"宗教":[52,8,6,5,19,10],"学術":[8,16,48,9,7,12],"経済":[14,18,12,42,8,6],"思想":[12,37,24,6,15,6],"政治":[32,15,9,12,25,7],"歴史":[34,12,15,8,20,11]}}
+<card gap={3}>
+<title>六文明の相対的影響力</title>
+<row wrap="wrap" gap={1}>
+{#each Object.keys(av) as a}
+<button size="sm" variant={authority===a?"solid":"outline"} color={authority===a?"primary":"secondary"} onClick={()=>setAuthority(a)}>{a}</button>
+{/each}
+</row>
+<row height="28px" gap={0} radius="sm" clip={true}>
+{#each av[authority] as v,i}
+<box width={`${v}%`} background={ac[i]} align="center" justify="center"><text color="#ffffff" size="xs" weight="medium">{v}%</text></box>
+{/each}
+</row>
+{#each civilizations as c,i}
+<row>
+<box size="10px" background={ac[i]} radius="sm"/>
+<box flex={1}>{c}</box>
+<text tabularNums={true}>{av[authority][i]}%</text>
+</row>
+{/each}
+<caption>表示例。六系譜内での相対比率であり、世界全体に対する絶対的影響力とは異なります。</caption>
+</card>
+
+例えば、原初六文明すべてが衰退し、新興帝国の宗教的権威が世界最大となっても、六文明内の相対比率は合計100%になります。
+
+そのため、別途以下を観測可能にします。
+
+原初文明以外の権威主体、国家別の権威依存度、権威承認関係、権威所在地、亡命権威、対立する正統性、権威の歴史的推移です。
+
+## 4. 国家・社会の詳細観測
+
+国家を選択すると、国家百科事典と現在の状態を統合した画面を表示します。
+
+<card gap={3}>
+<row>
+<box size="52px" radius="md" background="#b77971" align="center" justify="center"><icon name="crown" color="#ffffff" size="2xl"/></box>
+<box flex={1} gap={1}>
+<title size="xl">サクラ帝国</title>
+<caption>成立 386年・帝政移行 914年</caption>
+<caption>第4王朝・第27代皇帝</caption>
+</box>
+</row>
+<grid columns={2}>
+<grid-item>
+<caption>総人口</caption>
+<title size="xl">824万人</title>
+</grid-item>
+<grid-item>
+<caption>実効統治率</caption>
+<title size="xl">83.2%</title>
+</grid-item>
+</grid>
+<divider/>
+<title size="sm">社会階級構成</title>
+{#each [["農民",38],["労働者・職人",24],["商人",10],["軍人",8],["資本家",6],["官僚",4],["聖職者",3],["知識人",3],["無産・困窮層",2],["貴族",1.8],["王族",0.2]] as p}
+<row gap={2}>
+<box width="100px"><caption>{p[0]}</caption></box>
+<box flex={1} height="8px" background="surface-tertiary" radius="full"><box width={`${p[1]}%`} height="100%" background="#7896b5" radius="full"/></box>
+<text size="xs" tabularNums={true}>{p[1]}%</text>
+</row>
+{/each}
+<caption>架空の国家情報による表示例</caption>
+</card>
+
+人口構成だけでなく、財産保有、政治的影響力、軍事力、宗教的権威を切り替えて比較します。
+
+人口の1%しか存在しない貴族階級が、政治的権力の過半数を握っている社会も表現できます。
+
+## 5. 文明発展プロフィール
+
+文明の発展を単一のスコアだけで評価しません。
+
+{@body const [compare,setCompare]=DIL.useState(true)}
+{@body const axes=["経済","科学技術","行政統治","軍事","文化芸術","社会統合","人権保障","教育学術"]}
+{@body const vals=[82,67,86,91,75,48,35,62]}
+{@body const vals2=[74,91,65,40,88,78,84,94]}
+{@body const point=(i,v)=>[170+v*1.05*Math.sin(i*Math.PI/4),145-v*1.05*Math.cos(i*Math.PI/4)]}
+<card gap={2}>
+<row><title>文明発展プロフィール</title><spacer/><checkbox checked={compare} onChange={setCompare}>比較</checkbox></row>
+<svg viewBox="0 0 340 290" width="100%">
+{#each [20,40,60,80,100] as v}
+<polygon points={axes.map((_,i)=>point(i,v).join(",")).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".15"/>
+{/each}
+{#each axes as a,i}
+<line x1="170" y1="145" x2={point(i,100)[0]} y2={point(i,100)[1]} stroke="currentColor" strokeOpacity=".15"/>
+<text x={point(i,122)[0]} y={point(i,122)[1]+4} textAnchor="middle" fontSize="11" fill="currentColor">{a}</text>
+{/each}
+<polygon points={vals.map((v,i)=>point(i,v).join(",")).join(" ")} fill="#b77971" fillOpacity=".18" stroke="#b77971" strokeWidth="2"/>
+{#if compare}
+<polygon points={vals2.map((v,i)=>point(i,v).join(",")).join(" ")} fill="#7896b5" fillOpacity=".18" stroke="#7896b5" strokeWidth="2"/>
+{/if}
+</svg>
+<row justify="center" wrap="wrap">
+<row><box size="10px" background="#b77971" radius="sm"/><caption>サクラ帝国</caption></row>
+{#if compare}<row><box size="10px" background="#7896b5" radius="sm"/><caption>アカデミア共和国</caption></row>{/if}
+</row>
+<caption>正式仕様12-Cの八評価分野。数値は表示例です。</caption>
+</card>
+
+軍事的には圧倒的でも、科学や人権保障では遅れている文明が存在できます。
+
+逆に、小さな都市国家が学術・文化面で世界帝国を上回ることもあります。
+
+## 6. 経済・金融観測所
+
+経済モデルについては、独立した金融・経済ダッシュボードを設けます。
+
+<card gap={3}>
+<caption>サクラ帝国・株式市場（架空例）</caption>
+<row align="end">
+<title size="2xl" tabularNums={true}>2,486.30</title>
+<text color="success">+2.34%</text>
+</row>
+<svg viewBox="0 0 330 155" width="100%">
+{#each [20,50,80,110,140] as y}
+<line x1="10" y1={y} x2="320" y2={y} stroke="currentColor" strokeOpacity=".12"/>
+{/each}
+{#each [[112,125,102,130],[120,105,99,125],[105,90,83,114],[90,96,81,104],[96,73,65,103],[73,81,66,91],[81,61,55,86],[61,52,45,71],[52,66,45,75],[66,102,59,110],[102,115,92,127],[115,97,89,124],[97,77,70,105],[77,70,61,86],[70,46,38,79],[46,53,32,61],[53,31,23,64],[31,19,12,41]] as c,i}
+<line x1={20+i*17} x2={20+i*17} y1={c[2]} y2={c[3]} stroke={c[1]<c[0]?"#729d91":"#c76d68"} strokeWidth="1.4"/>
+<rect x={15+i*17} y={Math.min(c[0],c[1])} width="10" height={Math.max(2,Math.abs(c[0]-c[1]))} fill={c[1]<c[0]?"#729d91":"#c76d68"}/>
+{/each}
+</svg>
+<grid columns={2}>
+<grid-item><caption>政策金利</caption><title size="lg">4.50%</title></grid-item>
+<grid-item><caption>国債利回り</caption><title size="lg">5.12%</title></grid-item>
+<grid-item><caption>インフレ率</caption><title size="lg">3.80%</title></grid-item>
+<grid-item><caption>失業率</caption><title size="lg">6.20%</title></grid-item>
+</grid>
+</card>
+
+株式市場がまだ成立していない時代には、株価チャートを表示しません。
+
+物々交換から貨幣経済、銀行、中央銀行、国債市場、株式市場へと発展する過程そのものを観測できます。
+
+観測対象にはGDP、産業構造、実質所得、物価、通貨、為替、株価、企業財務、債券、信用創造、金融危機、国際収支などを含めます。
+
+## 7. 外交関係の観測
+
+外交は単一の友好度だけではなく、正式仕様10の12種類の外交軸を観測します。
+
+{@body const [dip,setDip]=DIL.useState("現在好感度")}
+{@body const nations=["サクラ","リベルタ","ポルト","フォルム","オリエンス"]}
+{@body const matrices={"現在好感度":[[0,62,-35,78,14],[48,0,25,-62,54],[-55,18,0,34,76],[85,-45,20,0,-38],[22,65,81,-52,0]],"歴史的怨恨":[[0,10,85,5,32],[20,0,12,70,15],[95,8,0,25,5],[3,82,35,0,65],[25,15,4,77,0]],"経済相互依存":[[0,75,82,31,54],[65,0,22,14,48],[71,18,0,62,85],[43,9,55,0,22],[65,38,92,30,0]]}}
+<card gap={2}>
+<title>外交関係マトリクス</title>
+<segmented-control size="sm" options={Object.keys(matrices).map(x=>({label:x,value:x}))} value={dip} onChange={setDip}/>
+<svg viewBox="0 0 340 285" width="100%">
+{#each nations as n,i}
+<text x={104+i*46} y="28" textAnchor="middle" fontSize="10" fill="currentColor">{n}</text>
+<text x="73" y={62+i*46} textAnchor="end" fontSize="10" fill="currentColor">{n}</text>
+{#each nations as _,j}
+<rect x={82+j*46} y={38+i*46} width="43" height="43" rx="3" fill={i===j?"#888888":dip==="歴史的怨恨"?"#b77971":matrices[dip][i][j]>=0?"#729d91":"#b77971"} fillOpacity={i===j?.15:.2+Math.abs(matrices[dip][i][j])*.008}/>
+<text x={103.5+j*46} y={64+i*46} textAnchor="middle" fontSize="12" fill="currentColor">{i===j?"—":matrices[dip][i][j]}</text>
+{/each}
+{/each}
+</svg>
+<caption>行の国家から列の国家への評価。方向によって異なる値を持ちます。</caption>
+</card>
+
+歴史的怨恨が強くても、経済的には深く依存している国家関係などを可視化できます。
+
+## 8. 歴史百科事典
+
+CIVITASの百科事典は、現在存在する主体だけを対象としません。
+
+<box border radius="lg" padding={3} gap={2}>
+<title>ENCYCLOPAEDIA CIVITATIS</title>
+<row align="center"><icon name="landmark" size="xl"/><box flex={1}>国家・都市・帝国・国際連合<caption>成立、分裂、滅亡、復活</caption></box><icon name="chevron-right" color="secondary"/></row>
+<divider/>
+<row align="center"><icon name="users" size="xl"/><box flex={1}>人物・王朝・家系<caption>生涯、血統、官位、歴史的影響</caption></box><icon name="chevron-right" color="secondary"/></row>
+<divider/>
+<row align="center"><icon name="book-open" size="xl"/><box flex={1}>思想・宗教・学派<caption>創始者、教義、分派、伝播</caption></box><icon name="chevron-right" color="secondary"/></row>
+<divider/>
+<row align="center"><icon name="languages" size="xl"/><box flex={1}>民族・言語・文化<caption>形成、融合、分裂、継承</caption></box><icon name="chevron-right" color="secondary"/></row>
+<divider/>
+<row align="center"><icon name="swords" size="xl"/><box flex={1}>戦争・条約・歴史事件<caption>原因、経過、結果、後世の評価</caption></box><icon name="chevron-right" color="secondary"/></row>
+<divider/>
+<row align="center"><icon name="flask-conical" size="xl"/><box flex={1}>科学・技術・疾病<caption>発見、発明、普及、消失</caption></box><icon name="chevron-right" color="secondary"/></row>
+<divider/>
+<row align="center"><icon name="scroll" size="xl"/><box flex={1}>文化財・文学・神話<caption>作者、伝承、解釈、保存状態</caption></box><icon name="chevron-right" color="secondary"/></row>
+</box>
+
+すべての項目を永久IDで相互参照します。
+
+例えば、ある帝国の滅亡記事から、最後の皇帝、その皇帝の娘、娘が亡命先で書いた詩、その詩から生まれた民族復興運動、数百年後の国家再建へと辿れる構造です。
+
+## 9. 系譜・歴史的連続性
+
+国家だけでなく、王朝、民族、思想、宗教、言語、文化にも系譜図を設けます。
+
+<card gap={2}>
+<title>宗教系譜図の表示例</title>
+<svg viewBox="0 0 340 245" width="100%">
+<g stroke="currentColor" strokeOpacity=".45" fill="none" strokeWidth="1.5">
+<path d="M170 43 V65 H83 V86 M170 65 H257 V86"/>
+<path d="M83 119 V145 H43 V168 M83 145 H126 V168"/>
+<path d="M257 119 V145 H285 V168"/>
+<path d="M257 145 H206 V168 M126 145 H206" strokeDasharray="4 3"/>
+</g>
+{#each [[120,10,100,"原初信仰","#8d9caa"],[30,86,106,"サクラ正教","#b77971"],[204,86,106,"改革教会","#7896b5"],[5,168,76,"古典派","#b77971"],[87,168,78,"神秘派","#9e87b1"],[169,168,74,"融合宗派","#729d91"],[251,168,82,"新改革派","#7896b5"]] as p}
+<rect x={p[0]} y={p[1]} width={p[2]} height="33" rx="5" fill={p[4]} fillOpacity=".18" stroke={p[4]}/>
+<text x={p[0]+p[2]/2} y={p[1]+21} fontSize="11" textAnchor="middle" fill="currentColor">{p[3]}</text>
+{/each}
+<text x="170" y="231" textAnchor="middle" fill="currentColor" fontSize="10">分裂・改革・融合による系譜</text>
+</svg>
+<caption>複数の親系譜を持つ主体にも対応する有向グラフを採用します。</caption>
+</card>
+
+国家や宗教の系譜は、単純な樹形図では表現できない場合があります。融合、分裂、復活、継承を扱えるようにします。
+
+## 10. 歴史地図と時代比較
+
+{@body const [year,setYear]=DIL.useState(800)}
+<card gap={3}>
+<row><title>歴史地図</title><spacer/><title size="xl" tabularNums={true}>{year}年</title></row>
+<svg viewBox="0 0 330 175" width="100%">
+<rect width="330" height="175" rx="8" fill="#203c50"/>
+{#each Array.from({length:104},(_,i)=>i) as i}
+{#if (i%13>1&&i%13<11&&Math.floor(i/13)>0&&Math.floor(i/13)<7)&&![16,17,35,36,48,60,61,76,80,81].includes(i)}
+<rect x={9+i%13*24} y={8+Math.floor(i/13)*20} width="23" height="19" rx="1" fill={year<400?ac[(i+Math.floor(i/13))%6]:year<1000?ac[Math.floor(i%13/4)%6]:year<1600?ac[i%13<8?0:2]:ac[i%13<5?1:i%13<9?4:2]} stroke="#203c50" strokeWidth=".5"/>
+{/if}
+{/each}
+</svg>
+<slider min={0} max={2000} step={10} value={year} onChange={setYear} marks={[{"value":0,"label":"0年"},{"value":1000,"label":"1000年"},{"value":2000,"label":"2000年"}]}/>
+<row><caption>表示時代</caption><spacer/><text weight="medium">{year<400?"諸共同体の時代":year<1000?"諸王国の時代":year<1600?"帝国統合の時代":"再編と分裂の時代"}</text></row>
+<caption>歴史地図操作の模式例。実際の時代区分は世界の歴史から生成します。</caption>
+</card>
+
+歴史地図を閲覧しても、現在の世界時間は巻き戻りません。
+
+過去の閲覧と、過去から新しい世界を分岐させる操作は明確に区別します。
+
+## 11. 歴史ニュースとLEGACY
+
+以前から採用している固定ヘッドライン方式を維持します。
+
+<card gap={2}>
+<row><caption>WORLD CHRONICLE</caption><spacer/><caption>1284年</caption></row>
+<box height="76px" gap={1}>
+<text color="danger" weight="medium" size="sm">BREAKING NEWS · 92</text>
+**サクラ帝国、二百年に及ぶ大陸統治を終える**
+<caption>首都陥落後、旧帝国領で複数の継承政府が成立。</caption>
+</box>
+<divider/>
+<row><icon name="trophy" color="#b6a272" size="xl"/><box flex={1}>LEGACY：大陸統一時代の終焉<caption>歴史的達成の記録は永久保存</caption></box></row>
+<divider/>
+<row><caption>1279年</caption><box flex={1}><text size="sm">帝国財政危機が深刻化</text></box></row>
+<row><caption>1281年</caption><box flex={1}><text size="sm">三地方政府が自治権を要求</text></box></row>
+<row><caption>1283年</caption><box flex={1}><text size="sm">帝国議会の解散</text></box></row>
+</card>
+
+事件を選択すると、直接原因、背景、促進要因、抑制要因、結果、関連主体を表示します。
+
+単なるニュース一覧ではなく、歴史の因果関係を辿ることができます。
+
+## 12. 世界観測と神視点介入
+
+三つの操作モードを設けます。
+
+| モード | 内容 |
+|---|---|
+| OBSERVER | 世界を観測する。標準モード |
+| HISTORIAN | 過去の歴史・資料・解釈を分析する |
+| GOD | 世界に直接または間接的に介入する |
+
+さらに、情報の見え方を独立して選択できます。
+
+- 神視点：シミュレーション上の事実
+- 同時代視点：当時の人物や国家が知り得た情報
+- 後世視点：後世の歴史家による評価
+
+神視点で介入した場合は、自然発生した事件と区別して永久記録します。介入前の世界を残したまま分岐実験を行うことも可能にします。
+
+## 13. 世界分岐比較
+
+<card gap={3}>
+<title>反実仮想歴史比較</title>
+<svg viewBox="0 0 330 145" width="100%">
+<path d="M20 72 H125 Q145 72 160 38 H310" stroke="#7896b5" strokeWidth="3" fill="none"/>
+<path d="M125 72 Q145 72 160 112 H310" stroke="#b6a272" strokeWidth="3" fill="none"/>
+<circle cx="125" cy="72" r="5" fill="currentColor"/>
+<g fill="currentColor" fontSize="10">
+<text x="20" y="61">世界歴0年</text>
+<text x="100" y="92">800年</text>
+<text x="170" y="26">世界A：自然進行</text>
+<text x="170" y="132">世界B：介入後</text>
+<text x="273" y="61">1500年</text>
+</g>
+</svg>
+<table>
+<table-row><table-cell>比較項目</table-cell><table-cell align="end">世界A</table-cell><table-cell align="end">世界B</table-cell></table-row>
+{#each [["人口","3.2億","4.1億"],["国家数","48","23"],["戦争回数","182","126"],["科学技術指数","142","186"]] as p}
+<table-row><table-cell>{p[0]}</table-cell><table-cell align="end">{p[1]}</table-cell><table-cell align="end">{p[2]}</table-cell></table-row>
+{/each}
+</table>
+<caption>比較機能の架空例。介入による特定の結果を保証するものではありません。</caption>
+</card>
+
+共通乱数条件のもとで、ある王位継承が異なる結果になった場合、ある国家が戦争を回避した場合など、歴史の分岐を比較できます。
+
+## 14. スマートフォンへの対応
+
+PCでは世界地図を中心に複数の情報パネルを配置し、スマートフォンでは画面切替方式を採用します。
+
+<grid columns={2}>
+<grid-item>
+<box border radius="lg" padding={2}>
+<svg viewBox="0 0 160 110" width="100%">
+<rect x="3" y="3" width="154" height="92" rx="5" stroke="currentColor" strokeOpacity=".5" fill="none"/>
+<rect x="9" y="10" width="142" height="10" rx="2" fill="#7896b5" fillOpacity=".6"/>
+<rect x="9" y="25" width="88" height="49" rx="2" fill="#7896b5" fillOpacity=".3"/>
+<circle cx="53" cy="49" r="20" fill="#729d91" fillOpacity=".6"/>
+<rect x="102" y="25" width="49" height="49" rx="2" fill="#b6a272" fillOpacity=".4"/>
+<rect x="9" y="79" width="142" height="10" rx="2" fill="#b77971" fillOpacity=".5"/>
+<path d="M80 95 V103 H61 H99" stroke="currentColor" fill="none" strokeOpacity=".5"/>
+</svg>
+**PC・タブレット**
+<caption>地図と情報パネルの同時表示</caption>
+</box>
+</grid-item>
+<grid-item>
+<box border radius="lg" padding={2}>
+<svg viewBox="0 0 160 110" width="100%">
+<rect x="47" y="2" width="66" height="106" rx="8" stroke="currentColor" strokeOpacity=".5" fill="none"/>
+<rect x="52" y="10" width="56" height="9" rx="2" fill="#7896b5" fillOpacity=".6"/>
+<rect x="52" y="24" width="56" height="44" rx="2" fill="#7896b5" fillOpacity=".3"/>
+<circle cx="80" cy="46" r="19" fill="#729d91" fillOpacity=".6"/>
+<rect x="52" y="73" width="56" height="15" rx="2" fill="#b77971" fillOpacity=".5"/>
+{#each [55,68,81,94] as x}<rect x={x} y="94" width="10" height="7" rx="2" fill="#8d9caa"/>{/each}
+</svg>
+**スマートフォン**
+<caption>地図・統計・歴史などの切替表示</caption>
+</box>
+</grid-item>
+</grid>
+
+特にスマートフォンでは、ボタンの押しやすさ、スクロール位置の維持、地図のピンチ操作、ニュース更新による画面の上下動防止を重視します。
+
+---
+
+## 15. IM-09 正式仕様選択
+
+{@body const groups=[
+["A 基本UI原則",["観測中心=世界観測を中心とするUI","説明性=状態変化と原因の可視化","歴史性=過去の世界状態の観測","比較性=主体・時代・世界の比較","観測非干渉=観測操作による世界状態変化禁止","正本分離=表示情報と世界状態正本の分離","表示拡張性=新規モデル表示への拡張性","情報階層=概要から詳細への段階的情報表示"]],
+["B メイン画面",["地図中心=世界地図を中心とする画面構成","時間表示=世界時刻と時代名の表示","世界概要=世界人口・国家数・文明状態の表示","固定操作=主要時間操作の固定配置","主体情報=選択主体の詳細パネル","固定ニュース=ヘッドライン領域の固定","画面安定性=情報更新による画面上下動禁止","画面状態=観測位置と選択状態の維持","画面切替=地図・統計・歴史・百科事典の切替","状態識別=計算中・停止中・保存中・異常状態の識別"]],
+["C 地理表示",["北極中心=北極中心正距方位図法","地理正本=球面地理データに基づく描画","地図拡大=連続的な地図拡大縮小","地図移動=地図の移動と観測位置変更","極域表示=極域と経度境界の整合表示","陸海表示=陸地・海洋・島嶼の表示","地形表示=標高・地形・河川の表示","都市表示=都市規模に応じた表示","首都表示=首都と権威所在地の区別","地図詳細度=拡大率に応じた表示詳細度","地図集約=縮小時の表示用集約","地図非干渉=描画詳細度による世界状態変化禁止"]],
+["D 地図モード・重ね合わせ",["政治地図=国家と行政区の表示","支配地図=実効支配・占領・自治・辺境の表示","民族地図=民族・言語・帰属意識の表示","宗教地図=宗教・宗派・信仰強度の表示","思想地図=政治思想・政党支持の表示","人口地図=人口密度・人口動態・移民の表示","階級地図=階級・法的身分の表示","経済地図=産業・所得・GDP・食糧の表示","金融地図=通貨・信用・債務・金融依存の表示","外交地図=同盟・敵対・国際統合の表示","軍事地図=戦争・軍事支配の表示","文明地図=文明影響圏・権威の表示","科学地図=科学技術・教育・学術の表示","文化地図=文化・文化財・観光の表示","環境地図=気候・資源・汚染・災害の表示","医療地図=健康・医療・感染症の表示","人権地図=法的権利と実際の権利の表示","歴史地図=過去の領土・人口・文化分布の表示","交通重畳=道路・港湾・交通網の重ね合わせ","流動重畳=交易・移民・資本移動の重ね合わせ","境界重畳=法的国境と実効支配境界の重ね合わせ","凡例管理=地図モード別の凡例と尺度管理","欠損表示=不明・未観測・欠損データの識別","色尺度=時代間比較に利用可能な固定尺度","混合分布=複数民族・宗教・思想の混合表示"]],
+["E 主体選択・詳細情報",["タイル選択=地理タイルの詳細観測","都市選択=都市と都市圏の詳細観測","国家選択=国家・政府・行政区の詳細観測","文明選択=文明系譜と権威主体の詳細観測","人物選択=人物・王朝・官位の詳細観測","組織選択=政党・宗教組織・企業などの詳細観測","主体相互参照=永久IDによる関連主体への移動","主体検索=名称・旧名称・永久IDによる検索","消滅主体=滅亡国家・死亡人物などの閲覧","選択維持=主体更新後の選択状態維持","主体比較=複数主体の並列比較","情報出典=表示情報の正本・時刻・根拠の明示"]],
+["F 文明・政治・社会観測",["六文明比率=原初六文明の相対影響力表示","絶対権威=文明的権威の絶対値表示","権威分野=六種類の権威分野の切替","権威依存=国家・組織別の権威依存度表示","権威競合=複数権威主体の比較","新興権威=原初六系譜以外の権威主体表示","文明推移=文明的影響力の歴史的推移表示","文明プロフィール=八分野の文明発展評価表示","文明能力=八種類の文明維持能力表示","政治思想=思想別支持と実際の制度の分離表示","階級構成=人口・財産・政治権力の階級別表示","議会表示=議席・政党・派閥の表示","統治構造=法的制度と実効統治の分離表示","王朝統治=王朝・官位・継承候補の表示","地方自治=地方自治権と実際の自治能力表示","人権観測=十種類の権利の法的実態別表示"]],
+["G 経済・金融観測",["経済概要=GDP・所得・物価・雇用の表示","実質名目=実質値と名目値の分離","産業構造=産業別生産・雇用・資本の表示","供給網=投入財・産出財・供給依存の表示","資源在庫=物資・天然資源・備蓄の表示","企業情報=企業・商家・金融機関の詳細表示","金融市場=成立済み金融市場の表示","価格時系列=株価・債券・商品・為替の時系列表示","価格足=利用可能な価格履歴に基づくローソク足表示","金融指標=金利・信用・流動性・債務の表示","中央銀行=中央銀行政策と通貨供給の表示","財政観測=政府歳入・歳出・債務の表示","国際収支=貿易・資本移動・対外資産負債の表示","経済危機=景気循環・金融危機の表示","金融未成立=未成立市場の架空データ表示禁止","経済比較=国家・地域・時代別経済比較"]],
+["H 外交・戦争観測",["外交行列=方向性を持つ外交関係行列","外交十二軸=十二種類の外交評価軸の切替","外交履歴=友好・怨恨・恩義の推移表示","条約表示=条約内容・参加主体・有効状態表示","国際統合=連盟・連合・連邦・帝国の構造表示","主権表示=八分野の主権委譲表示","依存関係=経済・軍事・権威依存関係の表示","戦争情報=戦争目的・参加勢力・進行状態の表示","戦争影響=人口・財政・経済・社会への影響表示","和平情報=和平条件・履行状態の表示","抵抗勢力=辺境・亡命政府・抵抗組織の表示","外交認識=実際の関係と当事者認識の分離"]],
+["I 百科事典・系譜",["永久百科=全主体の永久百科事典","人物伝=人物の生涯と歴史的影響の表示","国家史=国家の成立・変遷・滅亡・復活の表示","宗教史=宗教・宗派・教義・組織の表示","思想史=思想・学派・創始者・派生思想の表示","民族史=民族・言語・文化の形成と継承の表示","科学史=科学知識・技術・発明の表示","文化財史=文化財・文学・神話・伝承の表示","王朝系譜=王朝・家系・継承関係の表示","国家系譜=国家分裂・統合・復活の表示","思想系譜=思想の分裂・融合・派生の表示","宗教系譜=宗教の分裂・融合・改革の表示","民族系譜=民族・言語・文化の系譜表示","複数親系譜=複数起源を持つ系譜グラフ","系譜時刻=系譜成立時刻と変化時刻の表示","百科相互参照=永久IDによる百科事典間移動","歴史名称=過去の名称と改称履歴の表示","百科検索=主体・年代・分野別検索"]],
+["J 歴史・ニュース",["固定ヘッドライン=固定高のヘッドライン表示","ニュース重要度=事件重要度に応じた表示","ニュース履歴=過去のニュース閲覧","ニュース移動=前後ニュースへの移動","未読管理=未読ニュースの識別","事件詳細=事件の主体・場所・時刻・結果の表示","因果表示=事件間の因果関係表示","複合原因=直接原因・背景・促進・抑制要因の表示","歴史再評価=同時代評価と後世評価の比較","LEGACY表示=文明史上の達成・転換・悲劇の表示","LEGACY履歴=成立済みLEGACYの永久閲覧","時代表示=自然生成された時代区分の表示","歴史年表=主体・地域・世界別年表","歴史地図復元=保存された過去の地図の表示","歴史時刻選択=過去の観測時刻選択","歴史閲覧独立性=過去閲覧による現在世界変更禁止","歴史欠損=復元不能な歴史範囲の明示","HISTORIA閲覧=根拠資料に基づく歴史書閲覧","歴史書出力=歴史書・年表・地図の外部出力"]],
+["K 時間操作・通知",["一時停止=世界時間の一時停止","自動進行=世界時間の自動進行","速度変更=観測速度の変更","一括進行=1・10・100・1000・10000年進行","途中停止=一括進行の安全な途中停止","進捗表示=確定時刻と進行率の表示","残時間表示=実測速度による残時間推定","重大事件停止=任意の重大事件自動停止","停止初期値=重大事件自動停止の初期OFF","監視対象=国家・人物・宗教などのウォッチリスト","通知条件=重要度・主体・事件分類別通知","通知非干渉=通知設定による歴史結果変化禁止"]],
+["L 観測視点・神視点",["観測モード=OBSERVERモード","歴史家モード=HISTORIANモード","神視点モード=GODモード","標準観測=OBSERVERを初期モードとする","神視点情報=世界状態の事実表示","同時代情報=当時利用可能な情報表示","後世情報=後世の解釈と歴史評価表示","視点独立性=情報視点と操作権限の分離","介入分類=直接・間接・環境介入の分離","介入確認=重要介入の実行前確認","介入記録=神視点介入の永久記録","介入識別=自然事件と介入事件の識別","係数操作=数理係数の閲覧と変更","係数履歴=係数変更の時刻と内容の記録"]],
+["M 世界比較・保存",["世界一覧=保存済み世界の一覧表示","分岐系譜=世界分岐と親世界の表示","世界分岐=復元可能時点からの分岐操作","分岐確認=分岐条件と乱数条件の確認","分岐比較=複数世界の歴史比較","主体対応=分岐世界間の共通主体比較","実験表示=複数世界実験の結果表示","統計分布=平均・中央値・分位点などの表示","手動保存=確定世界状態の手動保存","自動保存=自動保存状態と設定の表示","ファイル復元=完全世界保存ファイルの復元","テキスト復元=分割テキストによる代替復元","保存容量=保存容量と不足警告の表示","復元診断=復元失敗と破損箇所の表示","外部出力=JSON・CSV・TXT・HTML・PNGなどの出力"]],
+["N 端末・操作性・検証",["レスポンシブ=画面サイズ別のUI配置","PC表示=地図と複数パネルの同時表示","スマートフォン表示=画面切替型表示","タブレット表示=画面幅に応じた表示構成","タッチ操作=タップ・ピンチ・ドラッグ対応","マウス操作=クリック・ホイール・ドラッグ対応","キーボード操作=主要操作のキーボード対応","操作領域=押しやすいボタン配置","文字可読性=端末別の文字サイズ管理","色覚配慮=色以外の識別手段併用","テーマ=明暗表示テーマ対応","スクロール維持=情報更新時の閲覧位置維持","大量一覧=一覧の仮想化と段階読込","非同期表示=計算中の操作受付維持","操作確認=操作命令の受付状態表示","異常表示=エラーと復旧方法の明示","表示単位=人口・物資・通貨・時間単位の明示","表示精度=丸め表示と正本精度の分離","表示検証=表示情報と世界正本の整合検証","操作検証=全主要ボタンの動作試験","地図検証=投影・選択・重畳表示の検証","端末検証=スマートフォン・PC・対応ブラウザ試験","観測検証=観測前後の世界ハッシュ一致","性能検証=描画速度・操作応答・通信性能検証","更新責任=UIと数理モデルの責任分離","モデル接続=SM-01〜SM-18の観測インターフェース接続","回帰試験=操作不能・画面上下動・保存復元障害の再発防止"]]
+]}
+{@body const all=groups.flatMap(g=>g[1])}
+{@body const [selected,setSelected]=DIL.useState(all)}
+{@body const [expanded,setExpanded]=DIL.useState([])}
+<card gap={3}>
+<row><title size="lg">IM-09 採用項目</title><spacer/><text tabularNums={true}>{selected.length} / {all.length}</text></row>
+<box height="7px" radius="full" background="surface-tertiary"><box height="100%" radius="full" background="#7896b5" width={`${selected.length/all.length*100}%`}/></box>
+<row wrap="wrap">
+<button size="sm" variant="outline" onClick={()=>setSelected(all)}>全項目採用</button>
+<button size="sm" variant="outline" onClick={()=>setSelected([])}>全解除</button>
+<button size="sm" variant="ghost" onClick={()=>setExpanded(expanded.length===groups.length?[]:groups.map(g=>g[0]))}>{expanded.length===groups.length?"折りたたむ":"すべて展開"}</button>
+</row>
+{#each groups as g}
+<divider/>
+<row align="center">
+<checkbox checked={g[1].every(p=>selected.includes(p))} onChange={v=>setSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+<pressable flex={1} onClick={()=>setExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+<row><box flex={1} gap={1}>**{g[0]}**<caption>{g[1].filter(p=>selected.includes(p)).length} / {g[1].length} 項目</caption></box><icon name={expanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/></row>
+</pressable>
+</row>
+{#if expanded.includes(g[0])}
+<box padding={2} gap={2}>
+{#each g[1] as p}
+<checkbox checked={selected.includes(p)} onChange={v=>setSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p.split("=")[0]}<caption>{p.split("=")[1]}</caption></checkbox>
+{/each}
+</box>
+{/if}
+{/each}
+<divider/>
+<button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-09："+all.filter(p=>selected.includes(p)).join("、")+"。"+(selected.length===all.length?"全":"選択した")+selected.length+"項目を採用し、IM-10 検証・実装工程・リリース管理の設計に進みましょう。")}>{selected.length}項目を採用してIM-10へ進む</button>
+</card>
+
+今回新たに提案した三つの操作モード、画面配置、グラフ形式、配色は、承認前の設計案です。各画面の数値や地図は実際のシミュレーション結果ではありません。また、GitHubへの実装変更はまだ行っていません。
+
+---
+
+## PHASE 4 進捗状況
+
+<box border radius="lg" padding={3} gap={2}>
+<row><caption>統合実装設計</caption><spacer/><title size="xl">80%</title></row>
+<box height="8px" radius="full" background="surface-tertiary"><box width="80%" height="100%" radius="full" background="#729d91"/></box>
+{#each ["全体統合アーキテクチャ","時間管理・実行スケジューラー","モデル間依存関係・循環処理","資源配分・保存則・トランザクション","世界初期化・地理データ生成","乱数・決定論・再現性","データ保存・歴史アーカイブ","計算性能・長期実行最適化","UI・地図・観測インターフェース","検証・実装工程・リリース管理"] as p,i}
+<row align="center">
+<icon name={i<8?"check-circle-filled":i===8?"circle-dot":"circle"} color={i<8?"success":i===8?"#7896b5":"secondary"}/>
+<caption>IM-{String(i+1).padStart(2,"0")}</caption>
+<box flex={1}><text color={i>8?"secondary":"default"}>{p}</text></box>
+{#if i===8}<caption>承認待ち</caption>{/if}
+</row>
+{/each}
+<caption>承認済み8 / 10。実装進捗とは別です。</caption>
+</box>
+
+次のIM-10は、統合実装設計の最終段階です。
+
+ここまで積み上げた膨大な仕様を、どの順序で実装し、どの段階で動作確認し、どのような試験を通過したものをGitHubに公開するかを決定します。
+
+特に今回は、機能を追加するたびに過去の機能が失われてしまう問題を防ぐため、**正式仕様・実装コード・検証試験の三者を対応付ける仕組み**を確立した上で、実装フェーズへ移行します。

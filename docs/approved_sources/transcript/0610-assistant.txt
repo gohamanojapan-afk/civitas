@@ -1,0 +1,521 @@
+IM-09の全216項目を正式採用します。
+
+いよいよ統合実装設計の最終段階です。
+
+# CIVITAS IM-10
+## 検証・実装工程・リリース管理
+
+今回の目的は、これまで積み上げた仕様を、実際に動作する一つの文明シミュレーターへと統合するための開発体制を確立することです。
+
+特に、これまでのCIVITAS開発で生じた問題を再発させないことを重視します。
+
+- バージョンアップによって以前の機能が失われる。
+- 新しい機能を追加すると既存の機能が動かなくなる。
+- ゲーム画面は表示されるがボタンが反応しない。
+- 保存した世界を復元できない。
+- 特定の政治思想や宗教が世界を独占する。
+- 実装済みの機能と、設計しただけの機能の区別が曖昧になる。
+
+これらを個別に修正するのではなく、開発工程そのものによって防止します。
+
+---
+
+## 1. 正式仕様を開発の正本とする
+
+今後は、プログラムそのものを仕様の正本とはしません。
+
+<box border radius="lg" padding={3} gap={1}>
+<box background="surface" radius="md" padding={3} align="center">
+**正式仕様 01〜20**
+
+<caption>世界に何が存在し、何が起こり得るか</caption>
+</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<grid columns={2}>
+<grid-item>
+<box background="surface" radius="md" padding={3} align="center">
+**DS-01〜14**
+<caption>データ構造</caption>
+</box>
+</grid-item>
+<grid-item>
+<box background="surface" radius="md" padding={3} align="center">
+**SM-01〜18**
+<caption>数理モデル</caption>
+</box>
+</grid-item>
+</grid>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<box background="surface" radius="md" padding={3} align="center">
+**IM-01〜10**
+<caption>統合実装設計</caption>
+</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<box border radius="md" padding={3} align="center">
+**CIVITAS ENGINE**
+<caption>実際のプログラム</caption>
+</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<box border radius="md" padding={3} align="center">
+**VALIDATION**
+<caption>仕様適合性・保存則・再現性・長期創発性</caption>
+</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<box background="surface" radius="md" padding={3} align="center">
+**GitHub Pages**
+<caption>検証を通過した公開版</caption>
+</box>
+</box>
+
+プログラムを変更しても、承認された正式仕様は自動的には変更されません。
+
+仕様変更が必要になった場合は、変更理由、影響範囲、既存機能との整合性を確認し、改めて承認する方式とします。
+
+## 2. GitHub上の仕様管理
+
+現在のCIVITASを、単一のHTMLファイルに依存する構造から、体系的なプロジェクトへ移行します。
+
+<box border radius="lg" padding={3} gap={2}>
+<row><icon name="github" size="xl"/><title>civitas / repository</title></row>
+<divider/>
+{#each [["docs","正式仕様・統合設計"],["src/core","共通統合エンジン"],["src/models","18種類の数理モデル"],["src/data","データ構造・主体管理"],["src/history","歴史・LEGACY・HISTORIA"],["src/storage","保存・復元・移行"],["src/ui","地図・操作・観測画面"],["src/workers","バックグラウンド計算"],["config","数理係数・初期設定"],["assets","地理データ・表示素材"],["tests","検証プログラム"],["benchmarks","長期実験・性能測定"],[".github/workflows","自動検証・公開処理"]] as p}
+<row align="center"><icon name="folder" color="#7896b5"/><box flex={1}><text weight="medium">{p[0]}</text><caption>{p[1]}</caption></box></row>
+{/each}
+{#each [["index.html","ゲーム起動ページ"],["README.md","概要・起動方法"],["CHANGELOG.md","変更履歴"],["IMPLEMENTATION_STATUS.md","全仕様の実装状況"]] as p}
+<row><icon name="file-text" color="secondary"/><box flex={1}>{p[0]}<caption>{p[1]}</caption></box></row>
+{/each}
+</box>
+
+仕様書もGitHubで管理することで、今後ChatGPTの会話が変わった場合でも、正式仕様を参照して開発を継続できるようにします。
+
+## 3. 仕様トレーサビリティ
+
+すべての正式仕様に一意の識別子を付与します。
+
+例えば、原初六文明の永久系譜については、以下のように管理します。
+
+<card gap={2}>
+<caption>仕様追跡レコードの例</caption>
+<title>SPEC-02：原初六文明の永久系譜</title>
+<table>
+<table-row><table-cell>正式仕様</table-cell><table-cell>原初文明系譜を六つに固定</table-cell></table-row>
+<table-row><table-cell>データ構造</table-cell><table-cell>DS-07</table-cell></table-row>
+<table-row><table-cell>数理モデル</table-cell><table-cell>SM-10</table-cell></table-row>
+<table-row><table-cell>統合設計</table-cell><table-cell>IM-05</table-cell></table-row>
+<table-row><table-cell>実装予定</table-cell><table-cell>`src/models/authority.js`</table-cell></table-row>
+<table-row><table-cell>検証予定</table-cell><table-cell>征服・亡命・移転・復活後の系譜数検証</table-cell></table-row>
+</table>
+<caption>識別子・ファイル名は管理方法の例です。実装済みという意味ではありません。</caption>
+</card>
+
+この仕組みにより、例えば「亡命した文明的権威が三度の解放戦争に失敗すると所在地を移転する」という仕様が、どこに実装され、どの試験で確認されているかを追跡できます。
+
+### 実装状況の六段階管理
+
+| 段階 | 状態 |
+|---|---|
+| 1 | 正式仕様承認済み |
+| 2 | 詳細設計完了 |
+| 3 | プログラム実装済み |
+| 4 | 単体試験合格 |
+| 5 | 統合試験合格 |
+| 6 | 長期検証合格 |
+
+実装しただけでは、完成とは扱いません。
+
+---
+
+## 4. 実装ロードマップ
+
+18モデルを一度に実装するのではなく、依存関係を考慮した段階的な実装を行います。
+
+<box border radius="lg" padding={3} gap={3}>
+{#each [
+["00","SPECIFICATION","正式仕様の固定","仕様書・データ構造・数理モデル・統合設計のGitHub登録"],
+["01","FOUNDATION","共通エンジン","永久ID・時間・乱数・資源台帳・トランザクション・保存基盤"],
+["02","GENESIS","世界の誕生","地球地理・約3000陸地タイル・500万人・原初六文明"],
+["03","SURVIVAL","人口と生存","出生・死亡・食糧・農業・水資源・移住・疾病"],
+["04","ECONOMIA","経済文明","都市・産業・物流・市場・貨幣・金融・財政"],
+["05","SOCIETAS","政治と社会","国家・階級・思想・政党・議会・宗教・王朝・権威"],
+["06","IMPERIUM","国際秩序","外交・戦争・統合・帝国・分裂・亡命・辺境"],
+["07","CULTURA","文明の発展","科学・技術・文化・芸術・観光・環境変化"],
+["08","HISTORIA","歴史の観測","永久歴史・因果関係・LEGACY・百科事典・歴史地図"],
+["09","INTEGRATION","全モデル統合","全18モデルの双方向フィードバックと総合UI"],
+["10","VALIDATION","長期検証","数万年の歴史生成・係数探索・端末試験"],
+["11","RELEASE","正式公開","検証済みCIVITASのGitHub Pages公開"]
+] as p,i}
+<row align="start" gap={3}>
+<box width="34px" align="center" gap={1}>
+<box border radius="full" size="32px" align="center" justify="center"><text weight="medium" size="sm">{p[0]}</text></box>
+{#if i!==11}<box width="2px" height="47px" background="surface-tertiary"/>{/if}
+</box>
+<box flex={1} gap={1}>
+<caption>{p[1]}</caption>
+**{p[2]}**
+<text size="sm">{p[3]}</text>
+</box>
+</row>
+{/each}
+</box>
+
+これは機能の実装順序であり、ゲーム内の歴史的発展順序ではありません。
+
+例えば、金融制度が科学文明より先に実装されても、ゲーム内で金融制度が必ず先に成立するわけではありません。
+
+また、保存機能と基本UIは最初の段階から実装し、各段階で動作確認できるようにします。
+
+## 5. 検証体系
+
+検証を八種類に分類します。
+
+| 検証 | 主な目的 |
+|---|---|
+| 単体試験 | 個々の数式・機能の正確性 |
+| 保存則試験 | 人口・土地・物資・金融の整合性 |
+| 統合試験 | モデル間の相互作用 |
+| 再現性試験 | 同一条件による同一歴史 |
+| 回帰試験 | 既存機能の消失防止 |
+| 障害試験 | 保存破損・中断・容量不足への対応 |
+| 創発性試験 | 歴史の多様性と自然な発展 |
+| 性能・操作試験 | スマートフォンを含む実用性 |
+
+### 保存則試験の例
+
+{@body const [test,setTest]=DIL.useState("人口")}
+{@body const testData={"人口":["期首人口",5000000,"出生",120000,"死亡",80000,"期末人口",5040000],"食糧":["期首在庫",10000,"生産",5000,"消費・損失",4200,"期末在庫",10800],"銀行預金":["期首預金",1000000,"信用創造",300000,"貸出返済による消滅",100000,"期末預金",1200000]}}
+<card gap={3}>
+<title>保存則検証の模式例</title>
+<segmented-control options={Object.keys(testData).map(x=>({label:x,value:x}))} value={test} onChange={setTest}/>
+{#each [0,2,4,6] as k}
+<row>
+<box flex={1}>{testData[test][k]}</box>
+<text tabularNums={true}>{k===2?"+":k===4?"−":""}{testData[test][k+1].toLocaleString("ja-JP")}</text>
+</row>
+{#if k===4}<divider/>{/if}
+{/each}
+<box background="surface" radius="md" padding={2}>
+<row><caption>収支誤差</caption><spacer/><title color="success">0</title></row>
+</box>
+<caption>説明用の計算例であり、実際のCIVITASエンジンの試験結果ではありません。</caption>
+</card>
+
+貨幣については総量を固定するのではなく、発行・信用創造・返済・取引が会計的に整合していることを検証します。
+
+## 6. 歴史的な複合現象の検証
+
+単に数式が正しいだけでは、CIVITASとして十分ではありません。
+
+複数モデルが結合したときに、歴史的に意味のある現象が自然に成立し得ることを検証します。
+
+<box border radius="lg" padding={3} gap={2}>
+<title>検証シナリオ：帝国の分裂</title>
+<box background="surface" radius="md" padding={2} align="center">帝国中央政府の財政危機</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<grid columns={2}>
+<grid-item><box border radius="md" padding={2} align="center">地方自治勢力の拡大</box></grid-item>
+<grid-item><box border radius="md" padding={2} align="center">公共サービスの低下</box></grid-item>
+</grid>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<box background="surface" radius="md" padding={2} align="center">地方政府の独立・主権再編</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<grid columns={2}>
+<grid-item><box border radius="md" padding={2} align="center">供給網・通貨圏の分断</box></grid-item>
+<grid-item><box border radius="md" padding={2} align="center">旧帝国への帰属意識の残存</box></grid-item>
+</grid>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<grid columns={2}>
+{#each ["経済的自立","他国への依存","長期的衰退","再統合・連邦化"] as p}
+<grid-item><box border radius="md" padding={2} align="center">{p}</box></grid-item>
+{/each}
+</grid>
+<caption>成立し得る因果経路の例。すべての段階が必ず発生するわけではありません。</caption>
+</box>
+
+こうした複合シナリオを、個別の歴史イベントとして強制実装するのではなく、モデル間の相互作用から生まれるかを確認します。
+
+### 主要な歴史検証シナリオ
+
+| シナリオ | 検証対象 |
+|---|---|
+| 原初文明の陥落 | 権威の亡命・移転・復活 |
+| 王位継承戦争 | 王朝分裂・首都荒廃・地方自立 |
+| 宗教改革 | 教義分裂・宗派形成・権威競争 |
+| 政治革命 | 階級・政党・思想・制度変化 |
+| 大陸統合 | 共同市場・連邦・帝国形成 |
+| 国際分割 | 外国介入・競合政府・再統一 |
+| 大恐慌 | 信用収縮・失業・財政・政治変化 |
+| 世界的感染症 | 死亡・労働力・経済・社会変化 |
+| 文明崩壊 | 辺境化・知識喪失・移民 |
+| 文化的復興 | 古文献の再発見・学術復興 |
+| 大規模民族移動 | 民族融合・文化形成・帰属意識 |
+| 世界統一後 | 統治維持・地方自治・再分裂 |
+
+特定の歴史が発生しなかったことだけを理由に、直ちにモデルの不具合とは判断しません。
+
+発生条件が存在しているか、条件を変えると発生確率が合理的に変化するかを検証します。
+
+---
+
+## 7. 長期シミュレーション実験
+
+ここはCIVITASの開発において、特に面白い段階になると思います。
+
+単一の世界を観察するだけではなく、異なる初期条件で多数の文明史を生成し、その分布を分析します。
+
+{@body const [seeds,setSeeds]=DIL.useState("100")}
+{@body const [years,setYears]=DIL.useState("10000")}
+{@body const [sets,setSets]=DIL.useState("10")}
+<card gap={3}>
+<title>長期検証実験プランナー</title>
+<caption>検証規模の設定例</caption>
+<row><label>世界シード数</label><spacer/><select size="md" value={seeds} onChange={setSeeds} options={["1","10","30","100","300","1000"].map(x=>({label:x+"世界",value:x}))}/></row>
+<row><label>世界ごとの歴史年数</label><spacer/><select size="md" value={years} onChange={setYears} options={["100","1000","5000","10000","30000","100000"].map(x=>({label:Number(x).toLocaleString()+"年",value:x}))}/></row>
+<row><label>係数セット数</label><spacer/><select size="md" value={sets} onChange={setSets} options={["1","5","10","30","100"].map(x=>({label:x+"セット",value:x}))}/></row>
+<divider/>
+<grid columns={2}>
+<grid-item>
+<caption>生成する世界数</caption>
+<title size="2xl" tabularNums={true}>{(Number(seeds)*Number(sets)).toLocaleString()}</title>
+</grid-item>
+<grid-item>
+<caption>累積シミュレーション年数</caption>
+<title size="2xl" tabularNums={true}>{(Number(seeds)*Number(sets)*Number(years)).toLocaleString()}</title>
+</grid-item>
+</grid>
+<caption>実験規模を計算する機能です。実際のシミュレーションは実行していません。</caption>
+</card>
+
+### 段階的な検証規模
+
+| 段階 | 期間 | シード数の暫定目標 |
+|---|---:|---:|
+| 初期動作 | 100年 | 10 |
+| 基本統合 | 1,000年 | 30 |
+| 文明発展 | 5,000年 | 100 |
+| 長期創発 | 10,000年 | 100 |
+| 超長期耐久 | 30,000年以上 | 10以上 |
+
+実際の計算時間を測定した上で、実験規模を調整します。
+
+## 8. 歴史的多様性の評価
+
+以前のCIVITASでは、特定の政治思想が世界を独占したり、宗教の成立頻度が低すぎたりする問題がありました。
+
+しかし、今回の設計では、すべての思想や宗教を均等に分布させることを目標にはしません。
+
+**評価すべきなのは、勢力の均等性ではなく、歴史的変動の可能性です。**
+
+<card gap={2}>
+<title>歴史的変動の評価例</title>
+<svg viewBox="0 0 340 200" width="100%">
+{#each [20,60,100,140,180] as y,i}
+<line x1="35" y1={y} x2="328" y2={y} stroke="currentColor" strokeOpacity=".12"/>
+<text x="29" y={y+3} fontSize="9" textAnchor="end" fill="currentColor">{100-i*25}%</text>
+{/each}
+<path d="M35 35 C65 20 80 22 105 40 S145 145 175 130 S210 50 240 75 S290 145 328 150" fill="none" stroke="#b77971" strokeWidth="2.5"/>
+<path d="M35 175 C70 172 80 150 105 135 S145 45 175 55 S210 145 240 130 S290 60 328 70" fill="none" stroke="#7896b5" strokeWidth="2.5"/>
+<path d="M35 180 C100 180 120 165 150 155 S195 160 220 100 S260 30 285 55 S310 110 328 95" fill="none" stroke="#729d91" strokeWidth="2.5"/>
+<path d="M35 180 C140 180 160 175 195 165 S230 170 250 160 S295 100 328 125" fill="none" stroke="#b6a272" strokeWidth="2.5"/>
+{#each ["0年","2500年","5000年","7500年","10000年"] as y,i}
+<text x={35+i*73} y="196" fontSize="9" textAnchor="middle" fill="currentColor">{y}</text>
+{/each}
+</svg>
+<row wrap="wrap" justify="center">
+{#each [["王権系","#b77971"],["民主系","#7896b5"],["社会主義系","#729d91"],["新興思想","#b6a272"]] as p}
+<row gap={1}><box size="9px" background={p[1]} radius="sm"/><caption>{p[0]}</caption></row>
+{/each}
+</row>
+<caption>各思想の支持率推移を示す模式図。目標分布や実測結果ではありません。</caption>
+</card>
+
+検証する指標には、思想・宗教の成立数、支配期間、勢力集中度、国家寿命、国家分裂率、帝国成立率、戦争と平和の期間、文明の興亡、文化の多様性などを含めます。
+
+ある思想が1000年間世界を支配すること自体は許容します。その後も永遠に他の思想が成立できない構造になっている場合は、数理モデルを再検討します。
+
+## 9. 係数探索と遺伝的アルゴリズム
+
+以前検討した遺伝的アルゴリズムによる係数探索を、正式な検証工程に組み込みます。
+
+ただし、今回は評価関数を大幅に改善します。
+
+<box border radius="lg" padding={3} gap={3}>
+<title>係数探索の循環</title>
+<box background="surface" radius="md" padding={2} align="center">複数の係数セットを生成</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<box border radius="md" padding={2} align="center">複数シードで長期歴史を生成</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<box border radius="md" padding={2} gap={2}>
+**多目的評価**
+<grid columns={2}>
+{#each ["保存則・安定性","歴史的創発性","文明の多様性","因果関係の妥当性","長期的な可逆性","計算性能"] as p}
+<grid-item><row><icon name="check" color="secondary"/><text size="sm">{p}</text></row></grid-item>
+{/each}
+</grid>
+</box>
+<row justify="center"><icon name="arrow-down" color="secondary"/></row>
+<box border radius="md" padding={2} align="center">優良係数の選択・交叉・変異</box>
+<row justify="center"><icon name="refresh-cw" color="secondary"/><caption>次世代の係数セットへ</caption></row>
+</box>
+
+保存則違反や数値異常は失格条件とし、歴史的多様性や創発性は複数の評価軸で比較します。
+
+特定の思想、宗教、文明に有利な係数を強制的に選ぶことは禁止します。
+
+また、探索に使っていないシードでも検証し、特定の世界への過剰適合を防ぎます。
+
+正式承認済みの世俗化係数0などは、承認なしに探索対象へ含めません。
+
+## 10. 性能目標
+
+以下はスマートフォンでの利用を想定した暫定目標です。
+
+| 項目 | 暫定目標 |
+|---|---:|
+| 通常のボタン応答 | 100ms以内 |
+| 地図描画 | 30fps以上 |
+| 一時停止命令への応答 | 1秒以内 |
+| 初期世界生成 | 30秒以内 |
+| 通常操作中のUI停止 | 原則なし |
+| 長期計算中の進捗通知 | 1秒程度ごと |
+
+10000年進行に必要な時間や保存容量については、全18モデルの実装前に合理的な数値を確定できません。
+
+実測に基づいて性能目標を設定し、目標未達の場合も、歴史の精度や正式仕様を無断で削減しない方針とします。
+
+## 11. リリース管理
+
+GitHubの公開版と開発版を分離します。
+
+<box border radius="lg" padding={3} gap={2}>
+<svg viewBox="0 0 340 190" width="100%">
+<g fill="none" strokeWidth="3">
+<path d="M30 35 H310" stroke="#729d91"/>
+<path d="M60 35 Q80 35 95 95 H230 Q250 95 270 35" stroke="#7896b5"/>
+<path d="M115 95 Q130 95 145 155 H195 Q210 155 225 95" stroke="#b6a272"/>
+</g>
+{#each [[30,35,"#729d91"],[60,35,"#729d91"],[270,35,"#729d91"],[310,35,"#729d91"],[95,95,"#7896b5"],[145,95,"#7896b5"],[225,95,"#7896b5"],[145,155,"#b6a272"],[195,155,"#b6a272"]] as p}
+<circle cx={p[0]} cy={p[1]} r="5" fill={p[2]}/>
+{/each}
+<g fill="currentColor" fontSize="11">
+<text x="30" y="20">main：安定公開版</text>
+<text x="100" y="80">develop：統合開発版</text>
+<text x="135" y="179">feature：個別機能</text>
+<text x="264" y="57">公開</text>
+</g>
+</svg>
+<caption>個別機能の実装・検証後に統合し、公開条件を満たしたものを安定版へ反映します。</caption>
+</box>
+
+GitHub Actionsによる自動試験を導入し、公開前に主要機能の動作を検証します。
+
+### 公開前の必須条件
+
+- JavaScriptの構文エラーがない。
+- 世界を正常に生成できる。
+- 主要操作ボタンがすべて反応する。
+- 世界時間が正常に進行する。
+- 保存・復元後の世界ハッシュが一致する。
+- 既存の承認済み実装機能が失われていない。
+- 未実装機能と既知の問題が明示されている。
+
+以前の正常動作版も保存し、新版に重大な問題が発生した場合には旧版へ戻せるようにします。
+
+## 12. 新しいバージョン体系
+
+今回の全面的な再設計は、従来のv3.4に対する小規模なアップデートではありません。
+
+新しい開発系列として、**CIVITAS 4.0** を提案します。
+
+<box border radius="lg" padding={3} gap={2}>
+<title size="2xl">CIVITAS IV</title>
+<caption>WORLD HISTORY ENGINE</caption>
+<divider/>
+{#each [["4.0.0-alpha","基盤・個別モデルの開発版"],["4.0.0-beta","全モデル統合・検証版"],["4.0.0-rc","正式公開候補版"],["4.0.0","正式公開版"],["4.x.0","互換性を維持した機能追加"],["4.x.y","不具合修正"],["5.0.0","重大な非互換変更を伴う新版"]] as p}
+<row><box width="120px"><text weight="medium">{p[0]}</text></box><box flex={1}><text size="sm">{p[1]}</text></box></row>
+{/each}
+</box>
+
+ゲーム本体のバージョンとは別に、仕様、データスキーマ、数理モデル、乱数方式、地理データ、係数セット、保存形式にも独立したバージョンを持たせます。
+
+これによって、数千年前の世界をどのエンジンと係数によって生成したのか、後から確認できるようにします。
+
+---
+
+## 13. IM-10 正式仕様選択
+
+{@body const groups=[
+["A 正式仕様管理",["仕様正本=承認済み正式仕様を開発の正本とする","仕様永久ID=全正式仕様への永久識別子付与","仕様版管理=正式仕様の独立バージョン管理","仕様変更承認=正式仕様変更時の明示的承認","仕様継承=既存承認仕様の無断削除禁止","仕様競合=仕様間競合の明示と解決","仕様追跡=仕様・データ構造・数理モデル・実装の対応管理","試験追跡=正式仕様と検証試験の対応管理","実装状態=六段階の実装状況管理","未実装明示=未実装機能と未検証機能の明示","変更履歴=仕様変更理由と影響範囲の永久記録","承認独立性=仕様承認と実装完了の分離"]],
+["B リポジトリ構造",["仕様登録=正式仕様のGitHub登録","数理登録=全18数理モデル仕様の登録","データ登録=全14データ構造仕様の登録","統合登録=全10統合実装設計の登録","モジュール管理=機能別モジュール構造","コア分離=共通統合エンジンの独立管理","モデル分離=18モデルの独立管理","UI分離=観測UIと世界計算の分離","保存分離=保存復元処理の独立管理","歴史分離=歴史アーカイブ処理の独立管理","係数分離=係数とプログラムの分離","地理分離=地理データの独立管理","試験分離=検証プログラムの独立管理","実験分離=長期実験プログラムと結果の独立管理","開発文書=起動方法・開発方法・仕様参照方法の文書化","進捗文書=全正式仕様の実装状況一覧"]],
+["C 実装工程",["仕様固定=実装前の承認済み仕様固定","基盤先行=共通統合エンジンの先行実装","初期世界=地理・人口・原初六文明の初期化実装","生存基盤=人口・食糧・水・健康の実装","経済基盤=都市・産業・物流・金融の実装","社会基盤=政治・階級・思想・宗教・王朝・権威の実装","国際基盤=外交・戦争・統合・分裂・辺境の実装","文明基盤=科学・文化・環境の実装","歴史基盤=歴史・LEGACY・百科事典の実装","総合統合=全18モデルの統合","段階UI=各実装段階における観測UIの整備","段階保存=各実装段階における保存復元基盤の整備","段階検証=各実装段階での動作検証","依存順序=モデル間依存関係による実装順序調整","歴史順序独立=実装順序とゲーム内歴史順序の分離","長期検証工程=全モデル統合後の長期検証","公開工程=検証通過後の正式公開"]],
+["D 単体試験・保存則",["数式試験=個々の数式と境界条件の検証","単位試験=モデル間の単位整合検証","人口試験=出生・死亡・移住の人口収支検証","土地試験=土地利用と陸地面積の整合検証","資源試験=天然資源の生成・採取・損失の検証","物資試験=生産・消費・輸送・在庫の収支検証","労働試験=労働時間と人口配分の整合検証","設備試験=建設・維持・破壊・稼働容量の検証","物流試験=輸送容量と輸送在庫の整合検証","金融試験=複式簿記・信用創造・返済の検証","財政試験=徴税・支出・債務の整合検証","為替試験=通貨別取引と国際収支の検証","確率試験=理論確率と実験分布の比較","数値試験=負数・非有限値・数値発散の検出","境界試験=極端な人口・資源・環境条件の検証","保存誤差=長期累積誤差の測定"]],
+["E 統合試験",["依存試験=モデル間依存関係の検証","循環試験=正負混合フィードバックの検証","競合試験=同時資源要求の競合解決検証","原子性試験=不可分取引の一括確定検証","人口経済試験=人口と経済の相互作用検証","経済金融試験=実体経済と金融経済の相互作用検証","政治社会試験=階級・思想・政党・制度の相互作用検証","宗教権威試験=宗教・権威・政治の相互作用検証","外交戦争試験=外交・軍事・財政の相互作用検証","統合分裂試験=国際統合・分裂・経済依存の検証","科学経済試験=研究・技術・生産・財政の相互作用検証","環境社会試験=環境・疾病・人口・産業の相互作用検証","文化歴史試験=文化財・歴史記憶・政治判断の相互作用検証","全モデル試験=全18モデルの同時実行検証","因果試験=事件間因果関係の整合検証"]],
+["F 再現性試験",["初期再現=同一条件による初期世界一致","乱数既知値=乱数アルゴリズムの既知値試験","逐次一括=逐次実行と一括実行の一致","順序独立=独立処理の実行順変更試験","並列独立=並列処理数変更による一致","速度独立=実行速度による歴史変化禁止の検証","観測独立=観測操作による歴史変化禁止の検証","保存独立=保存頻度による歴史変化禁止の検証","復元再現=保存復元後の歴史一致","分岐再現=共通乱数・独立乱数分岐の検証","ブラウザ再現=対応ブラウザ間の再現性検証","長期再現=数万年規模の再現性試験","ハッシュ診断=不一致箇所の特定と記録"]],
+["G 歴史シナリオ検証",["文明陥落=原初文明の征服・亡命・移転・復活検証","三敗移転=三度の解放戦争失敗後の権威移転検証","王朝継承=王位継承・分裂・復古の検証","宗教改革=宗教成立・宗派分裂・権威競合の検証","政治革命=思想・階級・政党・制度変化の検証","国際統合=連盟・連合・連邦・帝国形成の検証","国際分割=外国介入・競合政府・再統一の検証","経済分裂=国家分裂による供給網・通貨圏変化の検証","金融危機=信用収縮・資産価格・失業の波及検証","感染症危機=疾病・人口・経済の波及検証","文明崩壊=統治低下・辺境化・知識喪失の検証","文化復興=文化財再発見と文明復興の検証","民族移動=移民・民族融合・文化形成の検証","人権変動=法的身分・権利・解放・社会統合の検証","世界統一=世界統一後の歴史継続検証","歴史非強制性=検証シナリオの自然成立可能性評価","反事実検証=条件変更による異なる歴史結果の評価"]],
+["H 長期実験・創発性",["複数シード=複数初期世界による長期検証","段階実験=短期・中期・長期・超長期実験の分離","実験条件=全実験条件とエンジン版の記録","結果分布=単一歴史ではなく結果分布の評価","思想多様性=政治思想の成立・衰退・復活の評価","宗教多様性=宗教・宗派の成立と変遷評価","国家寿命=国家の成立・存続・分裂・滅亡分布の評価","文明変動=文明的権威の長期変動評価","勢力集中=思想・宗教・国家の集中度評価","平和戦争=戦争と平和の期間分布評価","経済変動=経済成長・景気循環・危機の評価","技術変動=科学技術の発展・停滞・喪失・復興評価","歴史可逆性=制度・権威・文明の回復可能性評価","少数主体=少数民族・宗教・思想の存続可能性評価","人工均衡禁止=特定勢力への均等配分強制禁止","永久独占検証=構造的に変化不能な独占状態の検出","外れ値保持=極端な歴史結果の無断除外禁止","異常世界=数値異常世界と正常な極端世界の分離","長期無上限=固定的な歴史終了条件の禁止"]],
+["I 係数探索",["係数状態=暫定・探索済み・検証済み係数の区別","固定係数=承認済み固定係数の無断変更禁止","探索範囲=係数別の探索範囲管理","感度分析=係数変化による歴史結果の感度評価","遺伝的探索=遺伝的アルゴリズムによる探索許容","多目的評価=複数評価軸による係数セット評価","失格条件=保存則違反と数値異常による失格判定","探索非強制性=特定の歴史結果を目的とする係数操作禁止","探索再現=探索条件・乱数・結果の保存","対照実験=基準係数と候補係数の比較","検証シード=探索未使用シードによる独立検証","過剰適合防止=特定世界への係数過剰適合防止","係数承認=正式係数変更時の承認","係数履歴=旧係数セットと変更理由の保存"]],
+["J 障害・回帰試験",["起動試験=ゲーム初期起動の検証","操作試験=全主要ボタンの動作検証","構文試験=JavaScript構文エラーの検出","画面安定試験=ヘッドライン更新時の画面安定性検証","保存試験=完全世界保存の検証","復元試験=保存ファイルからの復元検証","テキスト試験=分割復元テキストの完全性検証","破損試験=保存データ破損・欠損の検出","中断試験=計算・保存中断時の安全性検証","容量試験=保存容量不足時の警告と安全停止検証","移行試験=旧保存形式の移行検証","Worker試験=Worker障害と復旧の検証","通信試験=UIとWorker間通信の整合検証","旧機能試験=既存実装機能の消失防止","回帰自動化=主要回帰試験の自動実行","障害記録=不具合・原因・修正内容の永久記録","修正再検証=不具合修正後の再発防止試験"]],
+["K 性能・端末検証",["基準性能=最適化前の性能測定","実測優先=実測に基づく性能目標設定","暫定目標=暫定性能目標と実測値の分離","操作応答=ボタン応答時間の測定","停止応答=安全停止までの時間測定","初期化性能=初期世界生成時間の測定","描画性能=地図描画速度の測定","長期性能=世界年数当たりの計算時間測定","保存性能=保存・圧縮・復元時間の測定","メモリ性能=長期実行時のメモリ使用量測定","容量性能=歴史アーカイブ増加量の測定","スマートフォン試験=スマートフォン実機での動作検証","PC試験=PCでの動作検証","ブラウザ試験=対応ブラウザでの動作検証","性能非干渉=最適化前後の世界ハッシュ一致","性能非削減=性能目的の正式仕様無断削減禁止"]],
+["L リリース管理",["安定版=mainブランチによる安定公開版管理","開発版=developブランチによる統合開発管理","機能版=featureブランチによる個別機能開発","自動試験=GitHub Actions等による自動検証","公開条件=必須検証通過後の安定版公開","公開分離=未検証開発版と安定版の分離","公開履歴=公開版のタグと変更履歴管理","旧版保持=旧正常動作版の保持","ロールバック=重大障害時の旧版復帰","互換性管理=保存形式とエンジン版の互換性管理","既知問題=公開時の既知問題と制約の明示","公開診断=GitHub Pages公開後の起動確認","端末公開試験=公開URLでの端末別動作確認","個人世界保護=個別保存世界の自動公開禁止","外部依存管理=外部ライブラリとライセンスの管理","公開非保証=未検証機能の動作保証禁止"]],
+["M バージョン・完成判定",["新開発系列=CIVITAS4.0開発系列の採用","Alpha管理=基盤・個別モデル開発版の管理","Beta管理=全モデル統合検証版の管理","RC管理=正式公開候補版の管理","正式版=検証通過後の正式版管理","修正版=不具合修正版の管理","非互換版=重大な非互換変更の識別","独立版管理=仕様・スキーマ・数理・乱数・地理・係数・保存形式の独立版管理","完成判定=仕様適合・実装・単体・統合・長期検証による完成判定","未完成明示=未達成条件の明示","試験証拠=試験実行条件と実測結果の保存","結果非捏造=未実行試験の合格報告禁止","更新責任=開発・検証・公開処理の責任分離","モデル接続=SM-01〜SM-18の検証基盤接続","継続開発=正式公開後の仕様維持と継続改善"]]
+]}
+{@body const all=groups.flatMap(g=>g[1])}
+{@body const [selected,setSelected]=DIL.useState(all)}
+{@body const [expanded,setExpanded]=DIL.useState([])}
+<card gap={3}>
+<row><title size="lg">IM-10 採用項目</title><spacer/><text tabularNums={true}>{selected.length} / {all.length}</text></row>
+<box height="7px" background="surface-tertiary" radius="full"><box height="100%" background="#7896b5" radius="full" width={`${selected.length/all.length*100}%`}/></box>
+<row wrap="wrap">
+<button size="sm" variant="outline" onClick={()=>setSelected(all)}>全項目採用</button>
+<button size="sm" variant="outline" onClick={()=>setSelected([])}>全解除</button>
+<button size="sm" variant="ghost" onClick={()=>setExpanded(expanded.length===groups.length?[]:groups.map(g=>g[0]))}>{expanded.length===groups.length?"折りたたむ":"すべて展開"}</button>
+</row>
+{#each groups as g}
+<divider/>
+<row align="center">
+<checkbox checked={g[1].every(p=>selected.includes(p))} onChange={v=>setSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+<pressable flex={1} onClick={()=>setExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+<row><box flex={1} gap={1}>**{g[0]}**<caption>{g[1].filter(p=>selected.includes(p)).length} / {g[1].length} 項目</caption></box><icon name={expanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/></row>
+</pressable>
+</row>
+{#if expanded.includes(g[0])}
+<box padding={2} gap={2}>
+{#each g[1] as p}
+<checkbox checked={selected.includes(p)} onChange={v=>setSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p.split("=")[0]}<caption>{p.split("=")[1]}</caption></checkbox>
+{/each}
+</box>
+{/if}
+{/each}
+<divider/>
+<button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-10："+all.filter(p=>selected.includes(p)).join("、")+"。"+(selected.length===all.length?"全":"選択した")+selected.length+"項目を採用します。PHASE 4を完了し、PHASE 5 正式仕様のGitHub登録・実装・検証工程に進みましょう。")}>{selected.length}項目を採用してPHASE 5へ進む</button>
+</card>
+
+なお、今回提案したCIVITAS 4.0という名称、実装順序、ブランチ構成、性能目標、長期実験規模は新たな設計案です。まだGitHubへの変更や実際の検証試験は行っていません。
+
+---
+
+## CIVITAS 全体開発進捗
+
+<box border radius="lg" padding={3} gap={3}>
+{#each [
+["PHASE 1","正式仕様・統合原則",100,"承認済み"],
+["PHASE 2","データ構造設計",100,"承認済み"],
+["PHASE 3","18数理モデル設計",100,"承認済み"],
+["PHASE 4","統合実装設計",90,"IM-10承認待ち"],
+["PHASE 5","実装・単体試験・統合試験",0,"未着手"],
+["PHASE 6","長期検証・係数調整",0,"未着手"],
+["PHASE 7","正式公開",0,"未着手"]
+] as p}
+<box gap={1}>
+<row><caption>{p[0]}</caption><spacer/><caption>{p[3]}</caption></row>
+<row><box flex={1}><text weight="medium">{p[1]}</text></box><text tabularNums={true}>{p[2]}%</text></row>
+<box height="6px" background="surface-tertiary" radius="full"><box height="100%" width={`${p[2]}%`} background={p[2]===100?"#729d91":"#7896b5"} radius="full"/></box>
+</box>
+{/each}
+<caption>今回の全面再設計に対する工程別進捗です。旧v3.4の実装資産は含めていません。</caption>
+</box>
+
+ここまででCIVITASは、単なる国家の興亡を観察するゲームから、人口・経済・金融・宗教・政治・科学・文化・環境・歴史記憶が相互作用する、総合的な文明史シミュレーターの設計へと発展しました。
+
+次のPHASE 5では、まず承認済みの仕様をGitHub上に体系的に保存することから始めます。
+
+**今後は、会話の記憶だけに依存せず、正式仕様を読み込めば開発を再開できるCIVITASを構築しましょう。**
