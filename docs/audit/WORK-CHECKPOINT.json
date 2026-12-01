@@ -103,11 +103,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Expand remaining model functions and embedded coefficient review. Extend scoped transaction handling with ownership, resource unit linkage and persisted checkpoints before wiring to a world Controller.",
-    "startRegistry": "docs/audit/conservation-implementation.md"
+    "action": "Continue model implementation and embedded coefficient review, starting at the approved requirement coverage and numeric queue. Extend the conservation storage/scheduler interface while keeping the scoped Node file checkpoint separate from browser and full-world persistence.",
+    "startRegistry": "docs/audit/registry/model-implementation-evidence.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "2602e6cba31b0830f9b48b9df485e199ca54131a",
+  "lastAuditedInputCommit": "1d0195f68008655a3b9668c50e4011ff4ec0d680",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -126,7 +126,7 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "2602e6cba31b0830f9b48b9df485e199ca54131a",
+  "previousRemoteCheckpoint": "1d0195f68008655a3b9668c50e4011ff4ec0d680",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -274,13 +274,14 @@
     "started": 18,
     "fullyImplemented": 0,
     "record": "docs/audit/model-entrypoints.md",
-    "testsPassed": 29,
+    "testsPassed": 30,
     "worldIntegrationComplete": false,
     "coverageRecord": "docs/audit/registry/model-implementation-evidence.json"
   },
   "scopedConservation": {
     "record": "docs/audit/conservation-implementation.md",
-    "testsPassed": 5,
-    "worldControllerConnected": false
+    "testsPassed": 6,
+    "worldControllerConnected": false,
+    "nodeFileCheckpoint": true
   }
 }
