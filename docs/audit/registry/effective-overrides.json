@@ -1,0 +1,43 @@
+{
+  "scope": "approved overrides only; remaining extracted candidates are not runtime validated",
+  "overrides": [
+    {
+      "id": "soil.recovery",
+      "owner": "SM-16",
+      "value": 0.01,
+      "unit": "year^-1",
+      "status": "PROVISIONAL",
+      "decision": "C-008",
+      "supersedes": [
+        {
+          "model": "SM-04",
+          "name": "土壌自然回復係数",
+          "value": "年0.02",
+          "source": "transcript/0562-assistant.txt",
+          "line": 877,
+          "status": "PROVISIONAL"
+        },
+        {
+          "model": "SM-16",
+          "name": "土壌自然回復率",
+          "value": "0.01/年",
+          "source": "transcript/0586-assistant.txt",
+          "line": 628,
+          "status": "PROVISIONAL"
+        }
+      ]
+    },
+    {
+      "id": "checkpoint.interval",
+      "value": 250,
+      "unit": "simulation_year",
+      "adaptive": true,
+      "status": "PROVISIONAL",
+      "decision": "C-001"
+    }
+  ],
+  "candidateSources": [
+    "parameters-sm02-10.json",
+    "parameters-sm11-18.json"
+  ]
+}
