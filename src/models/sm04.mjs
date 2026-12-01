@@ -1,5 +1,5 @@
 // SM-04 §5. Each input is its available-to-required supply ratio.
-import { nonnegative } from './numeric.mjs'
+import { finite, nonnegative } from './numeric.mjs'
 
 export function agriculturalInputFactor({ labor, water, seed, energy, materials }) {
   return Math.min(1, ...[labor, water, seed, energy, materials].map(x => nonnegative(x, 'supply ratio')))
@@ -24,4 +24,23 @@ export function foodAfterFlows({ stock, produced, imported, exported, consumed, 
     throw new RangeError('resulting food stock outside representable range')
   }
   return Number(result)
+}
+
+export function reserveTarget(annualDemand, years) {
+  return finite(nonnegative(annualDemand, 'annual demand') * nonnegative(years, 'reserve years'), 'reserve target')
+}
+
+export function storedFoodRemaining(initial, decayRate, time) {
+  return nonnegative(initial, 'initial food') *
+    Math.exp(-nonnegative(decayRate, 'decay rate') * nonnegative(time, 'elapsed time'))
+}
+
+export function grainDemand(baseDemand, price, basePrice, elasticityMagnitude) {
+  nonnegative(baseDemand, 'base demand')
+  nonnegative(elasticityMagnitude, 'elasticity magnitude')
+  if (nonnegative(price, 'price') === 0 || nonnegative(basePrice, 'base price') === 0) {
+    throw new RangeError('prices must be positive')
+  }
+  if (baseDemand === 0 || elasticityMagnitude === 0) return baseDemand
+  return finite(baseDemand * Math.exp(-elasticityMagnitude * (Math.log(price) - Math.log(basePrice))), 'grain demand')
 }

@@ -89,9 +89,10 @@
     "embeddedModelContextReviewed": 11,
     "numericDisplayOnlyLines": 195,
     "modelApprovalItemsTracked": 1767,
-    "modelApprovalItemsWithCalculationEvidence": 31,
+    "modelApprovalItemsWithCalculationEvidence": 43,
     "additionalContextualNumericDispositions": 8,
-    "conservationEquationReviewRows": 11
+    "conservationEquationReviewRows": 11,
+    "independentlyTestedStandaloneItems": 7
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -103,11 +104,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Continue model implementation and embedded coefficient review, starting at the approved requirement coverage and numeric queue. Extend the conservation storage/scheduler interface while keeping the scoped Node file checkpoint separate from browser and full-world persistence.",
+    "action": "Continue independently testable requirements and integrable model behavior, updating per-requirement verification scope. Reach at least 177 completed requirements without treating partial calculations as completion.",
     "startRegistry": "docs/audit/registry/model-implementation-evidence.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "1d0195f68008655a3b9668c50e4011ff4ec0d680",
+  "lastAuditedInputCommit": "e924e83da171f3d4cb634312ce23bfca03354a14",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -126,7 +127,7 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "1d0195f68008655a3b9668c50e4011ff4ec0d680",
+  "previousRemoteCheckpoint": "e924e83da171f3d4cb634312ce23bfca03354a14",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
@@ -246,6 +247,12 @@
       "done": 36,
       "total": 36,
       "basis": "25 foundation/GENESIS and 11 SM entries; targeted subset only"
+    },
+    {
+      "measure": "Independently implemented and tested approved SM items",
+      "done": 7,
+      "total": 1767,
+      "basis": "Explicit standalone scope in model-implementation-evidence. 177 required for ten percent. Not all calculation evidence is completion."
     }
   ],
   "scopedImplementation": {
@@ -274,7 +281,7 @@
     "started": 18,
     "fullyImplemented": 0,
     "record": "docs/audit/model-entrypoints.md",
-    "testsPassed": 30,
+    "testsPassed": 34,
     "worldIntegrationComplete": false,
     "coverageRecord": "docs/audit/registry/model-implementation-evidence.json"
   },

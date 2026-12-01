@@ -6,3 +6,12 @@ export function diplomaticMemoryAfter(memory, halfLife, elapsed) {
   if (nonnegative(halfLife, 'half-life') === 0) throw new RangeError('half-life must be positive')
   return memory * 2 ** (-nonnegative(elapsed, 'elapsed') / halfLife)
 }
+
+export function importDependence(partnerImports, domesticOutput, totalImports) {
+  nonnegative(partnerImports, 'partner imports')
+  nonnegative(domesticOutput, 'domestic output')
+  nonnegative(totalImports, 'total imports')
+  if (partnerImports > totalImports) throw new RangeError('partner imports exceed total imports')
+  if (totalImports === 0) return 0
+  return (partnerImports / totalImports) / (1 + domesticOutput / totalImports)
+}

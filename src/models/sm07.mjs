@@ -13,3 +13,8 @@ export function administrativeCapacity({ personnel, outputPerPerson, technology,
   if (factors.includes(0)) return 0
   return finite(factors.reduce((capacity, factor) => capacity * factor, 1), 'administrative capacity')
 }
+
+export function administrativeReach(travelTime, decayTime) {
+  if (nonnegative(decayTime, 'decay time') === 0) throw new RangeError('decay time must be positive')
+  return Math.exp(-nonnegative(travelTime, 'travel time') / decayTime)
+}

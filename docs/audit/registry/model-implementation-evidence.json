@@ -3,31 +3,36 @@
     "requirement": "SM-01-007",
     "symbol": "weightedMean",
     "implementation": "src/models/sm01.mjs",
-    "designLine": 246
+    "designLine": 246,
+    "verificationScope": "standalone_calculation"
   },
   {
     "requirement": "SM-01-008",
     "symbol": "weightedGeometricMean",
     "implementation": "src/models/sm01.mjs",
-    "designLine": 258
+    "designLine": 258,
+    "verificationScope": "standalone_calculation"
   },
   {
     "requirement": "SM-01-009",
     "symbol": "bottleneck",
     "implementation": "src/models/sm01.mjs",
-    "designLine": 270
+    "designLine": 270,
+    "verificationScope": "standalone_calculation"
   },
   {
     "requirement": "SM-01-012",
     "symbol": "eventTendency",
     "implementation": "src/models/sm01.mjs",
-    "designLine": 331
+    "designLine": 331,
+    "verificationScope": "standalone_calculation"
   },
   {
     "requirement": "SM-01-013",
     "symbol": "hazardProbability",
     "implementation": "src/models/sm01.mjs",
-    "designLine": 369
+    "designLine": 369,
+    "verificationScope": "standalone_calculation"
   },
   {
     "requirement": "SM-01-014",
@@ -45,13 +50,27 @@
     "requirement": "SM-01-019",
     "symbol": "hysteresis",
     "implementation": "src/models/sm01.mjs",
-    "designLine": 463
+    "designLine": 463,
+    "verificationScope": "standalone_calculation"
   },
   {
     "requirement": "SM-02-002",
     "symbol": "greatCircleDistance",
     "implementation": "src/models/sm02.mjs",
-    "designLine": 38
+    "designLine": 38,
+    "verificationScope": "standalone_calculation"
+  },
+  {
+    "requirement": "SM-02-003",
+    "symbol": "sphericalTileArea",
+    "implementation": "src/models/sm02.mjs",
+    "designLine": 55
+  },
+  {
+    "requirement": "SM-02-025",
+    "symbol": "roadTravelTime",
+    "implementation": "src/models/sm02.mjs",
+    "designLine": 568
   },
   {
     "requirement": "SM-03-001",
@@ -72,6 +91,30 @@
     "designLine": 162
   },
   {
+    "requirement": "SM-04-021",
+    "symbol": "foodAfterFlows",
+    "implementation": "src/models/sm04.mjs",
+    "designLine": 359
+  },
+  {
+    "requirement": "SM-04-023",
+    "symbol": "reserveTarget",
+    "implementation": "src/models/sm04.mjs",
+    "designLine": 387
+  },
+  {
+    "requirement": "SM-04-024",
+    "symbol": "storedFoodRemaining",
+    "implementation": "src/models/sm04.mjs",
+    "designLine": 397
+  },
+  {
+    "requirement": "SM-04-032",
+    "symbol": "grainDemand",
+    "implementation": "src/models/sm04.mjs",
+    "designLine": 540
+  },
+  {
     "requirement": "SM-05-004",
     "symbol": "physicalUrbanCapacity",
     "implementation": "src/models/sm05.mjs",
@@ -90,10 +133,22 @@
     "designLine": 164
   },
   {
+    "requirement": "SM-05-017",
+    "symbol": "effectiveFacilityCapacity",
+    "implementation": "src/models/sm05.mjs",
+    "designLine": 326
+  },
+  {
     "requirement": "SM-06-014",
     "symbol": "balanceSheetEquity",
     "implementation": "src/models/sm06.mjs",
     "designLine": 163
+  },
+  {
+    "requirement": "SM-06-038",
+    "symbol": "debtRatioAfterPeriod",
+    "implementation": "src/models/sm06.mjs",
+    "designLine": 336
   },
   {
     "requirement": "SM-07-008",
@@ -106,6 +161,12 @@
     "symbol": "administrativeCapacity",
     "implementation": "src/models/sm07.mjs",
     "designLine": 179
+  },
+  {
+    "requirement": "SM-07-014",
+    "symbol": "administrativeReach",
+    "implementation": "src/models/sm07.mjs",
+    "designLine": 207
   },
   {
     "requirement": "SM-08-018",
@@ -138,6 +199,12 @@
     "designLine": 126
   },
   {
+    "requirement": "SM-12-047",
+    "symbol": "importDependence",
+    "implementation": "src/models/sm12.mjs",
+    "designLine": 325
+  },
+  {
     "requirement": "SM-13-019",
     "symbol": "civilianPopulation",
     "implementation": "src/models/sm13.mjs",
@@ -150,16 +217,34 @@
     "designLine": 62
   },
   {
+    "requirement": "SM-14-037",
+    "symbol": "restartProduction",
+    "implementation": "src/models/sm14.mjs",
+    "designLine": 269
+  },
+  {
     "requirement": "SM-15-029",
     "symbol": "knowledgeChange",
     "implementation": "src/models/sm15.mjs",
     "designLine": 187
   },
   {
+    "requirement": "SM-15-055",
+    "symbol": "knowledgeTransfer",
+    "implementation": "src/models/sm15.mjs",
+    "designLine": 357
+  },
+  {
     "requirement": "SM-16-008",
     "symbol": "seasonalTemperatureOffset",
     "implementation": "src/models/sm16.mjs",
     "designLine": 84
+  },
+  {
+    "requirement": "SM-16-029",
+    "symbol": "watershedWaterChange",
+    "implementation": "src/models/sm16.mjs",
+    "designLine": 228
   },
   {
     "requirement": "SM-16-044",
@@ -178,11 +263,5 @@
     "symbol": "newsSignificance",
     "implementation": "src/models/sm18.mjs",
     "designLine": 134
-  },
-  {
-    "requirement": "SM-04-021",
-    "symbol": "foodAfterFlows",
-    "implementation": "src/models/sm04.mjs",
-    "designLine": 359
   }
 ]

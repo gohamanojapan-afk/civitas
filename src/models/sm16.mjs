@@ -13,3 +13,9 @@ export function reserveAfterExtraction(actualReserve, extraction) {
   if (extraction > actualReserve) throw new RangeError('extraction exceeds actual reserve')
   return actualReserve - extraction
 }
+
+export function watershedWaterChange({ precipitation, inflow, outflow, evaporation, consumption }) {
+  return finite(nonnegative(precipitation, 'precipitation') + nonnegative(inflow, 'inflow') -
+    nonnegative(outflow, 'outflow') - nonnegative(evaporation, 'evaporation') -
+    nonnegative(consumption, 'consumption'), 'water change')
+}

@@ -7,3 +7,8 @@ export function politicalFrontierChange(frontier, governance, formation, recover
   return finite(nonnegative(formation, 'formation') * (1 - g) * (1 - f) -
     nonnegative(recovery, 'recovery') * g * f, 'frontier change')
 }
+
+export function restartProduction(maximum, { labor, capital, material, energy, technology }) {
+  const constraint = Math.min(...[labor, capital, material, energy, technology].map(x => fraction(x, 'availability')))
+  return nonnegative(maximum, 'maximum production') * constraint
+}

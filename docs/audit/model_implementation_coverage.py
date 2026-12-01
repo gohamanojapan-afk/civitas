@@ -40,6 +40,9 @@ def report(include_rows):
         raise ValueError("Requirement and evidence keys are inconsistent")
     result = {
         "approvedItems": len(records),
+        "independentlyTestedStandaloneItems": sum(
+            record.get("verificationScope") == "standalone_calculation" for record in records
+        ),
         "itemsWithCalculationEvidence": sum(
             record["status"] == "calculation_evidence_registered" for record in records
         ),

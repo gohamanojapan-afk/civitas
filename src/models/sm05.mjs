@@ -30,3 +30,8 @@ export function urbanCongestion(population, infrastructureCapacity, coefficient)
   const scaledPopulation = Math.sqrt(coefficient) * (population / infrastructureCapacity)
   return 1 / (1 + scaledPopulation ** 2)
 }
+
+export function effectiveFacilityCapacity(design, condition, utilization, fit) {
+  return finite(nonnegative(design, 'design capacity') * nonnegative(condition, 'condition') *
+    nonnegative(utilization, 'utilization') * nonnegative(fit, 'technical fit'), 'effective capacity')
+}
