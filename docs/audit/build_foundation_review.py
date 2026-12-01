@@ -97,6 +97,24 @@ LAND_AND_MOVEMENT = {
 LAND_AND_MOVEMENT_OVERRIDES = {
     ("ResourceDeposit", "renewalRate"): ("SM-16", "0586:287–301,619–643"),
 }
+COHORT_CONTRACT = {
+    "cohortId": "DS-14 Engine identity allocator",
+    "ageSexDistribution": "SM-03",
+    "residenceId": "SM-03",
+    "presenceRelations": "SM-03",
+    "ancestryProfile": "SM-03",
+    "ethnicRelations": "SM-03",
+    "languageProfile": "SM-03",
+    "classProfile": "SM-03",
+    "occupationProfile": "SM-03 cohort projection",
+    "legalStatusRelations": "SM-03 cohort projection",
+    "identityProfile": "SM-03",
+    "educationProfile": "SM-03 cohort projection",
+    "healthProfile": "SM-03 cohort projection",
+    "assetAccountId": "SM-03 cohort reference",
+    "originRelations": "SM-03",
+    "lineageRelations": "SM-03",
+}
 CONTRACT_STRUCTURES = {
     "Shipment": "SM-05",
     "RecognitionRelation": "SM-10",
@@ -132,6 +150,9 @@ def writer_queue():
         elif struct in ENGINE_STRUCTURES:
             writer = ENGINE_OVERRIDES.get(key, ENGINE_STRUCTURES[struct])
             status, evidence = "engine_contract_design", ENGINE_EVIDENCE[struct]
+        elif struct == "PopulationCohort":
+            writer = COHORT_CONTRACT[field]
+            status, evidence = "design_selected_cohort_contract", "foundation-contracts.md; 0536:42–65,89–95"
         elif struct in LAND_AND_MOVEMENT:
             writer, evidence = LAND_AND_MOVEMENT_OVERRIDES.get(key, LAND_AND_MOVEMENT[struct])
             status = "design_selected_land_movement_contract"

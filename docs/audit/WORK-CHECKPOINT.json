@@ -76,13 +76,14 @@
       "contextual_writer_contract": 20,
       "design_selected_land_movement_contract": 58,
       "source_supported_boundary": 5,
-      "structure_route_candidate": 734,
+      "structure_route_candidate": 718,
       "design_selected_field_contract": 10,
       "design_selected_boundary": 37,
       "approved_boundary": 1,
-      "engine_contract_design": 71
+      "engine_contract_design": 71,
+      "design_selected_cohort_contract": 16
     },
-    "writerContractsOrBoundariesRecorded": 202,
+    "writerContractsOrBoundariesRecorded": 218,
     "embeddedFoundationAndGenesisValuesReviewed": 25
   },
   "unregisteredKnownWork": [],
@@ -95,11 +96,11 @@
     "world integration and long-run runtime tests"
   ],
   "next": {
-    "action": "Continue independent SM-01 computations and design integration against the foundation contracts. Resolve remaining mutable-field writers and embedded coefficients before implementing dependent world updates.",
+    "action": "Continue embedded coefficient semantics, field-level writer confirmation, and SM-01 integration beyond archive memory decay. Validate in a browser with a working runtime and keep archive compatibility distinct from CIVITAS 4.0 model completion.",
     "startRegistry": "docs/audit/sm01-implementation.md"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "b893852ed4d81857e71529e6663f2a3d7946a18d",
+  "lastAuditedInputCommit": "28505d50059c5014f1e0cb397ee70175fd51b415",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -118,13 +119,13 @@
       "runtimeTests": "not run"
     }
   },
-  "previousRemoteCheckpoint": "b893852ed4d81857e71529e6663f2a3d7946a18d",
+  "previousRemoteCheckpoint": "28505d50059c5014f1e0cb397ee70175fd51b415",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
     "source": "docs/approved_sources/transcript/0610-assistant.txt",
     "missing": [
-      "734 structure-level routes need field-level semantic confirmation",
+      "718 structure-level routes need field-level semantic confirmation",
       "embedded numerical values beyond the 25 contextual decisions and previous targeted reviews",
       "remaining requirement-level traceability"
     ]
@@ -217,9 +218,9 @@
     },
     {
       "measure": "Field writer contracts or specific boundaries documented",
-      "done": 202,
+      "done": 218,
       "total": 936,
-      "basis": "20 contextual DS-01, 71 DS-14 design, 105 priority/land/movement design, 6 approved or source-supported; excludes 734 structure-level candidates"
+      "basis": "Includes DS-05 cohort references and projections; excludes 718 structural candidates"
     },
     {
       "measure": "Embedded foundation and genesis values reviewed",
@@ -248,6 +249,12 @@
     "unitTestsPassed": 7,
     "testCommand": "node --test tests/sm01.test.mjs",
     "record": "docs/audit/sm01-implementation.md",
-    "worldIntegration": false
+    "worldIntegration": false,
+    "archiveIntegration": {
+      "entryPoint": "index.html tick via advance, save, load handlers",
+      "testCommand": "node --test tests/*.test.mjs",
+      "integrationTestsPassed": 1,
+      "browserVerified": false
+    }
   }
 }
