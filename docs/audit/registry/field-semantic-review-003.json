@@ -3962,5 +3962,563 @@
         }
       ]
     }
-  ]
+  ],
+  "contextualFollowup": {
+    "baseline": "e700afddb3feb23fb08217e8efa105f09e3ce363",
+    "queueBlob": "8c638e772873b8a854fb5d3afddaccb01d049a2e",
+    "scope": "6 priority same-name groups; source-supported semantic boundaries; no schema merge or change to approval",
+    "groups": [
+      {
+        "field": "populationCount",
+        "classification": "separate_population_scopes",
+        "finding": "コホート所属人数と移動フロー人数の集計範囲は異なる。SM-03の世界人口に移動中を一度だけ算入する。移動中コホートを独立保持する場合、同じ人数をフローから再加算しない。",
+        "unresolved": "移動人数を開始人数・現在人数のどちらとして保存するかは未確定。出発・到着・移動中の出生死亡を統合試験候補にする。",
+        "occurrences": [
+          {
+            "schema": "DS-05",
+            "section": "### PopulationCohort",
+            "source": "transcript/0536-assistant.txt",
+            "line": 47,
+            "blob": "50f82372b038136fc4acd976205cb749f7213805"
+          },
+          {
+            "schema": "DS-05",
+            "section": "### MigrationFlow",
+            "source": "transcript/0536-assistant.txt",
+            "line": 458,
+            "blob": "50f82372b038136fc4acd976205cb749f7213805"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0536-assistant.txt",
+            "blob": "50f82372b038136fc4acd976205cb749f7213805",
+            "lines": [
+              442,
+              465
+            ],
+            "approval": "docs/approved_sources/transcript/0537-user.txt",
+            "approvalBlob": "a02c220f77061292332ac8603d3188f21f77ef60"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0560-assistant.txt",
+            "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+            "lines": [
+              39,
+              53
+            ],
+            "approval": "docs/approved_sources/transcript/0561-user.txt",
+            "approvalBlob": "81569ca90f3ce95212e7a41df7c24289f6904b42"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0596-assistant.txt",
+            "blob": "bf4d3f66391eba691675708090ae71a5a4762827",
+            "lines": [
+              68,
+              76
+            ],
+            "approval": "docs/approved_sources/transcript/0597-user.txt",
+            "approvalBlob": "36a6cc9bd70048a63e2be3f7e69eee5654edf1e4"
+          }
+        ]
+      },
+      {
+        "field": "quantity",
+        "classification": "separate_stock_positions",
+        "finding": "Inventoryは保管場所にある数量、Shipmentは輸送に関わる数量。出荷と着荷は異なる所在間の原子的な移転として検証する。",
+        "unresolved": "Shipment.quantityの意味と物流フィールドの書込モデルIDはOWNER-001に残る。契約成立、出荷、損失、着荷は別イベント。",
+        "occurrences": [
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "source": "transcript/0542-assistant.txt",
+            "line": 437,
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b"
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "source": "transcript/0542-assistant.txt",
+            "line": 554,
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0542-assistant.txt",
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+            "lines": [
+              425,
+              442
+            ],
+            "approval": "docs/approved_sources/transcript/0543-user.txt",
+            "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0542-assistant.txt",
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+            "lines": [
+              548,
+              565
+            ],
+            "approval": "docs/approved_sources/transcript/0543-user.txt",
+            "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0598-assistant.txt",
+            "blob": "df0e12e196ef37c0831bbc18fc436f1b97595a8a",
+            "lines": [
+              96,
+              118
+            ],
+            "approval": "docs/approved_sources/transcript/0599-user.txt",
+            "approvalBlob": "23ba3b0d86ea93ccfd7722f0e049bf969ed2b5e1"
+          }
+        ]
+      },
+      {
+        "field": "ownerId",
+        "classification": "separate_subjects_review_legal_projection",
+        "finding": "設備・保管品・輸送品・個別複製物の所有者を指す。設備の法的所有者とDS-09のAsset.ownerRelationsは同一設備を指す場合に意味的重複の候補。DS-09が所有権領域の正本を持つ。",
+        "unresolved": "単一IDと期間・共有持分を持ち得る関係集合の投影契約は未確定。現段階でownerIdの削除や個別書込担当の決定は行わない。",
+        "occurrences": [
+          {
+            "schema": "DS-08",
+            "section": "### ProductionFacility",
+            "source": "transcript/0542-assistant.txt",
+            "line": 283,
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b"
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Inventory",
+            "source": "transcript/0542-assistant.txt",
+            "line": 435,
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b"
+          },
+          {
+            "schema": "DS-08",
+            "section": "### Shipment",
+            "source": "transcript/0542-assistant.txt",
+            "line": 555,
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b"
+          },
+          {
+            "schema": "DS-12",
+            "section": "### ArtifactInstance",
+            "source": "transcript/0550-assistant.txt",
+            "line": 364,
+            "blob": "83224673f57ac4bc4199996643783edaf28eba54"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0542-assistant.txt",
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+            "lines": [
+              272,
+              294
+            ],
+            "approval": "docs/approved_sources/transcript/0543-user.txt",
+            "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0542-assistant.txt",
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+            "lines": [
+              425,
+              442
+            ],
+            "approval": "docs/approved_sources/transcript/0543-user.txt",
+            "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "lines": [
+              122,
+              142
+            ],
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "lines": [
+              1018,
+              1034
+            ],
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0550-assistant.txt",
+            "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+            "lines": [
+              354,
+              369
+            ],
+            "approval": "docs/approved_sources/transcript/0551-user.txt",
+            "approvalBlob": "14f67d9b296f427dd98746e2fde3e36a01da22cd"
+          }
+        ]
+      },
+      {
+        "field": "assetAccountId",
+        "classification": "separate_reference_holders",
+        "finding": "人物・コホート・政治組織・宗教組織の台帳参照。残高は口座側で管理し、参照元の件数を残高や主体数に代用しない。",
+        "unresolved": "参照先の具体的スキーマと勘定共有・集約条件は未確定。コホート分割・統合時に資産と負債が保存されるかを検証する。",
+        "occurrences": [
+          {
+            "schema": "DS-04",
+            "section": "### Person",
+            "source": "transcript/0534-assistant.txt",
+            "line": 57,
+            "blob": "979fa415cad345db32ab13a6c19a4b75f6ac725d"
+          },
+          {
+            "schema": "DS-05",
+            "section": "### PopulationCohort",
+            "source": "transcript/0536-assistant.txt",
+            "line": 62,
+            "blob": "50f82372b038136fc4acd976205cb749f7213805"
+          },
+          {
+            "schema": "DS-06",
+            "section": "### PoliticalOrganization",
+            "source": "transcript/0538-assistant.txt",
+            "line": 237,
+            "blob": "687e8f41564c167fe735229a706a55cbcbbfc304"
+          },
+          {
+            "schema": "DS-07",
+            "section": "### ReligiousOrganization",
+            "source": "transcript/0540-assistant.txt",
+            "line": 281,
+            "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "lines": [
+              174,
+              184
+            ],
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0560-assistant.txt",
+            "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+            "lines": [
+              884,
+              891
+            ],
+            "approval": "docs/approved_sources/transcript/0561-user.txt",
+            "approvalBlob": "81569ca90f3ce95212e7a41df7c24289f6904b42"
+          }
+        ]
+      },
+      {
+        "field": "fundingAccountIds",
+        "classification": "separate_funding_references",
+        "finding": "軍事・学術・医療それぞれの財源への参照。IM-04の資源競合は共通の配分・取引で扱い、同じ勘定残高を各用途が独立消費しない。",
+        "unresolved": "財源参照そのものと予算予約・支出を区別する。具体的な配分順序は正式仕様と照合する。",
+        "occurrences": [
+          {
+            "schema": "DS-10",
+            "section": "### MilitaryOrganization",
+            "source": "transcript/0546-assistant.txt",
+            "line": 301,
+            "blob": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e"
+          },
+          {
+            "schema": "DS-11",
+            "section": "### ResearchInstitution",
+            "source": "transcript/0548-assistant.txt",
+            "line": 213,
+            "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee"
+          },
+          {
+            "schema": "DS-11",
+            "section": "### HealthcareFacility",
+            "source": "transcript/0548-assistant.txt",
+            "line": 442,
+            "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "lines": [
+              174,
+              184
+            ],
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0598-assistant.txt",
+            "blob": "df0e12e196ef37c0831bbc18fc436f1b97595a8a",
+            "lines": [
+              18,
+              20
+            ],
+            "approval": "docs/approved_sources/transcript/0599-user.txt",
+            "approvalBlob": "23ba3b0d86ea93ccfd7722f0e049bf969ed2b5e1"
+          }
+        ]
+      },
+      {
+        "field": "serviceCapacity",
+        "classification": "separate_service_dimensions",
+        "finding": "医療施設は診療・治療能力、観光地は観光サービス能力を表す。観光地には別途visitorCapacityがある。",
+        "unresolved": "同一単位への換算や合算は原文から確定できない。設備・労働を共用する場合は資源配分側で重複使用を防止する。",
+        "occurrences": [
+          {
+            "schema": "DS-11",
+            "section": "### HealthcareFacility",
+            "source": "transcript/0548-assistant.txt",
+            "line": 439,
+            "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee"
+          },
+          {
+            "schema": "DS-12",
+            "section": "### TourismDestination",
+            "source": "transcript/0550-assistant.txt",
+            "line": 589,
+            "blob": "83224673f57ac4bc4199996643783edaf28eba54"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0548-assistant.txt",
+            "blob": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+            "lines": [
+              428,
+              447
+            ],
+            "approval": "docs/approved_sources/transcript/0549-user.txt",
+            "approvalBlob": "568bea17e187fcc31b34a82c89d4fe9364e91236"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0550-assistant.txt",
+            "blob": "83224673f57ac4bc4199996643783edaf28eba54",
+            "lines": [
+              575,
+              591
+            ],
+            "approval": "docs/approved_sources/transcript/0551-user.txt",
+            "approvalBlob": "14f67d9b296f427dd98746e2fde3e36a01da22cd"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0598-assistant.txt",
+            "blob": "df0e12e196ef37c0831bbc18fc436f1b97595a8a",
+            "lines": [
+              75,
+              96
+            ],
+            "approval": "docs/approved_sources/transcript/0599-user.txt",
+            "approvalBlob": "23ba3b0d86ea93ccfd7722f0e049bf969ed2b5e1"
+          }
+        ]
+      }
+    ]
+  },
+  "differentNameFollowup": {
+    "baseline": "e700afddb3feb23fb08217e8efa105f09e3ce363",
+    "scope": "Targeted cross-schema semantic review, not an exhaustive alias scan",
+    "comparisons": [
+      {
+        "id": "A-002",
+        "fields": [
+          "ProductionFacility.ownerId",
+          "Asset.ownerRelations"
+        ],
+        "classification": "overlap_for_same_underlying_entity",
+        "finding": "DS-09 records ownership relations and refers to the physical equipment through underlyingEntityId. A singular facility owner can only be a projection when the applicable legal ownership denotes one holder. Joint, disputed and time-dependent relationships need an explicit projection contract. Preserve the equipment and rights separately.",
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0542-assistant.txt",
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+            "lines": [
+              277,
+              290
+            ],
+            "approval": "docs/approved_sources/transcript/0543-user.txt",
+            "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "lines": [
+              122,
+              143
+            ],
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0544-assistant.txt",
+            "blob": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+            "lines": [
+              1022,
+              1033
+            ],
+            "approval": "docs/approved_sources/transcript/0545-user.txt",
+            "approvalBlob": "260c72487f02a000cde9ca4ed5a558ecd685b7fe"
+          }
+        ]
+      },
+      {
+        "id": "A-006",
+        "fields": [
+          "PopulationCohort.religiousProfile",
+          "ReligiousAffiliation.primaryAffiliationCount"
+        ],
+        "classification": "partial_overlap",
+        "finding": "The cohort profile includes religion, denomination and belief intensity. The affiliation record provides a count and separate intensity and secondary traditions. Main affiliation partitions the cohort including unaffiliated people. Cross-schema mapping and sole count writer remain open. Preserve the composition on split and merge.",
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0536-assistant.txt",
+            "blob": "50f82372b038136fc4acd976205cb749f7213805",
+            "lines": [
+              42,
+              55
+            ],
+            "approval": "docs/approved_sources/transcript/0537-user.txt",
+            "approvalBlob": "a02c220f77061292332ac8603d3188f21f77ef60"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0540-assistant.txt",
+            "blob": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+            "lines": [
+              231,
+              245
+            ],
+            "approval": "docs/approved_sources/transcript/0541-user.txt",
+            "approvalBlob": "7b5e43d34e791fff92a942ab2d2be1302aab4fc5"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0560-assistant.txt",
+            "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+            "lines": [
+              884,
+              891
+            ],
+            "approval": "docs/approved_sources/transcript/0561-user.txt",
+            "approvalBlob": "81569ca90f3ce95212e7a41df7c24289f6904b42"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0572-assistant.txt",
+            "blob": "1ce2ae6ead07a51016d74ce6d52407cc782090bb",
+            "lines": [
+              158,
+              176
+            ],
+            "approval": "docs/approved_sources/transcript/0573-user.txt",
+            "approvalBlob": "e55307cba6475bfec7d0d5f5b44b1410dbb775b3"
+          }
+        ]
+      },
+      {
+        "id": "A-007",
+        "fields": [
+          "PopulationCohort.ideologyProfile",
+          "IdeaAdherence.supporterCount"
+        ],
+        "classification": "profile_and_component_candidate",
+        "finding": "The cohort profile represents composition. IdeaAdherence represents a cohort–idea relationship with supporter count, commitment and participation separately. Use the population system as count authority per DS-06 and verify how the main-support profile is derived. Do not count partial sympathy as main support.",
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0536-assistant.txt",
+            "blob": "50f82372b038136fc4acd976205cb749f7213805",
+            "lines": [
+              42,
+              56
+            ],
+            "approval": "docs/approved_sources/transcript/0537-user.txt",
+            "approvalBlob": "a02c220f77061292332ac8603d3188f21f77ef60"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0538-assistant.txt",
+            "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+            "lines": [
+              153,
+              168
+            ],
+            "approval": "docs/approved_sources/transcript/0539-user.txt",
+            "approvalBlob": "419c906465da7808e9138b9f7fb64a066140b596"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0538-assistant.txt",
+            "blob": "687e8f41564c167fe735229a706a55cbcbbfc304",
+            "lines": [
+              610,
+              615
+            ],
+            "approval": "docs/approved_sources/transcript/0539-user.txt",
+            "approvalBlob": "419c906465da7808e9138b9f7fb64a066140b596"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0570-assistant.txt",
+            "blob": "9cc3d0d7bf22609fef83d90b5b236dad7e49d2ab",
+            "lines": [
+              238,
+              255
+            ],
+            "approval": "docs/approved_sources/transcript/0571-user.txt",
+            "approvalBlob": "a24a5634e1b36f467e033770da54ec39a9a25ef5"
+          }
+        ]
+      },
+      {
+        "id": "A-008",
+        "fields": [
+          "Inventory.quantity",
+          "Inventory.reservedQuantity",
+          "StrategicReserve",
+          "SM-04 reserve target"
+        ],
+        "classification": "distinct_stock_allocation_and_policy",
+        "finding": "Physical stock, the quantity reserved for contracts or uses, and the policy reserve target describe different concepts. Do not add reserved quantity to physical inventory or instantiate the target as stock. StrategicReserve is catalogued; its mapping to actual held lots and release permissions remains open.",
+        "evidence": [
+          {
+            "path": "docs/approved_sources/transcript/0542-assistant.txt",
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+            "lines": [
+              429,
+              442
+            ],
+            "approval": "docs/approved_sources/transcript/0543-user.txt",
+            "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0542-assistant.txt",
+            "blob": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+            "lines": [
+              880,
+              887
+            ],
+            "approval": "docs/approved_sources/transcript/0543-user.txt",
+            "approvalBlob": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f"
+          },
+          {
+            "path": "docs/approved_sources/transcript/0562-assistant.txt",
+            "blob": "172c0564ffd21100d81d57f4fb000864ffdb2ed4",
+            "lines": [
+              377,
+              399
+            ],
+            "approval": "docs/approved_sources/transcript/0563-user.txt",
+            "approvalBlob": "1b5cc7f18b0e962902f5ee3f560add5b55901bb4"
+          }
+        ]
+      }
+    ]
+  }
 }

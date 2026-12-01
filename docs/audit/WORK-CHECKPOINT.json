@@ -24,7 +24,10 @@
       "node": "v24.22.3",
       "scripts": 1,
       "exitCode": 0
-    }
+    },
+    "contextualSameNameGroups": 6,
+    "contextualSameNameOccurrences": 17,
+    "targetedDifferentNameComparisons": 4
   },
   "unregisteredKnownWork": [],
   "unverified": [
@@ -35,11 +38,11 @@
     "external or untracked supplementary material"
   ],
   "next": {
-    "action": "Continue semantic review using field-name-review-queue and field-semantic-review-001–003; link evidence to approved items and resolve remaining ownership boundaries before checking the IM-10 foundation gate",
-    "startRegistry": "docs/audit/registry/field-name-review-queue.json"
+    "action": "Continue expanded semantic review beyond the six contextual same-name groups and four targeted overlaps. Prioritize public finance and ownership treatment; verify parameter conflicts and approved overrides against source passages, then check IM-10 traceability gate.",
+    "startRegistry": "docs/audit/registry/field-semantic-review-003.json"
   },
   "resumeOnlyOnExplicitWorkInstruction": true,
-  "lastAuditedInputCommit": "9b151e9cd7213bbead242a39fa9a18d191888d38",
+  "lastAuditedInputCommit": "e700afddb3feb23fb08217e8efa105f09e3ce363",
   "boundaryAudit": {
     "record": "docs/audit/phase-5-00c-state-boundaries.md",
     "soil": "C-008 confirmed",
@@ -47,7 +50,7 @@
     "food": "SM-04 domain supported, specific mapping provisional, transit writer unresolved",
     "support": "DS-06 names population system for supporter counts; SM-08 transition calculation interpretation; religious count writer unresolved"
   },
-  "previousRemoteCheckpoint": "84474752faaadc2345837a462b7f575e99a27e66",
+  "previousRemoteCheckpoint": "e700afddb3feb23fb08217e8efa105f09e3ce363",
   "phaseGate": {
     "advanceTo": "5-01",
     "ready": false,
