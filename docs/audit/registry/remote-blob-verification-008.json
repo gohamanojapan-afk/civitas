@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "path": "docs/approved_sources/transcript/0538-assistant.txt",
+      "local": "687e8f41564c167fe735229a706a55cbcbbfc304",
+      "remote": "687e8f41564c167fe735229a706a55cbcbbfc304",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0539-user.txt",
+      "local": "419c906465da7808e9138b9f7fb64a066140b596",
+      "remote": "419c906465da7808e9138b9f7fb64a066140b596",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0540-assistant.txt",
+      "local": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+      "remote": "aa2d1693249fb7e4dfcedb34207f46b387e00b50",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0541-user.txt",
+      "local": "7b5e43d34e791fff92a942ab2d2be1302aab4fc5",
+      "remote": "7b5e43d34e791fff92a942ab2d2be1302aab4fc5",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0542-assistant.txt",
+      "local": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+      "remote": "91928a76c3f1c68f790b17f73e367cef56ab2d5b",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0543-user.txt",
+      "local": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f",
+      "remote": "a741e5c0ceca6e1f09e15a2c1c13df4106fa7d3f",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0544-assistant.txt",
+      "local": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+      "remote": "33c9f9b32b0d69b6f1de341e6d21d5002b37849f",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0545-user.txt",
+      "local": "260c72487f02a000cde9ca4ed5a558ecd685b7fe",
+      "remote": "260c72487f02a000cde9ca4ed5a558ecd685b7fe",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0546-assistant.txt",
+      "local": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+      "remote": "58f3589f1b183ab6fc944c1e609c6e3ac86ca72e",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0547-user.txt",
+      "local": "0e1d3817dec70ff01791234009047549b4b3d9c5",
+      "remote": "0e1d3817dec70ff01791234009047549b4b3d9c5",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0548-assistant.txt",
+      "local": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+      "remote": "900258d46e12a1f30997cb7dedbd3801be3ff4ee",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0549-user.txt",
+      "local": "568bea17e187fcc31b34a82c89d4fe9364e91236",
+      "remote": "568bea17e187fcc31b34a82c89d4fe9364e91236",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0550-assistant.txt",
+      "local": "83224673f57ac4bc4199996643783edaf28eba54",
+      "remote": "83224673f57ac4bc4199996643783edaf28eba54",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0551-user.txt",
+      "local": "14f67d9b296f427dd98746e2fde3e36a01da22cd",
+      "remote": "14f67d9b296f427dd98746e2fde3e36a01da22cd",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0552-assistant.txt",
+      "local": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+      "remote": "4f0cb7f10dce49b870aa2515672d448fd46e694d",
+      "match": true
+    },
+    {
+      "path": "docs/approved_sources/transcript/0553-user.txt",
+      "local": "5387c86807b90e680cdaf85db3c2044f40f3d316",
+      "remote": "5387c86807b90e680cdaf85db3c2044f40f3d316",
+      "match": true
+    }
+  ]
+}
