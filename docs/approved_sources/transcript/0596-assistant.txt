@@ -1,0 +1,408 @@
+IM-02の全77項目を正式採用します。
+
+# CIVITAS IM-03
+## モデル間依存関係・循環処理の設計
+
+今回の設計は、CIVITASを単なる複数のシミュレーションの集合から、**一つの有機的な文明シミュレーションへと統合するための核心部分**です。
+
+18モデルが互いに影響しながら、設計者があらかじめ用意していない歴史を生み出すことを目指します。
+
+{@body const groups=[
+["A 依存関係管理",["依存関係登録=全モデル間の依存関係を明示的に登録","依存方向性=提供側と参照側を識別","依存分類=五種類のモデル間依存関係","依存粒度=モデル単位ではなく処理項目単位の依存管理","依存グラフ=処理間の有向依存グラフ","依存時間=即時・遅延・累積依存の分離","依存条件=状態によって有効化される条件付き依存","依存強度=モデル間影響係数の独立管理","依存可視化=モデル間依存関係の開発者向け表示"]],
+["B 正本と更新責任",["正本一元性=各状態変数の唯一の正本","所有者登録=状態変数ごとの更新責任モデル登録","参照自由性=権限に基づく他モデル状態参照","直接変更禁止=他モデルの正本の無断変更禁止","変更提案=共通インターフェースによる状態変更提案","派生変数=正本から計算される派生変数の分離","派生更新=正本更新に伴う派生情報の再計算","循環派生禁止=派生変数の解決不能な循環参照禁止","状態版管理=参照状態の時刻とバージョン管理"]],
+["C モデル間通信",["状態参照=確定状態の読み取り","資源要求=人口・物資・資金・設備などの利用要求","状態変更要求=他モデルへの状態変更提案","事件通知=確定イベントによるモデル間通知","将来予約=将来時刻の処理予約","通信形式=型・単位・主体ID・時刻を持つ共通通信形式","通信検証=不正な通信内容の確定前検証","通信重複防止=要求IDとイベントIDによる重複防止","通信履歴=重要なモデル間通信の因果記録"]],
+["D 循環処理",["循環許容=時間経過を伴うモデル間フィードバックを許容","即時循環検出=同一処理段階の循環依存検出","強連結成分=循環依存する処理群の識別","循環分類=正・負・混合フィードバックの分離","時間遅延=現実的な時間差を持つ循環処理","同時評価=同一時点の共通状態による同時評価","反復計算=必要な連立処理に限定した反復計算","収束判定=絶対誤差・相対誤差による収束判定","減衰反復=数値的振動を抑える反復計算","非収束処理=非収束時の取り消し・再計算・診断","循環非強制性=循環の存在による結果の固定を禁止"]],
+["E 資源競合",["人口競合=労働・軍事・研究・医療などの人口配分競合","土地競合=住宅・農業・産業・公共施設などの土地競合","物資競合=食糧・原料・エネルギーなどの物資競合","物流競合=民間・軍事・救援などの輸送容量競合","財政競合=教育・医療・軍事・行政などの財政競合","設備競合=生産・研究・医療などの設備利用競合","配分政策=主体の制度・政策による資源配分","配分公平性=モデル実行順による不当な優先を禁止","部分充足=資源要求の部分的充足を許容","未充足要求=不足・待機・代替・撤回の独立管理","資源保存=全資源配分の保存則検証"]],
+["F 歴史的フィードバック",["経済循環=生産・所得・需要・投資・雇用の循環","金融循環=信用・資産価格・担保・融資の循環","人口循環=人口・食糧・住宅・医療・出生の循環","技術循環=教育・研究・技術・生産性・財政の循環","政治循環=生活水準・支持・制度・政策の循環","宗教循環=信仰・組織・公共サービス・権威の循環","権威循環=承認・権威・依存・信頼の循環","外交循環=貿易・信頼・依存・協力の循環","軍事循環=軍事力・財政・安全保障・戦争疲労の循環","統合循環=市場・分業・依存・帰属意識・主権の循環","辺境循環=統治低下・税収・人口・地方自治の循環","環境循環=産業・環境負荷・健康・生産性の循環","文化循環=文化創造・観光・所得・文化投資の循環","歴史循環=事件・記憶・文化財・政治判断の循環"]],
+["G 創発性と安定性",["複合原因=複数モデルによる事件成立","複数結果=同一原因から異なる歴史結果を許容","抑制要因=歴史的連鎖を弱める要因の評価","代替経路=異なる資源・制度・支援による代替経路","履歴依存=過去の状態による現在の反応変化","非線形性=閾値・飽和・限界収益逓減の適用","不可逆損失=死亡・物理破壊などの不可逆的変化","可逆状態=制度・支持・経済活動などの回復可能性","数値安定性=非物理的発散・負数・NaNの検出","人工均衡禁止=特定思想・宗教・国家への強制的均衡を禁止","創発性保持=数値安定化と歴史的変動抑制を分離"]],
+["H 因果関係と歴史",["因果参照=モデル間変化の原因イベント参照","因果時刻=世界時刻と内部処理順序の管理","因果分類=直接原因・促進・背景・抑制要因の分離","因果寄与=複数モデルの因果寄与と不確実性","因果重複防止=同一原因の重複寄与防止","事実解釈分離=実際の因果処理と歴史的解釈の分離","歴史接続=SM-18への確定事件の通知","因果追跡=歴史事件から関連モデルへの逆方向追跡"]],
+["I 性能管理",["変更検知=変更された状態変数の識別","依存更新=影響を受ける処理のみの再評価","キャッシュ無効化=正本変更に応じた派生キャッシュ無効化","疎行列管理=実在する主体間関係を中心とした依存管理","並列処理=独立処理群の決定論的並列化","確定順序=並列実行結果の正規化された確定順序","局所処理=地域的変化の局所的計算","全体再評価=世界規模の変化に必要な全体再評価","性能非干渉=最適化による歴史結果の変更禁止"]],
+["J 管理・検証",["依存仕様管理=依存関係と更新責任の独立仕様管理","係数管理=モデル間影響係数の独立管理","単位検証=モデル間通信の物理単位整合性検証","保存則検証=人口・土地・物資・金融の統合保存則検証","循環検証=即時循環・遅延循環・収束性の検証","順序独立検証=独立モデルの実行順序変更試験","衝撃応答検証=戦争・災害・金融危機などの波及試験","感度分析=モデル間影響係数の感度分析","長期創発検証=数千年規模の複合歴史生成試験","回帰試験=既存仕様と統合機能の回帰試験"]]
+]}
+{@body const all=groups.flatMap(g=>g[1])}
+{@body const [selected,setSelected]=DIL.useState(all)}
+{@body const [expanded,setExpanded]=DIL.useState([])}
+
+## 1. 18モデルの相互依存構造
+
+<box border radius="lg" padding={2} gap={2}>
+  <svg viewBox="0 0 360 375" width="100%">
+    <defs>
+      <marker id="im3a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6Z" fill="#929292"/></marker>
+    </defs>
+    {#each [[180,158,180,58],[150,165,104,109],[210,165,256,109],[138,188,105,188],[222,188,255,188],[150,210,104,268],[210,210,256,268],[180,218,180,316]] as p}
+      <line x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} stroke="#929292" strokeWidth="1.5" markerStart="url(#im3a)" markerEnd="url(#im3a)"/>
+    {/each}
+    <rect x="119" y="157" width="122" height="62" rx="10" fill="#7896b5" fillOpacity=".22" stroke="#7896b5"/>
+    <text x="180" y="181" fontSize="13" fontWeight="bold" textAnchor="middle" fill="currentColor">統合エンジン</text>
+    <text x="180" y="199" fontSize="10" textAnchor="middle" fill="currentColor">世界状態・資源・時間</text>
+    {#each [{x:120,y:8,t:"地理・環境",s:"02・16",c:"#729d91"},{x:4,y:63,t:"人口・食糧",s:"03・04",c:"#729d91"},{x:236,y:63,t:"経済・金融",s:"05・06",c:"#b89b63"},{x:4,y:164,t:"国家・辺境",s:"07・14",c:"#7896b5"},{x:236,y:164,t:"思想・宗教・王朝",s:"08・09・10",c:"#9b83b8"},{x:4,y:255,t:"統合・外交・戦争",s:"11・12・13",c:"#b68b83"},{x:236,y:255,t:"科学・医療・文化",s:"15・17",c:"#9b83b8"},{x:120,y:316,t:"歴史・LEGACY",s:"18",c:"#929292"}] as p}
+      <rect x={p.x} y={p.y} width="120" height="50" rx="7" fill={p.c} fillOpacity=".13" stroke={p.c}/>
+      <text x={p.x+60} y={p.y+20} fontSize="11" fontWeight="bold" fill="currentColor" textAnchor="middle">{p.t}</text>
+      <text x={p.x+60} y={p.y+36} fontSize="10" fill="currentColor" textAnchor="middle">SM-{p.s}</text>
+    {/each}
+  </svg>
+  <caption>SM-01の共通数理モデルは全モデルを支える基盤です。図は依存構造の概略であり、実行順序を示すものではありません。</caption>
+</box>
+
+すべてのモデルを互いに直接接続するのではなく、統合エンジンを介して状態参照、資源配分、変更要求、事件通知を行います。
+
+これにより、将来一つのモデルを改良した場合でも、他のモデルを全面的に書き直す必要がなくなります。
+
+## 2. 五種類の依存関係
+
+モデル間の依存関係を以下のように分類します。
+
+| 依存関係 | 具体例 |
+|---|---|
+| 状態依存 | 農業生産が気温・降水量を参照 |
+| 資源依存 | 軍事動員が労働人口を消費 |
+| 制度依存 | 宗教活動が信仰の自由に影響される |
+| 事件依存 | 国王死亡による王位継承 |
+| 時間依存 | 教育投資が数年後の研究能力に影響 |
+
+依存関係はモデル全体ではなく、個々の処理項目に対して登録します。
+
+例えば、科学モデルは人口モデルに依存しますが、人口モデルも医学の発展に依存します。この双方向性そのものは禁止しません。
+
+## 3. 正本と更新責任
+
+同じ情報を複数のモデルが独自に管理することを禁止します。
+
+| 管理対象 | 正本の管理責任 |
+|---|---|
+| 人口・死亡・出生 | SM-03 |
+| 土地・地理・交通網 | SM-02 |
+| 食糧生産・在庫 | SM-04 |
+| 産業・設備・生産物 | SM-05 |
+| 貨幣・資産・債務 | SM-06 |
+| 国家・行政制度 | SM-07 |
+| 思想・政党 | SM-08 |
+| 宗教・信仰 | SM-09 |
+| 人物・王朝・権威 | SM-10 |
+| 国家統合・共同体 | SM-11 |
+| 外交・条約 | SM-12 |
+| 軍事組織・戦争 | SM-13 |
+| 非国家主体・辺境 | SM-14 |
+| 科学・医療・疾病 | SM-15 |
+| 動的環境・災害 | SM-16 |
+| 文化・観光 | SM-17 |
+| 歴史・LEGACY | SM-18 |
+
+SM-01は共通計算規則を提供します。
+
+例えば戦争による死亡者は、軍事モデルが死亡要求を提出し、人口モデルが確定します。感染症や飢餓による死亡と重複して計上されないようにします。
+
+---
+
+## 4. 正のフィードバック
+
+正のフィードバックとは、ある変化が次の変化を促進し、最初の変化をさらに増幅する構造です。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>文明の繁栄を促進する循環</title>
+  <svg viewBox="0 0 340 285" width="100%">
+    <defs><marker id="im3b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#729d91"/></marker></defs>
+    {#each ["M205 35 Q270 36 277 75","M285 108 L285 172","M245 207 Q225 247 205 247","M135 247 Q75 247 60 207","M55 172 L55 108","M65 75 Q85 35 135 35"] as d}
+      <path d={d} stroke="#729d91" strokeWidth="2" fill="none" markerEnd="url(#im3b)"/>
+    {/each}
+    {#each [{x:120,y:12,t:"教育投資",s:"SM-07・06"},{x:230,y:75,t:"研究者増加",s:"SM-15"},{x:230,y:172,t:"技術発展",s:"SM-15"},{x:120,y:230,t:"生産性向上",s:"SM-05"},{x:0,y:172,t:"経済成長",s:"SM-05・06"},{x:0,y:75,t:"税収増加",s:"SM-06"}] as p}
+      <rect x={p.x} y={p.y} width="110" height="38" rx="7" fill="#729d91" fillOpacity=".13" stroke="#729d91"/>
+      <text x={p.x+55} y={p.y+15} fontSize="11" textAnchor="middle" fill="currentColor" fontWeight="bold">{p.t}</text>
+      <text x={p.x+55} y={p.y+29} fontSize="9" textAnchor="middle" fill="currentColor">{p.s}</text>
+    {/each}
+    <text x="170" y="130" textAnchor="middle" fontSize="13" fill="currentColor" fontWeight="bold">自己強化</text>
+    <text x="170" y="149" textAnchor="middle" fontSize="11" fill="currentColor">繁栄の循環</text>
+  </svg>
+  <caption>教育投資が数十年後の経済成長につながる可能性を示した概念図です。</caption>
+</box>
+
+この循環が持続すれば、科学革命、産業革命、文明の黄金時代につながる可能性があります。
+
+逆方向にも働きます。財政悪化から教育予算が削減され、研究能力が低下し、産業が衰退することもあります。
+
+## 5. 負のフィードバック
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>人口と食糧の調整循環</title>
+  <svg viewBox="0 0 340 240" width="100%">
+    <defs><marker id="im3c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#929292"/></marker></defs>
+    {#each ["M225 30 Q280 30 280 90","M280 130 Q280 205 225 205","M115 205 Q60 205 60 130","M60 90 Q60 30 115 30"] as d}
+      <path d={d} stroke="#929292" strokeWidth="1.8" fill="none" markerEnd="url(#im3c)"/>
+    {/each}
+    {#each [{x:115,y:8,t:"人口増加",c:"#729d91"},{x:225,y:90,t:"食糧需要増加",c:"#b89b63"},{x:115,y:184,t:"食糧価格上昇",c:"#b89b63"},{x:5,y:90,t:"人口増加鈍化",c:"#7896b5"}] as p}
+      <rect x={p.x} y={p.y} width="110" height="42" rx="7" fill={p.c} fillOpacity=".15" stroke={p.c}/>
+      <text x={p.x+55} y={p.y+25} fontSize="11" fontWeight="bold" fill="currentColor" textAnchor="middle">{p.t}</text>
+    {/each}
+    <text x="265" y="55" fontSize="15" fill="#729d91">＋</text>
+    <text x="265" y="178" fontSize="15" fill="#729d91">＋</text>
+    <text x="67" y="178" fontSize="15" fill="#729d91">＋</text>
+    <text x="67" y="55" fontSize="15" fill="#b68b83">−</text>
+    <text x="170" y="108" textAnchor="middle" fontSize="13" fontWeight="bold" fill="currentColor">自己調整</text>
+    <text x="170" y="126" textAnchor="middle" fontSize="10" fill="currentColor">負のフィードバック</text>
+  </svg>
+</box>
+
+ただし、食糧不足が必ず人口減少をもたらすわけではありません。
+
+農業技術の発展、食糧輸入、灌漑設備への投資、人口移動などによって、人口収容能力そのものが変化するためです。
+
+**固定的な均衡点ではなく、均衡点自体が歴史とともに移動する世界**を設計します。
+
+## 6. 14種類の主要な歴史的循環
+
+| 循環 | 主な構成要素 |
+|---|---|
+| 経済 | 生産・所得・需要・投資 |
+| 金融 | 信用・資産価格・担保・融資 |
+| 人口 | 人口・食糧・住宅・医療 |
+| 技術 | 教育・研究・生産性・財政 |
+| 政治 | 生活水準・支持・制度・政策 |
+| 宗教 | 信仰・組織・公共サービス・権威 |
+| 権威 | 承認・正統性・依存・信頼 |
+| 外交 | 貿易・信頼・依存・協力 |
+| 軍事 | 軍事力・財政・脅威・疲労 |
+| 国家統合 | 市場・分業・帰属意識・主権 |
+| 辺境 | 統治・税収・人口・地方自治 |
+| 環境 | 産業・汚染・健康・生産性 |
+| 文化 | 創作・観光・所得・文化投資 |
+| 歴史 | 事件・記憶・文化財・政治判断 |
+
+これらの循環は独立して存在するのではなく、互いに接続されます。
+
+特に歴史循環はCIVITASの特徴的な機能です。数百年前の事件を題材にした文学作品が、後世の民族運動や国家再統一運動に影響することも可能になります。
+
+---
+
+## 7. 循環参照の解決
+
+歴史的な循環は積極的に許容しますが、プログラム上の解決不能な循環参照は禁止します。
+
+例えば、経済成長率が技術発展率に依存し、技術発展率が経済成長率に依存する場合です。
+
+### A. 時間差による解決
+
+\[
+E_{t+1}=f(E_t,T_t)
+\]
+
+\[
+T_{t+1}=g(T_t,E_t)
+\]
+
+経済状態と技術状態を、同一の確定済み世界状態から評価します。
+
+これを標準方式とします。
+
+### B. 同時反復計算による解決
+
+価格と需要、供給量など、同時に解決する必要がある処理については反復計算を許容します。
+
+\[
+x^{(k+1)}=(1-\alpha)x^{(k)}+\alpha F(x^{(k)})
+\]
+
+初期案として減衰係数 \(\alpha=0.5\) を設定します。
+
+反復計算が収束しない場合は、不正な結果を確定せず、計算の取り消し、時間刻みの短縮、診断処理を行います。
+
+実際の経済的な振動や金融危機を、数値計算上の不安定性と混同して消去しないことも重要です。
+
+## 8. フィードバックの数理プレビュー
+
+{@body const [reinforce,setReinforce]=DIL.useState(0.25)}
+{@body const [constraint,setConstraint]=DIL.useState(0.18)}
+{@body const [shock,setShock]=DIL.useState(30)}
+{@body const series=DIL.useMemo(()=>{let x=30;return Array.from({length:101},(_,i)=>{if(i===30)x*=1-shock/100;const y=x;x=Math.max(0,x+reinforce*x*(1-x/200)-constraint*x);return {x:i,y}})},[reinforce,constraint,shock])}
+<card gap={3}>
+  <title>自己強化と抑制による文明発展</title>
+  <row><label>自己強化係数</label><spacer/><text tabularNums={true}>{reinforce.toFixed(2)}</text></row>
+  <slider min={0} max={0.6} step={0.01} value={reinforce} onChange={setReinforce}/>
+  <row><label>抑制係数</label><spacer/><text tabularNums={true}>{constraint.toFixed(2)}</text></row>
+  <slider min={0} max={0.6} step={0.01} value={constraint} onChange={setConstraint}/>
+  <row><label>30年目の外部衝撃</label><spacer/><text>{shock}%減少</text></row>
+  <slider min={0} max={95} step={5} value={shock} onChange={setShock}/>
+  <svg viewBox="0 0 340 200" width="100%">
+    {#each [0,50,100,150,200] as v}
+      <line x1="35" y1={170-v*.75} x2="325" y2={170-v*.75} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={174-v*.75} fontSize="9" textAnchor="end" fill="currentColor">{v}</text>
+    {/each}
+    <line x1="122" x2="122" y1="20" y2="170" stroke="#b68b83" strokeDasharray="4 3"/>
+    <text x="128" y="15" fontSize="10" fill="#b68b83">外部衝撃</text>
+    <path d={series.map((p,i)=>`${i===0?"M":"L"}${35+p.x*2.9} ${170-p.y*.75}`).join(" ")} fill="none" stroke="#729d91" strokeWidth="2.5"/>
+    {#each [0,25,50,75,100] as t}
+      <text x={35+t*2.9} y="188" fontSize="10" fill="currentColor" textAnchor="middle">{t}年</text>
+    {/each}
+  </svg>
+  <grid columns={2}>
+    <grid-item><caption>初期文明能力</caption><title size="xl">30.0</title></grid-item>
+    <grid-item><caption>100年後の文明能力</caption><title size="xl">{series[100].y.toFixed(1)}</title></grid-item>
+  </grid>
+  <button variant="outline" size="sm" onClick={()=>{setReinforce(.25);setConstraint(.18);setShock(30)}}>初期値に戻す</button>
+  <caption>説明用の簡易数理モデルです。200という収容尺度はこの例だけの設定であり、CIVITASの文明能力に固定上限を設けるものではありません。</caption>
+</card>
+
+実際のCIVITASでは、自己強化係数も抑制係数も、人口、技術、財政、制度、環境などによって変動します。
+
+---
+
+## 9. 資源競合の統合処理
+
+例えば、ある国家に100万人の労働可能人口が存在するとします。
+
+農業、工業、軍事、医療、教育、研究などの各モデルが、独立して労働力を要求します。
+
+{@body const [workers,setWorkers]=DIL.useState(100)}
+{@body const [military,setMilitary]=DIL.useState(15)}
+{@body const [research,setResearch]=DIL.useState(10)}
+{@body const requests=[{n:"農業",v:30,c:"#729d91"},{n:"工業",v:25,c:"#b89b63"},{n:"商業・行政",v:20,c:"#7896b5"},{n:"医療・教育",v:15,c:"#9b83b8"},{n:"軍事",v:military,c:"#b68b83"},{n:"研究",v:research,c:"#8b9ab5"}]}
+{@body const total=requests.reduce((s,p)=>s+p.v,0)}
+{@body const ratio=Math.min(1,workers/total)}
+<card gap={3}>
+  <title>労働力の資源競合</title>
+  <row><label>利用可能労働人口</label><spacer/><text>{workers}万人</text></row>
+  <slider min={50} max={150} step={5} value={workers} onChange={setWorkers}/>
+  <row><label>軍事動員要求</label><spacer/><text>{military}万人</text></row>
+  <slider min={0} max={60} step={5} value={military} onChange={setMilitary}/>
+  <row><label>研究人材要求</label><spacer/><text>{research}万人</text></row>
+  <slider min={0} max={40} step={5} value={research} onChange={setResearch}/>
+  <divider/>
+  <row><caption>総要求人口</caption><spacer/>**{total}万人**</row>
+  <row><caption>未充足人口</caption><spacer/><text color={total>workers?"danger":"success"} weight="medium">{Math.max(0,total-workers)}万人</text></row>
+  <box direction="row" height="24px" radius="md" clip={true} gap={0} background="surface-tertiary">
+    {#each requests as p}
+      <box background={p.c} width={`${p.v*ratio/workers*100}%`}/>
+    {/each}
+  </box>
+  {#each requests as p}
+    <row>
+      <box size="10px" background={p.c} radius="sm"/>
+      <text size="sm">{p.n}</text><spacer/>
+      <text size="sm" tabularNums={true}>{(p.v*ratio).toFixed(1)} / {p.v}万人</text>
+    </row>
+  {/each}
+  <caption>比例配分を用いた説明例です。実装では政治制度、国家予算、雇用市場、緊急性、住民の職業選択などを考慮します。</caption>
+</card>
+
+軍事モデルが先に実行されたという理由だけで、すべての労働力を取得することは禁止します。
+
+同じ仕組みを土地、資金、食糧、エネルギー、物流、医療設備などにも適用します。
+
+## 10. 複数モデルによる歴史の創発
+
+仮に、強大な帝国が長期戦争に突入した場合を考えます。
+
+<box border radius="lg" padding={2} gap={2}>
+  <svg viewBox="0 0 340 365" width="100%">
+    <defs><marker id="im3d" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#929292"/></marker></defs>
+    {#each [[170,38,83,65],[170,38,257,65],[83,103,83,130],[257,103,257,130],[83,168,170,195],[257,168,170,195],[170,233,83,260],[170,233,257,260],[83,298,83,325],[257,298,257,325]] as p}
+      <line x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} stroke="#929292" strokeWidth="1.5" markerEnd="url(#im3d)"/>
+    {/each}
+    {#each [{x:100,y:0,t:"長期戦争",s:"SM-13",c:"#b68b83"},{x:13,y:65,t:"軍事支出増加",s:"SM-06",c:"#b89b63"},{x:187,y:65,t:"労働力減少",s:"SM-03",c:"#729d91"},{x:13,y:130,t:"公共支出削減",s:"SM-07",c:"#7896b5"},{x:187,y:130,t:"産業生産低下",s:"SM-05",c:"#b89b63"},{x:100,y:195,t:"生活水準悪化",s:"複数モデル",c:"#929292"},{x:13,y:260,t:"政治的不満",s:"SM-08",c:"#9b83b8"},{x:187,y:260,t:"地方自治拡大",s:"SM-14",c:"#7896b5"},{x:13,y:325,t:"制度改革・革命",s:"",c:"#9b83b8"},{x:187,y:325,t:"分権・国家分裂",s:"",c:"#b68b83"}] as p}
+      <rect x={p.x} y={p.y} width="140" height="38" rx="6" fill={p.c} fillOpacity=".14" stroke={p.c}/>
+      <text x={p.x+70} y={p.y+(p.s?15:23)} fontSize="11" fontWeight="bold" textAnchor="middle" fill="currentColor">{p.t}</text>
+      <text x={p.x+70} y={p.y+29} fontSize="9" textAnchor="middle" fill="currentColor">{p.s}</text>
+    {/each}
+  </svg>
+  <caption>起こり得る因果経路の一例。各矢印は必然的な結果ではありません。</caption>
+</box>
+
+一方で、この帝国には別の歴史もあり得ます。
+
+外国からの借款によって財政が維持される。戦時研究から新技術が生まれる。宗教共同体が公共サービスを補完する。地方自治を認めることで連邦国家へ移行する。
+
+このように、**歴史の原因は設計しますが、歴史の結末は設計しません。**
+
+## 11. 数値的安定性と歴史的安定性の分離
+
+CIVITASでは以下を明確に区別します。
+
+| 防止する現象 | 許容する現象 |
+|---|---|
+| 人口が負数になる | 人口の急減 |
+| 存在しない資金の支出 | 財政破綻 |
+| 計算上の無限ループ | 長期間の政治的混乱 |
+| 物資の二重計上 | 深刻な物資不足 |
+| 数値の異常発散 | ハイパーインフレーション |
+| 解決不能な循環参照 | 文明の興隆・衰退の循環 |
+
+数値的に安定したプログラムが、歴史的にも安定した世界を生成する必要はありません。
+
+以前のCIVITASで見られた特定思想による世界独占についても、人工的な思想別国家数制限で解決するのではなく、発生原因となるフィードバックや係数を検証します。
+
+## 12. モデル間依存関係の検証
+
+実装後は、単体試験に加えて次の統合試験を行います。
+
+| 試験 | 主な確認内容 |
+|---|---|
+| 大疫病 | 人口・労働・財政・王位継承 |
+| 世界大戦 | 軍事・産業・金融・外交 |
+| 金融恐慌 | 信用・雇用・政治・国際波及 |
+| 帝国分裂 | 供給網・通貨・民族・主権 |
+| 資源枯渇 | 産業転換・財政・人口移動 |
+| 文明崩壊 | 辺境・知識保存・文化継承 |
+| 産業革命 | 技術・生産・階級・環境 |
+| 文化復興 | 文化財・民族意識・外交 |
+| 長期平和 | 軍事負担・経済・社会統合 |
+| 10,000年実行 | 保存則・再現性・創発性 |
+
+各試験は特定の歴史結果が発生することを合格条件とするのではなく、状態変化の整合性と因果関係の妥当性を評価します。
+
+---
+
+# IM-03 正式仕様選択
+
+<card gap={3}>
+  <row><title size="lg">IM-03 採用項目</title><spacer/><text color="secondary" tabularNums={true}>{selected.length} / {all.length}</text></row>
+  <box height="7px" background="surface-tertiary" radius="full"><box height="100%" width={`${selected.length/all.length*100}%`} background="#7896b5" radius="full"/></box>
+  <row wrap="wrap">
+    <button size="sm" variant="outline" onClick={()=>setSelected(all)}>全項目採用</button>
+    <button size="sm" variant="outline" onClick={()=>setSelected([])}>全解除</button>
+    <button size="sm" variant="ghost" onClick={()=>setExpanded(expanded.length===groups.length?[]:groups.map(g=>g[0]))}>{expanded.length===groups.length?"折りたたむ":"すべて展開"}</button>
+  </row>
+  {#each groups as g}
+    <divider/>
+    <row align="center">
+      <checkbox checked={g[1].every(p=>selected.includes(p))} onChange={v=>setSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+      <pressable flex={1} onClick={()=>setExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+        <row>
+          <box flex={1} gap={1}>**{g[0]}**<caption>{g[1].filter(p=>selected.includes(p)).length} / {g[1].length} 項目</caption></box>
+          <icon name={expanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/>
+        </row>
+      </pressable>
+    </row>
+    {#if expanded.includes(g[0])}
+      <box padding={2} gap={2}>
+        {#each g[1] as p}
+          <checkbox checked={selected.includes(p)} onChange={v=>setSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p.split("=")[0]}<caption>{p.split("=")[1]}</caption></checkbox>
+        {/each}
+      </box>
+    {/if}
+  {/each}
+  <divider/>
+  <button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-03："+all.filter(p=>selected.includes(p)).join("、")+"。"+(selected.length===all.length?"全":"選択した")+selected.length+"項目を採用し、IM-04 資源配分・保存則・トランザクション管理の設計に進みましょう。")}>{selected.length}項目を採用してIM-04へ進む</button>
+</card>
+
+今回の反復計算方式、減衰係数、依存グラフ管理方式は新規の実装設計案です。数理プレビューは説明用であり、18モデルを統合した実機試験ではありません。GitHub上のゲームもまだ変更していません。
+
+---
+
+## PHASE 4 進捗状況
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"IM-01",t:"全体統合アーキテクチャ",s:2},{n:"IM-02",t:"時間管理・実行スケジューラー",s:2},{n:"IM-03",t:"モデル間依存関係・循環処理",s:1},{n:"IM-04",t:"資源配分・保存則・トランザクション",s:0},{n:"IM-05",t:"世界初期化・地理データ生成",s:0},{n:"IM-06",t:"乱数・決定論・再現性",s:0},{n:"IM-07",t:"データ保存・歴史アーカイブ",s:0},{n:"IM-08",t:"計算性能・長期実行最適化",s:0},{n:"IM-09",t:"UI・地図・観測インターフェース",s:0},{n:"IM-10",t:"検証・実装工程・リリース管理",s:0}] as p}
+    <row align="center">
+      <icon name={p.s===2?"check-circle-filled":p.s===1?"circle-dot":"circle"} color={p.s===2?"success":p.s===1?"#7896b5":"secondary"} size="lg"/>
+      <text color="secondary" size="xs">{p.n}</text>
+      <box flex={1}><text weight={p.s===1?"medium":"normal"} color={p.s===0?"secondary":"default"}>{p.t}</text></box>
+      {#if p.s===1}<caption>承認待ち</caption>{/if}
+    </row>
+  {/each}
+  <divider/>
+  <caption>統合実装設計の承認済み進捗：2 / 10（20%）。実装進捗とは別です。IM-04以降の工程構成は現時点の提案です。</caption>
+</box>
+
+次回のIM-04では、人口・土地・物資・貨幣・設備の保存則を横断的に統合します。
+
+国家が戦争を始めるにも、大学を建設するにも、辺境を復興するにも、必ず実際の資源が必要になる仕組みです。CIVITASの世界に経済的・物理的な実在感を持たせるための設計になります。

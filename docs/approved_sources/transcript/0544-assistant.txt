@@ -1,0 +1,1081 @@
+# CIVITAS — DS-09 通貨・金融・財政・資産
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-08 全45項目確定**
+  <spacer/>
+  <caption>詳細設計 9 / 14</caption>
+</row>
+<box height={6} radius="full" background="surface-tertiary"><box height="100%" width="64.29%" radius="full" background="#729bc9"/></box>
+
+今回は、CIVITASの経済システムの中でも特に重要な部分です。
+
+これまで設計してきた人口、産業、企業、交易、国家、王朝に、貨幣と信用という新しい経済的な力を接続します。
+
+領土をほとんど持たない都市国家が金融によって巨大帝国を従属させたり、戦争を契機として貨幣が普及したり、国家の分裂によって通貨危機が発生したりする世界を目指します。
+
+**経済的覇権は、領土的覇権や軍事的覇権とは独立して成立できるものとします。**
+
+---
+
+## 1. 経済の三層構造
+
+<card gap={2}>
+  <svg viewBox="0 0 340 290" width="100%">
+    {#each [{y:10,n:"金融経済",s:"銀行・信用・株式・債券・資産",c:"#8e7cae"},{y:110,n:"貨幣経済",s:"通貨・価格・賃金・決済・為替",c:"#b99a54"},{y:210,n:"実体経済",s:"人口・資源・生産・消費・物流",c:"#6fa68e"}] as p}
+      <rect x="20" y={p.y} width="300" height="70" rx="8" fill={p.c} fillOpacity=".14" stroke={p.c}/>
+      <text x="170" y={p.y+26} fontSize="16" fontWeight="bold" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <text x="170" y={p.y+49} fontSize="11" textAnchor="middle" fill="currentColor">{p.s}</text>
+    {/each}
+    <g stroke="currentColor" strokeOpacity=".5" fill="none" strokeWidth="1.5">
+      <path d="M100 80 V110 l-5 -6 M100 110 l5 -6 M240 110 V80 l-5 6 M240 80 l5 6"/>
+      <path d="M100 180 V210 l-5 -6 M100 210 l5 -6 M240 210 V180 l-5 6 M240 180 l5 6"/>
+    </g>
+    <g fontSize="10" fill="currentColor" textAnchor="middle">
+      <text x="170" y="99">資金供給・収益</text>
+      <text x="170" y="199">購買・所得</text>
+    </g>
+  </svg>
+</card>
+
+三層は相互に影響しますが、同じ指標では管理しません。
+
+例えば、工業生産がほとんど増えていないにもかかわらず株価が急上昇することや、金融危機が発生しても農業生産が維持されることを許容します。
+
+## 2. 貨幣の自然発生
+
+文明の開始時点では、中央銀行も法定通貨も存在しない状態を基本とします。
+
+<box border radius="lg" padding={3} align="center" gap={1}>
+  {#each ["物々交換・贈与・信用取引","穀物・塩・貴金属などの商品貨幣","商人・宗教施設による預り証","鋳造貨幣・地域通貨","銀行券・国家紙幣","法定通貨・信用貨幣","電子的決済・デジタル通貨"] as n,i}
+    <box background="surface" radius="md" padding={2} width="100%" align="center">{n}</box>
+    {#if i<6}<icon name="arrow-down" color="secondary" size="sm"/>{/if}
+  {/each}
+  <caption>想定される発展経路の一例。固定された発展順序ではありません。</caption>
+</box>
+
+貨幣の成立には、交易規模、徴税、軍事費、商人間の信用、財産保存の需要、発行主体への信頼などが関係します。
+
+国家より先に商人や宗教組織が貨幣を発行することも可能です。
+
+## 3. 通貨の独立管理
+
+### Currency
+
+| 属性名 | 管理内容 |
+|---|---|
+| `currencyId` | 通貨の永久ID |
+| `issuerId` | 発行主体 |
+| `originTime` | 発行開始時点 |
+| `currencyType` | 商品貨幣・金属・信用貨幣など |
+| `unitName` | 通貨単位 |
+| `backingAssetRelations` | 裏付け資産 |
+| `issuanceRuleId` | 発行制度 |
+| `convertibilityRules` | 兌換条件 |
+| `legalTenderRelations` | 法定通貨としての地位 |
+| `acceptanceRelations` | 地域別・主体別の受容 |
+| `parentCurrencyIds` | 旧通貨・派生元 |
+| `status` | 流通・休止・廃止など |
+
+国家と通貨を一対一で対応させません。
+
+国家が滅亡しても、その通貨が交易圏内で信用され続けることがあります。
+
+## 4. 複数通貨の並存
+
+<card gap={3}>
+  <title>ある帝国の通貨流通構成</title>
+  <Chart content={{"chartType":"pie","nameKey":"currency","valueKey":"share","data":[{"currency":"帝国公式通貨","share":45},{"currency":"ポルト商業通貨","share":30},{"currency":"地方銀行券","share":15},{"currency":"旧王国貨幣","share":7},{"currency":"その他","share":3}]}}/>
+  <caption>決済額に占める各通貨の割合。架空の例です。</caption>
+</card>
+
+以下を独立管理します。
+
+| 指標 | 意味 |
+|---|---|
+| 法定通貨 | 法律上認められた通貨 |
+| 決済通貨 | 実際の取引で使用される通貨 |
+| 計算単位 | 商品価格を表示する通貨 |
+| 貯蓄通貨 | 財産保存に使用される通貨 |
+| 納税通貨 | 税の支払いに使用される通貨 |
+| 準備通貨 | 国家や銀行が保有する通貨 |
+
+自国通貨が存在していても、国民が外国通貨で貯蓄し、商人が外国通貨で取引するような状態を表現できます。
+
+---
+
+## 5. 金融資産と実物資産
+
+資産を八種類の基本分類に分けます。
+
+<grid columns={2} gap={2}>
+  {#each [["banknote","貨幣・預金"],["map","土地・不動産"],["factory","生産設備"],["package","商品・在庫"],["chart-line","株式・持分"],["file-text","債券・貸付債権"],["gem","貴金属・文化財"],["book-open","知的財産・経済的権利"]] as p}
+    <grid-item>
+      <box border radius="md" padding={3} align="center">
+        <icon name={p[0]} size="xl" color="secondary"/>
+        <text size="sm">{p[1]}</text>
+      </box>
+    </grid-item>
+  {/each}
+</grid>
+
+資産の物理的存在、法的所有権、利用権、収益権、担保権、市場価格を分離します。
+
+例えば、王朝が滅亡しても王宮という建物は残り、その所有権だけが新政府に移転することがあります。
+
+### Asset
+
+| 属性名 | 管理内容 |
+|---|---|
+| `assetId` | 資産ID |
+| `assetType` | 資産分類 |
+| `underlyingEntityId` | 土地・設備・企業などの参照 |
+| `ownerRelations` | 所有権 |
+| `beneficiaryRelations` | 収益権 |
+| `usageRelations` | 利用権 |
+| `collateralRelations` | 担保権 |
+| `valuationRelations` | 資産評価 |
+| `originEventId` | 資産成立事件 |
+| `status` | 現存・消滅・係争など |
+
+DS-08の工場や商品を金融システム内に複製せず、共通IDで参照します。
+
+## 6. 資産評価の独立性
+
+同一の資産について、複数の評価額を許容します。
+
+| 評価方法 | 意味 |
+|---|---|
+| 取得価格 | 購入時の価格 |
+| 帳簿価格 | 会計上の評価額 |
+| 市場価格 | 現在の取引価格 |
+| 本源的価値 | 将来収益などに基づく推定価値 |
+| 担保評価額 | 金融機関による評価 |
+| 清算価値 | 強制売却時の推定回収額 |
+| 文化的価値 | 歴史・宗教・文化上の価値 |
+
+文化的価値は必ずしも貨幣換算しません。
+
+また、本源的価値は唯一の絶対的な正解ではなく、評価主体の情報や将来予測によって異なるものとします。
+
+---
+
+## 7. 複式簿記と金融台帳
+
+今回の設計で最も重要な原則の一つです。
+
+**すべての金融取引を、資産・負債・純資産の整合性が維持される形で記録します。**
+
+\[
+資産=負債+純資産
+\]
+
+### FinancialAccount
+
+| 属性名 | 管理内容 |
+|---|---|
+| `accountId` | 勘定ID |
+| `holderId` | 勘定保有主体 |
+| `accountType` | 資産・負債・純資産・収益・費用 |
+| `currencyId` | 記帳通貨 |
+| `balance` | 残高 |
+| `institutionId` | 管理金融機関 |
+| `restrictionRelations` | 凍結・担保・使用制限 |
+| `status` | 有効・凍結・閉鎖 |
+
+### LedgerTransaction
+
+| 属性名 | 管理内容 |
+|---|---|
+| `transactionId` | 取引ID |
+| `time` | 取引時点 |
+| `postingEntries` | 借方・貸方の記帳 |
+| `counterpartyIds` | 取引相手 |
+| `contractId` | 根拠となる契約 |
+| `settlementStatus` | 決済状態 |
+| `originEventId` | 関連事件 |
+
+金融取引の記帳と、実物商品の移動を接続します。ただし、売買契約成立と実際の決済、商品の引渡しは異なる時点に発生できます。
+
+## 8. 銀行の自然発生
+
+銀行は以下のような主体から自然に成立できます。
+
+| 起源 | 主な機能 |
+|---|---|
+| 商家 | 商業融資・為替 |
+| 宗教施設 | 財産保管・慈善融資 |
+| 貴金属保管業 | 預り証・決済 |
+| 地域共同体 | 相互扶助・信用組合 |
+| 王室・国家 | 財政融資・貨幣発行 |
+| 民間企業 | 預金・融資・投資 |
+| 国際組織 | 開発金融・国際決済 |
+
+銀行は国家の付属機関ではなく、独立した金融主体として管理します。
+
+### FinancialInstitution
+
+| 属性名 | 管理内容 |
+|---|---|
+| `institutionId` | 金融機関ID |
+| `enterpriseId` | 企業データ参照 |
+| `institutionType` | 金融機関の種類 |
+| `jurisdictionIds` | 営業管轄 |
+| `depositAccountIds` | 預金勘定 |
+| `loanContractIds` | 貸付契約 |
+| `reserveAccountIds` | 準備資産 |
+| `capitalAccounts` | 自己資本 |
+| `settlementRelations` | 決済網 |
+| `regulatoryRelations` | 金融規制 |
+| `status` | 営業・危機・破綻など |
+
+---
+
+## 9. 信用創造
+
+銀行は既存の貨幣を貸し出すだけでなく、制度が発展すれば貸付によって預金通貨を創造できるものとします。
+
+{@body const [loan,setLoan]=DIL.useState(300)}
+<card gap={3}>
+  <title>銀行の信用創造モデル</title>
+  <caption>当初の銀行資産1,000、預金900、自己資本100と仮定します。</caption>
+  <row><label>新規貸出額</label><spacer/>{loan} G</row>
+  <slider min={0} max={1000} step={50} value={loan} onChange={setLoan}/>
+  <grid columns={2} gap={3}>
+    {#each [{n:"貸出前",l:0},{n:"貸出後",l:loan}] as p}
+      <grid-item>
+        <box gap={2}>
+          **{p.n}**
+          <row height="165px" gap={2} align="end">
+            <box flex={1} height={`${(1000+p.l)/2000*100}%`} gap={0}>
+              <box background="#729bc9" height={`${p.l/(1000+p.l)*100}%`}/>
+              <box background="#6fa68e" flex={1}/>
+            </box>
+            <box flex={1} height={`${(1000+p.l)/2000*100}%`} gap={0}>
+              <box background="#b99a54" height={`${100/(1000+p.l)*100}%`}/>
+              <box background="#8e7cae" flex={1}/>
+            </box>
+          </row>
+          <row justify="between"><caption>資産</caption><caption>負債・資本</caption></row>
+          <row justify="between"><text weight="medium">{(1000+p.l).toLocaleString()}</text><text weight="medium">{(1000+p.l).toLocaleString()}</text></row>
+        </box>
+      </grid-item>
+    {/each}
+  </grid>
+  <row wrap="wrap">
+    {#each [["既存資産","#6fa68e"],["新規貸付","#729bc9"],["預金","#8e7cae"],["自己資本","#b99a54"]] as p}
+      <row gap={1}><box size="10px" background={p[1]}/><caption>{p[0]}</caption></row>
+    {/each}
+  </row>
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>新たに創造された預金</caption><title size="xl">+{loan} G</title></grid-item>
+    <grid-item><caption>銀行の自己資本</caption><title size="xl">100 G</title></grid-item>
+  </grid>
+  <caption>貸出実行直後の簡易貸借対照表。実際の融資は自己資本規制、流動性、信用リスクなどの制約を受けます。</caption>
+</card>
+
+貨幣量は固定しませんが、無制限に信用を創造できるわけでもありません。
+
+元本返済による預金通貨の減少、貸倒れによる銀行自己資本の毀損も区別して処理します。
+
+## 10. 融資と信用評価
+
+### LoanContract
+
+| 属性名 | 管理内容 |
+|---|---|
+| `loanId` | 貸付契約ID |
+| `lenderId` | 貸主 |
+| `borrowerId` | 借主 |
+| `currencyId` | 借入通貨 |
+| `principal` | 当初元本 |
+| `outstandingPrincipal` | 未返済元本 |
+| `interestRule` | 金利条件 |
+| `maturityTime` | 満期 |
+| `repaymentSchedule` | 返済予定 |
+| `collateralIds` | 担保 |
+| `guarantorIds` | 保証主体 |
+| `seniority` | 弁済順位 |
+| `status` | 正常・延滞・再編・債務不履行 |
+
+信用評価には、返済能力、保有資産、所得、過去の返済履歴、政治的安定性、通貨リスク、保証、担保などを使用します。
+
+王室、国家、商人、企業、自治共同体、亡命政府なども借入主体になれます。
+
+## 11. 銀行危機と取り付け騒ぎ
+
+{@body const [withdraw,setWithdraw]=DIL.useState(25)}
+{@body const [liquid,setLiquid]=DIL.useState(15)}
+{@body const [support,setSupport]=DIL.useState(5)}
+<card gap={3}>
+  <title>銀行の流動性危機</title>
+  <caption>預金総額を100とした場合</caption>
+  {#each [{n:"預金引出要求",v:withdraw,f:setWithdraw},{n:"利用可能な流動資産",v:liquid,f:setLiquid},{n:"緊急融資・外部支援",v:support,f:setSupport}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}%</row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <row align="center">
+    <box flex={1}><caption>即時決済資金の不足</caption><title size="2xl" color={withdraw>liquid+support?"danger":"success"}>{Math.max(0,withdraw-liquid-support)}%</title></box>
+    <box flex={1}><caption>流動性の状態</caption><text weight="medium">{withdraw>liquid+support?"資金不足":"引出対応可能"}</text></box>
+  </row>
+  <caption>流動性のみを示す簡易モデル。資産超過・債務超過の判定とは別です。</caption>
+</card>
+
+銀行が十分な資産を持っていても、短期的に現金を確保できなければ破綻する可能性があります。
+
+流動性危機と債務超過を分離し、銀行間の連鎖破綻も許容します。
+
+---
+
+## 12. 中央銀行の成立
+
+中央銀行はすべての国家に最初から存在するものではありません。
+
+貨幣発行、銀行間決済、政府財政、金融危機対応などの必要性から成立します。
+
+### CentralBank
+
+| 属性名 | 管理内容 |
+|---|---|
+| `centralBankId` | 中央銀行ID |
+| `currencyRelations` | 管理通貨 |
+| `jurisdictionIds` | 管轄国家・地域 |
+| `mandateProfile` | 政策目的 |
+| `independenceProfile` | 政府からの独立性 |
+| `policyRate` | 政策金利 |
+| `reserveRequirements` | 準備制度 |
+| `assetPortfolioIds` | 保有資産 |
+| `foreignReserveIds` | 外貨準備 |
+| `emergencyLendingRules` | 緊急融資制度 |
+
+中央銀行の政策目的も文明によって異なります。
+
+- 物価安定
+- 雇用維持
+- 為替安定
+- 金融システム安定
+- 経済成長
+- 国家財政支援
+- 通貨への信頼維持
+
+これらの目的が互いに競合することもあります。
+
+## 13. 金融政策と実体経済
+
+<card gap={2}>
+  <svg viewBox="0 0 340 280" width="100%">
+    <g stroke="currentColor" strokeOpacity=".4" fill="none">
+      <path d="M170 48 V70 H80 V90 M170 70 H260 V90 M80 128 V150 M260 128 V150 M80 188 V210 H170 V230 M260 188 V210 H170"/>
+    </g>
+    {#each [{x:170,y:29,n:"金融緩和",c:"#8e7cae"},{x:80,y:109,n:"借入費用低下",c:"#729bc9"},{x:260,y:109,n:"信用供給拡大",c:"#729bc9"},{x:80,y:169,n:"設備投資・消費",c:"#6fa68e"},{x:260,y:169,n:"資産価格上昇",c:"#b99a54"},{x:170,y:249,n:"成長・物価・債務増加",c:"#ad7972"}] as p}
+      <rect x={p.x-73} y={p.y-19} width="146" height="38" rx="5" fill={p.c} fillOpacity=".16" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>金融緩和の伝達経路の一例。効果の方向・大きさは経済状況によって変わります。</caption>
+</card>
+
+金融政策が必ず景気回復をもたらすとは限りません。
+
+銀行の貸出姿勢、企業の投資需要、国民の将来予測、既存債務などによって、政策効果が弱まることもあります。
+
+---
+
+## 14. 為替市場
+
+異なる通貨が成立すれば、交換需要によって為替市場が自然に形成されます。
+
+### ExchangeRateObservation
+
+| 属性名 | 管理内容 |
+|---|---|
+| `baseCurrencyId` | 基準通貨 |
+| `quoteCurrencyId` | 相手通貨 |
+| `marketId` | 為替市場 |
+| `exchangeRate` | 交換比率 |
+| `transactionVolume` | 取引量 |
+| `spread` | 売買価格差 |
+| `time` | 観測時点 |
+| `rateType` | 市場・公式・非公式など |
+
+為替制度には、変動相場、固定相場、管理変動相場、通貨バスケット連動、共通通貨などを許容します。
+
+公式為替と実際の市場為替が乖離することもあります。
+
+## 15. 為替変動による経済ショックの吸収
+
+以前検討した、為替が国家間の経済ショックを吸収する仕組みをCIVITASにも取り入れます。
+
+{@body const [fx,setFx]=DIL.useState(100)}
+<card gap={3}>
+  <title>通貨価値変動シミュレーター</title>
+  <caption>基準為替：外国通貨1単位＝自国通貨100単位</caption>
+  <row><label>現在の為替レート</label><spacer/>{fx}</row>
+  <slider min={50} max={200} step={5} value={fx} onChange={setFx}/>
+  <text color="secondary" size="sm">{fx>100?"自国通貨安":fx<100?"自国通貨高":"基準為替"}</text>
+  <divider/>
+  {#each [{n:"輸入商品の国内価格",v:fx},{n:"輸出商品の外国通貨建て価格指数",v:10000/fx},{n:"外貨建て債務の国内通貨換算額",v:fx},{n:"外貨収入の国内通貨換算額",v:fx}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/><text tabularNums={true}>{p.v.toFixed(1)}</text></row>
+      <box height="13px" radius="sm" background="surface-tertiary">
+        <box height="100%" width={`${p.v/2}%`} background="#729bc9"/>
+      </box>
+    </box>
+  {/each}
+  <caption>基準指数100。外国価格・国内価格・契約数量が一定で、為替変動が完全に反映される場合の比較です。</caption>
+</card>
+
+通貨安によって輸出産業が競争力を回復する一方、輸入食糧やエネルギー、外貨建て債務の負担が増加します。
+
+その国家がどのような産業構造を持つかによって、同じ通貨安でも経済への影響は異なります。
+
+## 16. 国際通貨と金融覇権
+
+国際通貨としての地位は、軍事力だけでは決定しません。
+
+<card gap={3}>
+  <title>国際通貨の評価要素</title>
+  {#each [{n:"発行主体への信頼",v:95},{n:"国際交易での利用",v:90},{n:"金融市場の流動性",v:85},{n:"物価・通貨価値の安定性",v:80},{n:"決済網の普及",v:92},{n:"法制度・財産権の信頼性",v:88},{n:"安全資産の供給能力",v:75},{n:"政治・外交的影響力",v:45}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/>{p.v}</row>
+      <box height="10px" radius="sm" background="surface-tertiary"><box height="100%" width={`${p.v}%`} background="#8e7cae"/></box>
+    </box>
+  {/each}
+  <caption>架空の商業都市国家の評価例。八評価軸の重みは数理設計段階で決定します。</caption>
+</card>
+
+ポルトのような小規模商業都市国家が発行する通貨が、世界の交易通貨や準備通貨になることを許容します。
+
+逆に、帝国の財政悪化や通貨信用の低下によって、国際通貨としての地位を失うこともあります。
+
+---
+
+## 17. 国家財政
+
+国家財政は実体経済とは独立した台帳を持ちます。
+
+### FiscalAccount
+
+| 属性名 | 管理内容 |
+|---|---|
+| `fiscalAccountId` | 財政主体ID |
+| `governmentId` | 管理政府 |
+| `currencyId` | 会計通貨 |
+| `revenueAccounts` | 歳入 |
+| `expenditureAccounts` | 歳出 |
+| `treasuryAssets` | 財政資産 |
+| `debtRelations` | 公的債務 |
+| `transferRelations` | 地方・国外への財政移転 |
+| `budgetPolicyId` | 予算政策 |
+| `fiscalPeriod` | 会計期間 |
+
+中央政府、地方政府、国際組織、自治共同体、亡命政府も、それぞれ独立した財政主体となれます。
+
+## 18. 税制
+
+税制は文明の発展や政治思想に応じて変化します。
+
+| 税の種類 | 課税対象 |
+|---|---|
+| 人頭税 | 人口 |
+| 土地税 | 土地・領地 |
+| 農産物税 | 農業生産 |
+| 所得税 | 個人所得 |
+| 法人税 | 企業利益 |
+| 消費税 | 消費・取引 |
+| 関税 | 国際交易 |
+| 財産税 | 保有資産 |
+| 相続税 | 資産承継 |
+| 資源税 | 天然資源採取 |
+
+初期文明では貨幣による徴税だけでなく、現物納税や労役による負担も許容します。
+
+法定税率と実際の徴税能力を分離します。中央政府が高い税率を設定していても、辺境地域から徴税できるとは限りません。
+
+## 19. 国家予算
+
+{@body const [rev,setRev]=DIL.useState(100)}
+{@body const [mil,setMil]=DIL.useState(30)}
+{@body const [publicExp,setPublicExp]=DIL.useState(35)}
+{@body const [invest,setInvest]=DIL.useState(25)}
+{@body const [interest,setInterest]=DIL.useState(15)}
+{@body const totalExp=mil+publicExp+invest+interest}
+<card gap={3}>
+  <title>国家財政シミュレーター</title>
+  <caption>各数値は架空の年間財政額です。</caption>
+  {#each [{n:"歳入",v:rev,f:setRev,max:200},{n:"軍事・治安費",v:mil,f:setMil,max:100},{n:"行政・福祉・教育費",v:publicExp,f:setPublicExp,max:100},{n:"インフラ・産業投資",v:invest,f:setInvest,max:100},{n:"債務利払い",v:interest,f:setInterest,max:100}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}</row>
+      <slider min={0} max={p.max} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>基礎的財政収支</caption><title size="xl">{rev-totalExp+interest>=0?"+":""}{rev-totalExp+interest}</title></grid-item>
+    <grid-item><caption>利払い込み財政収支</caption><title size="xl" color={rev-totalExp<0?"danger":"success"}>{rev-totalExp>=0?"+":""}{rev-totalExp}</title></grid-item>
+  </grid>
+  <row gap={0} height="18px" radius="sm" clip={true}>
+    {#each [{v:mil,c:"#ad7972"},{v:publicExp,c:"#729bc9"},{v:invest,c:"#6fa68e"},{v:interest,c:"#b99a54"}] as p}
+      <box width={`${p.v/Math.max(1,totalExp)*100}%`} background={p.c}/>
+    {/each}
+  </row>
+  <row wrap="wrap">
+    {#each [["軍事","#ad7972"],["行政等","#729bc9"],["投資","#6fa68e"],["利払い","#b99a54"]] as p}
+      <row gap={1}><box size="9px" background={p[1]}/><caption>{p[0]}</caption></row>
+    {/each}
+  </row>
+</card>
+
+軍事費を増加させれば、短期的には軍事力を強化できます。しかし、教育、インフラ、医療への支出が圧迫されれば、長期的な文明発展能力が低下する可能性があります。
+
+## 20. 国債と公的債務
+
+国債は戦争、災害、公共事業、経済危機などの資金需要から自然に成立します。
+
+### DebtInstrument
+
+| 属性名 | 管理内容 |
+|---|---|
+| `instrumentId` | 債券ID |
+| `issuerId` | 発行主体 |
+| `holderRelations` | 債券保有者 |
+| `currencyId` | 発行通貨 |
+| `faceValue` | 額面 |
+| `couponRule` | 利払い条件 |
+| `maturityTime` | 償還期限 |
+| `collateralRelations` | 担保 |
+| `seniority` | 弁済順位 |
+| `marketPriceHistory` | 市場価格履歴 |
+| `defaultStatus` | 債務履行状態 |
+
+国債を保有する外国政府、銀行、宗教組織、商家、個人は、その国家の債権者になります。
+
+債務残高と財政赤字を混同せず、国債の発行・償還・借換えも管理します。
+
+---
+
+## 21. 国家債務の持続可能性
+
+{@body const [debt,setDebt]=DIL.useState(150)}
+{@body const [rate,setRate]=DIL.useState(5)}
+{@body const [growth,setGrowth]=DIL.useState(2)}
+{@body const [primary,setPrimary]=DIL.useState(-2)}
+{@body const debtPath=Array.from({length:11}).reduce((a,_,i)=>[...a,i===0?debt:a[i-1]*(1+rate/100)/(1+growth/100)-primary],[])}
+<card gap={3}>
+  <title>政府債務の10年間の推移</title>
+  {#each [{n:"初期債務残高／GDP",v:debt,f:setDebt,min:0,max:300,step:10},{n:"債務の平均金利",v:rate,f:setRate,min:0,max:15,step:.5},{n:"名目GDP成長率",v:growth,f:setGrowth,min:-10,max:15,step:.5},{n:"基礎的財政収支／GDP（黒字が正）",v:primary,f:setPrimary,min:-10,max:10,step:.5}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}%</row>
+      <slider min={p.min} max={p.max} step={p.step} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <svg viewBox="0 0 330 195" width="100%">
+    {#each [0,.25,.5,.75,1] as p}
+      <line x1="43" x2="316" y1={160-p*140} y2={160-p*140} stroke="currentColor" strokeOpacity=".13"/>
+      <text x="38" y={164-p*140} fontSize="9" textAnchor="end" fill="currentColor">{Math.round(p*Math.max(100,...debtPath))}%</text>
+    {/each}
+    <polyline points={debtPath.map((v,i)=>`${43+i*27.3},${160-v/Math.max(100,...debtPath)*140}`).join(" ")} fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    {#each debtPath as v,i}
+      <circle cx={43+i*27.3} cy={160-v/Math.max(100,...debtPath)*140} r="2.5" fill="#729bc9"/>
+    {/each}
+    {#each [0,2,4,6,8,10] as i}
+      <text x={43+i*27.3} y="180" fontSize="10" textAnchor="middle" fill="currentColor">{i}年</text>
+    {/each}
+  </svg>
+  <grid columns={2}>
+    <grid-item><caption>現在の債務比率</caption><title size="xl">{debt}%</title></grid-item>
+    <grid-item><caption>10年後の純債務比率</caption><title size="xl" color={debtPath[10]>debt?"danger":"success"}>{debtPath[10].toFixed(1)}%</title></grid-item>
+  </grid>
+  <caption>金利・名目成長率・基礎的財政収支が一定の簡易モデル。負の純債務は純資産超過を表します。</caption>
+</card>
+
+債務比率が高いという理由だけで国家を破綻させません。
+
+債務の通貨構成、満期構成、債権者構成、徴税能力、経済成長率、金融市場へのアクセス、中央銀行の存在などを評価します。
+
+## 22. 債務による国家の従属
+
+ここは都市国家の権威システムと接続する重要な部分です。
+
+<box border radius="lg" padding={3} align="center" gap={1}>
+  {#each ["大帝国が戦争資金を必要とする","商業都市国家から借款を受ける","戦争長期化・財政悪化","追加融資と債務借換え","税収・港湾収益などへの権益設定","債権国の政策的影響力が増大","金融的従属・経済的保護国化"] as n,i}
+    <box width="100%" background="surface" radius="md" padding={2} align="center"><text size="sm">{n}</text></box>
+    {#if i<6}<icon name="arrow-down" color="secondary" size="sm"/>{/if}
+  {/each}
+</box>
+
+ただし、借款を受けただけで債権国に政治的支配権が発生するわけではありません。
+
+債務依存、契約上の権利、外交的圧力、実際の政策介入、主権委任を分離します。
+
+債務国が返済、借換え、債務再編、代替金融圏への移行などによって依存から脱することも可能です。
+
+---
+
+## 23. 株式市場の自然発生
+
+企業が大規模な資本を必要とするようになると、共同出資や持分の売買が発展します。
+
+<box border radius="lg" padding={3} align="center" gap={1}>
+  {#each ["家族・商人による共同出資","企業持分の譲渡","株式会社の成立","株式の公開取引","証券取引所の成立","国際資本市場の形成"] as n,i}
+    <box width="100%" background="surface" radius="md" padding={2} align="center">{n}</box>
+    {#if i<5}<icon name="arrow-down" color="secondary" size="sm"/>{/if}
+  {/each}
+</box>
+
+この順序も固定しません。国家が企業の株式公開を禁止することや、成立した証券市場が革命によって閉鎖されることもあります。
+
+### EquityInstrument
+
+| 属性名 | 管理内容 |
+|---|---|
+| `equityId` | 株式・持分ID |
+| `enterpriseId` | 発行企業 |
+| `shareClass` | 株式種類 |
+| `issuedUnits` | 発行済み数量 |
+| `holderRelations` | 保有者 |
+| `votingRights` | 議決権 |
+| `dividendRights` | 配当請求権 |
+| `transferRestrictions` | 譲渡制限 |
+| `listingRelations` | 上場市場 |
+
+株式保有割合と議決権割合、経営支配力は独立管理します。
+
+## 24. 証券市場と金融商品
+
+金融市場は技術、法制度、信用、取引規模の発展に応じて成立します。
+
+| 市場 | 主な取引対象 |
+|---|---|
+| 株式市場 | 企業持分 |
+| 債券市場 | 国債・社債 |
+| 為替市場 | 通貨 |
+| 商品市場 | 食糧・資源・貴金属 |
+| 短期金融市場 | 短期資金 |
+| 不動産市場 | 土地・建物 |
+| デリバティブ市場 | 先物・オプション等 |
+| 保険市場 | リスク移転契約 |
+
+先物、オプション、保険などは、将来の取引やリスクを管理する需要から成立可能とします。
+
+すべての文明に同じ金融商品が存在する必要はありません。
+
+## 25. 株価と本源的価値
+
+<card gap={2}>
+  <title>ある企業の株価と推定本源的価値</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"price","label":"市場株価"},{"dataKey":"value","label":"推定本源的価値"}],"data":[{"year":"800","price":80,"value":100},{"year":"805","price":95,"value":105},{"year":"810","price":120,"value":110},{"year":"815","price":155,"value":118},{"year":"820","price":240,"value":125},{"year":"825","price":340,"value":130},{"year":"830","price":210,"value":135},{"year":"835","price":90,"value":120},{"year":"840","price":75,"value":110},{"year":"845","price":105,"value":118},{"year":"850","price":130,"value":130}]}}/>
+  <caption>架空の資産バブルと崩壊の例。</caption>
+</card>
+
+株価形成には、企業利益、将来成長予測、金利、財務健全性、投資家心理、信用取引、流動性、政治的リスクなどを接続します。
+
+投資家が常に合理的に行動するとは仮定しません。
+
+## 26. 信用取引・レバレッジ・強制売却
+
+{@body const [leverage,setLeverage]=DIL.useState(3)}
+{@body const [change,setChange]=DIL.useState(-20)}
+{@body const assetValue=100*leverage*(1+change/100)}
+{@body const borrowed=100*(leverage-1)}
+{@body const equity=assetValue-borrowed}
+<card gap={3}>
+  <title>レバレッジと資産価格変動</title>
+  <caption>自己資本100、借入額一定、金利・手数料なしと仮定。</caption>
+  <row><label>レバレッジ</label><spacer/>{leverage.toFixed(1)}倍</row>
+  <slider min={1} max={5} step={.5} value={leverage} onChange={setLeverage}/>
+  <row><label>資産価格変動</label><spacer/>{change}%</row>
+  <slider min={-60} max={60} step={5} value={change} onChange={setChange}/>
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>現在の資産評価額</caption><title size="xl">{assetValue.toFixed(0)}</title></grid-item>
+    <grid-item><caption>借入残高</caption><title size="xl">{borrowed.toFixed(0)}</title></grid-item>
+    <grid-item><caption>現在の自己資本</caption><title size="xl" color={equity<0?"danger":"default"}>{equity.toFixed(0)}</title></grid-item>
+    <grid-item><caption>自己資本損益率</caption><title size="xl" color={equity<100?"danger":"success"}>{equity-100>=0?"+":""}{(equity-100).toFixed(0)}%</title></grid-item>
+  </grid>
+  <caption>強制売却前の理論値。実際には担保評価、追証期限、保証金制度などが影響します。</caption>
+</card>
+
+資産価格下落によって担保価値が低下し、追加担保要求や強制売却が発生する仕組みを導入します。
+
+以前検討した信用取引の保証金維持率、追証、決済時期の不一致も、この金融契約システムで表現可能になります。
+
+---
+
+## 27. 景気循環の自然発生
+
+好況、不況、大恐慌を単なるランダムイベントとして発生させるのではなく、経済システムの内部から生じることを基本とします。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 325" width="100%">
+    <g stroke="currentColor" strokeOpacity=".45" fill="none" strokeWidth="1.5">
+      <path d="M235 38 Q295 38 285 86 M285 124 V173 M285 211 Q285 270 235 275 M105 275 Q50 270 55 211 M55 173 V124 M55 86 Q50 38 105 38"/>
+    </g>
+    {#each [{x:170,y:38,n:"信用拡大",c:"#729bc9"},{x:285,y:105,n:"投資拡大",c:"#6fa68e"},{x:285,y:192,n:"過剰投資",c:"#b99a54"},{x:170,y:275,n:"金融危機",c:"#ad7972"},{x:55,y:192,n:"債務整理",c:"#8e7cae"},{x:55,y:105,n:"経済回復",c:"#6fa68e"}] as p}
+      <rect x={p.x-48} y={p.y-19} width="96" height="38" rx="6" fill={p.c} fillOpacity=".17" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="148" textAnchor="middle" fontSize="15" fontWeight="bold" fill="currentColor">景気循環</text>
+    <text x="170" y="169" textAnchor="middle" fontSize="11" fill="currentColor">信用・投資・需要</text>
+  </svg>
+  <caption>景気循環の一経路。すべての好況が金融危機に至るわけではありません。</caption>
+</card>
+
+自然災害、戦争、技術革新、疫病などの外部ショックも、景気循環に影響します。
+
+## 28. インフレーションとデフレーション
+
+物価変動の原因を独立管理します。
+
+| 原因 | 例 |
+|---|---|
+| 需要増加 | 好況・消費拡大 |
+| 供給不足 | 飢饉・工場停止 |
+| 輸入価格上昇 | 通貨安・資源高 |
+| 生産費上昇 | 賃金・エネルギー |
+| 貨幣・信用拡大 | 購買力の増加 |
+| 期待変化 | 通貨信用の低下 |
+| 生産性向上 | 商品供給能力の増加 |
+| 信用収縮 | 消費・投資の減少 |
+
+物価上昇率、資産価格上昇率、賃金上昇率を別々に管理します。
+
+## 29. 名目所得と実質所得
+
+{@body const [wage,setWage]=DIL.useState(5)}
+{@body const [inflation,setInflation]=DIL.useState(15)}
+<card gap={3}>
+  <title>国民の購買力変化</title>
+  <row><label>名目賃金上昇率</label><spacer/>{wage}%</row>
+  <slider min={-20} max={50} value={wage} onChange={setWage}/>
+  <row><label>物価上昇率</label><spacer/>{inflation}%</row>
+  <slider min={-20} max={50} value={inflation} onChange={setInflation}/>
+  <divider/>
+  <caption>実質賃金変化率</caption>
+  <title size="2xl" color={wage<inflation?"danger":"success"}>{((1+wage/100)/(1+inflation/100)*100-100).toFixed(2)}%</title>
+</card>
+
+名目上の賃金が増えていても、国民の生活水準が悪化することがあります。
+
+この生活水準の変化を、政治不満、政党支持、宗教活動、人口移動、社会階級の変化に接続します。
+
+---
+
+## 30. 富の分配と社会階級
+
+<card gap={3}>
+  <title>社会階級別の人口と純資産</title>
+  {#each [{n:"王族・貴族",p:3,a:30},{n:"資本家・商人",p:7,a:40},{n:"知識人・官僚・聖職者",p:10,a:12},{n:"労働者・軍人",p:35,a:10},{n:"農民",p:35,a:7},{n:"困窮層",p:10,a:1}] as x}
+    <box gap={1}>
+      <text size="sm">{x.n}</text>
+      <row>
+        <caption>人口</caption><box flex={1} height="9px" background="surface-tertiary"><box height="100%" width={`${x.p}%`} background="#729bc9"/></box><caption>{x.p}%</caption>
+      </row>
+      <row>
+        <caption>資産</caption><box flex={1} height="9px" background="surface-tertiary"><box height="100%" width={`${x.a}%`} background="#b99a54"/></box><caption>{x.a}%</caption>
+      </row>
+    </box>
+  {/each}
+  <caption>表示用に階級を集約した架空の例。内部ではDS-05の十一階級を維持します。</caption>
+</card>
+
+富の集中は政治的影響力に関係しますが、富裕層が必ず政治を支配するとは限りません。
+
+選挙制度、王権、軍事力、宗教的権威、政党組織などによって、その影響は変化します。
+
+## 31. 経済制度の独立評価
+
+経済制度を八種類の評価軸で管理することを提案します。
+
+| 評価軸 | 低い状態 | 高い状態 |
+|---|---|---|
+| 私有財産性 | 共同・公的所有 | 私的所有 |
+| 市場自由度 | 統制経済 | 自由市場 |
+| 国家介入度 | 民間主導 | 国家主導 |
+| 再分配度 | 小規模 | 大規模 |
+| 金融自由度 | 強い規制 | 自由な金融活動 |
+| 貿易開放度 | 閉鎖経済 | 開放経済 |
+| 労働者保護 | 弱い保護 | 強い保護 |
+| 資本移動自由度 | 移動制限 | 自由な資本移動 |
+
+政治思想、法的制度、実際の経済活動を分離します。
+
+王政国家でも自由市場経済が成立でき、民主国家でも国家主導の産業政策が実施できるようにします。
+
+---
+
+## 32. 国際収支と対外資産
+
+国家や経済圏の国際収支を管理します。
+
+| 区分 | 管理内容 |
+|---|---|
+| 貿易収支 | 商品輸出入 |
+| サービス収支 | 観光・物流・金融など |
+| 第一次所得収支 | 利子・配当・労働所得など |
+| 第二次所得収支 | 送金・援助など |
+| 資本移転等 | 資本移転・非生産非金融資産取引 |
+| 金融収支 | 対外資産・負債の取引による変動 |
+| 対外純資産 | 対外資産と対外負債の差 |
+
+経常収支と金融収支は統一された会計規則で整合させます。為替変動や資産価格変動による評価差額は、取引による変化と区別します。
+
+貿易赤字国でも、過去に蓄積した海外資産から巨額の所得を得ることが可能です。
+
+## 33. 経済統合と通貨統合
+
+<card gap={2}>
+  {#each [{n:"自由貿易圏",s:"域内関税の削減"},{n:"関税同盟",s:"域外共通関税"},{n:"共同市場",s:"商品・労働・資本の移動"},{n:"通貨同盟",s:"共通通貨・金融政策"},{n:"財政同盟",s:"共同予算・財政移転"}] as p,i}
+    <row align="center">
+      <box size="30px" radius="md" background="surface-tertiary" align="center" justify="center">{i+1}</box>
+      <box flex={1} gap=0>**{p.n}**<caption>{p.s}</caption></box>
+    </row>
+    {#if i<4}<divider/>{/if}
+  {/each}
+</card>
+
+これらは必ずしも順番に成立するものではありません。
+
+政治統合が進んでいなくても通貨同盟が成立でき、連邦国家の内部で複数通貨が並存することも可能です。
+
+共通通貨の採用によって為替変動による調整が失われるため、地域間の経済格差、人口移動、財政移転などが重要になります。
+
+## 34. 国家分裂と通貨危機
+
+国家分裂時には、次のような通貨政策を選択できます。
+
+| 政策 | 特徴 |
+|---|---|
+| 旧国家通貨の継続使用 | 決済の連続性を維持 |
+| 共通通貨協定 | 旧国家間で通貨を共同管理 |
+| 新通貨発行 | 独自金融政策を獲得 |
+| 外国通貨採用 | 外国の通貨信用を利用 |
+| 複数通貨並存 | 過渡期の柔軟な対応 |
+| 地域通貨発行 | 地方独自の決済網を形成 |
+
+預金、給与、年金、国債、民間契約をどの通貨で引き継ぐかも個別に管理します。
+
+例えば、新国家が自国通貨を発行しても、旧帝国通貨建ての債務が残れば、通貨安によって債務負担が急増します。
+
+## 35. 国家分裂時の資産・債務承継
+
+{@body const [popShare,setPopShare]=DIL.useState(30)}
+{@body const [debtShare,setDebtShare]=DIL.useState(40)}
+{@body const [assetShare,setAssetShare]=DIL.useState(20)}
+<card gap={3}>
+  <title>帝国分裂後の資産・債務配分</title>
+  <caption>旧帝国の資産1,000、債務800、人口1,000万人と仮定。</caption>
+  {#each [{n:"新国家の人口割合",v:popShare,f:setPopShare},{n:"新国家の資産承継割合",v:assetShare,f:setAssetShare},{n:"新国家の債務承継割合",v:debtShare,f:setDebtShare}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}%</row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <table>
+    <table-row><table-cell>承継項目</table-cell><table-cell align="end">新国家</table-cell><table-cell align="end">残存国家</table-cell></table-row>
+    {#each [{n:"人口（万人）",a:popShare*10,b:1000-popShare*10},{n:"資産",a:assetShare*10,b:1000-assetShare*10},{n:"債務",a:debtShare*8,b:800-debtShare*8},{n:"純資産",a:assetShare*10-debtShare*8,b:200-assetShare*10+debtShare*8}] as p}
+      <table-row><table-cell>{p.n}</table-cell><table-cell align="end">{p.a}</table-cell><table-cell align="end">{p.b}</table-cell></table-row>
+    {/each}
+  </table>
+  <caption>二国家間で全資産・債務を配分する簡易モデル。実際には債権者の同意や係争も管理します。</caption>
+</card>
+
+人口割合による自動配分だけではなく、資産所在地、旧行政区画、歴史的権利、交渉力、国際仲裁などを反映します。
+
+---
+
+## 36. 金融制裁
+
+金融制裁には以下のような形態を許容します。
+
+| 制裁 | 影響 |
+|---|---|
+| 外貨準備凍結 | 国際決済能力低下 |
+| 銀行間取引制限 | 決済網の縮小 |
+| 資本移動制限 | 投資・資金調達阻害 |
+| 国債購入禁止 | 財政調達費用増加 |
+| 企業資産凍結 | 国際事業の制約 |
+| 金融サービス禁止 | 保険・貿易金融の制約 |
+
+制裁によって代替決済網、新しい準備通貨、新しい金融同盟が成立する可能性もあります。
+
+## 37. 辺境・亡命勢力の金融
+
+辺境地域や亡命政府も、独立した金融活動を行えます。
+
+旧政府の国外資産、亡命者の寄付、支援国からの融資、地域住民からの徴税、商業活動、独自通貨の発行などを管理します。
+
+これによって、領土を失った王朝が国外資産を利用して復興することや、辺境の自治共同体が独自の信用経済を成立させることが可能になります。
+
+## 38. 金融危機の分類
+
+金融危機は単一の経済力低下として扱いません。
+
+<grid columns={2} gap={2}>
+  {#each [["landmark","銀行危機"],["banknote","通貨危機"],["chart-no-axes-combined","資産バブル崩壊"],["file-warning","国家債務危機"],["building-2","企業債務危機"],["arrow-left-right","国際収支危機"],["wallet","家計債務危機"],["network","決済システム危機"]] as p}
+    <grid-item><box border radius="md" padding={3} align="center"><icon name={p[0]} size="xl" color="secondary"/><text size="sm">{p[1]}</text></box></grid-item>
+  {/each}
+</grid>
+
+複数の危機が連鎖して大恐慌になることも、一部の金融機関だけの破綻にとどまることもあります。
+
+## 39. 金融危機からの復興
+
+危機への対応には、緊急融資、債務再編、銀行資本増強、預金保護、財政政策、金融緩和、通貨制度改革、国際支援などを許容します。
+
+金融危機を契機として、従来存在しなかった中央銀行や金融監督制度、預金保険制度が自然に成立することも可能です。
+
+---
+
+## 40. 金融史とLEGACY
+
+<card gap={3}>
+  <title>架空の歴史 — ポルト金融文明の興亡</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>**120年　商業信用の成立**
+
+      ポルトの商人が遠隔地交易のための信用証書を発行する。</list-item>
+    <list-item>**285年　ポルト銀行創設**
+
+      貴金属保管業者と商家が共同銀行を設立する。</list-item>
+    <list-item>**460年　国際通貨の成立**
+
+      ポルト通貨が三大陸の主要交易市場で使用される。</list-item>
+    <list-item>**620年　帝国への大規模融資**
+
+      フォルム帝国の戦費を供給し、金融的影響力を拡大する。</list-item>
+    <list-item>**745年　世界金融恐慌**
+
+      帝国の債務不履行を契機に銀行の連鎖破綻が発生する。</list-item>
+    <list-item>**752年　国際金融協定**
+
+      複数国家が共同決済制度と金融危機対応機構を設立する。</list-item>
+    <list-item>**890年　金融覇権の移行**
+
+      新興商業連邦の通貨がポルト通貨を上回る。</list-item>
+  </list>
+  <caption>設計上想定される架空の歴史であり、実際のシミュレーション結果ではありません。</caption>
+</card>
+
+LEGACYには、世界初の貨幣、銀行、中央銀行、証券取引所、国際通貨、通貨同盟、世界金融恐慌、金融覇権の交代などを記録します。
+
+---
+
+## 41. 管理主体とデータ構造
+
+DS-09では、以下の44種類の管理主体・構造を提案します。
+
+| データ構造 | 管理対象 |
+|---|---|
+| `Currency` | 通貨 |
+| `CurrencyIssuer` | 通貨発行主体 |
+| `CurrencyAcceptance` | 通貨受容関係 |
+| `MonetaryRegime` | 通貨制度 |
+| `MoneySupplySnapshot` | 貨幣供給量 |
+| `Asset` | 資産 |
+| `AssetOwnership` | 資産所有関係 |
+| `AssetRight` | 利用・収益・担保権 |
+| `AssetValuation` | 資産評価 |
+| `FinancialAccount` | 金融勘定 |
+| `LedgerTransaction` | 金融取引 |
+| `LedgerPosting` | 借方・貸方記帳 |
+| `PaymentOrder` | 支払指図 |
+| `SettlementRecord` | 決済記録 |
+| `FinancialInstitution` | 金融機関 |
+| `DepositContract` | 預金契約 |
+| `LoanContract` | 貸付契約 |
+| `CollateralRelation` | 担保関係 |
+| `CreditAssessment` | 信用評価 |
+| `InterbankRelation` | 銀行間関係 |
+| `CentralBank` | 中央銀行 |
+| `MonetaryPolicy` | 金融政策 |
+| `ForeignReserve` | 外貨準備 |
+| `ExchangeRateObservation` | 為替観測 |
+| `ExchangeRateRegime` | 為替制度 |
+| `FiscalAccount` | 財政勘定 |
+| `TaxPolicy` | 税制 |
+| `TaxAssessment` | 課税・徴税記録 |
+| `Budget` | 国家予算 |
+| `FiscalTransfer` | 財政移転 |
+| `DebtInstrument` | 債券・公的債務 |
+| `EquityInstrument` | 株式・持分 |
+| `SecurityHolding` | 証券保有 |
+| `FinancialMarket` | 金融市場 |
+| `MarketPriceObservation` | 金融市場価格 |
+| `DerivativeContract` | デリバティブ契約 |
+| `InsuranceContract` | 保険契約 |
+| `MarginAccount` | 信用・証拠金勘定 |
+| `EconomicPolicyProfile` | 経済制度 |
+| `BalanceOfPayments` | 国際収支 |
+| `FinancialDependency` | 金融依存関係 |
+| `FinancialRestriction` | 金融制裁・規制 |
+| `FinancialCrisis` | 金融危機 |
+| `FinancialSuccession` | 資産・債務承継 |
+
+### 更新責任
+
+| 管理対象 | 正本を管理するシステム |
+|---|---|
+| 土地・資源・不動産所在地 | DS-02 |
+| 国家・政府・統合制度 | DS-03 |
+| 個人・家系・相続資格 | DS-04 |
+| 人口・階級・労働供給 | DS-05 |
+| 政党・政治思想 | DS-06 |
+| 宗教財産の主体・権威 | DS-07 |
+| 企業・生産設備・商品 | DS-08 |
+| 金融台帳・所有権・債務 | DS-09 |
+| 外交・制裁決定 | DS-10 |
+| 歴史・事件・LEGACY | DS-13 |
+
+---
+
+# DS-09 正式選択
+
+{@body const rules=[["経済三層構造","実体経済・貨幣経済・金融経済を独立管理し相互接続"],["貨幣の自然発生","物々交換・商品貨幣・信用取引から貨幣の自然成立を許容"],["通貨の独立性","通貨を国家・発行主体から独立した永久IDで管理"],["通貨発行","国家・銀行・商家・宗教組織・地方共同体による通貨発行を許容"],["通貨制度","発行規則・裏付け資産・兌換・法定通貨制度を管理"],["複数通貨","法定通貨・決済通貨・計算単位・貯蓄通貨・納税通貨・準備通貨を分離"],["資産分類","八種類の基本資産分類と拡張可能な資産構造を採用"],["資産権利","資産の存在・所有権・利用権・収益権・担保権を分離"],["資産評価","取得価格・帳簿価格・市場価格・本源的価値・担保評価・清算価値・文化的価値を分離"],["金融台帳","複式簿記と資産・負債・純資産の整合性を管理"],["取引と決済","契約成立・所有権移転・商品引渡し・金融決済を分離"],["銀行の自然発生","商家・宗教施設・保管業・共同体・国家などから銀行の成立を許容"],["銀行管理","預金・貸付・準備資産・自己資本・決済網を管理"],["信用創造","銀行貸付による預金通貨創造と元本返済による消滅を管理"],["信用制約","自己資本・流動性・信用リスク・規制による融資制約を管理"],["融資契約","元本・金利・通貨・満期・担保・保証・返済順位を管理"],["信用評価","返済能力・資産・所得・返済履歴・政治・通貨リスクを管理"],["銀行危機","流動性危機・債務超過・取り付け騒ぎ・連鎖破綻を分離"],["中央銀行","貨幣発行・決済・金融危機対応の必要性による中央銀行の自然成立"],["中央銀行の独立性","政策目的・政府からの独立性・金融政策権限を管理"],["金融政策","金利・準備制度・資産購入・緊急融資と実体経済を接続"],["為替市場","通貨間の交換比率・取引量・市場価格・公式価格を管理"],["為替制度","変動相場・固定相場・管理変動・通貨バスケット・共通通貨を許容"],["為替変動","輸出入価格・購買力・外貨建て債務・外貨収入への影響を管理"],["国際通貨","八種類の国際通貨評価軸による国際通貨の成立と交代を許容"],["金融覇権","領土・軍事力とは独立した金融的覇権を許容"],["国家財政","中央政府・地方政府・国際組織・亡命政府の財政を独立管理"],["税制","十種類の基本税制と現物納税・労役による負担を許容"],["徴税能力","法定税率・課税対象・徴税能力・実際の税収を分離"],["国家予算","歳入・歳出・財政移転・基礎的財政収支・利払いを管理"],["公的債務","国債・公的借款・債務残高・償還・借換えを管理"],["債務持続可能性","金利・成長率・財政収支・通貨構成・満期・債権者を管理"],["債務不履行","債務不履行・返済猶予・債務再編・債務免除を許容"],["金融的従属","借款・債権・金融依存・政策介入・主権委任を分離"],["株式市場","共同出資・企業持分・株式会社・証券市場の自然成立を許容"],["株式所有","株式保有・議決権・配当権・経営支配を分離"],["金融市場","株式・債券・為替・商品・短期金融・不動産市場を管理"],["金融商品","先物・オプション・保険などの金融契約の自然成立を許容"],["資産価格","企業収益・期待・金利・信用・流動性による価格形成を管理"],["資産バブル","本源的価値と市場価格の乖離・バブル形成・崩壊を許容"],["レバレッジ","信用取引・担保評価・追加担保要求・強制売却を管理"],["景気循環","信用・投資・消費・在庫・雇用による内生的景気循環を許容"],["物価変動","需給・生産費・為替・信用・期待によるインフレとデフレを管理"],["実質所得","名目所得・物価・購買力・生活水準を分離"],["富の分配","階級別所得・資産・債務・税負担・政治的影響力を接続"],["経済制度","八種類の経済制度評価軸と法制度・実際の経済活動を分離"],["国際収支","経常収支・資本移転等・金融収支・対外資産負債を整合管理"],["経済統合","自由貿易・関税同盟・共同市場・通貨同盟・財政同盟を独立管理"],["通貨分裂","国家分裂後の旧通貨継続・新通貨発行・外国通貨採用を許容"],["金融承継","国家分裂・統合・革命時の資産・債務・契約・預金の承継を管理"],["金融制裁","資産凍結・決済制限・資本規制と代替金融圏の成立を許容"],["辺境金融","自治共同体・抵抗勢力・亡命政府の独立した財政・金融活動を許容"],["金融危機","八種類の金融危機と危機間の連鎖を管理"],["金融復興","債務整理・銀行再建・制度改革・国際支援による復興を許容"],["歴史保存","通貨・金融機関・資産・金融市場・危機・金融覇権の歴史を永久保存"],["データ接続","金融関連の44管理主体・構造と更新責任を共通管理"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-09</caption>
+  <title size="lg">通貨・金融・財政・資産</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-09-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / {rules.length}</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-09："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?`全${rules.length}項目を採用し、DS-10 外交・条約・軍事・抵抗勢力の詳細データスキーマ設計に進みましょう。`:"未採用項目を再検討しましょう。"))}>DS-09を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・条約・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・作品・旅行"],["DS-13","歴史・事件・LEGACY"],["DS-14","世界状態・保存・再現性"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i<8?"check-circle":i===8?"circle-dot":"circle"} color={i<8?"success":i===8?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{i<8?"確定":i===8?"確認中":i===9?"次工程":"未確定"}</caption>
+    </row>
+  {/each}
+</box>
+
+今回新たに提案した資産分類、経済制度の八評価軸、国際通貨の八評価軸、金融危機の分類、44管理構造は、確認を経て正式採用するものです。
+
+また、約3,000陸地タイルの全住民について個別金融取引を記録するのは計算負荷が大きいため、一般住民の金融活動は人口集団単位で集約し、重要人物・国家・主要企業・金融機関について詳細な台帳を維持する方式を想定しています。具体的な集約精度、数理モデル、計算性能は未検証です。GitHubやゲーム本体への変更もまだ行っていません。
+
+## 次工程への展望
+
+DS-10では、今回の金融システムを外交・軍事・抵抗勢力と接続します。
+
+これによって、宗教的には敵対している二国家が経済的には深く依存している状態や、戦争には勝利した帝国が財政的には敗北する状態、軍事力を持たない都市国家が融資を通じて世界政治を動かす状態を表現できます。
+
+CIVITASにおける覇権を、領土・軍事・宗教・思想・学術・金融という複数の独立した力の競争として設計していきましょう。

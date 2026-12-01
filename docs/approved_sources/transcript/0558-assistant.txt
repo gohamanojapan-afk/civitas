@@ -1,0 +1,828 @@
+# CIVITAS SM-02 地理・土地・資源・交通の数理モデル
+
+SM-01の全32項目を正式採用します。今回は、あらゆる文明活動の基盤となる地理的・物理的世界を数理モデル化します。
+
+重要なのは、**地理的条件は文明の運命を決定するものではなく、文明が発展する際の費用・利益・制約を形成するもの**として扱うことです。
+
+山岳地帯が交通技術の発展によって交易の中心地になったり、資源に乏しい都市が金融・学術・商業によって世界的な影響力を持ったりすることを許容します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <caption>PHASE 3 数理モデル設計</caption>
+  <row><title size="xl">1 / 18 完了</title><spacer/><text color="secondary">5.6%</text></row>
+  <box height="6px" background="surface-tertiary" radius="full"><box background="#729bc9" width="5.56%" height="100%" radius="full"/></box>
+  <row><icon name="check-circle" color="success"/><text>SM-01 共通数理原則</text></row>
+  <row><icon name="circle-dot" color="#729bc9"/><text weight="medium">SM-02 地理・土地・資源・交通</text></row>
+  <row><icon name="circle" color="secondary"/><text color="secondary">SM-03 人口動態・移住・民族形成</text></row>
+</box>
+
+# SM-02-A 地球・地形モデル
+
+## 1. 地球の球面構造
+
+<AsyncImageGroup query={["north pole centered azimuthal equidistant projection world map continents","Earth global physical relief topography map mountains oceans"]} aspectRatio="4:3" layout="bento"/>
+
+北極中心の正距方位図法を採用しますが、計算は表示上の平面座標ではなく、地球の球面座標を基準とします。
+
+地球半径の暫定値：
+
+\[
+R=6371.0\ \mathrm{km}
+\]
+
+陸地タイル数は約3,000とし、海洋についても航行・気候・漁業などの計算に必要な空間構造を設けます。
+
+## 2. 球面距離
+
+二地点間の距離にはハーバーサイン公式を採用します。
+
+\[
+a=\sin^2\frac{\Delta\phi}{2}
++\cos\phi_1\cos\phi_2\sin^2\frac{\Delta\lambda}{2}
+\]
+
+\[
+d=2R\arcsin\sqrt{a}
+\]
+
+これにより、地図の外周に位置する地域の距離が、投影による歪みのために過大評価されることを防止します。
+
+## 3. タイルの実面積
+
+各タイルは独立した実面積を保持します。
+
+緯度経度による矩形タイルの場合：
+
+\[
+A=R^2|\sin\phi_2-\sin\phi_1||\Delta\lambda|
+\]
+
+不規則な形状のタイルでは球面多角形の面積を使用します。
+
+人口密度、農業面積、資源密度、行政負担などは、この実面積を基準に計算します。
+
+## 4. 地形構成
+
+一つのタイルを単一の地形として扱わず、内部に複数の地形が存在するものとします。
+
+| 地形 | 農業適性 | 建設費用倍率 | 陸上交通費倍率 |
+|---|---:|---:|---:|
+| 平野 | 1.00 | 1.00 | 1.00 |
+| 丘陵 | 0.70 | 1.40 | 1.40 |
+| 山岳 | 0.20 | 3.50 | 4.00 |
+| 森林 | 0.55 | 1.80 | 1.80 |
+| 湿地 | 0.40 | 2.50 | 2.50 |
+| 砂漠 | 0.10 | 1.60 | 2.00 |
+| 寒冷荒原 | 0.10 | 2.00 | 2.50 |
+| 氷雪地 | 0.01 | 5.00 | 6.00 |
+
+数値はすべて暫定値です。森林・砂漠などの地表被覆と標高・傾斜は別のデータ層として管理し、面積の二重計上を防止します。
+
+## 5. 技術による地理的制約の克服
+
+地形による追加費用を技術によって軽減します。
+
+\[
+C_{\mathrm{terrain}}
+=1+\frac{C_0-1}{1+kT}
+\]
+
+- \(C_0\)：初期の地形費用倍率
+- \(T\)：関連技術の無次元指数
+- \(k\)：技術による制約軽減係数
+
+{@body const [terrain,setTerrain]=DIL.useState("mountain")}
+{@body const [tech,setTech]=DIL.useState(20)}
+{@body const terrainData={plain:{n:"平野",c:1},hill:{n:"丘陵",c:1.4},mountain:{n:"山岳",c:4},wetland:{n:"湿地",c:2.5},desert:{n:"砂漠",c:2},ice:{n:"氷雪地",c:6}}}
+{@body const terrainCost=t=>1+(terrainData[terrain].c-1)/(1+.04*t)}
+<card gap={3}>
+  <title>地形制約と交通技術</title>
+  <select value={terrain} onChange={setTerrain} options={Object.entries(terrainData).map(([value,p])=>({value,label:p.n}))}/>
+  <row><label>交通技術指数</label><spacer/>{tech}</row>
+  <slider min={0} max={200} value={tech} onChange={setTech}/>
+  <svg viewBox="0 0 340 200" width="100%">
+    {#each [1,2,3,4,5,6] as y}
+      <line x1="35" y1={180-y*25} x2="320" y2={180-y*25} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={184-y*25} textAnchor="end" fontSize="10" fill="currentColor">{y}倍</text>
+    {/each}
+    <path d={"M"+Array.from({length:101},(_,i)=>`${35+i*2.85},${180-terrainCost(i*2)*25}`).join(" L")} stroke="#729bc9" strokeWidth="2.5" fill="none"/>
+    <circle cx={35+tech*1.425} cy={180-terrainCost(tech)*25} r="5" fill="#b99a54"/>
+    {#each [0,50,100,150,200] as x}<text x={35+x*1.425} y="190" fontSize="10" textAnchor="middle" fill="currentColor">{x}</text>{/each}
+  </svg>
+  <grid columns={2}>
+    <grid-item><caption>初期交通費倍率</caption><title size="2xl">{terrainData[terrain].c.toFixed(2)}倍</title></grid-item>
+    <grid-item><caption>技術発展後</caption><title size="2xl">{terrainCost(tech).toFixed(2)}倍</title></grid-item>
+  </grid>
+  <caption>暫定係数による簡易モデル。技術指数200は表示範囲であり、技術の上限ではありません。</caption>
+</card>
+
+トンネル、橋梁、灌漑、暖房、航空技術などが、それぞれ異なる地理的制約を軽減します。
+
+---
+
+# SM-02-B 土地利用モデル
+
+## 6. 土地面積の保存則
+
+正式仕様で採用した八種類の土地利用を使用します。
+
+\[
+\sum_{i=1}^{8}A_i=A_{\mathrm{land}}
+\]
+
+{@body const landNames=["住宅","農業","工業","商業","文化・学術","宗教","公共・軍事","未開発・放棄地"]}
+{@body const landColors=["#729bc9","#83aa68","#9a96b3","#c3a05e","#65aaa9","#a78bb8","#b87972","#888888"]}
+{@body const [land,setLand]=DIL.useState([15,35,8,5,4,3,5])}
+{@body const landAll=[...land,100-land.reduce((a,b)=>a+b,0)]}
+<card gap={3}>
+  <title>土地利用の競合</title>
+  <caption>総陸地面積10,000 km²と仮定</caption>
+  <row gap={0} height="32px" radius="md" clip={true}>
+    {#each landAll as v,i}
+      {#if v>0}<box width={`${v}%`} background={landColors[i]} justify="center" align="center">{#if v>=8}<text color="#ffffff" size="xs">{v}%</text>{/if}</box>{/if}
+    {/each}
+  </row>
+  {#each land as v,i}
+    <box gap={1}>
+      <row><box size="10px" background={landColors[i]}/><label>{landNames[i]}</label><spacer/>{v}%</row>
+      <slider min={0} max={Math.max(1,100-land.reduce((a,b)=>a+b,0)+v)} value={v} onChange={x=>setLand(old=>old.map((p,j)=>i===j?Math.min(x,100-old.reduce((a,b)=>a+b,0)+p):p))}/>
+    </box>
+  {/each}
+  <divider/>
+  <row><box size="10px" background={landColors[7]}/><text>未開発・放棄地</text><spacer/><title>{landAll[7]}%</title></row>
+  <caption>開発可能な残存面積：{(landAll[7]*100).toLocaleString()} km²。実際には未開発地のすべてが開発可能とは限りません。</caption>
+  <button variant="outline" size="sm" onClick={()=>setLand([15,35,8,5,4,3,5])}>初期状態に戻す</button>
+</card>
+
+住宅地の拡大が農地を圧迫し、農地の減少が食糧輸入依存を高めるなど、土地利用間の競争が自然に発生します。
+
+## 7. 土地利用の変更
+
+土地利用の転換速度は、期待利益、需要、建設能力、資金、行政制度によって決定します。
+
+\[
+F_{ij}=\min(A_i,B_{ij},L_{ij},K_{ij})
+\cdot \sigma(\Delta U_{ij})
+\]
+
+ここで、各制約量は一処理期間に転換可能な面積に換算します。
+
+- \(A_i\)：転換元の利用可能面積
+- \(B_{ij}\)：建設能力
+- \(L_{ij}\)：法的・社会的に転換可能な面積
+- \(K_{ij}\)：資金による転換可能面積
+- \(\Delta U_{ij}\)：転換による期待効用の変化
+
+複数の開発主体が同じ土地を要求する場合には、DS-14の資源競合処理を適用します。
+
+## 8. 土地の集約的利用
+
+土地面積と生産能力を分離します。
+
+\[
+Q=A\cdot D\cdot U\cdot E
+\]
+
+| 変数 | 意味 |
+|---|---|
+| \(A\) | 土地面積 |
+| \(D\) | 単位面積当たりの設備・収容能力 |
+| \(U\) | 稼働率 |
+| \(E\) | 単位設備当たりの生産効率 |
+
+高層住宅、集約農業、大規模工場などは、土地面積を増やさずに収容能力を増加させます。
+
+## 9. 土地価格
+
+土地価格は、立地、収益性、交通アクセス、人口密度、治安、将来期待によって変化します。
+
+\[
+V^*=\frac{R_{\mathrm{net}}}{r+\rho-g}
+\]
+
+これは安定した収益が見込まれ、分母が正の場合の収益還元モデルです。それ以外の場合は有限期間の期待収益評価や市場需給モデルを使用します。
+
+土地の文化的価値、宗教的価値、政治的価値は市場価格とは別に保持します。
+
+## 10. 荒廃・放棄・辺境化
+
+以下の四つは独立した状態変数として管理します。
+
+| 状態 | 主な変化要因 |
+|---|---|
+| 未開発率 | 開拓・自然環境 |
+| 荒廃率 | 戦争・災害・維持不足 |
+| 辺境化率 | 行政能力・交通・人口流出 |
+| 自治度 | 地方組織・住民支持・制度 |
+
+例えば、中央政府の統治が及ばない地域でも、地方自治共同体によって農業・商業が繁栄する可能性があります。
+
+## 11. インフラの劣化と復興
+
+\[
+\frac{dH}{dt}
+=b(1-H)-(\delta+w)H
+\]
+
+\(H\) は設備状態、\(b\) は修復能力、\(\delta\) は自然劣化率、\(w\) は戦争・災害などの追加損傷率です。
+
+{@body const [repair,setRepair]=DIL.useState(3)}
+{@body const [decay,setDecay]=DIL.useState(2)}
+{@body const [damage,setDamage]=DIL.useState(4)}
+{@body const infraCurve=Array.from({length:101},(_,i)=>{const a=repair/100;const b=(decay+damage)/100;const eq=a/(a+b||1);return {t:i,h:a+b===0?100:100*(eq+(1-eq)*Math.exp(-(a+b)*i))}})}
+<card gap={3}>
+  <title>インフラの衰退と維持</title>
+  {#each [{n:"年間修復係数",v:repair,f:setRepair},{n:"年間自然劣化係数",v:decay,f:setDecay},{n:"年間追加損傷係数",v:damage,f:setDamage}] as p}
+    <box gap={1}><row><label>{p.n}</label><spacer/>{p.v}%</row><slider min={0} max={20} value={p.v} onChange={p.f}/></box>
+  {/each}
+  <svg viewBox="0 0 340 190" width="100%">
+    {#each [0,25,50,75,100] as y}
+      <line x1="35" y1={155-y*1.3} x2="320" y2={155-y*1.3} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={159-y*1.3} fontSize="10" textAnchor="end" fill="currentColor">{y}%</text>
+    {/each}
+    <path d={"M"+infraCurve.map(p=>`${35+p.t*2.85},${155-p.h*1.3}`).join(" L")} fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    {#each [0,25,50,75,100] as x}<text x={35+x*2.85} y="175" fontSize="10" fill="currentColor" textAnchor="middle">{x}年</text>{/each}
+  </svg>
+  <grid columns={2}>
+    <grid-item><caption>10年後の設備状態</caption><title size="xl">{infraCurve[10].h.toFixed(1)}%</title></grid-item>
+    <grid-item><caption>100年後の設備状態</caption><title size="xl">{infraCurve[100].h.toFixed(1)}%</title></grid-item>
+  </grid>
+</card>
+
+荒廃した設備は直ちに消去せず、再利用可能な資産として残します。
+
+---
+
+# SM-02-C 資源モデル
+
+## 12. 資源の分類
+
+資源を再生可能性と物理的性質によって分類します。
+
+<grid columns={2} gap={3}>
+  <grid-item>
+    <AsyncImage query="iron ore open pit mine aerial photograph" aspectRatio="16:9"/>
+    **有限鉱物資源**
+
+    <caption>鉄・銅・金・希少金属</caption>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="oil field pumpjacks landscape" aspectRatio="16:9"/>
+    **有限エネルギー資源**
+
+    <caption>石炭・石油・天然ガス</caption>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="green forest river freshwater ecosystem aerial" aspectRatio="16:9"/>
+    **再生可能資源**
+
+    <caption>森林・水・漁業資源</caption>
+  </grid-item>
+  <grid-item>
+    <AsyncImage query="wind turbines solar panels renewable energy landscape" aspectRatio="16:9"/>
+    **自然エネルギー流**
+
+    <caption>太陽光・風力・水力</caption>
+  </grid-item>
+</grid>
+
+## 13. 有限資源の保存則
+
+\[
+R_{t+\Delta t}=R_t-Q_{\mathrm{extract}}
+\]
+
+採掘によって実際の埋蔵量は減少します。
+
+新しい鉱床の発見は、文明が認識している埋蔵量を増加させますが、世界に存在する物理的資源を新しく生成するものではありません。
+
+## 14. 資源の発見
+
+資源発見率は、探査技術、探査投資、地質情報、地理的アクセスによって変化します。
+
+\[
+\lambda_{\mathrm{discover}}
+=\lambda_0 f(T)f(I)f(G)f(A)
+\]
+
+\[
+p=1-e^{-\lambda_{\mathrm{discover}}\Delta t}
+\]
+
+未発見の資源は神視点では存在しますが、文明側の経済判断には原則として利用されません。
+
+## 15. 再生可能資源
+
+森林や漁業資源には、自然回復と利用による減少を導入します。
+
+\[
+\frac{dR}{dt}
+=rR\left(1-\frac{R}{K}\right)-Q
+\]
+
+{@body const [renew,setRenew]=DIL.useState(8)}
+{@body const [harvest,setHarvest]=DIL.useState(2)}
+{@body const [resourceInitial,setResourceInitial]=DIL.useState(80)}
+{@body const resourceCurve=DIL.useMemo(()=>{let r=resourceInitial;let a=[r];for(let i=0;i<100;i++){for(let j=0;j<12;j++)r=Math.max(0,Math.min(100,r+(renew/100*r*(1-r/100)-harvest)/12));a.push(r)}return a},[renew,harvest,resourceInitial])}
+<card gap={3}>
+  <title>再生可能資源の持続性</title>
+  <row><label>初期資源量</label><spacer/>{resourceInitial}</row>
+  <slider min={10} max={100} value={resourceInitial} onChange={setResourceInitial}/>
+  <row><label>自然増殖率</label><spacer/>{renew}% / 年</row>
+  <slider min={1} max={20} value={renew} onChange={setRenew}/>
+  <row><label>年間採取要求量</label><spacer/>{harvest.toFixed(1)}</row>
+  <slider min={0} max={10} step={.5} value={harvest} onChange={setHarvest}/>
+  <svg viewBox="0 0 340 200" width="100%">
+    {#each [0,25,50,75,100] as y}
+      <line x1="35" y1={165-y*1.4} x2="320" y2={165-y*1.4} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={169-y*1.4} fontSize="10" textAnchor="end" fill="currentColor">{y}</text>
+    {/each}
+    <path d={"M"+resourceCurve.map((p,i)=>`${35+i*2.85},${165-p*1.4}`).join(" L")} fill="none" stroke="#6fa68e" strokeWidth="2.5"/>
+    {#each [0,25,50,75,100] as x}<text x={35+x*2.85} y="185" textAnchor="middle" fontSize="10" fill="currentColor">{x}年</text>{/each}
+  </svg>
+  <grid columns={2}>
+    <grid-item><caption>理論上の最大持続採取量</caption><title size="xl">{(renew/4).toFixed(2)} / 年</title></grid-item>
+    <grid-item><caption>100年後の資源量</caption><title size="xl" color={resourceCurve[100]<10?"danger":"default"}>{resourceCurve[100].toFixed(1)}</title></grid-item>
+  </grid>
+  <caption>収容能力100の簡易モデル。資源が枯渇した場合、実際の採取量は利用可能量に制限されます。</caption>
+</card>
+
+再生可能資源であっても、過剰利用によって枯渇する可能性があります。
+
+## 16. 採掘費用
+
+採掘費用は、鉱床の品質、深度、残存量、労働力、設備、エネルギー、交通アクセスによって決定します。
+
+\[
+C=C_{\mathrm{labor}}+C_{\mathrm{energy}}
++C_{\mathrm{equipment}}+C_{\mathrm{transport}}
++C_{\mathrm{environment}}
+\]
+
+採掘技術が発展すれば、従来は経済的に利用できなかった資源が利用可能になることがあります。
+
+## 17. 資源の戦略的重要性
+
+資源の戦略的重要性は固定しません。
+
+\[
+S_r=100\sum_i w_i x_i
+\]
+
+評価要因は以下の六種類とします。
+
+| 評価要因 | 暫定配分 |
+|---|---:|
+| 経済的必要性 | 25% |
+| 軍事・安全保障上の必要性 | 20% |
+| 供給の希少性 | 15% |
+| 代替困難性 | 15% |
+| 供給地域の集中度 | 15% |
+| 将来需要 | 10% |
+
+各要因は0～1に正規化します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>時代による資源価値の変化</title>
+  <caption>技術構造によって資源の重要性が変化する概念例</caption>
+  <svg viewBox="0 0 340 205" width="100%">
+    <path d="M30 20 V165 H325" stroke="currentColor" strokeOpacity=".4" fill="none"/>
+    {#each [{c:"#9b8872",v:[80,90,70,55,50]},{c:"#729bc9",v:[5,15,95,80,30]},{c:"#6fa68e",v:[2,5,20,75,95]},{c:"#b99a54",v:[65,75,80,85,90]}] as p}
+      <path d={"M"+p.v.map((v,i)=>`${30+i*72.5},${165-v*1.4}`).join(" L")} fill="none" stroke={p.c} strokeWidth="2.5" strokeLinejoin="round"/>
+    {/each}
+    {#each ["農業","金属加工","工業化","電化","高度技術"] as n,i}<text x={30+i*72.5} y="185" textAnchor="middle" fontSize="10" fill="currentColor">{n}</text>{/each}
+  </svg>
+  <row wrap="wrap" gap={3}>
+    {#each [{n:"木材",c:"#9b8872"},{n:"化石燃料",c:"#729bc9"},{n:"希少金属",c:"#6fa68e"},{n:"水資源",c:"#b99a54"}] as p}<row gap={1}><box size="9px" background={p.c}/><caption>{p.n}</caption></row>{/each}
+  </row>
+  <caption>固定された時代進行や資源価格を意味するものではありません。</caption>
+</box>
+
+これにより、長期間重要視されなかった辺境地域が、新技術の発明によって突然国際政治の中心となる現象を再現できます。
+
+## 18. 資源権益と外国依存
+
+資源について、所在地、法的領有、鉱床所有権、採掘権、収益権、輸出権を分離します。
+
+外国企業が採掘権を持つ場合、資源の所在地と利益の帰属先が異なることを許容します。
+
+---
+
+# SM-02-D 水資源・河川モデル
+
+## 19. 水資源の収支
+
+\[
+W_{t+\Delta t}
+=W_t+P+I-O-E-C
+\]
+
+降水、上流からの流入、下流への流出、蒸発、純消費によって水資源量を管理します。取水後に河川へ戻る水は純消費から除外します。
+
+## 20. 流域と国家間依存
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 270" width="100%">
+    <rect x="10" y="10" width="320" height="80" rx="6" fill="#83aa68" fillOpacity=".13"/>
+    <rect x="10" y="95" width="320" height="80" rx="6" fill="#b99a54" fillOpacity=".13"/>
+    <rect x="10" y="180" width="320" height="80" rx="6" fill="#729bc9" fillOpacity=".13"/>
+    <path d="M120 10 C100 55 205 65 170 100 S115 155 190 180 S210 230 165 260" fill="none" stroke="#729bc9" strokeWidth="13" strokeLinecap="round"/>
+    <path d="M40 70 L70 20 L100 70 Z M90 65 L120 25 L150 65 Z" fill="#888888" fillOpacity=".5"/>
+    <rect x="142" y="105" width="50" height="9" rx="2" fill="#777777"/>
+    <g fill="currentColor" fontSize="12">
+      <text x="230" y="35">上流国 A</text><text x="230" y="53" fontSize="10">水源・降水</text>
+      <text x="230" y="120">中流国 B</text><text x="230" y="138" fontSize="10">ダム・灌漑</text>
+      <text x="30" y="210">下流国 C</text><text x="30" y="228" fontSize="10">農業・都市用水</text>
+    </g>
+    {#each [0,1,2,3] as i}<rect x={230+i%2*30} y={195+Math.floor(i/2)*23} width="24" height="17" fill="#83aa68" fillOpacity=".6" rx="2"/>{/each}
+  </svg>
+  <caption>河川流域と政治的国境が一致しない世界。</caption>
+</box>
+
+{@body const [water,setWater]=DIL.useState(100)}
+{@body const [upUse,setUpUse]=DIL.useState(20)}
+{@body const [midUse,setMidUse]=DIL.useState(25)}
+{@body const [downDemand,setDownDemand]=DIL.useState(60)}
+{@body const afterUp=Math.max(0,water-upUse)}
+{@body const afterMid=Math.max(0,afterUp-midUse)}
+<card gap={3}>
+  <title>国際河川の水資源配分</title>
+  {#each [{n:"水源供給量",v:water,f:setWater},{n:"上流国の純消費要求",v:upUse,f:setUpUse},{n:"中流国の純消費要求",v:midUse,f:setMidUse},{n:"下流国の需要",v:downDemand,f:setDownDemand}] as p}
+    <box gap={1}><row><label>{p.n}</label><spacer/>{p.v}</row><slider min={0} max={150} value={p.v} onChange={p.f}/></box>
+  {/each}
+  {#each [{n:"水源",v:water},{n:"上流国通過後",v:afterUp},{n:"中流国通過後",v:afterMid}] as p}
+    <box gap={1}>
+      <row><caption>{p.n}</caption><spacer/>{p.v}</row>
+      <box background="surface-tertiary" height="12px" radius="full"><box background="#729bc9" height="100%" width={`${p.v/150*100}%`} radius="full"/></box>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>下流国の供給充足率</caption><title size="2xl">{downDemand===0?"需要なし":Math.min(100,afterMid/downDemand*100).toFixed(1)+"%"}</title></grid-item>
+    <grid-item><caption>下流国の不足量</caption><title size="2xl" color={afterMid<downDemand?"danger":"success"}>{Math.max(0,downDemand-afterMid)}</title></grid-item>
+  </grid>
+  <caption>支流・貯水・還流水を省略した簡易収支モデルです。</caption>
+</card>
+
+水資源不足は農業、人口維持、電力、外交関係に影響します。
+
+ただし、不足が直ちに戦争を引き起こすのではなく、水資源条約、共同開発、技術革新、輸入などによる解決も可能とします。
+
+## 21. 河川の複合的価値
+
+河川は水資源としてだけでなく、以下の価値を持ちます。
+
+- 農業・灌漑
+- 飲料水・工業用水
+- 河川交通
+- 水力発電
+- 漁業
+- 都市立地
+- 宗教的・文化的価値
+- 防衛上の地理的障壁
+
+ダム建設などによって、一つの価値が上昇する一方、他の価値が低下することも許容します。
+
+---
+
+# SM-02-E 交通・物流ネットワーク
+
+## 22. 交通網のグラフ構造
+
+交通網はタイルの隣接関係とは独立したグラフとして管理します。
+
+\[
+G=(V,E)
+\]
+
+\(V\) は交通拠点、\(E\) は交通経路です。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 230" width="100%">
+    <rect x="205" y="0" width="135" height="230" fill="#729bc9" fillOpacity=".08"/>
+    <g fill="none" strokeLinecap="round">
+      <path d="M45 45 L135 100 L60 185 M135 100 L190 180" stroke="#b99a54" strokeWidth="4"/>
+      <path d="M45 45 Q110 15 190 45 L190 180" stroke="#888888" strokeWidth="3" strokeDasharray="5 4"/>
+      <path d="M190 45 Q290 10 300 125 L190 180" stroke="#729bc9" strokeWidth="3" strokeDasharray="7 4"/>
+      <path d="M60 185 Q180 220 300 125" stroke="#6fa68e" strokeWidth="2" strokeDasharray="2 5"/>
+    </g>
+    {#each [{x:45,y:45,n:"都市A"},{x:135,y:100,n:"都市B"},{x:60,y:185,n:"都市C"},{x:190,y:45,n:"港D"},{x:190,y:180,n:"港E"},{x:300,y:125,n:"島国F"}] as p}
+      <circle cx={p.x} cy={p.y} r="9" fill="#b99a54" stroke="currentColor" strokeWidth="1"/>
+      <text x={p.x} y={p.y+24} textAnchor="middle" fontSize="11" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <row wrap="wrap" gap={3}>
+    {#each [{n:"道路",c:"#b99a54"},{n:"鉄道",c:"#888888"},{n:"海路",c:"#729bc9"},{n:"航空路",c:"#6fa68e"}] as p}<row gap={1}><box size="9px" background={p.c}/><caption>{p.n}</caption></row>{/each}
+  </row>
+</box>
+
+道路、鉄道、河川、海路、航空路などが並存し、同じ二都市間に複数の交通経路が存在できます。
+
+## 23. 一般化交通費用
+
+経路選択は最短距離だけでは決定しません。
+
+\[
+C_e=c_e+v_t t_e+v_r r_e+c_{\mathrm{border}}
+\]
+
+- \(c_e\)：運賃・輸送費
+- \(t_e\)：所要時間
+- \(r_e\)：危険性
+- \(v_t,v_r\)：時間と危険性を費用に換算する係数
+- \(c_{\mathrm{border}}\)：関税・国境通過費用
+
+通行権がない経路は、通常の合法的な経路選択から除外します。
+
+## 24. 交通手段の選択
+
+同じ目的地でも、旅行者、商人、軍事組織、難民によって経路選択は異なります。
+
+{@body const [timeValue,setTimeValue]=DIL.useState(5)}
+{@body const [riskValue,setRiskValue]=DIL.useState(20)}
+{@body const routes=[{n:"陸路",cost:30,time:10,risk:.1},{n:"海路",cost:15,time:20,risk:.2},{n:"鉄道",cost:70,time:3,risk:.05},{n:"航空路",cost:180,time:1,risk:.02}]}
+{@body const routeResults=routes.map(p=>({...p,total:p.cost+timeValue*p.time+riskValue*p.risk}))}
+<card gap={3}>
+  <title>交通経路選択モデル</title>
+  <caption>同一目的地への四種類の交通手段を仮定</caption>
+  <row><label>時間の価値</label><spacer/>{timeValue} / 日</row>
+  <slider min={0} max={100} value={timeValue} onChange={setTimeValue}/>
+  <row><label>危険性への費用換算係数</label><spacer/>{riskValue}</row>
+  <slider min={0} max={500} step={10} value={riskValue} onChange={setRiskValue}/>
+  <table>
+    <table-row><table-cell>手段</table-cell><table-cell align="end">運賃</table-cell><table-cell align="end">日数</table-cell><table-cell align="end">総合費用</table-cell></table-row>
+    {#each routeResults as p}
+      <table-row>
+        <table-cell>{p.n}</table-cell><table-cell align="end">{p.cost}</table-cell><table-cell align="end">{p.time}</table-cell><table-cell align="end"><text weight="medium" color={p.total===Math.min(...routeResults.map(x=>x.total))?"success":"default"}>{p.total.toFixed(1)}</text></table-cell>
+      </table-row>
+    {/each}
+  </table>
+  <row><caption>最小費用の経路</caption><spacer/><title>{routeResults.reduce((a,b)=>a.total<=b.total?a:b).n}</title></row>
+</card>
+
+実際の経路選択では、費用が近い複数経路への分散も許容します。
+
+## 25. 交通容量と混雑
+
+交通容量に対して利用量が増加すると、所要時間や輸送費が増加します。
+
+\[
+t=t_0\left[1+\alpha
+\left(\frac{Q}{K}\right)^\beta\right]
+\]
+
+暫定的に \(\alpha=0.15,\ \beta=4\) を道路交通の初期候補とします。
+
+{@body const [traffic,setTraffic]=DIL.useState(90)}
+{@body const congestion=x=>1+.15*Math.pow(x/100,4)}
+<card gap={3}>
+  <title>交通容量と混雑</title>
+  <row><label>容量に対する交通需要</label><spacer/>{traffic}%</row>
+  <slider min={0} max={200} value={traffic} onChange={setTraffic}/>
+  <svg viewBox="0 0 340 200" width="100%">
+    {#each [1,2,3,4] as y}
+      <line x1="35" y1={180-y*40} x2="320" y2={180-y*40} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={184-y*40} textAnchor="end" fontSize="10" fill="currentColor">{y}倍</text>
+    {/each}
+    <line x1="177.5" y1="15" x2="177.5" y2="160" stroke="#b99a54" strokeDasharray="4 4"/>
+    <path d={"M"+Array.from({length:101},(_,i)=>`${35+i*2.85},${180-congestion(i*2)*40}`).join(" L")} fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    <circle cx={35+traffic*1.425} cy={180-congestion(traffic)*40} r="5" fill="#b99a54"/>
+    {#each [0,50,100,150,200] as x}<text x={35+x*1.425} y="185" fontSize="10" textAnchor="middle" fill="currentColor">{x}%</text>{/each}
+  </svg>
+  <caption>通常時10時間の経路における推定所要時間</caption>
+  <title size="2xl">{(10*congestion(traffic)).toFixed(1)}時間</title>
+  <caption>道路混雑の近似モデル。港湾・鉄道などの物理的処理容量は別途厳密に制約します。</caption>
+</card>
+
+## 26. 貨物・旅客・軍事輸送の競合
+
+\[
+\sum_i a_iQ_i\leq K
+\]
+
+輸送容量は、貨物、旅客、軍事、救援などによって共有されます。\(a_i\) は各輸送需要を共通の容量単位へ換算する係数です。
+
+戦時中に軍事輸送が優先されれば、民間の食糧供給や観光産業が圧迫される可能性があります。
+
+## 27. 交通網の自然発展
+
+交通網への投資は、実際の交通需要と将来需要に基づいて決定します。
+
+\[
+NPV=\sum_{t=1}^{n}\frac{B_t-C_t}{(1+r)^t}-I_0
+\]
+
+投資判断には経済的利益だけでなく、軍事、行政、宗教、地域開発などの政策的価値も加えます。
+
+交易量の多い都市間では道路が発達し、交易が途絶えた道路は維持不足によって衰退します。
+
+## 28. 交通拠点の成長
+
+港湾、鉄道駅、河川合流地点などは、周辺人口だけでなく通過交通によって発展します。
+
+\[
+D_{\mathrm{hub}}=
+w_1P+w_2Q+w_3C+w_4M
+\]
+
+各項は正規化した人口、交通量、ネットワーク中心性、市場規模です。
+
+これによって、当初は小規模だった港町が世界交易の中心都市になる可能性があります。
+
+## 29. 交通網の崩壊と代替
+
+交通経路が途絶した場合には、残存ネットワークで代替経路を探索します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <grid columns={2}>
+    <grid-item>
+      <svg viewBox="0 0 150 140" width="100%">
+        <path d="M20 70 H130" stroke="#729bc9" strokeWidth="5"/>
+        <path d="M20 70 L75 20 L130 70" stroke="#888888" strokeWidth="2" strokeDasharray="4 3" fill="none"/>
+        {#each [{x:20,y:70,n:"A"},{x:75,y:20,n:"C"},{x:130,y:70,n:"B"}] as p}<circle cx={p.x} cy={p.y} r="10" fill="#729bc9"/><text x={p.x} y={p.y+4} fontSize="10" fill="white" textAnchor="middle">{p.n}</text>{/each}
+        <text x="75" y="110" fontSize="11" fill="currentColor" textAnchor="middle">直接輸送</text>
+      </svg>
+      <text textAlign="center" weight="medium">平時</text>
+    </grid-item>
+    <grid-item>
+      <svg viewBox="0 0 150 140" width="100%">
+        <path d="M20 70 H130" stroke="#888888" strokeWidth="2" strokeDasharray="4 3"/>
+        <path d="M20 70 L75 20 L130 70" stroke="#b99a54" strokeWidth="5" fill="none"/>
+        <path d="M67 62 L83 78 M83 62 L67 78" stroke="#b87972" strokeWidth="4"/>
+        {#each [{x:20,y:70,n:"A"},{x:75,y:20,n:"C"},{x:130,y:70,n:"B"}] as p}<circle cx={p.x} cy={p.y} r="10" fill="#729bc9"/><text x={p.x} y={p.y+4} fontSize="10" fill="white" textAnchor="middle">{p.n}</text>{/each}
+        <text x="75" y="110" fontSize="11" fill="currentColor" textAnchor="middle">迂回輸送</text>
+      </svg>
+      <text textAlign="center" weight="medium">経路途絶後</text>
+    </grid-item>
+  </grid>
+  <caption>迂回経路の容量が不足すれば、輸送量の減少と商品価格の上昇が発生します。</caption>
+</box>
+
+国家分裂や戦争によって、従来の国内交通網が国際交通網に変化することもあります。
+
+---
+
+# SM-02-F 地理的価値と文明の変化
+
+## 30. 戦略的地理価値
+
+地域の戦略的価値を八種類の評価軸で管理します。
+
+| 評価軸 | 内容 |
+|---|---|
+| 農業価値 | 食糧生産能力 |
+| 資源価値 | 資源供給能力 |
+| 交通価値 | 交通網の中心性 |
+| 商業価値 | 市場・交易へのアクセス |
+| 防衛価値 | 地形による防衛上の利益 |
+| 行政価値 | 周辺地域への統治能力 |
+| 文化価値 | 文化財・学術・観光 |
+| 宗教価値 | 聖地・巡礼・宗教的象徴 |
+
+国家、企業、宗教組織、住民などが、それぞれ異なる重みで評価します。
+
+## 31. 実効距離と統治負担
+
+国家の行政負担は、単純な領土面積ではなく、行政拠点からの実効距離によって変化します。
+
+\[
+B_{\mathrm{admin}}
+=\sum_i P_i^\gamma
+\left(1+k_d\frac{d_i}{d_0}\right)F_i
+\]
+
+\(d_i\) は行政拠点からの実効距離、\(F_i\) は治安・制度・言語・地域事情などによる追加負担です。
+
+交通網が発達すれば、巨大国家でも統治を維持しやすくなります。地方自治制度の発達によって、中央政府の負担を分散することも可能です。
+
+## 32. 地理的変化
+
+海面上昇、河川流路変化、砂漠化、森林回復、干拓、埋立などによって地理的条件を変化させます。
+
+タイルの永久IDは維持し、陸地面積、土地利用、居住可能性、交通接続を更新します。
+
+## 33. 地理的記憶
+
+かつての首都、廃港、旧街道、水没都市、枯渇鉱山などを歴史的地理情報として保存します。
+
+現在の経済価値を失っても、観光、宗教、考古学、歴史的主張などを通じて再び重要な場所になることを許容します。
+
+## 34. 地理と文明の相互作用
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 275" width="100%">
+    {#each [{x:170,y:25,n:"地理・資源"},{x:275,y:100,n:"産業・人口"},{x:235,y:220,n:"科学技術"},{x:105,y:220,n:"環境変化"},{x:65,y:100,n:"交通・都市"}] as p}
+      <rect x={p.x-49} y={p.y-17} width="98" height="34" rx="5" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <g fill="none" stroke="currentColor" strokeOpacity=".5" strokeWidth="1.5">
+      <path d="M219 25 Q275 30 275 80 l-5 -7 m5 7 l5 -7"/>
+      <path d="M275 117 Q300 185 250 201 l5 -9 m-5 9 l10 1"/>
+      <path d="M186 220 H157 l7 -5 m-7 5 l7 5"/>
+      <path d="M85 201 Q40 175 60 120 l-7 5 m7 -5 l3 8"/>
+      <path d="M65 83 Q65 25 118 25 l-7 -5 m7 5 l-7 5"/>
+    </g>
+    <text x="170" y="130" textAnchor="middle" fontSize="14" fill="currentColor">文明と地理の</text>
+    <text x="170" y="151" textAnchor="middle" fontSize="14" fill="currentColor">共進化</text>
+  </svg>
+</box>
+
+文明は地理によって制約される一方で、文明自身が地理的環境を変化させます。
+
+---
+
+# SM-02-G 計算・係数・検証
+
+## 35. 暫定パラメータ
+
+| パラメータ | 初期候補 |
+|---|---:|
+| 地球半径 | 6,371 km |
+| 陸地タイル数 | 約3,000 |
+| 地形制約軽減係数 | 0.04 |
+| 土地転換速度 | 年0.5～5% |
+| インフラ自然劣化率 | 年0.5～3% |
+| 道路混雑係数 α | 0.15 |
+| 道路混雑指数 β | 4 |
+| 資源自然回復率 | 資源種別に設定 |
+| 資源探査基礎発生率 | 地質・資源種別に設定 |
+
+地球半径は球面近似値、陸地タイル数は正式仕様に基づく目標値です。それ以外の係数は調整・検証対象とします。
+
+## 36. 時間刻み
+
+| 処理対象 | 基本更新間隔 |
+|---|---|
+| 地形・球面距離 | 初期計算・地形変化時 |
+| 土地利用 | 年間 |
+| 建設・設備状態 | 四半期 |
+| 資源採掘・消費 | 四半期 |
+| 水資源収支 | 月間・季節別 |
+| 交通需要・混雑 | 四半期 |
+| 交通経路探索 | 需要・経路変化時 |
+| 長期地理変化 | 年間 |
+| 災害による変化 | 事件発生時 |
+
+実際の更新間隔は性能試験と数値精度の検証によって調整します。
+
+## 37. 他モデルとの接続
+
+| 接続モデル | 主な共有変数 |
+|---|---|
+| SM-03 人口 | 居住可能面積・移住経路 |
+| SM-04 食糧 | 農地・土壌・水資源 |
+| SM-05 産業 | 資源・土地・物流容量 |
+| SM-06 金融 | 土地価格・設備投資 |
+| SM-07 国家 | 行政距離・都市形成 |
+| SM-12 外交 | 国際河川・資源依存 |
+| SM-13 軍事 | 地形・輸送・統治負担 |
+| SM-15 科学 | 地理制約の技術的克服 |
+| SM-16 環境 | 気候・災害・生態系 |
+| SM-17 文化 | 聖地・旧都・観光 |
+| SM-18 LEGACY | 開拓・交通革命・地理変化 |
+
+## 38. 検証条件
+
+数理モデルの実装後には、以下の現象を検証します。
+
+| 試験 | 期待される挙動 |
+|---|---|
+| 土地開発競争 | 土地面積の総和が保存される |
+| 資源の発見 | 認識埋蔵量のみが増加する |
+| 過剰採掘 | 有限資源が枯渇する |
+| 森林の過剰利用 | 自然回復を超えると衰退する |
+| 上流国の水利用増加 | 下流国への供給が減少する |
+| 交通技術革新 | 地理的制約が軽減される |
+| 交通需要増加 | 混雑・投資需要が増加する |
+| 交易路の途絶 | 迂回・供給不足が発生する |
+| 国家分裂 | 既存交通網に国境費用が加わる |
+| 長期間の放棄 | インフラが衰退する |
+| 文明復興 | 残存資産を再利用できる |
+| 海面上昇 | 地理IDを維持して陸地が減少する |
+
+# SM-02 正式仕様選択
+
+{@body const sections=[{n:"A 地球・地形",r:[["球面構造","北極中心の正距方位図法と球面地球モデルを採用"],["球面距離","ハーバーサイン公式による実距離計算"],["実面積","球面上のタイル実面積による人口・土地・資源計算"],["地形構成","複数地形と地表被覆・標高・傾斜の独立管理"],["技術的克服","技術発展による地形制約と追加費用の軽減"]]},{n:"B 土地利用",r:[["面積保存","八種類の土地利用と陸地面積の保存則"],["土地転換","需要・利益・建設能力・資金・制度による土地利用転換"],["集約利用","土地面積・収容能力・稼働率・生産効率の分離"],["土地価格","収益性・立地・交通・期待による土地価格形成"],["地域状態","未開発・荒廃・辺境化・自治の独立管理"],["設備劣化","建設・維持・自然劣化・破壊・復興の独立計算"]]},{n:"C 資源",r:[["資源分類","有限鉱物・有限エネルギー・再生可能資源・自然エネルギー流の分類"],["有限資源","採掘による有限資源の保存則と枯渇"],["資源発見","探査技術・投資・地質・アクセスによる確率的資源発見"],["自然回復","再生可能資源の自然回復と過剰利用による枯渇"],["採掘費用","品質・深度・残存量・技術・設備・労働・物流による採掘費用"],["戦略資源","六種類の評価軸による動的な資源重要性"],["資源権益","資源所在地・所有・採掘・収益・輸出権の分離"]]},{n:"D 水資源",r:[["水収支","降水・流入・流出・蒸発・純消費による水資源収支"],["国際河川","上流・下流地域の水資源依存と外交的相互作用"],["河川価値","農業・都市・交通・発電・漁業・文化・防衛の複合的価値"]]},{n:"E 交通・物流",r:[["交通グラフ","独立した交通拠点と複数交通手段のネットワーク"],["交通費用","輸送費・時間・危険性・国境費用の一般化交通費用"],["経路選択","主体と目的によって異なる経路選択と複数経路への分散"],["混雑","交通需要と容量による非線形の混雑費用"],["容量競合","貨物・旅客・軍事・救援輸送の容量競合"],["交通投資","交通需要・将来収益・政策価値による交通網の自然発展"],["交通拠点","通過交通・市場・人口・中心性による交通拠点の成長"],["経路代替","交通網の崩壊・迂回・容量不足・再建を許容"]]},{n:"F 地理と文明",r:[["地理価値","八種類の戦略的地理価値と主体別評価"],["統治負担","実効距離・人口・交通・制度による行政負担"],["地理変化","海面・河川・砂漠化・森林・干拓などの地理的変化"],["地理的記憶","旧首都・旧街道・廃墟・枯渇資源産地の永久保存"],["共進化","地理と文明活動の双方向の相互作用"]]},{n:"G 計算と検証",r:[["暫定係数","数理係数の独立管理と検証による調整"],["時間刻み","地理・土地・資源・交通ごとの更新間隔"],["モデル接続","人口・産業・金融・政治・環境などとの共通変数接続"],["検証条件","保存則・資源枯渇・交通途絶・文明復興などの検証"]]}]}
+{@body const rules=sections.flatMap(s=>s.r)}
+{@body const [selected,setSelected]=DIL.useState(rules.map(r=>r[0]))}
+<card gap={3}>
+  <row align="center"><title size="lg">SM-02 採用項目</title><spacer/><text color="secondary">{selected.length} / {rules.length}</text></row>
+  <box background="surface-tertiary" height="6px" radius="full"><box background="#729bc9" height="100%" width={`${selected.length/rules.length*100}%`} radius="full"/></box>
+  <row>
+    <button size="sm" variant="outline" onClick={()=>setSelected(rules.map(r=>r[0]))}>全選択</button>
+    <button size="sm" variant="ghost" onClick={()=>setSelected([])}>全解除</button>
+  </row>
+  {#each sections as s}
+    <divider/>
+    <title size="md">{s.n}</title>
+    {#each s.r as r}
+      <checkbox checked={selected.includes(r[0])} onChange={v=>setSelected(old=>v?[...old,r[0]]:old.filter(x=>x!==r[0]))}>
+        <box gap={1}><text weight="medium">{r[0]}</text><caption>{r[1]}</caption></box>
+      </checkbox>
+    {/each}
+  {/each}
+  <button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS数理シミュレーションモデルSM-02："+rules.filter(r=>selected.includes(r[0])).map(r=>r[0]+"="+r[1]).join("、")+"。"+(selected.length===rules.length?"全":"選択した")+selected.length+"項目を採用し、SM-03 人口動態・移住・民族形成の数理モデル設計に進みましょう。")}>採用を確定しSM-03へ進む</button>
+</card>
+
+今回の数式・係数・更新間隔は設計候補であり、実地球の地理データの取得、数値計算の安定性、約3,000タイルでの処理性能、長期シミュレーションの検証はまだ行っていません。GitHub本体も未変更です。
+
+次のSM-03では、今回定義した物理的世界の上に、人口増加、世代交代、移民、難民、民族融合、新民族の誕生などを数理的に構築します。

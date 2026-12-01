@@ -1,0 +1,617 @@
+# CIVITAS — DS-03 国家・政府・行政・国際組織
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-02 全24項目確定**
+  <spacer/>
+  <caption>詳細設計 3 / 14</caption>
+</row>
+<box height={6} radius="full" background="surface-tertiary"><box height="100%" width="21.43%" radius="full" background="#729bc9"/></box>
+
+今回は、文明史の中心となる国家と統治機構のデータ構造を設計します。
+
+CIVITASでは、国家、政府、王朝、領土、国民、政治体制、国際組織をそれぞれ独立させます。
+
+**国家が存続していても政府は崩壊し得る。政府が存在していても領土を支配しているとは限らない。国家が消滅しても国民や国家意識は存続する。**
+
+この原則をデータ構造に反映します。
+
+---
+
+## 1. 国家を構成する独立主体
+
+<card gap={2}>
+  <svg viewBox="0 0 340 310" width="100%">
+    {#each [{x:170,y:25,n:"王朝・元首",c:"#b99a54"},{x:280,y:85,n:"政府",c:"#ad7972"},{x:280,y:215,n:"領土・行政",c:"#6fa68e"},{x:170,y:285,n:"国民・民族",c:"#729bc9"},{x:60,y:215,n:"政治制度",c:"#8e7cae"},{x:60,y:85,n:"国際的承認",c:"#729bc9"}] as p}
+      <line x1="170" y1="155" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".35" strokeDasharray="4 3"/>
+      <rect x={p.x-49} y={p.y-19} width="98" height="38" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="155" r="47" fill="#729bc9" fillOpacity=".18" stroke="#729bc9" strokeWidth="2"/>
+    <text x="170" y="151" fontSize="17" fontWeight="bold" textAnchor="middle" fill="currentColor">国家</text>
+    <text x="170" y="170" fontSize="11" textAnchor="middle" fill="currentColor">State ID</text>
+  </svg>
+  <caption>国家は他の主体を内包する巨大なデータではなく、独立した主体との関係によって構成されます。</caption>
+</card>
+
+例えば革命によって王政から共和政へ移行した場合、国家IDを維持したまま政府、元首、政治制度を変更できます。
+
+一方、内戦によって二つの政府が同じ国家の正統な政府を名乗ることも可能です。
+
+## 2. 国家の基本データ
+
+### State
+
+| 属性名 | 内容 |
+|---|---|
+| `stateId` | 国家の永久ID |
+| `nameId` | 現在の名称への参照 |
+| `foundedAt` | 建国時点 |
+| `foundationEventId` | 建国事件 |
+| `foundationType` | 建国経緯 |
+| `originLineageIds` | 原初文明との系譜関係 |
+| `predecessorIds` | 前身国家 |
+| `successorIds` | 後継国家 |
+| `capitalRelations` | 首都との関係 |
+| `governmentRelations` | 政府との関係 |
+| `institutionId` | 政治制度への参照 |
+| `status` | 国家の存続状態 |
+| `endedAt` | 滅亡・消滅時点 |
+
+人口、GDP、領土面積、軍事力などは他のデータから集計します。
+
+国家データに独立した人口やGDPを持たせて、人口・経済システムとの不整合を生じさせないようにします。
+
+## 3. 国家の状態を多次元化する
+
+国家を単純に「独立国」「属国」「滅亡国」のいずれかに分類するのではなく、複数の状態を組み合わせます。
+
+| 管理軸 | 状態の例 |
+|---|---|
+| 存続状態 | 活動・休眠・滅亡・復興 |
+| 政府状態 | 安定・分裂・亡命・崩壊 |
+| 国際的地位 | 承認・部分承認・未承認 |
+| 主権状態 | 独立・保護国・属国・加盟国 |
+| 領土支配 | 完全・部分・占領・喪失 |
+| 経済状態 | 自立・相互依存・従属 |
+| 権威状態 | 自立・外部承認依存 |
+
+<card gap={2}>
+  <caption>架空の国家データ</caption>
+  <title size="lg">旧アストリア王国</title>
+  {#each [["歴史的正統性",92],["国際的承認",65],["領土の実効支配",0],["行政能力",15],["軍事能力",8],["経済的自立性",12],["国民の支持",78]] as x}
+    <box gap={1}>
+      <row><text size="sm">{x[0]}</text><spacer/><text tabularNums={true}>{x[1]}</text></row>
+      <box height={9} radius="sm" background="surface-tertiary"><box height="100%" width={`${x[1]}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <divider/>
+  <row><caption>政府所在地</caption><spacer/>リベルタ市</row>
+  <row><caption>政府形態</caption><spacer/>亡命政府</row>
+  <row><caption>支援国</caption><spacer/>リベルタ共和国</row>
+</card>
+
+領土を完全に失っていても、国際的承認や国民の支持が維持されていれば、国家復興の可能性が残ります。
+
+逆に広大な領土を持っていても、行政能力や国民の支持が失われれば、国家としての実態が崩壊する可能性があります。
+
+---
+
+## 4. 政府の独立管理
+
+### Government
+
+| 属性名 | 内容 |
+|---|---|
+| `governmentId` | 政府ID |
+| `claimedStateIds` | 統治を主張する国家 |
+| `headOfStateId` | 国家元首への参照 |
+| `headOfGovernmentId` | 政府首班への参照 |
+| `seatLocationId` | 政府所在地 |
+| `institutionId` | 統治制度 |
+| `rulingOrganizationIds` | 与党・王朝・軍部など |
+| `administrativeCapacity` | 行政能力 |
+| `politicalStability` | 政治的安定性 |
+| `legitimacyRelations` | 正統性・承認関係 |
+| `formedAt` | 政府成立時点 |
+| `dissolvedAt` | 政府解散時点 |
+
+政府の種類には、通常政府、暫定政府、革命政府、亡命政府、占領政府、対抗政府、軍事政府などを含めます。
+
+これらは重複可能な属性として扱います。
+
+### 一つの国家に複数の政府が存在する場合
+
+<card gap={2}>
+  <svg viewBox="0 0 340 235" width="100%">
+    <rect x="95" y="10" width="150" height="40" rx="6" fill="#729bc9" fillOpacity=".18" stroke="#729bc9"/>
+    <text x="170" y="35" fontSize="13" textAnchor="middle" fill="currentColor">アストリア王国</text>
+    <path d="M170 50 V78 H60 V100 M170 78 V100 M170 78 H280 V100" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [{x:60,n:"王国政府",s:"旧首都",c:"#b99a54"},{x:170,n:"革命政府",s:"南部都市",c:"#ad7972"},{x:280,n:"亡命政府",s:"外国領内",c:"#729bc9"}] as p}
+      <rect x={p.x-50} y="100" width="100" height="45" rx="5" fill={p.c} fillOpacity=".2" stroke={p.c}/>
+      <text x={p.x} y="119" fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <text x={p.x} y="135" fontSize="10" textAnchor="middle" fill="currentColor">{p.s}</text>
+    {/each}
+    <path d="M60 145 V170 H280 V145 M170 145 V170" fill="none" stroke="#ad7972" strokeDasharray="4 3"/>
+    <rect x="60" y="185" width="220" height="35" rx="5" fill="#ad7972" fillOpacity=".12" stroke="#ad7972"/>
+    <text x="170" y="207" fontSize="12" textAnchor="middle" fill="currentColor">正統な政府としての地位を争う</text>
+  </svg>
+</card>
+
+内戦の結果として革命政府が勝利した場合も、必ずしも新国家が成立するわけではありません。
+
+国家の継続性と政府の継続性を独立して判定します。
+
+## 5. 政治制度と実際の権力
+
+正式仕様05で確定した十種類の政治制度を独立管理します。
+
+| 制度 | 管理内容 |
+|---|---|
+| 国家元首 | 国王・大統領・評議会など |
+| 元首選出 | 世襲・選挙・任命など |
+| 行政府 | 内閣・官僚・宮廷など |
+| 立法機関 | 議会・評議会・君主など |
+| 選挙権 | 身分・財産・年齢・市民権など |
+| 政党制度 | 多党制・一党制・政党禁止など |
+| 司法 | 裁判制度・司法の独立性 |
+| 地方制度 | 中央集権・自治・封建制など |
+| 経済制度 | 所有権・市場・再分配など |
+| 宗教制度 | 国教・信仰の自由・政教関係 |
+
+政治制度は、必ずしも国家が掲げる政治思想と一致しません。
+
+<card gap={2}>
+  <title>法的権力と実効権力の比較</title>
+  <caption>架空の立憲君主国</caption>
+  {#each [["国王",20,10],["議会",45,20],["内閣",25,15],["軍部",5,45],["宗教組織",5,10]] as x}
+    <box gap={1}>
+      **{x[0]}**
+      <row align="center"><caption>法的</caption><box flex={1} height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#729bc9"/></box><caption>{x[1]}%</caption></row>
+      <row align="center"><caption>実効</caption><box flex={1} height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[2]}%`} background="#b99a54"/></box><caption>{x[2]}%</caption></row>
+    </box>
+  {/each}
+  <caption>特定の意思決定に関する権力配分の例。実際には軍事・財政・立法などの分野別に評価します。</caption>
+</card>
+
+この国は法的には立憲君主国ですが、実際には軍部の影響力が非常に強い状態です。
+
+制度を変更しなくても、実効権力の変化によって事実上の政治体制が変質することを許容します。
+
+---
+
+## 6. 国家の正統性
+
+国家や政府の正統性を、単一の数値だけで管理することは避けます。
+
+八種類の正統性評価軸を提案します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 290" width="100%">
+    {#each [0.25,0.5,0.75,1] as s}
+      <polygon points={Array.from({length:8},(_,i)=>`${170+100*s*Math.sin(i*Math.PI/4)},${145-100*s*Math.cos(i*Math.PI/4)}`).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".15"/>
+    {/each}
+    {#each ["歴史","法的継承","王朝","民意","宗教","文明的権威","統治実績","国際承認"] as n,i}
+      <line x1="170" y1="145" x2={170+100*Math.sin(i*Math.PI/4)} y2={145-100*Math.cos(i*Math.PI/4)} stroke="currentColor" strokeOpacity=".15"/>
+      <text x={170+123*Math.sin(i*Math.PI/4)} y={149-123*Math.cos(i*Math.PI/4)} textAnchor="middle" fontSize="10" fill="currentColor">{n}</text>
+    {/each}
+    {#each [{v:[95,85,98,35,80,90,25,55],c:"#b99a54"},{v:[35,40,5,85,30,25,90,70],c:"#729bc9"}] as p}
+      <polygon points={p.v.map((v,i)=>`${170+v*Math.sin(i*Math.PI/4)},${145-v*Math.cos(i*Math.PI/4)}`).join(" ")} fill={p.c} fillOpacity=".18" stroke={p.c} strokeWidth="2"/>
+    {/each}
+  </svg>
+  <row justify="center" gap={4}>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>旧王朝政府</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>革命政府</caption></row>
+  </row>
+  <caption>架空の対抗政府の正統性比較。</caption>
+</card>
+
+王党派は王朝的正統性を重視し、民主主義者は民意を重視するかもしれません。
+
+宗教組織は宗教的承認を重視し、商人は統治実績や経済的安定を重視する可能性があります。
+
+したがって、正統性の総合評価は評価主体によって異なります。
+
+## 7. 国籍・市民権・国家への帰属
+
+以下の属性も分離します。
+
+| 属性 | 意味 |
+|---|---|
+| 国籍 | 法的な国家所属 |
+| 市民権 | 法的・政治的権利 |
+| 居住地 | 生活の拠点 |
+| 民族 | 文化的・歴史的帰属 |
+| 国家意識 | 心理的な国家への帰属 |
+| 政府支持 | 現政府への支持 |
+| 祖国認識 | 自らが祖国と考える地域・国家 |
+
+ある帝国が滅亡してから数世代が経過しても、旧帝国の国民であるという意識を持つ人々が存在するかもしれません。
+
+反対に、長期間の平和と交流によって、異なる民族が新しい共通の国民意識を形成することも可能です。
+
+---
+
+# 8. 行政区画と地方統治
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 245" width="100%">
+    <path d="M170 48 V70 H60 V92 M170 70 V92 M170 70 H280 V92 M60 130 V158 H30 V180 M60 158 H90 V180 M170 130 V180 M280 130 V158 H250 V180 M280 158 H310 V180" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [{x:170,y:30,w:140,n:"中央政府",c:"#b99a54"},{x:60,y:110,w:100,n:"直轄州",c:"#729bc9"},{x:170,y:110,w:100,n:"自治州",c:"#6fa68e"},{x:280,y:110,w:100,n:"封建領",c:"#8e7cae"},{x:30,y:200,w:56,n:"都市",c:"#729bc9"},{x:90,y:200,w:56,n:"農村",c:"#729bc9"},{x:170,y:200,w:80,n:"自治都市",c:"#6fa68e"},{x:250,y:200,w:56,n:"領地",c:"#8e7cae"},{x:310,y:200,w:56,n:"都市",c:"#8e7cae"}] as p}
+      <rect x={p.x-p.w/2} y={p.y-18} width={p.w} height="36" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>同一国家内に異なる地方統治制度が並存する構造。</caption>
+</box>
+
+行政階層を世界共通の固定構造にはしません。
+
+文明によって州、藩、公国、自治共和国、直轄都市などが自然に誕生し、行政区画の名称や制度も変化します。
+
+### AdministrativeUnit
+
+| 属性名 | 内容 |
+|---|---|
+| `unitId` | 行政区画ID |
+| `parentUnitId` | 上位行政区画 |
+| `territoryRelations` | 管轄地域 |
+| `governmentId` | 所属政府 |
+| `governorOfficeId` | 地方統治者の官職 |
+| `administrativeType` | 行政制度 |
+| `autonomyProfile` | 分野別自治権 |
+| `controlProfile` | 分野別実効支配 |
+| `fiscalRelations` | 徴税・財政移転 |
+| `historicalStateIds` | 前身となった国家 |
+
+地方総督が独立を宣言した場合も、旧行政区画のIDと新国家のIDを関連付けて歴史を維持します。
+
+## 9. 自治権と実効支配
+
+{@body const domains=["徴税","立法","軍事","外交","文化・教育"]}
+{@body const [autonomy,setAutonomy]=DIL.useState([30,40,15,5,80])}
+{@body const [actual,setActual]=DIL.useState([85,70,90,65,95])}
+<card gap={3}>
+  <title>地方政府の自治権モデル</title>
+  <caption>法的な自治権と実際に行使している権力を変更して比較できます。</caption>
+  {#each domains as n,i}
+    <box gap={1}>
+      **{n}**
+      <row><caption>法的自治権</caption><spacer/><text color="#729bc9">{autonomy[i]}%</text></row>
+      <slider min={0} max={100} step={5} value={autonomy[i]} onChange={v=>setAutonomy(old=>old.map((x,j)=>i===j?v:x))}/>
+      <row><caption>実際の権力</caption><spacer/><text color="#b99a54">{actual[i]}%</text></row>
+      <slider min={0} max={100} step={5} value={actual[i]} onChange={v=>setActual(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+    <divider/>
+  {/each}
+  <grid columns={2}>
+    <grid-item>
+      <caption>平均法的自治権</caption>
+      <title size="xl">{(autonomy.reduce((a,b)=>a+b,0)/5).toFixed(0)}%</title>
+    </grid-item>
+    <grid-item>
+      <caption>平均実効権力</caption>
+      <title size="xl">{(actual.reduce((a,b)=>a+b,0)/5).toFixed(0)}%</title>
+    </grid-item>
+  </grid>
+  <caption>実効権力が法的自治権を上回る分野：{actual.filter((v,i)=>v>autonomy[i]).length} / 5</caption>
+  <caption>説明用モデルであり、独立や内戦の発生条件を確定するものではありません。</caption>
+</card>
+
+この仕組みを利用すれば、中央政府の権威が残っているにもかかわらず、地方領主が独自に徴税し、軍隊を保有し、外国と交渉する状態を表現できます。
+
+## 10. 首都の機能分化
+
+首都を一つの都市に限定する必要もありません。
+
+| 首都機能 | 内容 |
+|---|---|
+| 法的首都 | 法律上の首都 |
+| 行政首都 | 行政府の所在地 |
+| 立法首都 | 議会の所在地 |
+| 司法首都 | 最高司法機関の所在地 |
+| 王宮所在地 | 元首・王朝の拠点 |
+| 宗教的中心 | 国家宗教の中心地 |
+| 経済的中心 | 経済活動の主要都市 |
+| 臨時首都 | 戦争・災害時の政府所在地 |
+
+王朝が首都を失った後、別の都市に政府を移転しながら旧首都を歴史的・宗教的中心として尊重することも可能です。
+
+---
+
+# 11. 国際組織と国家統合
+
+正式仕様12の六段階の統合構造をデータ化します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [["独立国家",0],["連盟",15],["連合",30],["国家連合・コンフェデレーション",50],["連邦",75],["統一国家",100]] as x,i}
+    <row align="center">
+      <box width="32px" align="center"><caption>{i+1}</caption></box>
+      <box flex={1} gap={1}>
+        **{x[0]}**
+        <box height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#729bc9"/></box>
+      </box>
+    </row>
+    {#if i<5}<row justify="center"><icon name="arrow-down-up" color="secondary" size="sm"/></row>{/if}
+  {/each}
+  <caption>統合の深さを示す概念図。数値は説明用であり、固定された統合条件ではありません。</caption>
+</box>
+
+帝国は必ずしも統合の最終段階ではありません。
+
+封建帝国、海洋帝国、連邦帝国、商業帝国など、統合の深さと権力の非対称性が異なる国家形態を許容します。
+
+### Union — 国際組織
+
+| 属性名 | 内容 |
+|---|---|
+| `unionId` | 国際組織ID |
+| `foundationEventId` | 成立事件 |
+| `foundationAttributes` | 統合の成立要因 |
+| `integrationStage` | 統合段階 |
+| `charterId` | 基本条約・憲章 |
+| `membershipRelations` | 加盟関係 |
+| `institutionIds` | 共同統治機関 |
+| `decisionRuleId` | 意思決定制度 |
+| `sovereigntyRelations` | 主権委任関係 |
+| `hegemonicRelations` | 覇権・依存関係 |
+| `successorIds` | 後継組織・国家 |
+
+国際組織の名称や加盟国数に恣意的な固定上限を設けません。
+
+ただし、意思決定費用、地理的距離、行政能力、利害対立などが自然な拡大制約になります。
+
+## 12. 分野別主権委任
+
+{@body const sovereigntyNames=["外交","軍事","財政","通貨","通商","立法","司法","人事任命"]}
+{@body const [delegation,setDelegation]=DIL.useState([80,70,25,100,80,35,20,10])}
+<card gap={3}>
+  <title>加盟国の主権配分</title>
+  <caption>各分野で中央機関に委任する権限を変更できます。</caption>
+  {#each sovereigntyNames as n,i}
+    <box gap={1}>
+      <row><text size="sm">{n}</text><spacer/><caption>加盟国 {100-delegation[i]}% ／ 中央 {delegation[i]}%</caption></row>
+      <row height="10px" gap={0} radius="sm" clip={true}>
+        <box width={`${100-delegation[i]}%`} background="#729bc9"/>
+        <box width={`${delegation[i]}%`} background="#b99a54"/>
+      </row>
+      <slider min={0} max={100} step={5} value={delegation[i]} onChange={v=>setDelegation(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  <row><caption>平均主権委任率</caption><spacer/><title size="xl">{(delegation.reduce((a,b)=>a+b,0)/8).toFixed(1)}%</title></row>
+  <caption>平均値は参考指標です。統合形態は個別権限・制度・実効性によって判定します。</caption>
+</card>
+
+主権委任は法的権限と実際の権限行使を別々に管理します。
+
+また、共同権限、排他的権限、条件付き権限、拒否権なども記録します。すべての権限が単純な割合で分割できるとは限らないためです。
+
+## 13. 国際組織の重複所属
+
+<card gap={2}>
+  <svg viewBox="0 0 340 260" width="100%">
+    <ellipse cx="118" cy="112" rx="105" ry="91" fill="#729bc9" fillOpacity=".14" stroke="#729bc9" strokeWidth="1.5"/>
+    <ellipse cx="222" cy="112" rx="105" ry="91" fill="#b99a54" fillOpacity=".14" stroke="#b99a54" strokeWidth="1.5"/>
+    <ellipse cx="170" cy="170" rx="92" ry="77" fill="#6fa68e" fillOpacity=".14" stroke="#6fa68e" strokeWidth="1.5"/>
+    <text x="92" y="49" fontSize="11" textAnchor="middle" fill="#729bc9">北方軍事同盟</text>
+    <text x="248" y="49" fontSize="11" textAnchor="middle" fill="#b99a54">東方通貨同盟</text>
+    <text x="170" y="232" fontSize="11" textAnchor="middle" fill="#6fa68e">自由貿易連合</text>
+    {#each [[65,100,"A"],[270,100,"B"],[170,85,"C"],[170,145,"D"],[110,165,"E"],[230,165,"F"],[170,205,"G"]] as p}
+      <circle cx={p[0]} cy={p[1]} r="13" fill="#92949c" stroke="currentColor" strokeOpacity=".4"/>
+      <text x={p[0]} y={p[1]+4} fontSize="11" fill="white" textAnchor="middle">{p[2]}</text>
+    {/each}
+  </svg>
+  <caption>国家Dは三つの国際組織に同時加盟しています。</caption>
+</card>
+
+軍事同盟、自由貿易圏、宗教的共同体、通貨同盟などは重複可能です。
+
+一方で、排他的な権限の重複委任は条約上の競合として検出します。
+
+競合が生じた場合には、条約改定、例外規定、脱退、外交交渉、加盟国間の対立などにつながる可能性があります。
+
+## 14. 国際組織の意思決定
+
+正式仕様12で確定した共同統治機関を独立管理します。
+
+| 機関 | 主な機能 |
+|---|---|
+| 首脳会議 | 加盟国間の調整 |
+| 共同議会 | 共同立法 |
+| 中央行政府 | 統合政策の執行 |
+| 共同軍事機関 | 防衛・軍事調整 |
+| 共同裁判所 | 紛争解決 |
+| 中央財政機関 | 財政・所得移転 |
+| 中央銀行 | 共通通貨・金融政策 |
+| 共同外交機関 | 対外関係 |
+| 権威評議会 | 文明的・宗教的承認 |
+| 地方代表機関 | 加盟地域の利益代表 |
+
+{@body const [voting,setVoting]=DIL.useState("population")}
+{@body const members=[{n:"アストリア",p:45,e:60},{n:"リベルタ",p:25,e:20},{n:"ポルト",p:20,e:15},{n:"ノヴァ",p:10,e:5}]}
+<card gap={3}>
+  <title>国際組織の議決権配分</title>
+  <radio-group direction="row" value={voting} onChange={setVoting}>
+    <radio value="equal">国家平等</radio>
+    <radio value="population">人口比例</radio>
+    <radio value="economy">経済比例</radio>
+    <radio value="mixed">混合型</radio>
+  </radio-group>
+  {#each members as m}
+    <box gap={1}>
+      <row><text size="sm">{m.n}</text><spacer/>{(voting==="equal"?25:voting==="population"?m.p:voting==="economy"?m.e:(m.p+m.e+25)/3).toFixed(1)}%</row>
+      <box height={12} background="surface-tertiary" radius="sm"><box height="100%" width={`${voting==="equal"?25:voting==="population"?m.p:voting==="economy"?m.e:(m.p+m.e+25)/3}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>架空の加盟国による議決権の比較。混合型は三方式の均等加重例です。</caption>
+</card>
+
+人口や経済力の変化に伴って、組織内部の権力関係も変化します。
+
+かつての小国が工業化や金融業の発展によって経済大国となり、国際組織の主導権を獲得する可能性もあります。
+
+---
+
+# 15. 帝国の構造
+
+帝国を単一の政治思想や国家制度として扱わず、八種類の構造的属性を管理します。
+
+<card gap={2}>
+  <caption>架空の帝国</caption>
+  <title size="lg">ポルト海洋帝国</title>
+  {#each [["中央集権性",45],["封建性",25],["神聖性",15],["連邦性",65],["海洋性",95],["商業性",98],["思想的統合性",30],["王朝的統合性",55]] as x}
+    <box gap={1}>
+      <row><text size="sm">{x[0]}</text><spacer/>{x[1]}</row>
+      <box height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#b99a54"/></box>
+    </box>
+  {/each}
+</card>
+
+これにより、同じ帝国という名称でも、実際の性格は大きく異なります。
+
+帝国の中心国が衰退した場合、加盟地域の自治権が拡大し、連邦や国家連合に移行することも許容します。
+
+## 16. 国家統合・分裂時のデータ処理
+
+国家統合によって旧国家の歴史を失わないことが重要です。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 280" width="100%">
+    {#each [{x:60,n:"王国A"},{x:170,n:"共和国B"},{x:280,n:"公国C"}] as p}
+      <rect x={p.x-48} y="10" width="96" height="35" rx="5" fill="#729bc9" fillOpacity=".15" stroke="#729bc9"/>
+      <text x={p.x} y="32" fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <path d={`M${p.x} 45 V65 H170 V90`} fill="none" stroke="currentColor" strokeOpacity=".35"/>
+    {/each}
+    <rect x="90" y="90" width="160" height="40" rx="5" fill="#b99a54" fillOpacity=".2" stroke="#b99a54"/>
+    <text x="170" y="115" fontSize="13" textAnchor="middle" fill="currentColor">統一帝国</text>
+    {#each [{x:60,n:"A自治州"},{x:170,n:"B自治州"},{x:280,n:"C直轄州"}] as p}
+      <path d={`M170 130 V150 H${p.x} V170`} fill="none" stroke="currentColor" strokeOpacity=".35"/>
+      <rect x={p.x-48} y="170" width="96" height="35" rx="5" fill="#6fa68e" fillOpacity=".18" stroke="#6fa68e"/>
+      <text x={p.x} y="192" fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <path d="M60 205 V235" stroke="#ad7972" strokeDasharray="4 3" strokeWidth="2"/>
+    <rect x="10" y="235" width="100" height="35" rx="5" fill="#ad7972" fillOpacity=".15" stroke="#ad7972"/>
+    <text x="60" y="257" fontSize="11" textAnchor="middle" fill="currentColor">王国A復興</text>
+    <text x="120" y="253" fontSize="10" fill="currentColor">独立・復古</text>
+  </svg>
+</box>
+
+統合時には、旧国家のID、王朝、民族、文化、法制度、領土履歴を保存します。
+
+ただし、旧国家のすべてが必ず行政区画として残るわけではありません。統合後の行政改革によって区画が再編される場合もあります。
+
+分裂時には、領土だけでなく、公共施設、国有資産、国債、年金債務、軍事組織、通貨制度などの承継関係を記録し、経済・金融システムへ変更要求を送ります。
+
+---
+
+## 17. 国家の行政能力
+
+行政能力についても、八種類の評価軸を提案します。
+
+| 評価軸 | 管理対象 |
+|---|---|
+| 人口把握能力 | 戸籍・人口調査 |
+| 徴税能力 | 税制・徴収効率 |
+| 法執行能力 | 司法・治安 |
+| 官僚組織能力 | 人材・教育・行政機構 |
+| 情報伝達能力 | 通信・交通・報告 |
+| 公共サービス能力 | 医療・教育・インフラ |
+| 地方調整能力 | 地方政府との関係 |
+| 危機対応能力 | 災害・疫病・戦争への対応 |
+
+領土拡大が行政能力の発展を上回った場合、国家は過剰拡張に陥ります。
+
+{@body const [territory,setTerritory]=DIL.useState(180)}
+{@body const [capacity,setCapacity]=DIL.useState(120)}
+<card gap={3}>
+  <title>国家の過剰拡張モデル</title>
+  <row><label>統治需要指数</label><spacer/>{territory}</row>
+  <slider min={20} max={400} step={10} value={territory} onChange={setTerritory}/>
+  <row><label>行政能力指数</label><spacer/>{capacity}</row>
+  <slider min={20} max={400} step={10} value={capacity} onChange={setCapacity}/>
+  <divider/>
+  <caption>行政能力による需要充足率</caption>
+  <title size="2xl" color={capacity<territory?"warning":"success"}>{(capacity/territory*100).toFixed(0)}%</title>
+  <box height={15} background="surface-tertiary" radius="sm">
+    <box height="100%" width={`${Math.min(100,capacity/territory*100)}%`} background={capacity<territory?"#b99a54":"#6fa68e"}/>
+  </box>
+  <text size="sm">{capacity<territory?"行政需要が能力を上回っています。地方への権限委任や行政投資が必要になる可能性があります。":"現在の行政能力は統治需要を満たしています。"}</text>
+  <caption>簡易モデル。実際には人口密度・交通・地理・自治制度・住民支持などを考慮します。</caption>
+</card>
+
+巨大帝国が必ず崩壊するわけではありません。行政技術、交通網、地方自治制度が発展すれば、広大な領土を安定的に統治できる可能性があります。
+
+---
+
+## 18. 国家・政府関連の管理主体
+
+| データ主体 | 管理対象 |
+|---|---|
+| `State` | 国家 |
+| `Government` | 政府 |
+| `PoliticalInstitution` | 政治制度 |
+| `AdministrativeUnit` | 行政区画 |
+| `AdministrativeAgency` | 行政機関 |
+| `CapitalDesignation` | 首都機能 |
+| `TerritorialRelation` | 領土・統治関係 |
+| `Citizenship` | 国籍・市民権 |
+| `LegitimacyAssessment` | 正統性評価 |
+| `StateSuccession` | 国家承継 |
+| `Union` | 国際組織 |
+| `UnionMembership` | 加盟関係 |
+| `UnionInstitution` | 共同統治機関 |
+| `SovereigntyDelegation` | 主権委任 |
+| `VotingRule` | 議決制度 |
+| `Charter` | 憲章・基本法 |
+| `AutonomyArrangement` | 自治制度 |
+| `AdministrativeCapacity` | 行政能力 |
+
+これら18種類の管理主体・構造を、DS-01の共通ID体系と関係管理規則によって接続します。行政能力などの数値プロファイルは、独立IDを必要とする主体とは区別して実装します。
+
+---
+
+# DS-03 正式選択
+
+{@body const rules=[["国家の独立性","国家・政府・王朝・領土・国民・政治制度を独立管理"],["国家データ","国家ID・建国・系譜・承継・存続状態を管理"],["国家状態","存続・政府・承認・主権・領土・経済・権威を多次元管理"],["政府管理","国家とは独立した政府IDと統治機構を管理"],["対抗政府","同一国家に複数の政府・亡命政府・革命政府が存在することを許容"],["国家の継続性","政権交代・革命・国家滅亡・国家復興を区別"],["政治制度","十種類の政治制度を独立管理"],["実効権力","法的権力・実際の権力・政治思想を分離"],["正統性","八種類の正統性評価軸を独立管理"],["正統性評価","評価主体によって異なる正統性認識を許容"],["国民の属性","国籍・市民権・居住地・民族・国家意識・政府支持・祖国認識を分離"],["行政区画","文明ごとに異なる行政階層・行政区画を自然形成"],["地方統治","直轄・自治・封建など異なる統治制度の並存を許容"],["自治権","五分野の法的自治権と実効権力を独立管理"],["首都機能","行政・立法・司法・王宮などの中心都市を独立管理"],["国際組織","国際組織のID・憲章・加盟・統治機構を独立管理"],["統合段階","六段階の国家統合と可逆的な移行を管理"],["主権委任","八分野の主権委任と法的権限・実効性を管理"],["権限の種類","排他的・共同・条件付き権限と拒否権を区別"],["重複加盟","複数国際組織への加盟と権限競合を管理"],["共同統治機関","十種類の共同統治機関を独立管理"],["議決制度","国家平等・人口比例・経済比例・混合・覇権型などを許容"],["帝国構造","八種類の帝国属性と統合段階を独立管理"],["国家承継","統合・分裂・独立・復興時の旧国家IDと歴史を保存"],["資産承継","国家再編時の資産・債務・制度・軍事組織の承継を管理"],["行政能力","八種類の行政能力評価軸を独立管理"],["過剰拡張","統治需要と行政能力の不均衡による地方自治・辺境化・国家分裂を許容"],["自然な規模制約","国家数・加盟国数に固定上限を設けず行政費用・地理・利害対立で制約"],["データ接続","国家・政府関連の18管理主体・構造を共通ID体系で接続"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-03</caption>
+  <title size="lg">国家・政府・行政・国際組織</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-03-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / 29</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-03："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全29項目を採用し、DS-04 人物・家系・王朝・官位の詳細データスキーマ設計に進みましょう。":"未採用項目を再検討しましょう。"))}>DS-03を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係","確定"],["DS-02","地理・土地・資源・交通網","確定"],["DS-03","国家・政府・行政・国際組織","確認中"],["DS-04","人物・家系・王朝・官位","次工程"],["DS-05","人口・民族・階級・言語","未確定"],["DS-06","思想・政党・派閥・議会","未確定"],["DS-07","宗教・宗派・権威・承認","未確定"],["DS-08","産業・企業・商品・物流","未確定"],["DS-09","通貨・金融・財政・資産","未確定"],["DS-10","外交・軍事・抵抗勢力","未確定"],["DS-11","学術・技術・医療・環境","未確定"],["DS-12","文化・作品・旅行","未確定"],["DS-13","歴史・事件・LEGACY","未確定"],["DS-14","世界状態・保存・再現性","未確定"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i<2?"check-circle":i===2?"circle-dot":"circle"} color={i<2?"success":i===2?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{x[2]}</caption>
+    </row>
+  {/each}
+</box>
+
+今回の八種類の正統性評価軸、八種類の行政能力評価軸、首都機能の分類、属性名は新たな詳細設計案です。数理モデル、係数、具体的な型定義、実行試験は未確定であり、GitHubへの保存・反映もまだ行っていません。
+
+今回の設計によって特に面白くなるのは、**国家が滅亡することなく、国家の中身が徐々に別のものへ変化していく歴史**です。
+
+王朝国家が封建化し、地方領主が力を持ち、商業都市が自治権を獲得する。やがて議会が成立し、連邦国家へと変貌する。しかし国王は依然として国家の象徴として存在し続ける。
+
+あるいは逆に、民主的な連邦国家が戦争や経済危機を契機として中央集権化し、強大な帝国へと変貌することもあり得ます。
+
+CIVITASでは、こうした変化を単なる政治体制の切り替えではなく、権力・制度・経済・権威の長期的な変化として観察できるようにします。

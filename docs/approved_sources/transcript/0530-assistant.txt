@@ -1,0 +1,454 @@
+# CIVITAS — DS-02 地理・土地・資源・交通網
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-01 全16項目確定**
+  <spacer/>
+  <caption>詳細設計 2 / 14</caption>
+</row>
+<box height={6} radius="full" background="surface-tertiary"><box height="100%" width="14.28%" radius="full" background="#729bc9"/></box>
+
+今回は、CIVITASの世界の物理的基盤を設計します。
+
+国家や宗教、王朝、経済圏は何度も変化しますが、それらが活動する地理的空間は歴史を通じて存在し続けます。
+
+特に重要なのは、**地理的条件が文明の発展を方向付ける一方で、文明の発展もまた土地の価値を変化させる**という双方向の関係です。
+
+## 1. 世界地図の基本構造
+
+<AsyncImageGroup query={["north pole centered azimuthal equidistant world map continents full earth","world physical relief map mountain ranges rivers elevation"]} aspectRatio="5:4" layout="bento"/>
+
+| 項目 | 設計仕様 |
+|---|---|
+| 地理モデル | 実際の地球 |
+| 表示図法 | 北極中心の正距方位図法 |
+| 陸地タイル | 約3000 |
+| 海洋 | 海域・航路ネットワーク |
+| 距離計算 | 球面上の距離 |
+| 面積計算 | 実際の地表面積 |
+| 初期国家 | 現実の国家を配置しない |
+| 初期都市 | 原初六都市と自然発生する集落 |
+| 地理データ | 地形・河川・気候・資源分布 |
+
+正距方位図法では、北極からの距離は正しく表現できますが、地図の外周に近づくほど面積や形状の歪みが大きくなります。
+
+そのため、画面上のタイルの大きさを、そのまま農業生産力や人口収容力の計算に使用してはいけません。
+
+## 2. タイルの構造
+
+タイルは、以下の六つのデータ層を持ちます。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 320" width="100%">
+    {#each [{y:15,n:"統治・権益",c:"#ad7972"},{y:61,n:"人口・施設",c:"#8e7cae"},{y:107,n:"土地利用",c:"#b99a54"},{y:153,n:"生態系・気候",c:"#6fa68e"},{y:199,n:"地形・水系",c:"#729bc9"},{y:245,n:"地質・埋蔵資源",c:"#92949c"}] as p}
+      <path d={`M35 ${p.y+22} L170 ${p.y} L305 ${p.y+22} L170 ${p.y+44} Z`} fill={p.c} fillOpacity=".25" stroke={p.c}/>
+      <path d={`M35 ${p.y+22} V${p.y+30} L170 ${p.y+52} L305 ${p.y+30} V${p.y+22} L170 ${p.y+44} Z`} fill={p.c} fillOpacity=".45" stroke={p.c}/>
+      <text x="170" y={p.y+26} textAnchor="middle" fontSize="12" fontWeight="bold" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>同一の土地に、物理的環境・社会・政治の異なる情報層が重なります。</caption>
+</card>
+
+### Tile — 基本データスキーマ
+
+| 属性名 | 内容 | 更新頻度 |
+|---|---|---|
+| `tileId` | 永久ID | 固定 |
+| `geometry` | 地理的境界 | 原則固定 |
+| `latitude` | 緯度 | 固定 |
+| `longitude` | 経度 | 固定 |
+| `surfaceArea` | 地表面積 | 固定 |
+| `landArea` | 陸地面積 | 環境変化時 |
+| `elevation` | 標高分布 | 原則固定 |
+| `slope` | 傾斜分布 | 原則固定 |
+| `adjacentIds` | 隣接タイル | 原則固定 |
+| `climateId` | 気候データ参照 | 動的 |
+| `watershedIds` | 流域参照 | 環境変化時 |
+| `resourceIds` | 資源鉱床参照 | 発見・変化時 |
+
+人口、国家、施設、宗教などの詳細データはタイルに直接詰め込まず、独立した主体から参照します。
+
+---
+
+## 3. 地形と文明の発展
+
+一つのタイル全体を山岳地帯や平野として分類するのではなく、内部の地形構成を管理します。
+
+<card gap={3}>
+  <svg viewBox="0 0 340 185" width="100%">
+    <rect x="10" y="10" width="320" height="165" rx="8" fill="#86a66e" fillOpacity=".18"/>
+    <path d="M10 115 L50 60 L78 85 L115 20 L160 95 L185 65 L230 120 L330 150 V175 H10Z" fill="#92949c" fillOpacity=".6"/>
+    <path d="M80 83 L115 20 L145 70 L121 59 L112 72 L100 58Z" fill="#e0e6eb"/>
+    <path d="M10 135 Q80 105 150 130 T260 130 T330 120 V175 H10Z" fill="#86a66e" fillOpacity=".7"/>
+    <path d="M115 75 Q150 100 145 120 T200 145 T330 155" fill="none" stroke="#729bc9" strokeWidth="8"/>
+    {#each [[160,144],[175,153],[185,138],[200,160],[220,140]] as p}
+      <rect x={p[0]} y={p[1]} width="9" height="9" fill="#b99a54" stroke="#806b40"/>
+    {/each}
+    <text x="65" y="40" fontSize="11" fill="currentColor">山岳</text>
+    <text x="255" y="110" fontSize="11" fill="currentColor">平野</text>
+    <text x="180" y="105" fontSize="11" fill="#729bc9">河川</text>
+    <text x="250" y="165" fontSize="11" fill="currentColor">都市</text>
+  </svg>
+  {#each [["平野",35,"#86a66e"],["丘陵",20,"#b99a54"],["山岳",30,"#92949c"],["湿地",5,"#729bc9"],["その他",10,"#8e7cae"]] as x}
+    <box gap={1}>
+      <row><caption>{x[0]}</caption><spacer/><caption>{x[1]}%</caption></row>
+      <box height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background={x[2]}/></box>
+    </box>
+  {/each}
+  <caption>架空のタイルの地形構成例。</caption>
+</card>
+
+山岳地帯であっても、谷間には都市や農地が発達する可能性があります。
+
+また、山岳地形は中央政府の統治を困難にする一方、鉱業、宗教的聖地、防衛、観光などに有利に働く場合があります。
+
+| 地理的条件 | 発展を促す可能性 |
+|---|---|
+| 大河川 | 農業・水運・都市形成 |
+| 良港 | 貿易・金融・海洋国家 |
+| 山岳 | 鉱業・防衛・地方自治 |
+| 海峡 | 通商・関税収入・国際的権益 |
+| 肥沃な平野 | 農業・人口増加 |
+| 島嶼 | 海洋文化・独自の言語や民族 |
+| 温泉・景勝地 | 保養・観光 |
+| 乾燥地帯 | 遊牧・隊商交易 |
+
+これらは発展の可能性を変える条件であり、国家の性格を決定するものではありません。
+
+---
+
+## 4. 土地利用と開発
+
+正式仕様01で確定した八種類の土地利用を維持します。
+
+{@body const landNames=["住宅","農業","工業","商業","文化・学術","宗教","公共・軍事","未開発・放棄地"]}
+{@body const landColors=["#729bc9","#86a66e","#92949c","#b99a54","#8e7cae","#b67eae","#ad7972","#666e75"]}
+{@body const [development,setDevelopment]=DIL.useState(40)}
+{@body const landShares=[.24,.32,.16,.10,.07,.04,.07].map(x=>Math.round(x*development*10)/10)}
+{@body const shares=[...landShares,100-landShares.reduce((a,b)=>a+b,0)]}
+<card gap={3}>
+  <title>土地開発シミュレーション</title>
+  <row><label>開発済み土地の割合</label><spacer/><title size="lg">{development}%</title></row>
+  <slider min={5} max={100} step={5} value={development} onChange={setDevelopment}/>
+  <row height="28px" gap={0} radius="sm" clip={true}>
+    {#each shares as v,i}
+      <box width={`${v}%`} background={landColors[i]}/>
+    {/each}
+  </row>
+  {#each landNames as n,i}
+    <row gap={2}>
+      <box size="10px" background={landColors[i]} radius="sm"/>
+      <text size="sm">{n}</text>
+      <spacer/>
+      <text tabularNums={true}>{shares[i].toFixed(1)}%</text>
+    </row>
+  {/each}
+  <caption>土地利用の競合を説明する簡易モデルです。実際の配分は地価・需要・制度・技術などから計算します。</caption>
+</card>
+
+### LandUse — 土地利用データ
+
+| 属性 | 内容 |
+|---|---|
+| `tileId` | 対象タイル |
+| `category` | 土地利用分類 |
+| `area` | 使用面積 |
+| `capacity` | 利用可能な収容能力 |
+| `utilization` | 実際の稼働率 |
+| `condition` | 施設・土地の状態 |
+| `landValue` | 地価 |
+| `developmentCost` | 開発費用 |
+| `maintenanceCost` | 維持費用 |
+
+土地面積と利用能力を分離します。
+
+例えば、高層建築技術が発達すれば、住宅用地を増やさずに住宅収容力を高められます。農業技術が発達すれば、同じ農地からより多くの食糧を生産できます。
+
+## 5. 未開発地・荒廃地・辺境の区別
+
+この三つは独立した指標として扱います。
+
+| 地域 | 未開発率 | 荒廃率 | 辺境化率 |
+|---|---:|---:|---:|
+| 安定した農村 | 60% | 2% | 5% |
+| 戦争直後の首都 | 10% | 80% | 45% |
+| 独立志向の工業都市 | 5% | 3% | 85% |
+| 未開拓の山岳地帯 | 95% | 0% | 90% |
+| 繁栄する自治都市 | 8% | 1% | 10% |
+
+辺境化率は中央政府などの統治能力に関係する指標であり、経済的な貧困を直接意味しません。
+
+また、自治権が大きいことと、統治秩序が崩壊していることも区別します。
+
+---
+
+## 6. 資源の独立管理
+
+資源については、地中に存在する量と、人々が認識している量を分離します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 200" width="100%">
+    <rect x="10" y="10" width="320" height="180" rx="8" fill="#92949c" fillOpacity=".08" stroke="currentColor" strokeOpacity=".2"/>
+    <ellipse cx="170" cy="104" rx="140" ry="77" fill="#92949c" fillOpacity=".22" stroke="#92949c"/>
+    <ellipse cx="185" cy="112" rx="100" ry="58" fill="#729bc9" fillOpacity=".3" stroke="#729bc9"/>
+    <ellipse cx="205" cy="122" rx="64" ry="39" fill="#b99a54" fillOpacity=".45" stroke="#b99a54"/>
+    <ellipse cx="218" cy="133" rx="32" ry="22" fill="#6fa68e" fillOpacity=".85" stroke="#6fa68e"/>
+    <text x="120" y="49" fontSize="11" fill="currentColor">実際の埋蔵資源</text>
+    <text x="155" y="77" fontSize="11" fill="currentColor">発見済み資源</text>
+    <text x="192" y="105" fontSize="10" fill="currentColor">採掘可能量</text>
+    <text x="218" y="136" fontSize="10" textAnchor="middle" fill="#ffffff">採掘中</text>
+  </svg>
+  <caption>資源の存在・発見・経済的採掘可能性・実際の開発を区別します。</caption>
+</box>
+
+### ResourceDeposit — 資源鉱床
+
+| 属性 | 内容 |
+|---|---|
+| `resourceId` | 資源鉱床ID |
+| `resourceTypeId` | 資源の種類 |
+| `tileId` | 所在地 |
+| `actualReserve` | 実際の残存量 |
+| `estimatedReserve` | 推定埋蔵量 |
+| `discoveryLevel` | 調査・発見の進展 |
+| `quality` | 品位・品質 |
+| `extractionDifficulty` | 採掘難易度 |
+| `requiredTechnology` | 必要技術 |
+| `extractionCost` | 採掘費用 |
+| `renewalRate` | 再生速度 |
+| `environmentalImpact` | 環境負荷 |
+
+資源の所有権、採掘権、外国企業の権益などは別の関係データとして管理します。
+
+## 7. 資源価値の歴史的変化
+
+同じ土地でも、時代によって経済的・軍事的価値が大きく変わります。
+
+<card gap={2}>
+  <title>技術革新と資源価値</title>
+  <caption>架空の文明史における相対需要指数</caption>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"iron","label":"鉄鉱石"},{"dataKey":"coal","label":"石炭"},{"dataKey":"oil","label":"石油"},{"dataKey":"rare","label":"希少鉱物"}],"data":[{"year":"0年","iron":5,"coal":0,"oil":0,"rare":0},{"year":"500年","iron":30,"coal":5,"oil":0,"rare":0},{"year":"1000年","iron":45,"coal":15,"oil":2,"rare":1},{"year":"1500年","iron":80,"coal":95,"oil":10,"rare":5},{"year":"2000年","iron":90,"coal":75,"oil":100,"rare":25},{"year":"2500年","iron":80,"coal":30,"oil":55,"rare":100},{"year":"3000年","iron":75,"coal":15,"oil":30,"rare":70}]}}/>
+  <caption>実際の歴史データや固定された技術ツリーではなく、資源価値の変化を説明する例です。</caption>
+</card>
+
+新しい技術が発明されたことで、それまで見向きもされなかった辺境地域が、突然世界経済の中心的な資源供給地になることがあります。
+
+さらに代替技術が発明されれば、その地域は経済的優位性を失うかもしれません。
+
+これは仕様17-Bの国際介入や資源紛争にも直接接続します。
+
+---
+
+## 8. 河川・湖沼・海洋
+
+水域は単なる移動不能領域にはしません。
+
+<AsyncImageGroup query={["world major river basins watershed map","world maritime shipping routes density map"]} aspectRatio="16:9" layout="carousel"/>
+
+河川や海洋には以下の機能があります。
+
+| 水域 | 主な機能 |
+|---|---|
+| 河川 | 水資源・灌漑・水運・水力 |
+| 湖沼 | 漁業・水資源・内陸交通 |
+| 沿岸海域 | 漁業・港湾・沿岸交易 |
+| 外洋 | 長距離交易・移民・海軍 |
+| 海峡 | 航路集中・通行権・戦略的価値 |
+| 運河 | 人工的な交通網の再編 |
+
+上流国家によるダム建設や取水が、下流国家の農業や水資源に影響することも許容します。
+
+流域を独立した地理的ネットワークとして管理すれば、国境とは異なる自然環境上の依存関係を表現できます。
+
+## 9. 交通ネットワーク
+
+交通網は、タイル間を結ぶ独立した接続データとして管理します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 260" width="100%">
+    <rect x="0" y="0" width="340" height="260" rx="8" fill="#729bc9" fillOpacity=".12"/>
+    <path d="M0 0 H340 V90 L290 120 L250 95 L200 150 L145 120 L90 175 L0 150Z" fill="#86a66e" fillOpacity=".35"/>
+    <path d="M0 225 L70 200 L120 215 L180 190 L230 210 L340 180 V260 H0Z" fill="#86a66e" fillOpacity=".35"/>
+    <path d="M60 50 L155 75 L260 45 L290 110 M155 75 L95 145 M155 75 L220 120" fill="none" stroke="#b99a54" strokeWidth="4"/>
+    <path d="M60 43 L155 68 L260 38" fill="none" stroke="#92949c" strokeWidth="3" strokeDasharray="5 3"/>
+    <path d="M95 145 Q130 180 180 205 T290 220 M290 110 Q330 170 290 220" fill="none" stroke="#729bc9" strokeWidth="3" strokeDasharray="6 4"/>
+    {#each [[60,50,"王都"],[155,75,"商業都市"],[260,45,"鉱業都市"],[95,145,"港湾都市"],[290,110,"東方港"],[180,205,"南方港"],[290,220,"島嶼都市"],[220,120,"地方都市"]] as p}
+      <circle cx={p[0]} cy={p[1]} r="6" fill="#ad7972" stroke="white" strokeWidth="1.5"/>
+      <text x={p[0]} y={p[1]-12} fontSize="10" textAnchor="middle" fill="currentColor">{p[2]}</text>
+    {/each}
+  </svg>
+  <row justify="center" wrap="wrap" gap={3}>
+    <row gap={1}><box width="20px" height="3px" background="#b99a54"/><caption>道路</caption></row>
+    <row gap={1}><box width="20px" height="3px" background="#92949c"/><caption>鉄道</caption></row>
+    <row gap={1}><box width="20px" height="3px" background="#729bc9"/><caption>海上航路</caption></row>
+  </row>
+</card>
+
+### TransportLink — 交通接続
+
+| 属性 | 内容 |
+|---|---|
+| `linkId` | 交通網ID |
+| `fromNodeId` | 出発地点 |
+| `toNodeId` | 到着地点 |
+| `transportType` | 交通手段 |
+| `distance` | 実距離 |
+| `travelTime` | 所要時間 |
+| `freightCapacity` | 貨物輸送容量 |
+| `passengerCapacity` | 旅客輸送容量 |
+| `transportCost` | 輸送費用 |
+| `condition` | インフラ状態 |
+| `security` | 治安 |
+| `trafficVolume` | 実際の交通量 |
+| `maintenanceCost` | 維持費 |
+| `accessRights` | 通行権への参照 |
+
+同じ二都市間に、道路、鉄道、河川航路などが並存することも可能です。
+
+また、往路と復路で輸送時間や費用が異なることも許容します。
+
+---
+
+## 10. 交通網の自然発展と衰退
+
+従来のCIVITASで採用した、交易量によって道路が発達し、利用されなくなると衰退する仕組みを継承します。
+
+ただし、新仕様では旅行者や巡礼者の移動も交通需要に含めます。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each ["交易・旅行・巡礼の増加","交通需要の増加","道路・宿泊施設への投資","移動時間と費用の低下","沿道都市の発展","さらなる交易・旅行の増加"] as x,i}
+    <box border radius="md" padding={2} align="center">{x}</box>
+    {#if i<5}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+  <row justify="center"><icon name="repeat" color="success"/><caption>自己強化型の発展</caption></row>
+</box>
+
+一方、戦争、国境閉鎖、資源枯渇、新航路の開拓などによって交通量が減少すれば、街道沿いの都市も衰退する可能性があります。
+
+道路が使われなくなっても、直ちに消滅するのではなく、旧街道や遺跡として残ることを許容します。
+
+## 11. 交通路の選択
+
+最短距離が必ずしも最適な経路ではありません。
+
+{@body const [priority,setPriority]=DIL.useState("balanced")}
+{@body const routes=[{n:"山岳街道",distance:420,days:14,cost:65,risk:45},{n:"帝国幹線道路",distance:680,days:10,cost:95,risk:8},{n:"沿岸航路",distance:950,days:7,cost:45,risk:18}]}
+{@body const score=r=>priority==="safe"?r.risk:priority==="cheap"?r.cost:priority==="fast"?r.days:r.days*2+r.cost*.3+r.risk*.8}
+<card gap={3}>
+  <title>旅行・物流経路の選択モデル</title>
+  <segmented-control options={[{"label":"総合","value":"balanced"},{"label":"安全","value":"safe"},{"label":"費用","value":"cheap"},{"label":"速度","value":"fast"}]} value={priority} onChange={setPriority}/>
+  {#each [...routes].sort((a,b)=>score(a)-score(b)) as r,i}
+    <box gap={2}>
+      <row><text weight="medium">{r.n}</text><spacer/>{#if i===0}<text color="success" size="sm">選択経路</text>{/if}</row>
+      <grid columns={4} gap={1}>
+        <grid-item><caption>距離</caption>**{r.distance} km**</grid-item>
+        <grid-item><caption>日数</caption>**{r.days}日**</grid-item>
+        <grid-item><caption>費用指数</caption>**{r.cost}**</grid-item>
+        <grid-item><caption>危険度</caption>**{r.risk}**</grid-item>
+      </grid>
+    </box>
+    <divider/>
+  {/each}
+  <caption>架空の経路による簡易計算例。実際には通行権・季節・輸送容量・旅行目的なども考慮します。</caption>
+</card>
+
+商人、巡礼者、富裕層の旅行者、難民、軍隊では、それぞれ経路選択の優先順位が異なります。
+
+安全な街道を整備すること自体が、国家の経済政策や外交政策になり得ます。
+
+---
+
+## 12. 地理的な戦略価値
+
+ある土地の戦略価値を、単一の固定値として設定することは避けます。
+
+<card gap={2}>
+  <caption>架空の地域評価</caption>
+  <title size="lg">銀嶺海峡</title>
+  {#each [["農業価値",20],["鉱業価値",35],["交通上の重要性",98],["軍事的重要性",95],["商業価値",90],["宗教的価値",15],["文化・観光価値",65]] as x}
+    <box gap={1}>
+      <row><text size="sm">{x[0]}</text><spacer/>{x[1]}</row>
+      <box height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+</card>
+
+戦略価値は評価する主体によっても異なります。
+
+海洋国家にとって極めて重要な海峡でも、内陸国家にとっては重要性が低いかもしれません。宗教国家であれば、経済価値の低い聖地を最重要地域と評価する可能性があります。
+
+新しい運河や航海技術が誕生すると、その海峡の戦略価値も変化します。
+
+## 13. 地理そのものの変化
+
+タイルIDは維持しながら、物理的な環境の変化を許容します。
+
+- 海面上昇による沿岸地域の水没
+- 河川の流路変更と湖沼の縮小
+- 森林伐採・砂漠化・土壌劣化
+- 火山活動による土地の形成
+- 埋立地・干拓地の開発
+- 運河・ダム・人工港湾の建設
+- 植林・土壌改良による環境回復
+
+土地が水没しても、その地域に存在した都市、国家、民族、文化作品の歴史は保存されます。
+
+数百年後に水没した古代都市が発見され、学術研究や文化的伝承の対象になることも考えられます。
+
+---
+
+## 14. 地理関連の独立管理主体
+
+| データ主体 | 管理対象 |
+|---|---|
+| `Tile` | 地理的基盤 |
+| `TerrainProfile` | 地形構成 |
+| `ClimateProfile` | 気候 |
+| `Ecosystem` | 生態系 |
+| `LandUse` | 土地利用 |
+| `ResourceType` | 資源の種類 |
+| `ResourceDeposit` | 資源鉱床 |
+| `WaterBody` | 河川・湖沼・海域 |
+| `Watershed` | 流域 |
+| `Region` | 地理的地域 |
+| `City` | 都市 |
+| `Province` | 行政区画 |
+| `MetropolitanArea` | 都市圏 |
+| `TransportNode` | 交通拠点 |
+| `TransportLink` | 交通接続 |
+| `Infrastructure` | 道路・港湾・ダムなど |
+| `GeographicFeature` | 山脈・海峡・景勝地など |
+
+これらを相互参照させることで、国家の成立以前から存在する自然地理と、文明が作り出した人工的な地理を統合します。
+
+---
+
+# DS-02 正式選択
+
+{@body const rules=[["世界地図","北極中心の正距方位図法と実地球の地理データを採用"],["タイル構造","約3000陸地タイルと恒久的な地理IDを採用"],["距離と面積","表示上の距離・面積と球面上の実距離・実面積を分離"],["地形構成","タイル内部の平野・丘陵・山岳・湿地などを割合で管理"],["地理的影響","地形による発展・統治・交通への影響を多面的に管理"],["土地利用","八種類の土地利用と面積収支を管理"],["土地生産性","土地面積・収容能力・稼働率・技術を独立管理"],["地域状態","未開発率・荒廃率・辺境化率・自治を独立管理"],["資源管理","資源の種類と鉱床を独立IDで管理"],["資源認識","実際の埋蔵量・推定量・発見・採掘可能量を分離"],["資源価値","技術・需要・希少性・代替可能性による資源価値の変化"],["資源権益","領有権・資源所有権・採掘権・外国企業の権益を分離"],["水域管理","河川・湖沼・海洋・流域を独立管理"],["水資源","上流・下流地域間の水資源依存と国際問題を許容"],["交通網","交通拠点と接続経路を独立IDで管理"],["交通手段","道路・鉄道・河川・海上・航空などの並存を許容"],["交通容量","貨物・旅客・所要時間・費用・治安・通行権を管理"],["交通網の発展","交易・旅行・巡礼などの需要による発展と衰退"],["経路選択","距離・費用・安全・時間・通行権・目的による経路選択"],["戦略価値","主体・時代・技術によって変化する地理的価値"],["地理変化","自然環境と文明活動による地理の変化を許容"],["地域構造","都市・州・都市圏・自然地域の境界を独立管理"],["地理的記憶","旧街道・廃墟・水没都市・旧資源産地などの歴史を保存"],["地理データ構造","地理関連の17管理主体を相互参照可能にする"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-02</caption>
+  <title size="lg">地理・土地・資源・交通網</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-02-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / 24</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-02："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全24項目を採用し、DS-03 国家・政府・行政・国際組織の詳細データスキーマ設計に進みましょう。":"未採用項目を再検討しましょう。"))}>DS-02を確定する</button>
+</card>
+
+---
+
+今回の17管理主体への分類、属性名、交通経路の評価方法は設計提案です。地理データの取得元、タイルの具体的な分割方法、資源データの精度、海洋ネットワークの解像度は未確定です。GitHubへの反映や実装試験もまだ行っていません。
+
+今回の設計で特に面白いのは、**地理的には同じ土地であっても、文明史上の意味が何度も変化すること**です。
+
+未開拓の山岳地帯が宗教的聖地となり、巡礼路が形成され、宿場町が繁栄する。その後、鉱物資源が発見されて工業都市へと変貌し、資源枯渇によって衰退する。さらに数百年後、古い巡礼路や産業遺産が観光資源として再評価される。
+
+土地そのものにも歴史がある。CIVITASでは、その歴史をタイル単位で追跡できるようにしたいと思います。

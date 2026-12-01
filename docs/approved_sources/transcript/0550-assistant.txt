@@ -1,0 +1,976 @@
+# CIVITAS — DS-12 文化・作品・旅行
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-11 全58項目確定**
+  <spacer/>
+  <caption>詳細設計 12 / 14</caption>
+</row>
+<box height="6px" radius="full" background="surface-tertiary"><box height="100%" width="85.7%" background="#729bc9" radius="full"/></box>
+
+今回の設計では、文化を国家の付属物ではなく、国家や民族、創作者の寿命を超えて存続する独立した存在として扱います。
+
+特に重要なのは、**歴史が文化を生み、文化が次の歴史を生むという循環構造**です。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 265" width="100%">
+    {#each [{x:170,y:35,n:"歴史的事件"},{x:280,y:105,n:"作品の誕生"},{x:240,y:218,n:"文化的伝播"},{x:100,y:218,n:"社会的解釈"},{x:60,y:105,n:"政治・社会変革"}] as p}
+      <rect x={p.x-54} y={p.y-19} width="108" height="38" rx="8" fill="#729bc9" fillOpacity=".12" stroke="#729bc9" strokeOpacity=".6"/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <g stroke="currentColor" strokeOpacity=".6" strokeWidth="1.5" fill="none">
+      <path d="M220 49 L260 80 m-9 -2 l9 2 -3 -9"/>
+      <path d="M280 127 L253 193 m-3 -9 l3 9 8 -5"/>
+      <path d="M182 218 H157 m8 -5 l-8 5 8 5"/>
+      <path d="M87 193 L60 130 m-3 9 l3 -9 8 5"/>
+      <path d="M80 80 L120 49 m-9 1 l9 -1 -3 9"/>
+    </g>
+    <text x="170" y="125" textAnchor="middle" fontSize="18" fontWeight="bold" fill="currentColor">文明史</text>
+    <text x="170" y="145" textAnchor="middle" fontSize="11" fill="currentColor" opacity=".65">世代を超える循環</text>
+  </svg>
+</box>
+
+# DS-12-A 文化の形成・伝播・融合
+
+## 1. 文化の独立性
+
+以下の主体を独立して管理します。
+
+| 管理主体 | 内容 |
+|---|---|
+| 国家 | 政治的統治共同体 |
+| 民族 | 歴史的・社会的帰属集団 |
+| 言語 | 意思疎通の体系 |
+| 宗教 | 信仰・教義・宗教制度 |
+| 文化 | 生活様式・表現・伝統 |
+| 文明 | 複数の文化・制度・歴史を含む共同体 |
+
+同一民族が複数の文化を持つことも、異なる民族が共通文化を持つことも可能です。
+
+国家が滅亡しても、その文化は自動的には消滅しません。
+
+## 2. 文化の十分類
+
+正式仕様12-Cの十種類の文化分野を採用します。
+
+<grid columns={2} gap={2}>
+  {#each [{n:"音楽",i:"music"},{n:"食文化",i:"utensils"},{n:"言語文化",i:"languages"},{n:"建築",i:"landmark"},{n:"文学",i:"book-open"},{n:"美術",i:"palette"},{n:"舞踊",i:"footprints"},{n:"宗教文化",i:"church"},{n:"生活文化",i:"house"},{n:"スポーツ",i:"trophy"}] as p}
+    <grid-item>
+      <box border radius="md" padding={3} gap={2}>
+        <icon name={p.i} size="xl" color="secondary"/>
+        **{p.n}**
+      </box>
+    </grid-item>
+  {/each}
+</grid>
+
+文化分野は重複可能とし、宗教音楽、民族舞踊、宗教建築などの複合的な文化を許容します。
+
+言語そのものの正本はDS-05で管理します。
+
+## 3. 文化のデータ構造
+
+### Culture
+
+| 属性名 | 管理内容 |
+|---|---|
+| `cultureId` | 文化の永久ID |
+| `categoryIds` | 文化分類 |
+| `originLocationIds` | 発祥地域 |
+| `originEventIds` | 成立背景 |
+| `founderIds` | 創始者・創始集団 |
+| `parentCultureIds` | 起源となる文化 |
+| `relatedEthnicityIds` | 関連民族 |
+| `relatedReligionIds` | 関連宗教 |
+| `artifactIds` | 関連作品 |
+| `traditionIds` | 関連伝統 |
+| `emergedAt` | 成立時点 |
+| `status` | 活発・衰退・休眠・消滅など |
+
+創始者が特定できない民間文化や、複数地域で自然成立した文化も許容します。
+
+## 4. 文化の評価軸
+
+八種類の文化評価軸を提案します。
+
+| 評価軸 | 内容 |
+|---|---|
+| 普及度 | 文化を実践する人口 |
+| 継承力 | 次世代への伝承能力 |
+| 創造性 | 新作品・新様式の生成 |
+| 独自性 | 他文化との差異 |
+| 社会的威信 | 社会における評価 |
+| 国際的認知 | 国境を越えた認知度 |
+| 制度的支援 | 教育・宗教・国家などの支援 |
+| 保存状態 | 作品・伝統・記録の残存状態 |
+
+文化的価値を経済規模や軍事力から直接算出しないようにします。
+
+## 5. 文化の自然形成
+
+文化は以下のような社会環境から自然に形成されます。
+
+- 地理・気候・利用可能な資源
+- 宗教・思想・社会制度
+- 交易・移民・異文化交流
+- 戦争・亡命・迫害・解放
+- 技術革新・都市化・余暇
+- 個人や共同体による創作活動
+
+文化の成立を特定の年代に固定しません。
+
+## 6. 文化の融合と分岐
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 220" width="100%">
+    <rect x="15" y="10" width="140" height="55" rx="8" fill="#729bc9" fillOpacity=".16" stroke="#729bc9"/>
+    <rect x="185" y="10" width="140" height="55" rx="8" fill="#b99a54" fillOpacity=".16" stroke="#b99a54"/>
+    <text x="85" y="32" fontSize="12" textAnchor="middle" fill="currentColor">アウレリア文化</text>
+    <text x="85" y="50" fontSize="10" textAnchor="middle" fill="currentColor">弦楽器・叙事詩</text>
+    <text x="255" y="32" fontSize="12" textAnchor="middle" fill="currentColor">オリエンス文化</text>
+    <text x="255" y="50" fontSize="10" textAnchor="middle" fill="currentColor">打楽器・舞踊</text>
+    <path d="M85 65 V85 L170 110 M255 65 V85 L170 110" fill="none" stroke="currentColor" strokeOpacity=".5" strokeWidth="1.5"/>
+    <rect x="95" y="110" width="150" height="45" rx="8" fill="#6fa68e" fillOpacity=".18" stroke="#6fa68e"/>
+    <text x="170" y="137" fontSize="13" textAnchor="middle" fill="currentColor">港湾都市の融合音楽</text>
+    <path d="M170 155 V173 H85 V185 M170 173 H255 V185" fill="none" stroke="currentColor" strokeOpacity=".5"/>
+    <rect x="15" y="185" width="140" height="30" rx="6" fill="none" stroke="currentColor" strokeOpacity=".3"/>
+    <rect x="185" y="185" width="140" height="30" rx="6" fill="none" stroke="currentColor" strokeOpacity=".3"/>
+    <text x="85" y="204" fontSize="11" textAnchor="middle" fill="currentColor">宮廷音楽様式</text>
+    <text x="255" y="204" fontSize="11" textAnchor="middle" fill="currentColor">民衆音楽様式</text>
+  </svg>
+  <caption>架空の文化系譜。融合文化の成立後も、元の文化は存続できます。</caption>
+</box>
+
+新文化の成立時には新しいIDを発行し、複数の起源文化との系譜を保存します。
+
+文化融合を民族融合や政治統合の必須条件にはしません。
+
+## 7. 文化的所属
+
+人口集団は複数の文化に所属できます。
+
+例えば、ある人口集団が以下の文化的特徴を持つことを許容します。
+
+<card gap={2}>
+  <title>港湾都市の住民文化</title>
+  {#each [{n:"祖先の食文化",v:90},{n:"居住国の言語文化",v:85},{n:"外国由来の音楽文化",v:65},{n:"地域固有の生活文化",v:75},{n:"宗教的伝統",v:55}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/>{p.v}</row>
+      <box height="8px" radius="full" background="surface-tertiary"><box height="100%" width={`${p.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>各文化への親和性は独立した指標であり、合計100にはなりません。</caption>
+</card>
+
+文化への親和性、実際の文化活動、文化的帰属意識は分離します。
+
+## 8. 文化の伝播
+
+文化伝播の基本経路を十二種類とします。
+
+| 伝播経路 | 主な作用 |
+|---|---|
+| 家庭・世代継承 | 伝統の維持 |
+| 教育 | 言語・文学・歴史 |
+| 宗教活動 | 宗教文化・芸術 |
+| 交易 | 食文化・工芸 |
+| 移住 | 生活文化・言語 |
+| 旅行 | 異文化理解 |
+| 婚姻 | 家庭文化の融合 |
+| 芸術交流 | 音楽・美術 |
+| 出版・翻訳 | 文学・思想 |
+| 情報通信 | 広域文化伝播 |
+| 政府の文化政策 | 文化保護・普及 |
+| 国際的祭典 | 文化交流・スポーツ |
+
+技術発展によって伝播速度や到達範囲が変化します。
+
+## 9. 文化と政治
+
+文化的親和性は、外交関係や政治統合に影響しますが、それだけで政治的統合が起こるわけではありません。
+
+文化的に近い国家同士が戦争をすることも、文化的に異なる国家が安定した連邦を形成することも可能です。
+
+## 10. 文化政策
+
+文化政策について、八種類の評価軸を提案します。
+
+| 評価軸 | 内容 |
+|---|---|
+| 文化保護 | 伝統文化の維持 |
+| 表現の自由 | 創作活動の自由 |
+| 多文化寛容性 | 異文化の受容 |
+| 国家文化支援 | 公的な文化投資 |
+| 文化統一志向 | 共通文化の形成 |
+| 外来文化規制 | 外国文化への制限 |
+| 文化財保護 | 作品・史跡の保存 |
+| 国際文化交流 | 他国との文化交流 |
+
+法律上の文化政策と実際の文化活動は独立管理します。
+
+## 11. 文化の衰退と復興
+
+文化は人口減少、世代交代、言語消滅、迫害、経済的困窮などによって衰退します。
+
+ただし、国外の離散共同体や古い文献、宗教施設などに保存されていた文化が、数百年後に復興することも許容します。
+
+---
+
+# DS-12-B 作品・文学・神話・文化遺産
+
+## 12. 作品の十二分類
+
+正式仕様14-Bで確定した十二種類の文化的作品を採用します。
+
+<grid columns={2} gap={2}>
+  {#each ["文学","宗教的作品","思想的作品","歴史記録","神話","英雄伝","音楽","美術","法制度に関する作品","王朝遺物","建造物","口承文化"] as n,i}
+    <grid-item><box border radius="md" padding={2}><caption>{String(i+1).padStart(2,"0")}</caption>**{n}**</box></grid-item>
+  {/each}
+</grid>
+
+学術論文、医学書、地図、設計図なども拡張分類として接続します。
+
+作品の分類と、その作品が後世に果たす役割は異なるものとして扱います。
+
+## 13. 作品のデータ構造
+
+### Artifact
+
+| 属性名 | 管理内容 |
+|---|---|
+| `artifactId` | 作品の永久ID |
+| `title` | 原題 |
+| `categoryIds` | 作品分類 |
+| `creatorIds` | 作者・創作者 |
+| `createdAt` | 成立時点 |
+| `originLocationId` | 成立地域 |
+| `sourceLanguageId` | 原言語 |
+| `relatedEventIds` | 関連歴史事件 |
+| `relatedPersonIds` | 関連人物 |
+| `parentArtifactIds` | 影響を受けた作品 |
+| `versionIds` | 写本・翻訳・改訂版 |
+| `interpretationIds` | 社会的解釈 |
+| `rightsIds` | 所有権・利用権 |
+| `status` | 現存・散逸・消失など |
+
+原作品、物理的な原本、複製物、翻訳版を区別します。
+
+## 14. 作品の八評価軸
+
+正式仕様14-Bの八種類の作品属性を採用します。
+
+<card gap={3}>
+  <title>作品評価の例</title>
+  **『失われし春の王国』**
+  <caption>架空の王朝文学作品</caption>
+  {#each [{n:"芸術的価値",v:90},{n:"歴史的価値",v:85},{n:"宗教的神聖性",v:20},{n:"民族的象徴性",v:95},{n:"政治的影響力",v:80},{n:"国際的知名度",v:55},{n:"史実との整合性",v:60},{n:"保存状態",v:75}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/>{p.v}</row>
+      <box height="8px" radius="sm" background="surface-tertiary"><box height="100%" width={`${p.v}%`} background="#b99a54"/></box>
+    </box>
+  {/each}
+</card>
+
+芸術的価値や神聖性などの社会的評価は、民族・宗教・時代・評価主体によって異なります。
+
+史実との実際の整合性と、社会が信じる史実性も分離します。
+
+## 15. 作品の自然生成
+
+作品は単なるランダムイベントではなく、創作者の経験、能力、思想、文化的背景、社会環境から生成します。
+
+例えば、以下のような作品が成立し得ます。
+
+| 創作者 | 経験・背景 | 作品 |
+|---|---|---|
+| 王女 | 王朝滅亡・亡命 | 望郷の詩 |
+| 解放民 | 隷属からの解放 | 自由を題材とした文学 |
+| 聖職者 | 大疫病 | 救済に関する宗教書 |
+| 軍人 | 長期戦争 | 戦争回想録 |
+| 商人 | 大陸間交易 | 異文化旅行記 |
+| 学者 | 科学的発見 | 学術論文 |
+| 農民共同体 | 季節・収穫 | 民謡・祭典 |
+
+重要人物以外の一般住民や共同体による創作も許容します。
+
+## 16. 作品の創作環境
+
+創作活動に影響する要因として、教育、余暇、資金、表現の自由、文化的交流、技術、社会的需要、創作者の経験を管理します。
+
+戦争や迫害によって創作能力が失われる場合も、その経験を背景とした作品が成立する場合もあります。
+
+苦難が必ず優れた作品を生むという固定的な補正は設けません。
+
+## 17. 作者の意図と後世の解釈
+
+ここは非常に重要です。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="surface" radius="md" padding={3}>
+    **原作者の意図**
+
+    故郷を失った悲しみを詩として残す。
+  </box>
+  <icon name="arrow-down" color="secondary"/>
+  <box background="surface" radius="md" padding={3}>
+    **後世の社会的解釈**
+
+    失われた民族の故郷を象徴する文学となる。
+  </box>
+  <icon name="arrow-down" color="secondary"/>
+  <grid columns={2} gap={2}>
+    <grid-item><box border radius="md" padding={2}>独立運動の象徴</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>民族和解の象徴</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>宗教的寓話</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>世界的な文学作品</box></grid-item>
+  </grid>
+</box>
+
+同じ作品から、互いに対立する政治思想や歴史解釈が成立することも可能です。
+
+作者の意図は後世の解釈によって上書きしません。
+
+## 18. 作品の版・翻訳・改訂
+
+### ArtifactVersion
+
+| 属性名 | 管理内容 |
+|---|---|
+| `versionId` | 版の永久ID |
+| `artifactId` | 原作品 |
+| `parentVersionIds` | 参照した旧版 |
+| `editorIds` | 編者・翻訳者 |
+| `languageId` | 言語 |
+| `createdAt` | 成立時点 |
+| `changeType` | 翻訳・写本・改訂・抄訳など |
+| `fidelity` | 原典への忠実性 |
+| `addedContentRefs` | 追加された内容 |
+| `omittedContentRefs` | 省略された内容 |
+
+誤訳、改訂、後世の加筆、作者不明の写本なども許容します。
+
+## 19. 作品の複製物
+
+### ArtifactInstance
+
+同じ作品が複数の地域に保存されることを許容します。
+
+| 属性名 | 管理内容 |
+|---|---|
+| `instanceId` | 個別複製物ID |
+| `versionId` | 対応する版 |
+| `mediumType` | 紙・石碑・絵画・電子記録など |
+| `locationId` | 所在地 |
+| `ownerId` | 所有者 |
+| `custodianId` | 管理者 |
+| `condition` | 保存状態 |
+| `authenticityStatus` | 真贋状態 |
+| `accessibility` | 閲覧・利用可能性 |
+
+大量出版された書籍などは、個別の全冊を生成せず、同一条件の複製物集団として管理する方式も採用します。
+
+## 20. 歴史的事実と伝承
+
+正式仕様14で確定した歴史認識の分離をデータ構造として具体化します。
+
+| 管理構造 | 内容 |
+|---|---|
+| `HistoricalEvent` | 実際に起こった事件 |
+| `HistoricalSource` | 事件について残された史料 |
+| `Tradition` | 社会で継承される伝承 |
+| `Interpretation` | 事件・作品に対する解釈 |
+| `HistoricalClaim` | 歴史を根拠とした主張 |
+
+実際の事件はDS-13を正本とします。
+
+NPCは利用可能な史料や伝承に基づいて判断し、神視点のプレイヤーは実際の歴史と比較できます。
+
+## 21. 神話化と英雄化
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"実在した人物",s:"地方の独立運動を指導した人物"},{n:"歴史的英雄",s:"死後、民族の英雄として記憶される"},{n:"伝説的人物",s:"口承や文学によって逸話が増える"},{n:"建国神話の人物",s:"後世の国家が始祖として位置付ける"},{n:"宗教的存在",s:"一部の信仰共同体が神聖視する"}] as p,i}
+    <box background="surface" radius="md" padding={3}>
+      **{p.n}**
+      <caption>{p.s}</caption>
+    </box>
+    {#if i<4}<icon name="arrow-down" color="secondary"/>{/if}
+  {/each}
+  <caption>可能な歴史的経路の一例。すべての人物がこの順序をたどるわけではありません。</caption>
+</box>
+
+神話や伝承が新宗教の成立につながる場合はDS-07と接続します。
+
+## 22. 作品の政治的利用
+
+作品や伝承は、政党、王朝、宗教組織、国家、抵抗勢力などによって政治的に利用されることがあります。
+
+その利用目的、対象集団、社会的支持、反対解釈を独立管理します。
+
+作品そのものに特定の政治的効果を永久に付与しません。
+
+## 23. 歴史的権利主張
+
+正式仕様14-Bの八種類の主張根拠を採用します。
+
+| 主張根拠 | 内容 |
+|---|---|
+| 歴史的統治 | 過去の領有・統治 |
+| 民族的帰属 | 民族の歴史的居住 |
+| 宗教的聖地 | 宗教上の重要性 |
+| 王朝的継承 | 血統・王位継承 |
+| 法的根拠 | 条約・法律・判決 |
+| 神話的根拠 | 建国神話・伝承 |
+| 文学的象徴 | 文学作品・文化的記憶 |
+| 現在の住民意思 | 現住民の政治的意思 |
+
+歴史的主張が存在することと、法的に正当な権利が存在することは別です。
+
+現在の住民の権利や意思を歴史的主張によって自動的に無効化しません。
+
+## 24. 文化財の所有・帰属
+
+以下を独立管理します。
+
+| 属性 | 例 |
+|---|---|
+| 物理的所在地 | 外国の博物館 |
+| 法的所有者 | 博物館・国家・個人 |
+| 管理者 | 学術機関 |
+| 文化的帰属 | 滅亡した王朝の文化 |
+| 宗教的帰属 | 特定宗派 |
+| 政治的利用主体 | 王朝復古運動 |
+| 返還請求主体 | 後継国家・民族共同体 |
+
+文化財の返還問題や共同管理、国際的な保存協力を許容します。
+
+## 25. 文化財保存機関
+
+<grid columns={2} gap={2}>
+  {#each [{n:"図書館",i:"library"},{n:"博物館",i:"landmark"},{n:"修道院・宗教施設",i:"church"},{n:"大学",i:"graduation-cap"},{n:"公文書館",i:"archive"},{n:"民間収集家",i:"book-open"},{n:"王室・宮廷",i:"crown"},{n:"国際保存機関",i:"globe"}] as p}
+    <grid-item><box border radius="md" padding={3} gap={2}><icon name={p.i} color="secondary" size="xl"/>{p.n}</box></grid-item>
+  {/each}
+</grid>
+
+保存機関は文化財の保管だけでなく、研究、修復、翻訳、教育、公開などを行います。
+
+既存の学術機関や宗教施設はDS-07・11のIDを参照し、重複生成しません。
+
+## 26. 文化財の喪失と再発見
+
+文化財は戦争、火災、災害、環境劣化、管理費不足、文化的迫害などによって失われます。
+
+埋蔵された遺物、忘れられた写本、国外に流出した作品などが後世に再発見されることも可能です。
+
+<card gap={2}>
+  <title>作品の認知度と保存状態</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"fame","label":"社会的認知度"},{"dataKey":"preservation","label":"保存状態"}],"data":[{"year":"400","fame":65,"preservation":95},{"year":"600","fame":80,"preservation":80},{"year":"800","fame":30,"preservation":55},{"year":"1000","fame":5,"preservation":40},{"year":"1200","fame":5,"preservation":35},{"year":"1400","fame":75,"preservation":70},{"year":"1600","fame":95,"preservation":95}]}}/>
+  <caption>架空の例。社会から忘れられていた作品が再発見され、修復・翻訳されることで世界的に知られるようになります。</caption>
+</card>
+
+完全に失われた原本を理由なく再生成することは認めません。ただし、残存する引用や伝承から部分的な復元は可能です。
+
+## 27. 世界文化遺産
+
+文化財の社会的認知範囲を多層的に管理します。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 320 220" width="100%">
+    {#each [{r:105,c:"#729bc9"},{r:83,c:"#8e9fc8"},{r:61,c:"#6fa68e"},{r:39,c:"#b99a54"}] as p}
+      <circle cx="160" cy="110" r={p.r} fill={p.c} fillOpacity=".08" stroke={p.c} strokeOpacity=".8"/>
+    {/each}
+    <text x="160" y="20" fontSize="11" textAnchor="middle" fill="currentColor">人類共通の遺産</text>
+    <text x="160" y="43" fontSize="11" textAnchor="middle" fill="currentColor">文明圏の遺産</text>
+    <text x="160" y="66" fontSize="11" textAnchor="middle" fill="currentColor">民族・宗教・国家の遺産</text>
+    <text x="160" y="108" fontSize="13" textAnchor="middle" fontWeight="bold" fill="currentColor">地域の</text>
+    <text x="160" y="125" fontSize="13" textAnchor="middle" fontWeight="bold" fill="currentColor">文化財</text>
+  </svg>
+  <caption>認知範囲の拡大は、元の文化的帰属や所有権の消滅を意味しません。</caption>
+</box>
+
+国際的な文化遺産認定制度についても、国際組織の成立に伴って自然形成されることを許容します。
+
+## 28. 死後の文化的影響力
+
+創作者の死亡後も、作品の影響力は独立して変化します。
+
+<card gap={2}>
+  <title>ある文学者の歴史的影響力</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"personal","label":"生前の社会的影響力"},{"dataKey":"legacy","label":"作品による歴史的影響力"}],"data":[{"year":"400","personal":20,"legacy":5},{"year":"420","personal":40,"legacy":15},{"year":"440","personal":15,"legacy":25},{"year":"460","personal":0,"legacy":30},{"year":"600","personal":0,"legacy":45},{"year":"800","personal":0,"legacy":80},{"year":"1000","personal":0,"legacy":95}]}}/>
+  <caption>架空の例。生前にはほとんど評価されなかった文学者が、数百年後に民族の象徴となります。</caption>
+</card>
+
+---
+
+# DS-12-C 旅行・観光・巡礼
+
+## 29. 旅行と移住の分離
+
+旅行者は原則として居住地を維持したまま、一時的に別の地域へ移動する人口です。
+
+| 人口区分 | 管理内容 |
+|---|---|
+| 居住人口 | 通常の生活拠点 |
+| 滞在人口 | 現在その地域にいる人口 |
+| 移動中人口 | 交通経路上にいる人口 |
+| 移住人口 | 生活拠点を変更する人口 |
+
+旅行者が旅行先で就職・婚姻・定住した場合には、DS-05の移住処理へ移行します。
+
+世界人口を二重計上しません。
+
+## 30. 旅行目的の十分類
+
+正式仕様15-Bを具体化し、以下の十種類を基本分類として提案します。
+
+<grid columns={2} gap={2}>
+  {#each [{n:"宗教巡礼",i:"church"},{n:"文化・芸術鑑賞",i:"palette"},{n:"歴史・史跡訪問",i:"landmark"},{n:"自然観光",i:"mountain"},{n:"保養・娯楽",i:"sun"},{n:"学術・教育",i:"graduation-cap"},{n:"商用・交易",i:"briefcase"},{n:"医療・療養",i:"hospital"},{n:"親族・知人訪問",i:"users"},{n:"祭典・スポーツ",i:"trophy"}] as p}
+    <grid-item><box border radius="md" padding={3} gap={2}><icon name={p.i} size="xl" color="secondary"/>{p.n}</box></grid-item>
+  {/each}
+</grid>
+
+複数目的を持つ旅行も可能です。
+
+## 31. 旅行需要の形成
+
+旅行需要は以下の要因から形成されます。
+
+| 要因 | 内容 |
+|---|---|
+| 可処分所得 | 旅行費用を負担できる能力 |
+| 余暇 | 旅行に利用できる時間 |
+| 文化的関心 | 目的地への関心 |
+| 宗教的動機 | 巡礼への需要 |
+| 交通利便性 | 移動時間・費用 |
+| 安全性 | 治安・戦争・疫病 |
+| 入国制度 | 通行権・入国制限 |
+| 情報認知 | 目的地についての知識 |
+
+旅行需要と実際の旅行者数は区別します。
+
+## 32. 観光地の魅力
+
+{@body const [heritage,setHeritage]=DIL.useState(90)}
+{@body const [access,setAccess]=DIL.useState(70)}
+{@body const [safety,setSafety]=DIL.useState(85)}
+{@body const [afford,setAfford]=DIL.useState(60)}
+{@body const [awareness,setAwareness]=DIL.useState(75)}
+{@body const attractiveness=100*Math.pow(heritage/100*access/100*safety/100*afford/100*awareness/100,0.2)}
+<card gap={3}>
+  <title>観光地の魅力 — 概念モデル</title>
+  {#each [{n:"文化・歴史的魅力",v:heritage,f:setHeritage},{n:"交通利便性",v:access,f:setAccess},{n:"安全性",v:safety,f:setSafety},{n:"費用負担の容易さ",v:afford,f:setAfford},{n:"国際的認知度",v:awareness,f:setAwareness}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}</row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>総合的な観光魅力指数</caption>
+  <title size="2xl">{attractiveness.toFixed(1)} / 100</title>
+  <box height="12px" radius="full" background="surface-tertiary"><box height="100%" width={`${attractiveness}%`} background="#729bc9"/></box>
+  <caption>説明用の幾何平均モデルです。正式な旅行需要計算式ではありません。</caption>
+</card>
+
+優れた文化財が存在していても、戦争や交通網の崩壊によって観光産業が成立しないことがあります。
+
+## 33. 観光地のデータ構造
+
+### TourismDestination
+
+| 属性名 | 管理内容 |
+|---|---|
+| `destinationId` | 観光地ID |
+| `locationId` | 所在地 |
+| `attractionIds` | 観光資源 |
+| `relatedArtifactIds` | 文化財・作品 |
+| `relatedSacredSiteIds` | 聖地 |
+| `visitorCapacity` | 受入能力 |
+| `accessibility` | 交通利便性 |
+| `safetyProfile` | 安全性 |
+| `serviceCapacity` | 観光サービス能力 |
+| `reputationProfile` | 地域別・集団別評価 |
+| `environmentalLoad` | 観光による環境負荷 |
+
+一つの都市が複数の観光地を持つことも、一つの観光圏が複数国家にまたがることも可能です。
+
+## 34. 旅行者集団
+
+### TravelCohort
+
+| 属性名 | 管理内容 |
+|---|---|
+| `travelCohortId` | 旅行者集団ID |
+| `sourceCohortId` | 元の人口集団 |
+| `population` | 旅行者数 |
+| `originLocationId` | 出発地 |
+| `destinationIds` | 訪問予定地 |
+| `currentLocationId` | 現在地 |
+| `routeIds` | 利用経路 |
+| `purposeIds` | 旅行目的 |
+| `departureAt` | 出発時点 |
+| `expectedReturnAt` | 帰還予定 |
+| `budgetAccountId` | 旅行予算 |
+| `travelStatus` | 移動・滞在・帰還など |
+
+旅行中の死亡、疾病、移住、拘束、帰還不能などは関連システムに接続します。
+
+## 35. 旅行と交通網
+
+旅行者は交易や軍事輸送と同じ交通インフラを利用します。
+
+交通容量の競合によって、旅行費用の上昇、混雑、輸送遅延が発生することを許容します。
+
+巡礼路や観光需要によって新しい道路、宿場町、港湾が発展することもあります。
+
+## 36. 観光産業
+
+観光産業は独立した資金生成装置ではなく、DS-08・09のサービス産業と金融取引として処理します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="surface" padding={3} radius="md" align="center">国外からの旅行者</box>
+  <icon name="arrow-down" color="secondary"/>
+  <grid columns={3} gap={1}>
+    {#each ["宿泊","飲食","交通","案内","文化施設","小売"] as n}
+      <grid-item><box border radius="md" padding={2} align="center"><text size="sm">{n}</text></box></grid-item>
+    {/each}
+  </grid>
+  <icon name="arrow-down" color="secondary"/>
+  <grid columns={2} gap={2}>
+    <grid-item><box background="surface" padding={2} radius="md" align="center">雇用・所得</box></grid-item>
+    <grid-item><box background="surface" padding={2} radius="md" align="center">税収・外貨収入</box></grid-item>
+  </grid>
+</box>
+
+旅行者の支出と受入地域の収入を金融台帳上で対応させます。
+
+## 37. 大衆観光の成立
+
+旅行は初期には商人、聖職者、貴族、学者などが中心となる可能性があります。
+
+交通技術の発展、所得増加、労働時間短縮、治安改善によって、一般住民にも旅行が普及します。
+
+<card gap={2}>
+  <title>社会階級別の旅行普及率</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"upper","label":"富裕層"},{"dataKey":"middle","label":"中間層"},{"dataKey":"worker","label":"一般労働者層"}],"yAxisMin":0,"yAxisMax":100,"data":[{"year":"500","upper":25,"middle":3,"worker":1},{"year":"800","upper":40,"middle":10,"worker":2},{"year":"1100","upper":55,"middle":25,"worker":5},{"year":"1400","upper":75,"middle":45,"worker":15},{"year":"1700","upper":85,"middle":70,"worker":45},{"year":"2000","upper":90,"middle":85,"worker":75}]}}/>
+  <caption>架空の普及例。社会階級別の所得・余暇・交通費から自然に変化します。</caption>
+</card>
+
+## 38. 旅行と文化的影響
+
+旅行者は目的地の文化に接触し、帰国後にその文化を伝えることがあります。
+
+同時に、受入地域も旅行者の文化から影響を受けます。
+
+文化伝播は双方向とします。
+
+## 39. 旅行と外交関係
+
+旅行や文化交流によって、相手国への親近感が高まる可能性があります。
+
+ただし、差別、犯罪被害、文化的摩擦などによって、逆に評価が悪化することもあります。
+
+<card gap={2}>
+  <title>政府間関係と市民間関係</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"government","label":"政府間好感度"},{"dataKey":"citizen","label":"市民間好感度"},{"dataKey":"culture","label":"文化的親和性"}],"yAxisMin":-100,"yAxisMax":100,"data":[{"year":"100","government":-80,"citizen":-60,"culture":-20},{"year":"120","government":-75,"citizen":-40,"culture":0},{"year":"140","government":-60,"citizen":0,"culture":30},{"year":"160","government":-45,"citizen":25,"culture":50},{"year":"180","government":-20,"citizen":50,"culture":65},{"year":"200","government":30,"citizen":65,"culture":80}]}}/>
+  <caption>架空の例。市民交流が政府間の和解に先行することを許容します。</caption>
+</card>
+
+歴史的怨恨は、旅行者数の増加だけで自動消去しません。
+
+## 40. 旅行と帰属意識
+
+旅行や交流は、DS-05の多層的帰属意識に影響します。
+
+連邦内の自由な旅行、共通教育、文化祭典などによって、旧国家への帰属意識を維持しながら、新しい連邦への帰属意識が形成されることがあります。
+
+さらに、複数の国家を訪問した住民が、国家より広い文明圏や人類全体への帰属意識を強めることも許容します。
+
+## 41. 観光依存と経済危機
+
+{@body const [tourism,setTourism]=DIL.useState(35)}
+{@body const [decline,setDecline]=DIL.useState(70)}
+<card gap={3}>
+  <title>観光依存経済への需要ショック</title>
+  <row><label>観光関連産業の経済比率</label><spacer/>{tourism}%</row>
+  <slider min={0} max={80} step={5} value={tourism} onChange={setTourism}/>
+  <row><label>観光需要の減少率</label><spacer/>{decline}%</row>
+  <slider min={0} max={100} step={5} value={decline} onChange={setDecline}/>
+  <divider/>
+  <caption>直接的な経済規模の減少</caption>
+  <title size="2xl" color="danger">−{(tourism*decline/100).toFixed(1)}%</title>
+  <box height="28px" direction="row" radius="sm" clip={true} gap={0}>
+    <box width={`${100-tourism}%`} background="#729bc9"/>
+    <box width={`${tourism*(100-decline)/100}%`} background="#6fa68e"/>
+    <box width={`${tourism*decline/100}%`} background="#b87972"/>
+  </box>
+  <row wrap="wrap">
+    <caption><text inline color="#729bc9">●</text> その他の経済</caption>
+    <caption><text inline color="#6fa68e">●</text> 残存観光経済</caption>
+    <caption><text inline color="#b87972">●</text> 減少部分</caption>
+  </row>
+  <caption>説明用の一次効果。実際には失業・消費減少・税収減少・金融危機などの波及効果も発生し得ます。</caption>
+</card>
+
+疫病、戦争、外交対立、交通途絶などによって観光需要が急減し、観光立国が経済危機に陥ることを許容します。
+
+## 42. 観光の社会的負担
+
+観光客の増加には正の効果だけでなく、以下の負担も伴います。
+
+| 負担 | 影響 |
+|---|---|
+| 交通混雑 | 住民・物流への影響 |
+| 住宅価格上昇 | 住民の生活費増加 |
+| 物価上昇 | 実質所得低下 |
+| 環境負荷 | 水資源・自然環境の劣化 |
+| 文化財損傷 | 遺跡・作品の保存状態低下 |
+| 文化的摩擦 | 住民と旅行者の対立 |
+| 産業偏重 | 他産業の縮小 |
+| 感染症拡大 | 広域的な疫病伝播 |
+
+観光規制、入場制限、観光税、文化財保護、地域分散などの政策を許容します。
+
+## 43. 旅行者と外交事件
+
+外国人旅行者の被害や拘束などはDS-10と接続します。
+
+法的領有主体、実効統治主体、実際の責任主体を区別し、外交交渉、救援、補償、国際協力などにつながることを許容します。
+
+## 44. 観光地の衰退と再生
+
+かつての首都が政治的・経済的中心地として衰退した後、文化遺産を中心とする観光都市として復興することも可能です。
+
+<card gap={2}>
+  <title>旧帝国首都の都市機能の変化</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"politics","label":"政治機能"},{"dataKey":"industry","label":"産業機能"},{"dataKey":"tourism","label":"観光機能"}],"data":[{"year":"400","politics":95,"industry":80,"tourism":5},{"year":"600","politics":70,"industry":65,"tourism":10},{"year":"800","politics":10,"industry":25,"tourism":15},{"year":"1000","politics":5,"industry":20,"tourism":30},{"year":"1200","politics":10,"industry":30,"tourism":65},{"year":"1400","politics":15,"industry":40,"tourism":95}]}}/>
+  <caption>架空の都市史。政治的中心地としての復興を伴わず、観光都市として再生する例です。</caption>
+</card>
+
+---
+
+# DS-12-D 文化が歴史を変える仕組み
+
+## 45. 作品の長期的影響
+
+以前検討した、滅亡した王朝の王女が残した文学作品を具体例として使用します。
+
+<card gap={3}>
+  <caption>HISTORIA — 架空の文明史</caption>
+  <title size="xl">失われし春の王国</title>
+  <text color="secondary" italic={true}>一つの文学作品が国家の寿命を超えて存続した歴史</text>
+  <divider/>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **412年　アストリア王朝滅亡**
+
+      首都が陥落し、王族と住民の一部が国外へ亡命する。
+    </list-item>
+    <list-item>
+      **428年　文学作品の成立**
+
+      亡命した王女エレナが、故郷への思いを『失われし春の王国』として残す。
+    </list-item>
+    <list-item>
+      **600年　民族文学への発展**
+
+      離散共同体の教育と口承によって作品が継承され、民族的象徴となる。
+    </list-item>
+    <list-item>
+      **810年　復古運動の成立**
+
+      王朝復古派が作品を政治的象徴として利用する。一方、共和主義者は民族解放の文学として解釈する。
+    </list-item>
+    <list-item>
+      **960年　民族自治の成立**
+
+      外交交渉と住民運動によって旧王国の一部に自治政府が成立する。
+    </list-item>
+    <list-item>
+      **1050年　世界文学への発展**
+
+      多数の言語に翻訳され、王朝復古とは無関係な文学的評価も高まる。
+    </list-item>
+    <list-item>
+      **1280年　文化遺産都市の成立**
+
+      旧王宮跡が保存され、世界各地から旅行者が訪れるようになる。
+    </list-item>
+    <list-item>
+      **1500年　歴史的和解**
+
+      旧征服国とアストリアの共同文化財保存事業が開始される。
+    </list-item>
+  </list>
+  <caption>設計上想定される架空の歴史であり、実際のシミュレーション結果ではありません。</caption>
+</card>
+
+この例では、王朝の滅亡が文化を生み、その文化が民族意識、政治運動、観光経済、外交関係に影響しています。
+
+こうした因果関係をDS-13で追跡可能にします。
+
+## 46. 文化的影響力と国家の国力
+
+文化的影響力を軍事力、経済力、領土面積から独立管理します。
+
+<card gap={3}>
+  <title>三国家の国力構造</title>
+  {#each [{n:"大陸軍事帝国",v:[95,80,30,45]},{n:"小規模文化共和国",v:[15,40,95,85]},{n:"国際商業連邦",v:[55,95,65,80]}] as p}
+    **{p.n}**
+    {#each ["軍事力","経済力","文化的影響力","国際的親近感"] as n,i}
+      <box gap={1}>
+        <row><caption>{n}</caption><spacer/>{p.v[i]}</row>
+        <box height="8px" radius="sm" background="surface-tertiary"><box height="100%" width={`${p.v[i]}%`} background={["#b87972","#729bc9","#b99a54","#6fa68e"][i]}/></box>
+      </box>
+    {/each}
+    <divider/>
+  {/each}
+  <caption>架空の国家比較。小国でも世界的な文化的影響力を獲得できます。</caption>
+</card>
+
+文化的影響力はDS-07の権威評価に接続しますが、既存の六種類の権威に新しい固定軸を追加するのではなく、思想・歴史・宗教・学術などへの影響として処理します。
+
+## 47. 文化関連のLEGACY
+
+| 分類 | LEGACY候補 |
+|---|---|
+| 文学 | 世界的文学作品の成立 |
+| 芸術 | 新芸術様式の誕生 |
+| 民族 | 消滅寸前の文化の復興 |
+| 文化融合 | 新たな融合文化の成立 |
+| 歴史 | 古代文明の再発見 |
+| 文化遺産 | 世界的文化遺産の成立 |
+| 観光 | 大陸間の大衆観光の発展 |
+| 外交 | 文化交流による歴史的和解 |
+| 社会 | 大規模な文化的黄金時代 |
+| 喪失 | 重要文化財・文化体系の消失 |
+
+判定閾値はDS-13および数理モデル設計で確定します。
+
+---
+
+# DS-12-E 管理主体とデータ構造
+
+## 48. 管理構造一覧
+
+以下の36種類の管理主体・構造を提案します。
+
+| データ構造 | 管理対象 |
+|---|---|
+| `Culture` | 文化 |
+| `CultureCategory` | 文化分類 |
+| `CultureLineage` | 文化系譜 |
+| `CultureAffiliation` | 文化的所属 |
+| `CulturePractice` | 文化活動 |
+| `CultureAssessment` | 文化評価 |
+| `CultureTransmission` | 文化伝播 |
+| `CulturePolicy` | 文化政策 |
+| `CultureExchange` | 文化交流 |
+| `CreatorProfile` | 創作者の専門属性 |
+| `CreativeActivity` | 創作活動 |
+| `Artifact` | 文化的作品 |
+| `ArtifactVersion` | 翻訳・写本・改訂版 |
+| `ArtifactInstance` | 物理的複製物 |
+| `ArtifactAssessment` | 作品評価 |
+| `ArtifactCustody` | 所有・管理関係 |
+| `ArtifactProvenance` | 作品の来歴 |
+| `ArtifactUse` | 社会的・政治的利用 |
+| `Tradition` | 伝承・口承文化 |
+| `Interpretation` | 社会的解釈 |
+| `HistoricalClaim` | 歴史的主張 |
+| `PreservationInstitution` | 保存機関参照 |
+| `PreservationProgram` | 保存・修復事業 |
+| `HeritageSite` | 文化遺産・史跡 |
+| `HeritageRecognition` | 文化遺産認定 |
+| `RestitutionClaim` | 文化財返還請求 |
+| `CulturalFestival` | 文化祭典 |
+| `TourismDestination` | 観光地 |
+| `TourismAttraction` | 観光資源 |
+| `TravelCohort` | 旅行者集団 |
+| `TravelItinerary` | 旅行日程・経路 |
+| `TravelDemand` | 旅行需要 |
+| `TravelAccessRule` | 旅行・入国条件参照 |
+| `TourismCapacity` | 観光受入能力 |
+| `TourismImpact` | 観光による社会的影響 |
+| `TourismPolicy` | 観光政策 |
+
+## 49. 更新責任
+
+| 管理対象 | 正本管理 |
+|---|---|
+| 地理・史跡所在地・交通網 | DS-02 |
+| 政府・文化行政・入国制度 | DS-03 |
+| 創作者・歴史的人物 | DS-04 |
+| 民族・言語・人口・帰属意識 | DS-05 |
+| 思想・政党・政治運動 | DS-06 |
+| 宗教・聖地・権威 | DS-07 |
+| 観光企業・サービス供給 | DS-08 |
+| 旅行支出・文化財資産・資金 | DS-09 |
+| 外交事件・条約・治安 | DS-10 |
+| 学術知識・疫病・環境 | DS-11 |
+| 文化・作品・旅行活動 | DS-12 |
+| 歴史的事件・史料・LEGACY | DS-13 |
+| 保存・復元・再現性 | DS-14 |
+
+文化財の政治的利用や観光による経済効果などは、DS-12から各担当システムへ更新要求を送る方式とします。
+
+人口、資産、知識、人物などをDS-12側で重複管理しません。
+
+---
+
+# DS-12 正式選択
+
+{@body const rules=[["文化の独立性","文化を国家・民族・言語・宗教から独立した永久IDで管理"],["文化分類","正式仕様12-Cの十種類の文化分野と複合文化を採用"],["文化基本データ","文化の発祥地・創始者・成立事件・関連民族・宗教・作品を管理"],["文化評価","八種類の文化評価軸を独立管理"],["文化形成","地理・宗教・思想・経済・社会環境・創作活動による文化の自然形成"],["文化系譜","文化の融合・分岐・派生・複数起源を管理"],["文化的所属","人口集団の複数文化への所属と親和性を許容"],["文化活動","文化的親和性・実際の文化活動・帰属意識を分離"],["文化伝播","十二種類の文化伝播経路と技術による伝播能力の変化を管理"],["文化と政治","文化的親和性・政治統合・民族統合を分離"],["文化政策","八種類の文化政策評価軸と法律・実態を分離"],["文化復興","文化の衰退・休眠・消滅・復興と離散共同体による保存を許容"],["作品分類","正式仕様14-Bの十二種類の作品分類と学術作品への拡張を採用"],["作品の独立性","作品を創作者・国家・民族・宗教から独立した永久IDで管理"],["作品基本データ","作者・成立時点・発祥地・関連事件・人物・言語・系譜を管理"],["作品評価","正式仕様14-Bの八種類の作品評価軸を採用"],["評価主体","作品の評価を時代・民族・宗教・評価主体によって独立管理"],["作品生成","創作者の能力・経験・社会環境による作品の自然生成"],["共同体創作","一般住民・共同体・作者不明の文化的作品を許容"],["創作環境","教育・余暇・資金・自由・交流・技術・需要による創作活動を管理"],["作者の意図","作者の意図と後世の社会的・政治的解釈を分離"],["作品解釈","同一作品に対する複数の対立解釈と解釈の系譜を許容"],["作品の版","原典・写本・翻訳・改訂・加筆・誤訳を独立管理"],["作品複製","作品と物理的複製物・複製物集団を分離"],["歴史認識","歴史的事実・史料・伝承・解釈・歴史的主張を分離"],["神話化","実在人物の英雄化・伝説化・神話化・神聖視を許容"],["宗教との接続","神話・文学・伝承による新宗教や宗教改革を許容"],["政治的利用","国家・王朝・政党・宗教・抵抗勢力による作品利用を管理"],["歴史的主張","正式仕様14-Bの八種類の歴史的主張根拠を採用"],["住民の権利","歴史的主張・法的権利・現在の住民意思を分離"],["文化財帰属","所在地・所有権・管理権・文化的帰属・宗教的帰属を分離"],["文化財返還","文化財返還請求・共同管理・国際保存協力を許容"],["保存機関","図書館・博物館・宗教施設・大学などによる文化財保存を管理"],["文化財喪失","戦争・災害・劣化・迫害・資金不足による文化財喪失を許容"],["文化財再発見","残存史料・写本・遺跡の再発見・修復・部分復元を許容"],["世界文化遺産","地域・民族・国家・宗教・文明・人類共通の文化遺産を管理"],["死後の影響力","創作者の生前の影響力と作品による死後の影響力を分離"],["旅行と移住","旅行・移住・居住人口・滞在人口・移動中人口を分離"],["旅行目的","十種類の基本旅行目的と複数目的を許容"],["旅行需要","所得・余暇・文化的関心・宗教・交通・安全・入国制度による旅行需要"],["観光地","観光地・観光資源・文化財・聖地・受入能力を独立管理"],["旅行者集団","旅行者数・出発地・目的地・経路・予算・帰還予定を管理"],["旅行中の状態","旅行中の疾病・死亡・移住・拘束・帰還不能を関連システムと接続"],["交通容量","旅行・交易・軍事・救援輸送による交通容量競合を管理"],["観光産業","宿泊・飲食・交通・案内・文化施設・小売をサービス産業と接続"],["観光収支","旅行者の支出・受入地域の収入・税収・外貨収入を金融台帳と接続"],["大衆観光","所得・余暇・交通技術による社会階級別の旅行普及を許容"],["双方向交流","旅行者と受入地域の双方向の文化伝播を許容"],["文化外交","政府間外交・市民間好感度・文化的親和性を分離"],["帰属意識","旅行・交流による国家・連邦・文明などへの多層的帰属意識の変化"],["観光依存","観光需要減少による失業・税収減少・経済危機を許容"],["観光負担","混雑・物価・住宅・環境・文化財・社会摩擦・感染症への影響を管理"],["観光政策","観光規制・観光税・入場制限・地域分散・文化財保護を許容"],["旅行者の保護","旅行者の安全・外交事件・救援・補償をDS-10と接続"],["観光地再生","旧首都・廃墟・聖地・衰退都市の観光地としての再生を許容"],["文化的影響力","文化的影響力を領土・軍事・経済力から独立管理"],["歴史的因果関係","歴史事件から作品・社会的解釈・政治変革・新たな歴史事件への因果関係を保存"],["歴史保存","文化・作品・伝承・観光地・文化交流・文化遺産の歴史を永久保存"],["データ接続","文化・作品・旅行関連の36管理主体・構造と更新責任を共通管理"]]}
+{@body const [selected,setSelected]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-12</caption>
+  <title size="lg">文化・作品・旅行</title>
+  {#each rules as r,i}
+    <checkbox checked={selected[i]} onChange={v=>setSelected(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-12-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center">
+    <caption>採用予定</caption>
+    <spacer/>
+    <title size="xl">{selected.filter(Boolean).length} / {rules.length}</title>
+  </row>
+  <button block variant="outline" onClick={()=>setSelected(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-12："+rules.map((r,i)=>r[0]+"="+(selected[i]?r[1]:"再検討")).join("、")+"。"+(selected.every(Boolean)?`全${rules.length}項目を採用し、DS-13 歴史・事件・LEGACYの詳細データスキーマ設計に進みましょう。`:"未採用項目を再検討しましょう。"))}>DS-12を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・条約・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・作品・旅行"],["DS-13","歴史・事件・LEGACY"],["DS-14","世界状態・保存・再現性"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i<11?"check-circle":i===11?"circle-dot":"circle"} color={i<11?"success":i===11?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{i<11?"確定":i===11?"確認中":i===12?"次工程":"未確定"}</caption>
+    </row>
+  {/each}
+</box>
+
+今回の文化評価八軸、文化政策八軸、文化伝播十二経路、複製物の集団管理、36管理構造などは新規設計提案です。数理モデル、文化作品の文章生成方式、長期保存時のデータ容量については未検証です。GitHubおよびゲーム本体への変更もまだ行っていません。
+
+## 次工程 — DS-13 歴史・事件・LEGACY
+
+いよいよCIVITASの歴史記録システムを設計します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"EVENT",s:"世界で実際に起こった事件"},{n:"NEWS",s:"同時代の人々にとってのニュース"},{n:"LEGACY",s:"文明史に残る重要な達成・変革・悲劇"},{n:"CHRONICLE",s:"事件と因果関係を整理した年代記"},{n:"HISTORIA",s:"歴史記録を根拠として編纂された歴史書"}] as p,i}
+    <box background="surface" radius="md" padding={3}>
+      **{p.n}**
+      <caption>{p.s}</caption>
+    </box>
+    {#if i<4}<icon name="arrow-down" color="secondary"/>{/if}
+  {/each}
+</box>
+
+ここでは、事件発生時には誰も重要性に気付かなかった出来事が、数百年後に文明史上の転換点として再評価される仕組みも設計します。
+
+**歴史を生成するだけでなく、その歴史を後世の人々がどのように記憶し、解釈するかまでシミュレーションする。** これがCIVITASの大きな特徴になると思います。

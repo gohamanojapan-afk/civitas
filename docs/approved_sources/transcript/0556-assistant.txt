@@ -1,0 +1,709 @@
+# CIVITAS — PHASE 3 数理シミュレーションモデル設計
+
+<box border radius="lg" padding={3} gap={3}>
+  {#each [{n:"正式仕様01～20",s:"確定",done:true},{n:"PHASE 1 統合原則",s:"完了",done:true},{n:"PHASE 2 詳細データスキーマ DS-01～14",s:"完了",done:true},{n:"PHASE 3 数理シミュレーションモデル",s:"設計開始",done:false},{n:"PHASE 4 実装・検証設計",s:"未着手",done:false},{n:"PHASE 5 GitHub実装・統合試験",s:"未着手",done:false}] as p,i}
+    <row align="center">
+      <icon name={p.done?"check-circle":i===3?"circle-dot":"circle"} color={p.done?"success":i===3?"#729bc9":"secondary"} size="lg"/>
+      <box flex={1}><text weight={i===3?"semibold":"normal"}>{p.n}</text></box>
+      <caption>{p.s}</caption>
+    </row>
+  {/each}
+</box>
+
+DS-14の全66項目を採用し、PHASE 2を完了とします。
+
+これまでの設計では、文明世界に**何が存在し、どのような情報を保持するか**を定義してきました。
+
+ここからは、それらが**なぜ変化し、どの程度変化し、どのような歴史を生み出すのか**を数式として定義します。
+
+CIVITASの面白さを決定する、最も重要な工程になると思います。
+
+# PHASE 3 全体設計
+
+数理モデルを18分野に分けることを提案します。
+
+| ID | 数理モデル |
+|---|---|
+| SM-01 | 共通数理原則・確率・時間発展 |
+| SM-02 | 地理・土地・資源・交通 |
+| SM-03 | 人口動態・移住・民族形成 |
+| SM-04 | 農業・食糧・人口収容能力 |
+| SM-05 | 産業・企業・市場・物流 |
+| SM-06 | 通貨・金融・財政・景気循環 |
+| SM-07 | 都市形成・国家形成・行政能力 |
+| SM-08 | 人物・家系・王朝・継承 |
+| SM-09 | 思想形成・階級・政党・政治変革 |
+| SM-10 | 宗教形成・伝播・宗派分裂 |
+| SM-11 | 権威・承認・原初六文明 |
+| SM-12 | 外交・条約・国際関係 |
+| SM-13 | 軍事・戦争・占領・抵抗勢力 |
+| SM-14 | 国家統合・分裂・再統一 |
+| SM-15 | 科学技術・学術・知識保存 |
+| SM-16 | 医療・疫病・気候・災害 |
+| SM-17 | 文化・作品・観光・歴史認識 |
+| SM-18 | 文明循環・LEGACY・総合評価 |
+
+---
+
+# SM-01 共通数理原則・確率・時間発展
+
+## 1. 歴史を直接生成せず、歴史が生まれる条件を生成する
+
+CIVITASでは、例えば「500年に帝国が成立する」といった予定された歴史イベントは設定しません。
+
+代わりに、複数の社会現象が相互作用した結果として帝国が成立する構造を採用します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 320" width="100%">
+    {#each [{x:60,y:30,n:"農業技術"},{x:170,y:30,n:"交通発展"},{x:280,y:30,n:"学術発展"},{x:60,y:105,n:"人口増加"},{x:170,y:105,n:"交易拡大"},{x:280,y:105,n:"工業発展"},{x:95,y:180,n:"国家財政"},{x:245,y:180,n:"行政能力"},{x:170,y:245,n:"国家統合"},{x:170,y:300,n:"帝国成立"}] as p}
+      <rect x={p.x-46} y={p.y-16} width="92" height="32" rx="5" fill={p.y===300?"#b99a54":"#729bc9"} fillOpacity=".14" stroke={p.y===300?"#b99a54":"#729bc9"}/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+    <g fill="none" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.4">
+      {#each [[60,46,60,89],[170,46,170,89],[280,46,280,89],[60,121,95,164],[170,121,95,164],[170,121,245,164],[280,121,245,164],[95,196,150,229],[245,196,190,229],[170,261,170,284]] as a}
+        <path d={`M${a[0]} ${a[1]} L${a[2]} ${a[3]}`}/>
+        <path d={`M${a[2]-4} ${a[3]-7} L${a[2]} ${a[3]} L${a[2]+4} ${a[3]-7}`}/>
+      {/each}
+    </g>
+  </svg>
+  <caption>帝国成立に至る因果経路の一例。途中で経済危機や内戦が発生すれば、全く異なる歴史になります。</caption>
+</box>
+
+このような創発的な歴史生成を全数理モデルの基本とします。
+
+## 2. 数値の性質による分類
+
+すべての数値を0～100で管理するのではなく、その性質に応じて数理構造を変えます。
+
+| 数値分類 | 例 | 範囲 |
+|---|---|---|
+| 保存量 | 人口・商品在庫 | 0以上 |
+| 比率 | 支持率・土地利用率 | 0～1 |
+| 評価値 | 寛容性・忠誠心 | 0～100 |
+| 双方向評価 | 外交好感度 | −100～100 |
+| 蓄積量 | 知識・資本・経験 | 原則上限なし |
+| 価格 | 商品・資産価格 | 原則0以上 |
+| 収支 | 利益・財政収支 | 正負両方 |
+| 確率 | 革命・発明・災害 | 0～1 |
+| 流量 | 生産・移住・交易 | 単位時間当たり |
+
+特に、科学技術や経済規模を固定された100点満点で制限しないことが重要です。
+
+## 3. ストックとフロー
+
+人口、資本、資源、知識などの蓄積量は、流入と流出によって変化します。
+
+\[
+X_{t+\Delta t}=X_t+I_t-O_t
+\]
+
+人口の場合は出生・死亡・移民、資本の場合は投資・減価償却・破壊などが該当します。
+
+{@body const [stock,setStock]=DIL.useState(100000)}
+{@body const [birth,setBirth]=DIL.useState(3000)}
+{@body const [death,setDeath]=DIL.useState(1500)}
+{@body const [migration,setMigration]=DIL.useState(500)}
+<card gap={3}>
+  <title>人口収支モデル</title>
+  <caption>1年間の変化を示す簡易モデル</caption>
+  <row><label>現在人口</label><spacer/>{stock.toLocaleString()}人</row>
+  <slider min={10000} max={200000} step={10000} value={stock} onChange={setStock}/>
+  <row><label>出生数</label><spacer/>{birth.toLocaleString()}人</row>
+  <slider min={0} max={5000} step={100} value={birth} onChange={setBirth}/>
+  <row><label>死亡数</label><spacer/>{death.toLocaleString()}人</row>
+  <slider min={0} max={5000} step={100} value={death} onChange={setDeath}/>
+  <row><label>純移民数</label><spacer/>{migration>0?"+":""}{migration.toLocaleString()}人</row>
+  <slider min={-5000} max={5000} step={100} value={migration} onChange={setMigration}/>
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>翌年人口</caption><title size="2xl">{(stock+birth-death+migration).toLocaleString()}</title></grid-item>
+    <grid-item><caption>人口増加率</caption><title size="2xl" color={birth-death+migration>=0?"success":"danger"}>{((birth-death+migration)/stock*100).toFixed(2)}%</title></grid-item>
+  </grid>
+</card>
+
+この保存則を、人口、土地、商品、金融取引などに共通して適用します。
+
+---
+
+## 4. 線形・指数関数・飽和型成長の使い分け
+
+すべての成長を単純な加算で処理すると、文明発展の特徴を表現できません。
+
+一方、すべてを指数関数的成長にすると、長期シミュレーションで数値が発散します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 230" width="100%">
+    {#each [0,1,2,3,4] as i}
+      <line x1="35" y1={20+i*42} x2="320" y2={20+i*42} stroke="currentColor" strokeOpacity=".1"/>
+    {/each}
+    <path d="M35 15 V188 H325" stroke="currentColor" strokeOpacity=".5" fill="none"/>
+    <path d="M35 178 L320 65" fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    <path d={"M"+Array.from({length:81},(_,i)=>`${35+i*285/80},${188-10*Math.exp(i/80*2.78)}`).join(" L")} fill="none" stroke="#b99a54" strokeWidth="2.5"/>
+    <path d={"M"+Array.from({length:81},(_,i)=>`${35+i*285/80},${188-155/(1+Math.exp(-10*(i/80-.45)))}`).join(" L")} fill="none" stroke="#6fa68e" strokeWidth="2.5"/>
+    <g fontSize="11" fill="currentColor"><text x="177" y="211" textAnchor="middle">時間</text><text x="12" y="100" transform="rotate(-90 12 100)" textAnchor="middle">蓄積量</text></g>
+  </svg>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="9px" background="#729bc9" radius="full"/><caption>線形成長</caption></row>
+    <row gap={1}><box size="9px" background="#b99a54" radius="full"/><caption>指数成長</caption></row>
+    <row gap={1}><box size="9px" background="#6fa68e" radius="full"/><caption>飽和型成長</caption></row>
+  </row>
+</box>
+
+| 成長方式 | 主な適用対象 |
+|---|---|
+| 線形 | 一定規模の建設・生産 |
+| 指数型 | 初期の人口増加・資本蓄積 |
+| ロジスティック型 | 思想普及・宗教伝播 |
+| 飽和型 | 教育普及・行政効率 |
+| 閾値型 | 国家成立・革命・制度変革 |
+| 複合型 | 科学技術・経済発展 |
+
+## 5. 動的な収容能力
+
+人口増加にはロジスティック型成長を採用候補とします。
+
+\[
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right)
+\]
+
+- \(P\)：現在人口
+- \(r\)：潜在的な自然増加率
+- \(K\)：人口収容能力
+
+ただし、CIVITASでは収容能力 \(K\) を固定しません。
+
+{@body const [capacity,setCapacity]=DIL.useState(100)}
+{@body const [growth,setGrowth]=DIL.useState(2)}
+{@body const [initialPop,setInitialPop]=DIL.useState(10)}
+{@body const popCurve=Array.from({length:101},(_,i)=>({t:i*5,p:capacity/(1+(capacity/initialPop-1)*Math.exp(-growth/100*i*5))}))}
+<card gap={3}>
+  <title>人口と動的収容能力</title>
+  <row><label>人口収容能力</label><spacer/>{capacity}万人</row>
+  <slider min={20} max={200} step={10} value={capacity} onChange={setCapacity}/>
+  <row><label>潜在人口増加率</label><spacer/>{growth.toFixed(1)}% / 年</row>
+  <slider min={0.5} max={4} step={0.5} value={growth} onChange={setGrowth}/>
+  <row><label>初期人口</label><spacer/>{initialPop}万人</row>
+  <slider min={5} max={150} step={5} value={initialPop} onChange={setInitialPop}/>
+  <svg viewBox="0 0 340 220" width="100%">
+    {#each [0,50,100,150,200] as y}
+      <line x1="38" y1={185-y*.8} x2="320" y2={185-y*.8} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="30" y={189-y*.8} fontSize="10" fill="currentColor" textAnchor="end">{y}</text>
+    {/each}
+    <line x1="38" y1={185-capacity*.8} x2="320" y2={185-capacity*.8} stroke="#b99a54" strokeDasharray="5 4" strokeWidth="1.5"/>
+    <path d={"M"+popCurve.map(p=>`${38+p.t/500*282},${185-p.p*.8}`).join(" L")} fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    {#each [0,100,200,300,400,500] as t}<text x={38+t/500*282} y="203" fontSize="10" fill="currentColor" textAnchor="middle">{t}</text>{/each}
+  </svg>
+  <row gap={3}>
+    <row gap={1}><box size="9px" background="#729bc9"/><caption>人口（万人）</caption></row>
+    <row gap={1}><box size="9px" background="#b99a54"/><caption>収容能力</caption></row>
+  </row>
+  <caption>収容能力を一定とした簡易計算。正式モデルでは収容能力自体が年々変化します。</caption>
+</card>
+
+農業革命、灌漑、輸入、医療発展によって収容能力が上昇し、戦争、疫病、物流崩壊によって低下します。
+
+したがって、人口は増加するだけでなく、文明の衰退に伴って減少することもあります。
+
+## 6. 限界効用と収穫逓減
+
+同じ分野への投資を増やし続けても、効果が永久に比例して増加するとは限りません。
+
+\[
+E(x)=E_{\max}\frac{x}{x+k}
+\]
+
+{@body const [investment,setInvestment]=DIL.useState(100)}
+{@body const [half,setHalf]=DIL.useState(50)}
+<card gap={3}>
+  <title>投資と効果の関係</title>
+  <row><label>投資量</label><spacer/>{investment}</row>
+  <slider min={0} max={300} step={5} value={investment} onChange={setInvestment}/>
+  <row><label>効果50%に必要な投資量</label><spacer/>{half}</row>
+  <slider min={10} max={150} step={5} value={half} onChange={setHalf}/>
+  <svg viewBox="0 0 340 190" width="100%">
+    {#each [0,25,50,75,100] as y}
+      <line x1="35" y1={155-y*1.3} x2="320" y2={155-y*1.3} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={159-y*1.3} fontSize="10" textAnchor="end" fill="currentColor">{y}%</text>
+    {/each}
+    <path d={"M"+Array.from({length:101},(_,i)=>`${35+i*2.85},${155-130*(i*3)/(i*3+half)}`).join(" L")} fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    <line x1={35+investment*.95} x2={35+investment*.95} y1="155" y2={155-130*investment/(investment+half)} stroke="#b99a54" strokeDasharray="4 3"/>
+    <circle cx={35+investment*.95} cy={155-130*investment/(investment+half)} r="5" fill="#b99a54"/>
+    {#each [0,100,200,300] as x}<text x={35+x*.95} y="173" textAnchor="middle" fontSize="10" fill="currentColor">{x}</text>{/each}
+  </svg>
+  <caption>最大効果に対する現在の効果</caption>
+  <title size="2xl">{(100*investment/(investment+half)).toFixed(1)}%</title>
+</card>
+
+教育投資、行政能力、治安対策、布教活動などに応用できます。
+
+ただし、技術革新によって最大効果そのものが上昇することは許容します。
+
+---
+
+# SM-01-B 複合要因による評価
+
+## 7. 加重平均モデル
+
+複数の要因が相互に補完できる場合には、加重平均を使用します。
+
+\[
+S=\sum_{i=1}^{n}w_i x_i
+\]
+
+例えば国家の正統性評価では、血統上の正統性が低くても、民意や議会の支持によって補うことが可能です。
+
+## 8. 幾何平均モデル
+
+一部の要素が欠けると全体の能力が大きく低下する場合には、幾何平均を使用します。
+
+\[
+S=\prod_{i=1}^{n}x_i^{w_i}
+\]
+
+例えば工業生産では、資金や労働力が十分でも、原材料が全くなければ生産できません。
+
+## 9. ボトルネックモデル
+
+必須資源によって直接制約される場合には、最小値モデルを使用します。
+
+\[
+S=\min(x_1,x_2,\ldots,x_n)
+\]
+
+{@body const [factors,setFactors]=DIL.useState([90,80,10,80])}
+{@body const arithmetic=factors.reduce((a,b)=>a+b,0)/4}
+{@body const geometric=Math.pow(factors.reduce((a,b)=>a*b,1),.25)}
+{@body const bottleneck=Math.min(...factors)}
+<card gap={3}>
+  <title>三種類の複合評価モデル比較</title>
+  {#each ["労働力","設備","原材料","資金"] as n,i}
+    <box gap={1}>
+      <row><label>{n}</label><spacer/>{factors[i]}</row>
+      <slider min={0} max={100} step={5} value={factors[i]} onChange={v=>setFactors(old=>old.map((x,j)=>j===i?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  {#each [{n:"加重平均（等配分）",v:arithmetic,c:"#729bc9"},{n:"幾何平均（等配分）",v:geometric,c:"#6fa68e"},{n:"ボトルネック",v:bottleneck,c:"#b99a54"}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/><title size="lg">{p.v.toFixed(1)}</title></row>
+      <box background="surface-tertiary" height="12px" radius="full"><box background={p.c} width={`${p.v}%`} height="100%" radius="full"/></box>
+    </box>
+  {/each}
+</card>
+
+この三種類を適切に使い分けることが、CIVITASの数理モデルの基本になります。
+
+## 10. 複合評価の階層化
+
+国家の能力を単一の平均値だけで評価しません。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">**国家の総合的能力**</box>
+  <box align="center"><icon name="git-fork" color="secondary"/></box>
+  <grid columns={3} gap={2}>
+    {#each [{n:"経済能力",a:["生産","物流","財政"]},{n:"軍事能力",a:["動員","装備","兵站"]},{n:"行政能力",a:["徴税","統治","制度"]}] as p}
+      <grid-item>
+        <box border radius="md" padding={2} gap={2}>
+          <text weight="medium" size="sm" textAlign="center">{p.n}</text>
+          {#each p.a as n}<box background="surface" padding={1} radius="sm" align="center"><text size="xs">{n}</text></box>{/each}
+        </box>
+      </grid-item>
+    {/each}
+  </grid>
+</box>
+
+上位の評価値を計算する際にも、下位の個別能力を保存します。
+
+これにより、経済大国でありながら軍事的には弱い国家、軍事大国でありながら行政能力が低い国家などが自然に成立します。
+
+---
+
+# SM-01-C 確率と歴史的事件
+
+## 11. 確率的な事件発生
+
+宗教の成立、革命、科学的発見、国家分裂などを、単一の閾値を超えた瞬間に必ず発生させる方式にはしません。
+
+条件が整うほど発生確率が上昇する方式を基本とします。
+
+## 12. シグモイド型確率
+
+\[
+p=\frac{1}{1+e^{-k(S-\theta)}}
+\]
+
+\(S\) は事件発生条件、\(\theta\) は基準点、\(k\) は条件変化への感度です。
+
+{@body const [score,setScore]=DIL.useState(65)}
+{@body const [threshold,setThreshold]=DIL.useState(60)}
+{@body const [sensitivity,setSensitivity]=DIL.useState(.15)}
+{@body const probability=x=>1/(1+Math.exp(-sensitivity*(x-threshold)))}
+<card gap={3}>
+  <title>事件発生確率モデル</title>
+  <row><label>事件発生条件の充足度</label><spacer/>{score}</row>
+  <slider min={0} max={100} value={score} onChange={setScore}/>
+  <row><label>発生基準点</label><spacer/>{threshold}</row>
+  <slider min={20} max={80} value={threshold} onChange={setThreshold}/>
+  <row><label>条件への感度</label><spacer/>{sensitivity.toFixed(2)}</row>
+  <slider min={.05} max={.5} step={.05} value={sensitivity} onChange={setSensitivity}/>
+  <svg viewBox="0 0 340 210" width="100%">
+    {#each [0,25,50,75,100] as y}
+      <line x1="35" y1={175-y*1.5} x2="320" y2={175-y*1.5} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={179-y*1.5} fontSize="10" fill="currentColor" textAnchor="end">{y}%</text>
+    {/each}
+    <path d={"M"+Array.from({length:101},(_,i)=>`${35+i*2.85},${175-150*probability(i)}`).join(" L")} fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    <line x1={35+threshold*2.85} x2={35+threshold*2.85} y1="25" y2="175" stroke="currentColor" strokeOpacity=".4" strokeDasharray="4 4"/>
+    <circle cx={35+score*2.85} cy={175-150*probability(score)} r="5" fill="#b99a54"/>
+    {#each [0,25,50,75,100] as x}<text x={35+x*2.85} y="194" fontSize="10" textAnchor="middle" fill="currentColor">{x}</text>{/each}
+  </svg>
+  <caption>現在条件における確率関数の出力</caption>
+  <title size="2xl">{(probability(score)*100).toFixed(1)}%</title>
+  <caption>実際の年間発生確率ではなく、事件発生傾向を表す関数の例です。</caption>
+</card>
+
+この値に、事件固有の基礎発生率や時間間隔を組み合わせます。
+
+## 13. 時間刻みに依存しない確率
+
+年間発生確率10%の事件を四半期ごとに10%で判定すると、年間発生確率が約34.4%に増えてしまいます。
+
+そこで、ハザード率 \(\lambda\) を使用します。
+
+\[
+p(\Delta t)=1-e^{-\lambda\Delta t}
+\]
+
+{@body const [annualP,setAnnualP]=DIL.useState(10)}
+{@body const hazard=-Math.log(1-annualP/100)}
+<card gap={3}>
+  <title>時間刻み別の事件発生確率</title>
+  <row><label>年間発生確率</label><spacer/>{annualP}%</row>
+  <slider min={1} max={90} value={annualP} onChange={setAnnualP}/>
+  <table>
+    <table-row><table-cell>判定間隔</table-cell><table-cell align="end">1回の発生確率</table-cell></table-row>
+    {#each [{n:"1年",d:1},{n:"半年",d:.5},{n:"四半期",d:.25},{n:"1か月",d:1/12},{n:"1日",d:1/365}] as p}
+      <table-row><table-cell>{p.n}</table-cell><table-cell align="end">{((1-Math.exp(-hazard*p.d))*100).toFixed(3)}%</table-cell></table-row>
+    {/each}
+  </table>
+  <caption>発生率が一定という条件では、いずれの時間刻みでも年間に少なくとも一度発生する確率は同じになります。</caption>
+</card>
+
+これはDS-14の多層時間刻みを実現する上で、非常に重要な原則です。
+
+## 14. 競合する事件
+
+一つの国家が、同じ時点に民主革命、王政復古、共産革命を同時に成立させるような不整合を防止します。
+
+互いに排他的な事件には競合ハザードモデルを使用します。
+
+一方、疫病と経済危機など、同時発生可能な事件は独立または相関した事象として処理します。
+
+## 15. 確率的事件の前提条件
+
+確率が高くても、成立条件を満たさない事件は発生しません。
+
+例えば、王朝復古には復古を主張する人物・組織・歴史的根拠などが必要です。
+
+ただし、その血統が実際に正しいかどうかと、社会的に信じられているかどうかは区別します。
+
+---
+
+# SM-01-D 時間差・記憶・不可逆性
+
+## 16. 時間遅延
+
+原因が発生しても、結果が直ちに現れるとは限りません。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 205" width="100%">
+    <path d="M30 20 V165 H325" stroke="currentColor" strokeOpacity=".4" fill="none"/>
+    {#each [{n:"教育投資",c:"#729bc9",d:0},{n:"技能人口",c:"#6fa68e",d:7},{n:"産業生産",c:"#b99a54",d:15}] as p}
+      <path d={"M"+Array.from({length:101},(_,i)=>`${30+i*2.9},${165-125*(1-Math.exp(-Math.max(0,i*.4-p.d)/7))}`).join(" L")} fill="none" stroke={p.c} strokeWidth="2.5"/>
+    {/each}
+    {#each [0,10,20,30,40] as t}<text x={30+t*7.25} y="183" fontSize="10" fill="currentColor" textAnchor="middle">{t}年</text>{/each}
+  </svg>
+  <row wrap="wrap" gap={3}>
+    {#each [{n:"教育投資",c:"#729bc9"},{n:"技能人口",c:"#6fa68e"},{n:"産業生産",c:"#b99a54"}] as p}<row gap={1}><box size="9px" background={p.c}/><caption>{p.n}</caption></row>{/each}
+  </row>
+  <caption>教育投資から技能形成、産業発展までの時間差を示す概念図。</caption>
+</box>
+
+教育、技術開発、インフラ建設、宗教伝播、文化統合などに、それぞれ異なる時間遅延を設定します。
+
+## 17. 慣性
+
+社会制度や文化、政治的帰属意識には慣性があります。
+
+目標値が変化しても、現在値は徐々に変化します。
+
+\[
+\frac{dx}{dt}=\frac{x^*-x}{\tau}
+\]
+
+\(\tau\) は変化の時間尺度です。
+
+政府が交代した翌年に、全住民の思想や宗教が一斉に変化することはありません。
+
+## 18. 歴史的記憶の減衰
+
+歴史的怨恨や恩義には、世代交代による減衰を設定します。
+
+\[
+M(t)=M_0e^{-kt}
+\]
+
+<LearningViz type_id="EXPONENTIAL_DECAY" initial_values={{"initial":100,"decay":0.02}}/>
+
+ただし、歴史的事件そのものは消滅しません。
+
+歴史教育、記念行事、文学作品、宗教儀礼、政治運動などによって、記憶が再活性化されることもあります。
+
+## 19. ヒステリシス
+
+文明の変化には、成立条件と崩壊条件が異なる現象を導入します。
+
+{@body const [phase,setPhase]=DIL.useState("up")}
+{@body const [support,setSupport]=DIL.useState(55)}
+{@body const established=phase==="up"?support>=70:support>=40}
+<card gap={3}>
+  <title>国家統合のヒステリシス</title>
+  <segmented-control options={[{"label":"統合前から上昇","value":"up"},{"label":"統合後から低下","value":"down"}]} value={phase} onChange={setPhase}/>
+  <row><label>統合支持・維持条件</label><spacer/>{support}%</row>
+  <slider min={0} max={100} value={support} onChange={setSupport}/>
+  <svg viewBox="0 0 340 155" width="100%">
+    <rect x="142" y="15" width="84" height="100" fill="#b99a54" fillOpacity=".12"/>
+    <path d="M30 105 H226 V35 H310" fill="none" stroke="#729bc9" strokeWidth={phase==="up"?3:1.5} opacity={phase==="up"?1:.35}/>
+    <path d="M310 35 H142 V105 H30" fill="none" stroke="#6fa68e" strokeWidth={phase==="down"?3:1.5} opacity={phase==="down"?1:.35}/>
+    <circle cx={30+support*2.8} cy={established?35:105} r="6" fill="#b99a54" stroke="currentColor" strokeWidth="1"/>
+    <g fontSize="11" fill="currentColor"><text x="30" y="25">統合</text><text x="30" y="95">未統合</text><text x="142" y="135" textAnchor="middle">40%</text><text x="226" y="135" textAnchor="middle">70%</text></g>
+  </svg>
+  <row><caption>現在の状態</caption><spacer/><title color={established?"success":"default"}>{established?"統合状態":"未統合状態"}</title></row>
+  <caption>成立70%、解体40%と仮定した説明用モデルです。正式な閾値ではありません。</caption>
+</card>
+
+一度成立した連邦には共通市場、官僚制度、共通通貨、国民意識などが形成されます。
+
+そのため、統合時と同じ支持率を維持できなくなっても、直ちに解体するとは限りません。
+
+この原則は国家、宗教、政党、企業、都市、社会制度にも応用します。
+
+## 20. 経路依存性
+
+現在の条件が同じ二つの国家でも、過去の歴史によって将来が異なることを許容します。
+
+王朝の歴史、既存インフラ、過去の戦争、教育制度、蓄積資本、文化財などが将来の選択肢を変化させます。
+
+---
+
+# SM-01-E 相互作用と文明循環
+
+## 21. 正のフィードバック
+
+ある変化が、同じ方向の変化をさらに促進する構造です。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 205" width="100%">
+    {#each [{x:170,y:25,n:"技術発展"},{x:275,y:100,n:"生産増加"},{x:170,y:175,n:"研究投資"},{x:65,y:100,n:"資本蓄積"}] as p}
+      <rect x={p.x-45} y={p.y-16} width="90" height="32" rx="6" fill="#6fa68e" fillOpacity=".12" stroke="#6fa68e"/>
+      <text x={p.x} y={p.y+4} fontSize="12" fill="currentColor" textAnchor="middle">{p.n}</text>
+    {/each}
+    <g stroke="#6fa68e" strokeWidth="1.7" fill="none"><path d="M215 30 Q275 35 275 80 l-5 -7 m5 7 l5 -7"/><path d="M275 116 Q275 170 219 175 l7 -5 m-7 5 l7 5"/><path d="M125 175 Q65 175 65 120 l-5 7 m5 -7 l5 7"/><path d="M65 84 Q65 25 121 25 l-7 -5 m7 5 l-7 5"/></g>
+    <text x="170" y="97" fontSize="14" fill="currentColor" textAnchor="middle">正の循環</text>
+    <text x="170" y="116" fontSize="10" fill="currentColor" textAnchor="middle">文明発展の加速</text>
+  </svg>
+</box>
+
+反対に、貧困、人口流出、税収減少、インフラ崩壊が相互に促進する衰退の循環も発生します。
+
+## 22. 負のフィードバック
+
+過剰な変化を抑制する仕組みも導入します。
+
+人口増加による食糧不足、過剰投資による収益率低下、帝国拡張による行政負担増大などです。
+
+これにより、国家数や経済規模を恣意的な上限で制限せず、自然な制約を形成します。
+
+## 23. 発展と衰退の非対称性
+
+文明の建設に100年必要でも、戦争によって10年で破壊されることがあります。
+
+逆に、知識や技能が保存されていれば、初期の発展よりも短期間で復興できる可能性があります。
+
+建設速度、破壊速度、自然減衰速度、復興速度を独立管理します。
+
+## 24. 複数の安定状態
+
+同じ地理的条件でも、異なる安定状態が成立することを許容します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 200" width="100%">
+    <path d="M15 25 C60 25 55 155 100 155 S145 65 170 65 S215 155 240 155 S285 25 325 25" stroke="currentColor" strokeOpacity=".7" strokeWidth="2" fill="none"/>
+    <circle cx="100" cy="146" r="9" fill="#729bc9"/>
+    <circle cx="240" cy="146" r="9" fill="#6fa68e"/>
+    <path d="M108 125 Q170 15 232 125" fill="none" stroke="#b99a54" strokeDasharray="5 4"/>
+    <g fontSize="11" fill="currentColor" textAnchor="middle">
+      <text x="100" y="178">低発展均衡</text><text x="240" y="178">高発展均衡</text><text x="170" y="18">制度改革・技術革新</text>
+    </g>
+  </svg>
+  <caption>複数の安定状態を持つ社会の概念図。外部支援や技術革新が別の均衡への移行を促すことがあります。</caption>
+</box>
+
+この構造によって、長期間停滞していた文明が、ある発明や制度改革を契機として急速に発展する現象を表現できます。
+
+## 25. 規模の経済と規模の不経済
+
+都市や国家が拡大すると、分業、専門化、市場拡大などの利益が生まれます。
+
+一方で、混雑、行政負担、物流費、地域間格差、社会的対立も増加します。
+
+{@body const [benefit,setBenefit]=DIL.useState(65)}
+{@body const [burden,setBurden]=DIL.useState(45)}
+{@body const [scale,setScale]=DIL.useState(50)}
+{@body const gain=x=>benefit*(1-Math.exp(-x/25))}
+{@body const cost=x=>burden*Math.pow(x/100,2)}
+{@body const net=x=>gain(x)-cost(x)}
+{@body const optimal=Array.from({length:101},(_,i)=>i).reduce((a,b)=>net(a)>net(b)?a:b,0)}
+<card gap={3}>
+  <title>国家規模と統治効率</title>
+  <row><label>規模拡大による利益</label><spacer/>{benefit}</row>
+  <slider min={10} max={100} value={benefit} onChange={setBenefit}/>
+  <row><label>規模拡大による負担</label><spacer/>{burden}</row>
+  <slider min={10} max={100} value={burden} onChange={setBurden}/>
+  <row><label>国家規模指数</label><spacer/>{scale}</row>
+  <slider min={0} max={100} value={scale} onChange={setScale}/>
+  <svg viewBox="0 0 340 220" width="100%">
+    {#each [-50,0,50,100] as y}
+      <line x1="35" y1={145-y*1.15} x2="320" y2={145-y*1.15} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={149-y*1.15} fontSize="10" textAnchor="end" fill="currentColor">{y}</text>
+    {/each}
+    {#each [{f:gain,c:"#6fa68e"},{f:cost,c:"#b87972"},{f:net,c:"#729bc9"}] as p}
+      <path d={"M"+Array.from({length:101},(_,i)=>`${35+i*2.85},${145-p.f(i)*1.15}`).join(" L")} fill="none" stroke={p.c} strokeWidth="2.2"/>
+    {/each}
+    <circle cx={35+scale*2.85} cy={145-net(scale)*1.15} r="5" fill="#729bc9"/>
+    <line x1={35+optimal*2.85} x2={35+optimal*2.85} y1="20" y2="200" stroke="#b99a54" strokeDasharray="4 4"/>
+  </svg>
+  <row wrap="wrap" gap={3}>
+    {#each [{n:"利益",c:"#6fa68e"},{n:"負担",c:"#b87972"},{n:"純利益",c:"#729bc9"}] as p}<row gap={1}><box size="9px" background={p.c}/><caption>{p.n}</caption></row>{/each}
+  </row>
+  <grid columns={2}>
+    <grid-item><caption>現在の純利益指数</caption><title size="xl">{net(scale).toFixed(1)}</title></grid-item>
+    <grid-item><caption>純利益最大の規模指数</caption><title size="xl">{optimal}</title></grid-item>
+  </grid>
+  <caption>説明用の簡易関数です。正式モデルでは行政技術・交通・地形・地方自治・文化統合などが曲線を変化させます。</caption>
+</card>
+
+この考え方は、以前から課題となっていた国家の乱立や巨大帝国による世界独占への、自然な数理的対策になります。
+
+---
+
+# SM-01-F 数理モデルの検証原則
+
+## 26. 無次元化と尺度の統一
+
+人口、GDP、軍事力、技術力などを、異なる単位のまま直接加算することは禁止します。
+
+比較が必要な場合は、基準値、相対比率、対数変換などを用いて無次元化します。
+
+## 27. パラメータと計算式の分離
+
+計算式の中に調整係数を直接埋め込まず、独立したパラメータとして管理します。
+
+各係数には名称、意味、単位、初期値、許容範囲、適用対象、変更履歴を付与します。
+
+## 28. 係数の初期値と検証値
+
+係数を以下の状態に分類します。
+
+| 状態 | 意味 |
+|---|---|
+| FIXED | 正式仕様による固定条件 |
+| PROVISIONAL | 暫定初期値 |
+| CALIBRATED | 試験による調整値 |
+| VALIDATED | 独立試験で検証した値 |
+| EXPERIMENTAL | 実験用の値 |
+
+自動世俗化係数の初期値0は、これまでの正式仕様として維持します。
+
+その他の係数は、数理的検証を経ずに最適値と断定しません。
+
+## 29. 感度分析
+
+一つの係数を変更した際に、直接影響する分野だけでなく、他分野への波及効果も評価します。
+
+例えば、宗教伝播係数を上昇させると、宗教人口だけでなく、権威、外交、戦争、教育、国家統合にも影響する可能性があります。
+
+## 30. 極端条件での検証
+
+通常条件だけでなく、以下のような極端な世界でもモデルが破綻しないことを検証します。
+
+| 条件 | 検証対象 |
+|---|---|
+| 食糧生産ゼロ | 飢餓・備蓄・移住 |
+| 交易完全停止 | 経済自立性 |
+| 国家統治崩壊 | 地方自治・抵抗勢力 |
+| 世界統一 | 統合後の歴史継続 |
+| 世界的疫病 | 人口・経済・社会変動 |
+| 宗教的独占 | 宗派分裂・新宗教 |
+| 技術文明崩壊 | 知識保存・再発見 |
+| 超長期平和 | 政治・経済の自然変化 |
+
+## 31. 結果の非強制性
+
+特定の思想、宗教、民族、政治制度が必ず優位になるような補正を禁止します。
+
+民主主義の繁栄も、王政の復興も、帝国の長期安定も、無政府状態からの文明再建も、世界の条件から自然に発生することを目指します。
+
+## 32. 数理モデルの共通記述形式
+
+SM-02以降の各数理モデルを、統一された形式で設計します。
+
+| 記述項目 | 内容 |
+|---|---|
+| Purpose | モデルの目的 |
+| State | 状態変数 |
+| Input | 入力変数 |
+| Equation | 基本計算式 |
+| Parameters | 調整係数 |
+| Constraints | 保存則・制約 |
+| Transition | 状態遷移 |
+| Stochastic | 確率的要素 |
+| TimeStep | 更新間隔 |
+| Dependencies | 他モデルとの接続 |
+| Events | 発生する歴史事件 |
+| Validation | 検証条件 |
+
+---
+
+# SM-01 正式仕様選択
+
+以下の32項目を採用候補とします。
+
+{@body const sections=[{n:"A 基本数理構造",r:[["創発的歴史","歴史を予定せず社会現象の相互作用から歴史を生成"],["数値分類","保存量・比率・評価値・蓄積量・価格・収支・確率・流量を区別"],["ストックとフロー","蓄積量と流入・流出による収支管理"],["成長関数","線形・指数・ロジスティック・飽和・閾値・複合型を使い分け"],["動的収容能力","技術・資源・物流・環境による収容能力の変化"],["収穫逓減","限界効用・収穫逓減と技術革新による最大効果の変化"]]},{n:"B 複合評価",r:[["加重平均","相互補完可能な要因の加重平均評価"],["幾何平均","相互依存する要因の幾何平均評価"],["ボトルネック","必須資源・必須条件による最小値制約"],["評価階層","個別能力を保持した多層的な複合評価"]]},{n:"C 確率と事件",r:[["確率的事件","条件充足度に応じた確率的事件発生"],["シグモイド関数","事件発生傾向の非線形評価"],["時間補正","ハザード率による時間刻み別発生確率の補正"],["競合事件","排他的事件の競合ハザードと同時発生可能な事件の分離"],["前提条件","確率判定と事件成立の必須条件を分離"]]},{n:"D 時間・記憶",r:[["時間遅延","原因と結果の時間差を分野別に管理"],["社会的慣性","制度・思想・宗教・文化の段階的変化"],["記憶減衰","歴史的記憶の減衰と教育・作品・政治による再活性化"],["ヒステリシス","成立条件と崩壊条件の非対称性"],["経路依存性","過去の歴史・制度・資産・文化による将来条件の変化"]]},{n:"E 文明循環",r:[["正のフィードバック","発展と衰退を自己増幅する循環構造"],["負のフィードバック","過剰成長を抑制する自然な制約"],["非対称性","建設・破壊・減衰・復興速度を独立管理"],["複数安定状態","異なる社会的均衡と均衡間の移行を許容"],["規模効果","規模の経済と規模の不経済による自然な規模制約"]]},{n:"F 検証原則",r:[["尺度統一","単位の異なる変数の無次元化と適切な比較"],["係数分離","数理式と調整係数・単位・変更履歴を独立管理"],["係数状態","固定・暫定・調整済み・検証済み・実験用を区別"],["感度分析","係数変更による直接効果と他分野への波及を検証"],["極端条件","文明崩壊・世界統一などの極端条件での検証"],["結果の非強制性","特定の思想・宗教・国家形態を恣意的に優遇しない"],["共通記述形式","十二種類の記述項目による数理モデルの統一管理"]]}]}
+{@body const allRules=sections.flatMap(s=>s.r)}
+{@body const [selected,setSelected]=DIL.useState(allRules.map(r=>r[0]))}
+<card gap={3}>
+  <row align="center">
+    <title size="lg">SM-01 採用項目</title>
+    <spacer/>
+    <text color="secondary" tabularNums={true}>{selected.length} / {allRules.length}</text>
+  </row>
+  <box background="surface-tertiary" height="6px" radius="full"><box background="#729bc9" height="100%" width={`${selected.length/allRules.length*100}%`} radius="full"/></box>
+  <row>
+    <button size="sm" variant="outline" onClick={()=>setSelected(allRules.map(r=>r[0]))}>全選択</button>
+    <button size="sm" variant="ghost" onClick={()=>setSelected([])}>全解除</button>
+  </row>
+  {#each sections as s}
+    <divider/>
+    <title size="md">{s.n}</title>
+    {#each s.r as r}
+      <checkbox checked={selected.includes(r[0])} onChange={v=>setSelected(old=>v?[...old,r[0]]:old.filter(x=>x!==r[0]))}>
+        <box gap={1}><text weight="medium">{r[0]}</text><caption>{r[1]}</caption></box>
+      </checkbox>
+    {/each}
+  {/each}
+  <button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS数理シミュレーションモデルSM-01："+allRules.filter(r=>selected.includes(r[0])).map(r=>r[0]+"="+r[1]).join("、")+"。"+(selected.length===allRules.length?"全":"選択した")+selected.length+"項目を採用し、SM-02 地理・土地・資源・交通の数理モデル設計に進みましょう。")}>採用を確定しSM-02へ進む</button>
+</card>
+
+今回提示した18分野の構成、数理関数の選択、グラフの係数は設計案です。実際の長期計算や性能検証はまだ実施しておらず、GitHubのゲーム本体も変更していません。
+
+PHASE 3では、単に歴史イベントの発生率を調整するのではなく、**文明の発展・停滞・崩壊・復興が、同じ数理法則から自然に生まれる世界**を目指します。

@@ -1,0 +1,1004 @@
+{@body const sections=[{n:"A 人口構造・人口動態",r:[["人口保存","出生・死亡・移住・移動中人口を含む人口収支"],["人口集団","年齢・性別・民族・宗教・階級・法的身分による人口集団管理"],["年齢構造","六種類の年齢階層と内部年齢分布による世代交代"],["出生率","年齢・婚姻・栄養・所得・教育・文化による出生率変化"],["死亡率","年齢・栄養・医療・衛生・戦争・災害による死亡率変化"],["死亡競合","複数死亡原因の競合ハザードと死亡者の二重計上防止"],["人口転換","社会経済発展による人口転換と逆行"],["世代構成","年齢構成による労働力・扶養負担・社会変化"]]},{n:"B 人口収容能力",r:[["収容能力","食糧・住宅・水資源・医療・雇用・物流による動的人口収容能力"],["収容能力の階層","物理的生存能力と経済的・社会的収容能力の分離"],["輸入依存","食糧・資源輸入による人口収容能力の拡張"],["人口圧力","人口と収容能力の比率による生活条件の変化"],["過剰人口","収容能力超過時の出生・死亡・移住・価格による段階的調整"],["人口回復","戦争・疫病・災害後の人口回復と人口構造の長期的影響"]]},{n:"C 移住・難民・離散共同体",r:[["移住分類","正式仕様15の十種類の移住分類と複数動機"],["移住動機","経済・安全・自由・家族・宗教・環境などによる移住傾向"],["移住先選択","目的地の魅力・交通費用・社会的接続による確率的選択"],["移住制約","資金・交通容量・入国制度・受入能力による移住制約"],["移住収支","出発地・移動中・目的地の人口保存"],["難民発生","戦争・迫害・災害・経済崩壊による非自発的移動"],["難民連鎖","受入地域の負担と二次移住を許容し紛争を必然化しない"],["離散共同体","故郷との送金・文化・宗教・政治・人的交流の維持"],["帰還移住","安全回復・故郷への帰属・資産・政策による帰還"],["移民資産","移住者の資産・技能・知識・文化・思想の移転"],["旅行との分離","一時滞在・移住・居住地変更を分離"]]},{n:"D 民族・言語・帰属意識",r:[["民族の独立性","民族を国家・宗教・言語から独立管理"],["民族構成","人口集団別の民族構成と複数起源の管理"],["帰属意識","正式仕様12-Bの十一種類の独立した帰属意識"],["世代継承","家庭・教育・共同体・社会環境による世代間継承"],["言語変化","母語・共通語・多言語能力・言語交代の独立管理"],["婚姻交流","婚姻・家族形成による人口集団間の交流"],["文化的融合","接触・世代交代・相互受容による文化的融合"],["民族形成","持続的な共同体意識・文化的特徴・自己認識による新民族形成"],["民族分岐","地域分離・言語変化・歴史経験による民族分岐"],["民族復興","休眠した民族・言語・帰属意識の再活性化"],["民族系譜","新民族の複数起源と旧民族の永久ID保存"]]},{n:"E 社会統合・民族間関係",r:[["社会統合","経済・言語・法的・政治的・文化的・帰属意識の六分野を分離"],["法的身分","法的身分・実際の権利・民族・階級を独立管理"],["民族間関係","信頼・親和性・差別・怨恨・協力の独立管理"],["社会的接触","教育・職場・婚姻・市場・居住による接触機会"],["統合と多様性","民族融合を必須としない多文化共存を許容"],["社会的分離","居住分離・制度的排除・迫害による社会統合の後退"],["政治的動員","民族意識・不満・組織・機会による自治独立運動"],["歴史的故郷","歴史的帰属・法的領有・現在の住民意思を分離"],["人口と国家","人口構成変化による国家形成・統合・分裂への間接的影響"]]},{n:"F 計算・保存・検証",r:[["人口整数処理","整数人口と確率的端数処理による人口保存"],["集団分割合併","人口・資産・属性・少数集団・系譜を保存した集団処理"],["時間刻み","人口動態・移住・世代交代・民族形成の個別更新間隔"],["係数管理","出生率・死亡率・移住率・統合速度などの暫定係数管理"],["モデル接続","食糧・産業・金融・政治・宗教・医療・文化との接続"],["歴史保存","人口変動・移民・民族形成・離散・復興の永久保存"],["検証条件","人口保存・人口転換・難民・民族融合・少数民族維持の検証"]]}]}
+{@body const rules=sections.flatMap(s=>s.r)}
+{@body const [selected,setSelected]=DIL.useState(rules.map(r=>r[0]))}
+{@body const [birth,setBirth]=DIL.useState(35)}
+{@body const [death,setDeath]=DIL.useState(25)}
+{@body const [capacity,setCapacity]=DIL.useState(300)}
+{@body const popCurve=DIL.useMemo(()=>{let p=100000;let a=[p];for(let i=0;i<150;i++){p=p*Math.exp((birth-death)/1000-.015*Math.max(0,p/(capacity*1000)-1));a.push(p)}return a},[birth,death,capacity])}
+{@body const [income,setIncome]=DIL.useState(70)}
+{@body const [safety,setSafety]=DIL.useState(80)}
+{@body const [acceptance,setAcceptance]=DIL.useState(60)}
+{@body const [distance,setDistance]=DIL.useState(40)}
+{@body const migrationScore=.3*income+.35*safety+.2*acceptance-.15*distance}
+{@body const [contact,setContact]=DIL.useState(60)}
+{@body const [equalRights,setEqualRights]=DIL.useState(80)}
+{@body const [heritage,setHeritage]=DIL.useState(85)}
+{@body const integrationCurve=Array.from({length:101},(_,i)=>100-80*Math.exp(-.04*(contact/100)*(equalRights/100)*i))}
+# CIVITAS SM-03 人口動態・移住・民族形成の数理モデル
+
+SM-02の全38項目を正式採用します。
+
+今回は、CIVITASの世界において、人口がどのように増減し、移動し、世代を重ね、やがて新しい民族や社会を形成するのかを設計します。
+
+特に重視したいのは、**民族を世界生成時に与えられた固定属性ではなく、歴史そのものによって形成される存在とすること**です。
+
+国家が民族を形成することもあれば、民族が国家を形成することもあります。そして国家が滅亡しても、その民族が数百年後に再び国家を建設する可能性を残します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <caption>PHASE 3 数理シミュレーションモデル設計</caption>
+  <row><title size="2xl">2 / 18 完了</title><spacer/><text color="secondary">11.1%</text></row>
+  <box height="6px" background="surface-tertiary" radius="full"><box background="#729bc9" width="11.1%" height="100%" radius="full"/></box>
+  <row><icon name="check-circle" color="success"/>SM-01 共通数理原則</row>
+  <row><icon name="check-circle" color="success"/>SM-02 地理・土地・資源・交通</row>
+  <row><icon name="circle-dot" color="#729bc9"/>**SM-03 人口動態・移住・民族形成**</row>
+  <row><icon name="circle" color="secondary"/><text color="secondary">SM-04 食糧・農業・生存基盤</text></row>
+</box>
+
+# SM-03-A 人口構造・人口動態
+
+## 1. 人口保存則
+
+地域ごとの人口変化は、出生・死亡・流入・流出によって決定します。
+
+\[
+P_{t+\Delta t}=P_t+B-D+I-E
+\]
+
+世界全体では移住による人口増減は相殺されます。
+
+\[
+\Delta P_{\mathrm{world}}=B_{\mathrm{world}}-D_{\mathrm{world}}
+\]
+
+移動中の人口も世界人口に含めます。国家の分裂、統合、革命、民族変更などによって人口が突然生成・消滅することは禁止します。
+
+## 2. 人口集団モデル
+
+個人全員をシミュレーションするのではなく、共通属性を持つ人口集団を管理します。
+
+| 属性 | 管理内容 |
+|---|---|
+| 人口 | 整数人数 |
+| 年齢 | 年齢分布 |
+| 性別 | 人口構成 |
+| 民族 | 民族所属・系譜 |
+| 言語 | 母語・使用言語 |
+| 宗教 | 所属・信仰強度 |
+| 思想 | 支持思想・支持強度 |
+| 階級 | 職業・社会階級 |
+| 法的身分 | 市民権・自由・権利 |
+| 経済 | 所得・資産・債務 |
+| 健康 | 栄養・疾患・免疫 |
+| 帰属意識 | 国家・地域・文明など |
+| 技能 | 教育・職業能力 |
+| 所在地 | 居住地・現在地 |
+
+重要人物は独立した人物データを持ちますが、人口集計では所属集団との二重計上を防止します。
+
+## 3. 年齢構造と世代交代
+
+正式仕様15の六種類の年齢階層を採用します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>人口ピラミッド</title>
+  <caption>同じ総人口でも年齢構造によって文明の将来が異なる</caption>
+  <grid columns={2} gap={3}>
+    {#each [{n:"若年人口型",v:[3,5,10,17,27,38]},{n:"高齢人口型",v:[15,19,22,18,15,11]}] as p}
+      <grid-item>
+        <text textAlign="center" weight="medium">{p.n}</text>
+        <svg viewBox="0 0 160 180" width="100%">
+          {#each p.v as v,i}
+            <rect x={65-v*1.4} y={12+i*26} width={v*1.4} height="21" rx="2" fill="#729bc9"/>
+            <rect x="95" y={12+i*26} width={v*1.4} height="21" rx="2" fill="#b78ca8"/>
+            <text x="80" y={26+i*26} textAnchor="middle" fontSize="9" fill="currentColor">{["75+","60–74","45–59","30–44","15–29","0–14"][i]}</text>
+          {/each}
+        </svg>
+      </grid-item>
+    {/each}
+  </grid>
+  <row justify="center" gap={4}><row gap={1}><box size="10px" background="#729bc9"/><caption>男性</caption></row><row gap={1}><box size="10px" background="#b78ca8"/><caption>女性</caption></row></row>
+  <caption>説明用の仮想人口構成です。</caption>
+</box>
+
+表示上は六階層としますが、内部計算ではより細かな年齢分布を保持し、15年ごとに人口が一斉に次の階層へ移動するような不自然な現象を防止します。
+
+## 4. 出生率
+
+出生数は年齢別出生率を基本とします。
+
+\[
+B=\Delta t\sum_a F_a f_a
+\]
+
+\(F_a\) は年齢別女性人口、\(f_a\) は年間年齢別出生率です。
+
+出生率に影響する要因を以下のように設定します。
+
+| 要因 | 主な作用 |
+|---|---|
+| 年齢構成 | 出生可能人口 |
+| 栄養状態 | 妊孕性・妊娠維持 |
+| 婚姻・家族形成 | 出生機会 |
+| 乳幼児死亡率 | 長期的な出生行動 |
+| 教育 | 家族計画・生活選択 |
+| 住宅費・生活費 | 子育て負担 |
+| 宗教・文化 | 家族観・出生行動 |
+| 社会保障 | 老後の家族依存度 |
+| 育児支援 | 子育て費用の軽減 |
+| 戦争・不安定性 | 家族形成の変化 |
+
+出生率を経済発展だけで機械的に低下させず、複数の要因によって変化させます。
+
+## 5. 死亡率
+
+年齢別基礎死亡率に、環境・社会条件による追加リスクを接続します。
+
+\[
+h_a=h_{0,a}M_{\mathrm{health}}
++h_{\mathrm{famine}}
++h_{\mathrm{disease}}
++h_{\mathrm{war}}
++h_{\mathrm{disaster}}
+\]
+
+死亡確率はSM-01のハザード率による時間補正を使用します。
+
+\[
+p_a=1-e^{-h_a\Delta t}
+\]
+
+医療技術が存在していても、医療施設や医薬品、医療人員へのアクセスがなければ死亡率は十分に改善しません。
+
+## 6. 複数死亡原因の競合
+
+疫病、飢饉、戦争などが同時に発生しても、同一人物を複数回死亡させない構造を採用します。
+
+原因別死亡者の期待値は、一定ハザードを仮定すると、
+
+\[
+D_i=P(1-e^{-H\Delta t})\frac{h_i}{H}
+\]
+
+\[
+H=\sum_i h_i
+\]
+
+となります。
+
+栄養不足によって感染症死亡率が上昇するような相互作用は、死亡原因の配分前にリスクへ反映します。
+
+## 7. 人口転換
+
+人口転換を固定された時代進行ではなく、社会状態から生じる現象として扱います。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>人口転換の概念モデル</title>
+  <svg viewBox="0 0 340 225" width="100%">
+    <rect x="106" y="20" width="105" height="163" fill="#83aa68" fillOpacity=".09"/>
+    <path d="M30 20 V183 H325" stroke="currentColor" strokeOpacity=".4" fill="none"/>
+    <path d="M30 45 C90 45 115 45 145 65 S205 150 255 155 S300 157 325 157" fill="none" stroke="#729bc9" strokeWidth="2.7"/>
+    <path d="M30 65 C70 65 80 75 105 115 S155 166 220 168 S290 164 325 155" fill="none" stroke="#b87972" strokeWidth="2.7"/>
+    <path d="M30 45 C90 45 115 45 145 65 S205 150 255 155 S300 157 325 157 L325 155 C290 164 250 168 220 168 S130 155 105 115 S70 65 30 65 Z" fill="#83aa68" fillOpacity=".13"/>
+    <g fontSize="10" fill="currentColor" textAnchor="middle">
+      <text x="65" y="201">多産多死</text><text x="140" y="201">人口急増</text><text x="220" y="201">少産少死</text><text x="298" y="201">人口減少</text>
+      <text x="158" y="110">自然増加</text>
+    </g>
+  </svg>
+  <row justify="center" gap={4}><row gap={1}><box size="10px" background="#729bc9"/><caption>出生率</caption></row><row gap={1}><box size="10px" background="#b87972"/><caption>死亡率</caption></row></row>
+  <caption>典型的な変化の一例であり、すべての文明がこの順序をたどるわけではありません。</caption>
+</box>
+
+文明崩壊によって衛生環境や医療制度が失われれば、人口転換が逆行することも許容します。
+
+## 8. 年齢構造と社会経済
+
+扶養人口比率の基本式を以下とします。
+
+\[
+DR=\frac{P_{0-14}+P_{65+}}{P_{15-64}}
+\]
+
+実際の経済的扶養負担は、就業率、健康状態、教育期間、退職制度、労働生産性によって別途計算します。
+
+高齢化による財政負担、若年人口増加による住宅需要、労働力不足による賃金上昇などを産業・金融モデルへ接続します。
+
+---
+
+# SM-03-B 人口収容能力
+
+## 9. 動的人口収容能力
+
+SM-02で定義した土地・資源・交通網を利用します。
+
+人口収容能力は六種類に分けます。
+
+| 収容能力 | 決定要因 |
+|---|---|
+| 食糧 | 生産・備蓄・輸入 |
+| 住宅 | 面積・建築技術・設備 |
+| 水資源 | 水源・浄水・供給設備 |
+| 医療 | 医療施設・人員・衛生 |
+| 雇用 | 産業・商業・労働需要 |
+| 物流 | 交通網・輸送容量 |
+
+それぞれを人口換算値として管理します。
+
+## 10. 生存能力と社会的収容能力
+
+物理的な生存制約にはボトルネックモデルを採用します。
+
+\[
+K_{\mathrm{survival}}
+=\min(K_{\mathrm{food}},K_{\mathrm{water}})
+\]
+
+住宅、雇用、医療、物流などは、社会的な収容能力を構成します。
+
+\[
+K_{\mathrm{social}}
+=\prod_i K_i^{w_i}
+\]
+
+\[
+\sum_i w_i=1
+\]
+
+住宅不足と食糧不足を同じ性質の問題として扱わないことが重要です。食糧不足は直接的な生存危機になり得ますが、住宅不足は過密居住、住宅価格上昇、移住などを引き起こします。
+
+## 11. 輸入による収容能力の拡張
+
+\[
+K_{\mathrm{food}}=
+\frac{Q_{\mathrm{domestic}}+Q_{\mathrm{import}}
+-Q_{\mathrm{export}}+Q_{\mathrm{reserve}}-Q_{\mathrm{loss}}}
+{c_{\mathrm{annual}}}
+\]
+
+各供給量は同じ期間の食糧換算量とします。
+
+これによって、農地の少ない商業都市や原初文明でも、交易によって大人口を維持できます。
+
+一方、輸入依存度が高い都市は交易路の途絶や経済制裁に弱くなります。
+
+## 12. 人口圧力
+
+\[
+\rho=\frac{P}{K}
+\]
+
+人口圧力は収容能力の種類ごとに計算します。
+
+<card gap={3}>
+  <title>人口成長と収容能力</title>
+  <caption>初期人口10万人の簡易数理実験</caption>
+  <row><label>年間出生率</label><spacer/>{birth}‰</row>
+  <slider min={5} max={60} value={birth} onChange={setBirth}/>
+  <row><label>年間死亡率</label><spacer/>{death}‰</row>
+  <slider min={5} max={60} value={death} onChange={setDeath}/>
+  <row><label>人口収容能力</label><spacer/>{capacity}万人ではなく {capacity/10}万人</row>
+  <slider min={50} max={1000} step={10} value={capacity} onChange={setCapacity}/>
+  <svg viewBox="0 0 340 220" width="100%">
+    {#each [0,.25,.5,.75,1] as v}
+      <line x1="45" y1={185-v*160} x2="320" y2={185-v*160} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="40" y={189-v*160} textAnchor="end" fontSize="10" fill="currentColor">{(v*Math.max(capacity*1000,...popCurve)/10000).toFixed(0)}万</text>
+    {/each}
+    <line x1="45" x2="320" y1={185-capacity*1000/Math.max(capacity*1000,...popCurve)*160} y2={185-capacity*1000/Math.max(capacity*1000,...popCurve)*160} stroke="#b99a54" strokeDasharray="5 4"/>
+    <path d={"M"+popCurve.map((p,i)=>`${45+i/150*275},${185-p/Math.max(capacity*1000,...popCurve)*160}`).join(" L")} fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    {#each [0,50,100,150] as t}<text x={45+t/150*275} y="205" fontSize="10" fill="currentColor" textAnchor="middle">{t}年</text>{/each}
+  </svg>
+  <grid columns={2}>
+    <grid-item><caption>50年後</caption><title size="xl">{Math.round(popCurve[50]).toLocaleString()}人</title></grid-item>
+    <grid-item><caption>150年後</caption><title size="xl">{Math.round(popCurve[150]).toLocaleString()}人</title></grid-item>
+  </grid>
+  <caption>青線：人口、黄破線：収容能力。超過時の成長抑制係数を暫定的に年0.015とした簡易モデルです。</caption>
+  <button variant="outline" size="sm" onClick={()=>{setBirth(35);setDeath(25);setCapacity(300)}}>初期条件に戻す</button>
+</card>
+
+## 13. 収容能力を超えた人口
+
+収容能力は人口の固定上限ではありません。
+
+人口が収容能力を超えた場合、以下の現象がそれぞれ発生し得ます。
+
+- 食糧・住宅価格の上昇
+- 栄養状態の悪化
+- 出生率の変化
+- 疫病リスクの増加
+- 他地域への移住
+- 農業・住宅・交通への投資
+- 技術革新による収容能力の拡張
+
+人口増加そのものが新しい産業や技術を生み出す原動力になることもあります。
+
+## 14. 人口減少後の回復
+
+戦争・疫病によって人口が減少すると、土地や住宅に余裕が生じる場合があります。
+
+ただし、人口減少と同時に生産設備、技能保有者、交通網が失われれば、人口収容能力も低下します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>大規模人口減少後の二つの経路</title>
+  <svg viewBox="0 0 340 205" width="100%">
+    <path d="M30 15 V175 H325" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    <path d="M30 45 L95 45 L100 115" fill="none" stroke="#888888" strokeWidth="3"/>
+    <path d="M100 115 C150 110 190 55 250 42 S300 30 325 28" fill="none" stroke="#6fa68e" strokeWidth="2.7"/>
+    <path d="M100 115 C160 130 210 145 260 143 S300 130 325 135" fill="none" stroke="#b87972" strokeWidth="2.7"/>
+    <line x1="100" x2="100" y1="15" y2="175" stroke="currentColor" strokeOpacity=".3" strokeDasharray="4 4"/>
+    <g fontSize="11" fill="currentColor"><text x="108" y="24">人口減少事件</text><text x="210" y="65">生産基盤維持</text><text x="205" y="163">生産基盤崩壊</text><text x="285" y="194">時間</text></g>
+  </svg>
+  <caption>人口減少が同規模でも、資産・制度・知識の残存状況によって回復速度は異なります。</caption>
+</box>
+
+---
+
+# SM-03-C 移住・難民・離散共同体
+
+## 15. 移住の分類
+
+正式仕様15の十種類を採用します。
+
+| 分類 | 主な動機・発生条件 |
+|---|---|
+| 経済移民 | 所得・雇用・生活水準 |
+| 開拓移民 | 土地・資源・新規開発 |
+| 学術移民 | 教育・研究・学術自由 |
+| 宗教移民 | 信仰・聖地・宗教共同体 |
+| 政治亡命 | 政治的自由・迫害 |
+| 戦争難民 | 戦争・占領・治安悪化 |
+| 環境難民 | 災害・気候・資源不足 |
+| 強制移民 | 強制退去・人口移送 |
+| 捕虜・奴隷移送 | 戦争・強制的支配 |
+| 帰還移民 | 故郷・家族・復興 |
+
+一つの移住に複数の動機が存在することを許容します。非自発的移動は通常の自由意思による移住とは別の発生モデルを使用します。
+
+## 16. 移住動機
+
+移住元の生活条件から、移住圧力を計算します。
+
+\[
+M_{\mathrm{push}}=\sum_i w_i x_i
+\]
+
+主な評価軸は、所得不足、失業、食糧不足、住宅不足、治安悪化、政治的迫害、宗教的迫害、環境悪化です。
+
+ただし、移住圧力が高くても、資金や交通手段がなければ移住できないことがあります。
+
+## 17. 移住先の選択
+
+移住先の効用を以下のように計算します。
+
+\[
+U_j=\sum_i w_iX_{ij}-C_j
+\]
+
+\[
+p_j=\frac{e^{U_j/\tau}}
+{\sum_k e^{U_k/\tau}}
+\]
+
+これは移住先の選択を確率的に分散させるソフトマックスモデルです。現在地に残留する選択肢も含めます。
+
+<card gap={3}>
+  <title>移住先の魅力度</title>
+  <caption>仮想的な移住先を評価する暫定モデル</caption>
+  {#each [{n:"所得・雇用",v:income,f:setIncome},{n:"安全性",v:safety,f:setSafety},{n:"社会的受容性",v:acceptance,f:setAcceptance},{n:"移動費用・距離負担",v:distance,f:setDistance}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}</row>
+      <slider min={0} max={100} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>比較用の移住先効用指数</caption>
+  <title size="2xl">{migrationScore.toFixed(1)}</title>
+  <caption>この指数は移住確率そのものではありません。他の候補地や残留の効用と比較して選択確率を決定します。</caption>
+</card>
+
+## 18. 移住の物理的制約
+
+\[
+M_{\mathrm{actual}}
+=\min(M_{\mathrm{desired}},K_{\mathrm{transport}},
+K_{\mathrm{finance}},K_{\mathrm{admission}})
+\]
+
+各制約を期間内の移動可能人数へ換算します。
+
+強制移住や緊急避難については、合法的入国制約とは異なる条件を適用しますが、交通・水・食糧などの物理的制約は維持します。
+
+## 19. 移動中人口
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 155" width="100%">
+    {#each [{x:8,n:"出発地域",p:"90,000人"},{x:122,n:"移動中",p:"10,000人"},{x:236,n:"到着地域",p:"50,000人"}] as q}
+      <rect x={q.x} y="35" width="96" height="68" rx="6" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={q.x+48} y="58" fontSize="11" textAnchor="middle" fill="currentColor">{q.n}</text>
+      <text x={q.x+48} y="82" fontSize="14" textAnchor="middle" fontWeight="bold" fill="currentColor">{q.p}</text>
+    {/each}
+    <path d="M105 69 H121 l-5 -4 m5 4 l-5 4 M219 69 H235 l-5 -4 m5 4 l-5 4" fill="none" stroke="currentColor"/>
+    <text x="170" y="134" fontSize="13" textAnchor="middle" fill="currentColor">世界人口：150,000人</text>
+  </svg>
+  <caption>移住途中でも人口は消失しません。移動中の出生・死亡・感染症も記録します。</caption>
+</box>
+
+## 20. 難民発生
+
+難民発生率は、危機の規模、住民の曝露、生活基盤の喪失、安全な避難先へのアクセスなどから計算します。
+
+\[
+\lambda_{\mathrm{refugee}}
+=\lambda_0f(S)f(V)f(A)
+\]
+
+危機の深刻度を \(S\)、住民の脆弱性を \(V\)、避難可能性を \(A\) とします。
+
+避難できない住民は消滅させず、現地に取り残された人口として管理します。
+
+## 21. 難民の連鎖移動
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 235" width="100%">
+    <g fill="none" stroke="currentColor" strokeOpacity=".5" strokeWidth="1.5">
+      <path d="M85 57 L150 96 l-9 -1 m9 1 l-5 -8"/>
+      <path d="M255 57 L190 96 l9 -1 m-9 1 l5 -8"/>
+      <path d="M145 140 L78 182 l3 -8 m-3 8 l9 -1"/>
+      <path d="M195 140 L262 182 l-3 -8 m3 8 l-9 -1"/>
+    </g>
+    {#each [{x:85,y:37,n:"戦争地域",c:"#b87972"},{x:255,y:37,n:"飢饉地域",c:"#b99a54"},{x:170,y:120,n:"難民受入地域",c:"#729bc9"},{x:75,y:203,n:"定住・統合",c:"#6fa68e"},{x:265,y:203,n:"二次移住",c:"#b99a54"}] as p}
+      <rect x={p.x-58} y={p.y-20} width="116" height="40" rx="6" fill={p.c} fillOpacity=".15" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+</box>
+
+受入地域の住宅、食糧、雇用が不足すると、二次移住が発生することがあります。
+
+一方、移民の技能、労働力、資産、商業ネットワークによって、受入地域が急速に発展する可能性もあります。
+
+難民流入を自動的に社会不安や戦争へ結び付けない設計とします。
+
+## 22. 離散共同体（Diaspora）
+
+故郷から離れた民族集団が、移住先で共同体を維持する現象を導入します。
+
+故郷との結び付きは、
+
+\[
+\frac{dL}{dt}=-\delta L+\alpha E(1-L)
+\]
+
+によって表現します。
+
+\(L\) は結び付きの強度、\(E\) は交流・教育・宗教・家族関係などの維持活動です。
+
+離散共同体は送金、貿易、文化交流、政治的支援、学術交流などを通じて、故郷の発展や復興に寄与できます。
+
+## 23. 帰還移住
+
+帰還移住は以下の条件によって変化します。
+
+故郷への帰属意識、安全性の回復、経済復興、財産返還、家族関係、帰還支援、移住先への定着度などです。
+
+故郷が解放されても、すべての離散住民が帰還するわけではありません。
+
+## 24. 人口とともに移動する資産
+
+移住者は単なる人数ではなく、以下の要素を移動させます。
+
+| 移転要素 | 文明への影響 |
+|---|---|
+| 金融資産 | 投資・商業 |
+| 職業技能 | 生産能力 |
+| 学術知識 | 技術革新 |
+| 宗教 | 布教・宗派形成 |
+| 思想 | 政治運動 |
+| 言語 | 多言語社会 |
+| 文化 | 新文化・文化融合 |
+| 歴史的記憶 | 民族意識・政治的主張 |
+
+不動産など移動できない資産は、売却・放棄・遠隔所有などとして処理します。
+
+## 25. 旅行と移住の分離
+
+旅行者、巡礼者、留学生、商人などの一時滞在者は、居住人口とは区別します。
+
+旅行から移住へ移行する場合には、居住地変更イベントを発生させます。
+
+---
+
+# SM-03-D 民族・言語・帰属意識
+
+ここが今回の数理モデルの中心部分です。
+
+## 26. 民族の独立性
+
+民族は以下の要素によって形成されますが、いずれか一つと同一視しません。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 255" width="100%">
+    {#each [{x:170,y:25,n:"祖先・系譜"},{x:278,y:75,n:"言語"},{x:278,y:183,n:"文化"},{x:170,y:230,n:"歴史的記憶"},{x:62,y:183,n:"自己認識"},{x:62,y:75,n:"共同体"}] as p}
+      <line x1="170" y1="127" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".25"/>
+      <rect x={p.x-48} y={p.y-16} width="96" height="32" rx="5" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} fontSize="11" fill="currentColor" textAnchor="middle">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="127" r="43" fill="#b99a54" fillOpacity=".2" stroke="#b99a54" strokeWidth="1.5"/>
+    <text x="170" y="132" fontSize="17" textAnchor="middle" fill="currentColor">民族</text>
+  </svg>
+</box>
+
+同じ言語を話す複数民族、異なる言語を話す同一民族、複数宗教を持つ民族などを許容します。
+
+## 27. 民族構成
+
+地域の民族構成は人口集団から集計します。
+
+\[
+s_{e,r}=\frac{P_{e,r}}{P_r}
+\]
+
+主要民族所属の構成比は合計100%とします。
+
+ただし、複数民族への帰属意識や祖先の系譜は別の変数として管理します。
+
+## 28. 多層的帰属意識
+
+正式仕様12-Bの十一種類の帰属意識を採用します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>ある帝国住民の帰属意識</title>
+  <caption>仮想的な人口集団の例</caption>
+  {#each [{n:"祖先・民族",v:85},{n:"言語",v:90},{n:"宗教",v:75},{n:"都市",v:65},{n:"地域",v:70},{n:"社会階級",v:40},{n:"王朝",v:30},{n:"国家",v:80},{n:"政治共同体",v:55},{n:"文明",v:95},{n:"思想",v:60}] as p}
+    <row align="center" gap={2}>
+      <text size="sm" width="92px">{p.n}</text>
+      <box flex={1} height="9px" background="surface-tertiary" radius="full"><box background="#729bc9" height="100%" width={`${p.v}%`} radius="full"/></box>
+      <text size="sm" tabularNums={true} width="25px" textAlign="end">{p.v}</text>
+    </row>
+  {/each}
+  <caption>各項目は独立した0～100の評価値です。合計100には制約しません。</caption>
+</box>
+
+民族への帰属意識が強い住民でも、帝国や連邦への帰属意識を同時に強く持つことができます。
+
+## 29. 世代間継承
+
+新世代の帰属意識は、家庭、教育、地域共同体、社会経験から形成されます。
+
+\[
+I_{\mathrm{new}}
+=w_fI_{\mathrm{family}}
++w_sI_{\mathrm{school}}
++w_cI_{\mathrm{community}}
++w_eI_{\mathrm{experience}}
+\]
+
+暫定的な配分は以下とします。
+
+| 要因 | 重み |
+|---|---:|
+| 家庭・祖先 | 40% |
+| 教育 | 20% |
+| 地域共同体 | 25% |
+| 社会経験 | 15% |
+
+これは固定値ではなく、教育制度、宗教、家庭構造、社会状況によって変化させます。
+
+## 30. 言語の変化
+
+言語については、母語、日常使用言語、教育言語、行政言語、共通語を分離します。
+
+言語習得は接触頻度と教育能力に依存します。
+
+\[
+\frac{dL}{dt}=\alpha C(1-L)-\delta L
+\]
+
+言語能力が増加しても、母語や民族的帰属意識が自動的に失われることはありません。
+
+長期間の地域分離による言語分岐、異言語間の融合、消滅言語の復興も許容します。
+
+## 31. 婚姻と家族形成
+
+婚姻や家族形成の傾向は、人口構成、地理的接触、言語、文化、法制度、個人の選択などに依存します。
+
+異なる民族間の婚姻から生まれた人口集団には、複数の祖先系譜を保持させます。
+
+親の民族のどちらかへ機械的に分類するのではなく、成長後の共同体所属や自己認識による民族形成を許容します。
+
+## 32. 文化的融合
+
+文化的距離を \(D_{AB}\) とすると、接触による文化変化を概念的に以下のように表現できます。
+
+\[
+\frac{dD_{AB}}{dt}
+=-\alpha C T D_{AB}
++\beta S(1-D_{AB})
+\]
+
+- \(C\)：社会的接触
+- \(T\)：相互受容・信頼
+- \(S\)：分離・排除・独自文化の強化
+
+文化的距離の縮小は、必ずしも民族の消滅を意味しません。
+
+## 33. 新民族の自然形成
+
+新民族の成立条件を五種類に分けます。
+
+| 評価軸 | 暫定配分 |
+|---|---:|
+| 独自の共同体意識 | 30% |
+| 共通の歴史経験 | 20% |
+| 独自の文化的特徴 | 20% |
+| 世代間継承 | 20% |
+| 社会的認知 | 10% |
+
+\[
+E_{\mathrm{formation}}=\sum_i w_ix_i
+\]
+
+成立判定の初期候補として、評価値70以上の状態が20年以上持続することを設定します。
+
+ただし、この条件は検証対象です。既存民族の融合率や新民族の人口比率だけで成立を決定しません。
+
+<box border radius="lg" padding={3} gap={3}>
+  <title>新民族が形成される歴史の例</title>
+  <caption>架空のアウレリア系・ノヴァ系住民</caption>
+  {#each [{year:"100年",a:70,b:30,c:0,n:"ノヴァ系移民の定住"},{year:"150年",a:58,b:30,c:12,n:"混合文化と共同体の形成"},{year:"220年",a:35,b:25,c:40,n:"新たな民族的自己認識"},{year:"350年",a:20,b:15,c:65,n:"新民族が地域の多数派になる"}] as p}
+    <box gap={1}>
+      <row><text weight="medium">{p.year}</text><spacer/><caption>{p.n}</caption></row>
+      <row height="25px" gap={0} clip={true} radius="sm">
+        {#each [{v:p.a,c:"#729bc9"},{v:p.b,c:"#b99a54"},{v:p.c,c:"#6fa68e"}] as q}
+          {#if q.v>0}<box width={`${q.v}%`} background={q.c} align="center" justify="center"><text size="xs" color="#ffffff">{q.v}%</text></box>{/if}
+        {/each}
+      </row>
+    </box>
+  {/each}
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>アウレリア系</caption></row>
+    <row gap={1}><box size="10px" background="#b99a54"/><caption>ノヴァ系</caption></row>
+    <row gap={1}><box size="10px" background="#6fa68e"/><caption>新民族</caption></row>
+  </row>
+  <caption>説明用の仮想歴史であり、計算実験の結果ではありません。</caption>
+</box>
+
+新民族には新しい永久IDを付与します。元となった民族のIDと歴史は保持します。
+
+## 34. 民族の分岐
+
+同一民族が長期間異なる国家や地域で生活することで、異なる民族へ分岐する可能性があります。
+
+分岐傾向は、地理的隔離、言語変化、異なる歴史経験、政治制度、宗教、独自の自己認識によって評価します。
+
+国家分裂が発生した瞬間に民族も分裂するような処理は禁止します。
+
+## 35. 民族・言語の復興
+
+人口規模が小さくなった民族でも、以下が残っていれば復興可能とします。
+
+祖先の記憶、文学、宗教施設、歴史書、離散共同体、言語教育、歴史的故郷への帰属意識などです。
+
+休眠した民族が数百年後に再び政治的影響力を持つ可能性を残します。
+
+## 36. 民族系譜
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 245" width="100%">
+    <g fill="none" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.5">
+      <path d="M85 48 L170 100 M255 48 L170 100 M170 132 L85 185 M170 132 L255 185"/>
+    </g>
+    {#each [{x:85,y:32,n:"アウレリア族",c:"#729bc9"},{x:255,y:32,n:"ノヴァ族",c:"#b99a54"},{x:170,y:116,n:"融合民族",c:"#6fa68e"},{x:85,y:202,n:"北方系民族",c:"#9a96b3"},{x:255,y:202,n:"南方系民族",c:"#65aaa9"}] as p}
+      <rect x={p.x-65} y={p.y-16} width="130" height="32" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="77" fontSize="10" textAnchor="middle" fill="currentColor">融合</text>
+    <text x="170" y="165" fontSize="10" textAnchor="middle" fill="currentColor">分岐</text>
+  </svg>
+  <caption>民族系譜は複数の起源を持つ有向非巡回グラフとして保存します。</caption>
+</box>
+
+民族の成立、融合、分岐、復興をすべて歴史的事件として記録します。
+
+---
+
+# SM-03-E 社会統合・民族間関係
+
+## 37. 社会統合の六次元モデル
+
+社会統合を単一の同化率で表現しないこととします。
+
+| 統合分野 | 評価内容 |
+|---|---|
+| 経済統合 | 就業・所得・市場参加 |
+| 言語統合 | 共通語・意思疎通 |
+| 法的統合 | 市民権・権利保障 |
+| 政治統合 | 政治参加・代表性 |
+| 文化的統合 | 交流・相互理解 |
+| 帰属意識 | 国家・地域・共同体への所属 |
+
+経済的に統合されていても、政治的権利が保障されていない社会などを表現できます。
+
+## 38. 法的身分と権利
+
+正式仕様12-Cで採用した法的身分と十種類の権利評価軸を使用します。
+
+法的身分、実際の権利、社会階級、民族所属は独立させます。
+
+奴隷解放が実現しても、財産、教育、政治参加、社会的受容が直ちに平等になるわけではありません。
+
+## 39. 民族間関係
+
+民族間関係を以下の五変数で管理します。
+
+| 変数 | 範囲 |
+|---|---:|
+| 相互信頼 | 0～100 |
+| 文化的親和性 | 0～100 |
+| 差別・排除 | 0～100 |
+| 歴史的怨恨 | 0～100 |
+| 経済・社会的協力 | 0～100 |
+
+これらは方向性を持ち、民族Aから民族Bへの評価と、民族Bから民族Aへの評価は異なることがあります。
+
+## 40. 社会的接触
+
+社会的接触は、居住、教育、職場、商業、婚姻、文化活動などから計算します。
+
+接触そのものは、信頼増加を保証しません。接触時の権利保障、協力経験、差別、経済状況などによって結果が変化します。
+
+## 41. 多文化共存と民族融合
+
+<card gap={3}>
+  <title>社会統合と民族文化の維持</title>
+  <caption>初期社会統合度20の仮想共同体</caption>
+  <row><label>社会的接触</label><spacer/>{contact}</row>
+  <slider min={0} max={100} value={contact} onChange={setContact}/>
+  <row><label>平等な権利保障</label><spacer/>{equalRights}</row>
+  <slider min={0} max={100} value={equalRights} onChange={setEqualRights}/>
+  <row><label>独自文化の維持水準</label><spacer/>{heritage}</row>
+  <slider min={0} max={100} value={heritage} onChange={setHeritage}/>
+  <svg viewBox="0 0 340 205" width="100%">
+    {#each [0,25,50,75,100] as y}
+      <line x1="35" y1={175-y*1.5} x2="320" y2={175-y*1.5} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="28" y={179-y*1.5} textAnchor="end" fontSize="10" fill="currentColor">{y}</text>
+    {/each}
+    <path d={"M"+integrationCurve.map((p,i)=>`${35+i*2.85},${175-p*1.5}`).join(" L")} fill="none" stroke="#729bc9" strokeWidth="2.7"/>
+    <line x1="35" x2="320" y1={175-heritage*1.5} y2={175-heritage*1.5} stroke="#b99a54" strokeWidth="2.7"/>
+    {#each [0,25,50,75,100] as t}<text x={35+t*2.85} y="195" fontSize="10" textAnchor="middle" fill="currentColor">{t}年</text>{/each}
+  </svg>
+  <row wrap="wrap" gap={3}><row gap={1}><box size="10px" background="#729bc9"/><caption>社会統合度</caption></row><row gap={1}><box size="10px" background="#b99a54"/><caption>独自文化維持</caption></row></row>
+  <grid columns={2}>
+    <grid-item><caption>100年後の社会統合度</caption><title size="xl">{integrationCurve[100].toFixed(1)}</title></grid-item>
+    <grid-item><caption>独自文化維持水準</caption><title size="xl">{heritage}</title></grid-item>
+  </grid>
+  <caption>独自文化の維持水準を一定と仮定した簡易モデル。社会統合と文化維持が両立可能であることを示しています。</caption>
+</card>
+
+**多文化共存、民族融合、社会的分離は、いずれも成立し得る社会的状態**として扱います。
+
+## 42. 社会統合の後退
+
+社会統合は不可逆的なものではありません。
+
+\[
+\frac{dS}{dt}
+=\alpha C T(1-S)-\beta DS
+\]
+
+\(D\) は差別・排除・社会的分断などによる負の影響です。
+
+長期間平和に共存していた民族でも、経済危機、政治的迫害、戦争などによって社会統合が後退する可能性があります。
+
+## 43. 民族的政治運動
+
+民族独立運動の発生には、民族意識だけでなく、政治的・社会的条件を必要とします。
+
+\[
+U_{\mathrm{movement}}=
+w_1I+w_2G+w_3O+w_4A-w_5C
+\]
+
+| 変数 | 内容 |
+|---|---|
+| \(I\) | 民族的帰属意識 |
+| \(G\) | 政治的・社会的不満 |
+| \(O\) | 政治組織能力 |
+| \(A\) | 政治的機会 |
+| \(C\) | 現国家への帰属・満足 |
+
+自治運動、権利拡大運動、連邦化運動、独立運動など、異なる政治的選択肢を競合させます。
+
+民族意識が強いという理由だけで独立運動が発生することはありません。
+
+## 44. 歴史的故郷
+
+歴史的故郷に関する以下の四つを分離します。
+
+- 過去の民族的居住実績
+- 現在の民族的帰属意識
+- 現在の法的領有関係
+- 現在居住する住民の意思と権利
+
+歴史的故郷への帰属意識は帰還移住や文化復興に影響しますが、自動的に領土獲得を正当化するものではありません。
+
+## 45. 人口構成と国家の変化
+
+ここまでのモデルを組み合わせることで、例えば以下のような数百年規模の歴史が発生し得ます。
+
+<card gap={3}>
+  <title>仮想歴史：アストリア民族の成立</title>
+  <caption>数理モデルが目指す創発的歴史の一例</caption>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **紀元120年：開拓移民**
+
+      アウレリア系商人とノヴァ系農民が港湾地域へ移住。
+    </list-item>
+    <list-item>
+      **紀元185年：交易都市の繁栄**
+
+      共通語が普及し、混合文化が形成される。
+    </list-item>
+    <list-item>
+      **紀元260年：共同防衛**
+
+      外国との戦争を経験し、地域共同体としての帰属意識が強まる。
+    </list-item>
+    <list-item>
+      **紀元310年：アストリア民族の成立**
+
+      独自の文化・歴史・自己認識が世代を超えて定着する。
+    </list-item>
+    <list-item>
+      **紀元430年：国家の独立**
+
+      自治運動と宗主国の財政危機を背景に独立。
+    </list-item>
+    <list-item>
+      **紀元580年：国家滅亡と離散**
+
+      民族の一部が外国へ移住し、文化や文学を保存。
+    </list-item>
+    <list-item>
+      **紀元820年：民族復興**
+
+      離散共同体と故郷の住民が文化復興運動を開始。
+    </list-item>
+  </list>
+</card>
+
+この歴史をイベントとしてあらかじめプログラムするのではなく、各モデルの相互作用によって発生可能にします。
+
+---
+
+# SM-03-F 計算・保存・検証
+
+## 46. 人口の整数処理
+
+人口は整数で管理します。
+
+例えば期待出生数が0.3人である場合、毎年切り捨てて0人とするのではなく、確率的処理によって出生を発生させます。
+
+これによって、小規模集団が端数処理だけを理由に消滅することを防止します。
+
+## 47. 人口集団の分割・合併
+
+計算負荷を抑えるため、類似した人口集団を統合することを許容します。
+
+ただし、以下の情報は保存します。
+
+人口数、年齢分布、民族・宗教構成、資産・債務、技能、法的身分、祖先系譜、移住履歴です。
+
+少数民族や少数宗教を計算効率のために消去することは禁止します。
+
+## 48. 時間刻み
+
+| 処理対象 | 基本更新間隔 |
+|---|---|
+| 出生・死亡 | 四半期 |
+| 年齢構成 | 年間 |
+| 移住需要 | 四半期 |
+| 移動中人口 | 月間・適応型 |
+| 難民発生 | 事件発生時・四半期 |
+| 社会統合 | 年間 |
+| 帰属意識 | 年間 |
+| 民族形成・分岐 | 年間・持続条件判定 |
+| 言語変化 | 年間 |
+| 人口統計 | 年間 |
+
+疫病や大規模災害の際には、SM-01・DS-14に従って内部時間刻みを短縮します。
+
+## 49. 暫定係数
+
+| パラメータ | 初期候補 |
+|---|---:|
+| 前近代の粗出生率 | 年30～45‰ |
+| 前近代の粗死亡率 | 年25～40‰ |
+| 低死亡社会の粗死亡率 | 年5～15‰ |
+| 人口圧力調整係数 | 年0.015 |
+| 社会統合基礎速度 | 年0.04 |
+| 家庭による帰属継承重み | 0.40 |
+| 新民族形成評価値 | 70 / 100 |
+| 新民族形成持続期間 | 20年 |
+| 民族・文化の世俗化係数 | 自動変化なし |
+
+出生率・死亡率の範囲は初期設定の候補であり、上限・下限ではありません。実際の計算には年齢別出生率・死亡率を用います。
+
+また、従来の正式仕様どおり、自動世俗化係数は0を維持します。
+
+## 50. 他モデルとの接続
+
+| モデル | 人口との相互作用 |
+|---|---|
+| 地理・土地 | 居住・移動・人口密度 |
+| 食糧・農業 | 栄養・出生・死亡 |
+| 産業 | 労働力・技能・雇用 |
+| 金融 | 所得・資産・送金 |
+| 国家・政治 | 市民権・自治・統治 |
+| 思想・政党 | 思想伝播・政治参加 |
+| 宗教 | 信仰・家族・共同体 |
+| 外交 | 移民政策・難民保護 |
+| 軍事 | 人口損失・難民・復員 |
+| 科学・医療 | 寿命・教育・技能 |
+| 環境 | 災害・環境移住 |
+| 文化・旅行 | 文化融合・帰属意識 |
+
+## 51. 人口史の保存
+
+以下のような長期的変化を永久保存します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>人口史の表示例</title>
+  <caption>仮想世界における1,000年間の人口推移</caption>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"pop","label":"世界人口","valueFormat":"compact"}],"data":[{"year":"0","pop":1000000},{"year":"100","pop":1500000},{"year":"200","pop":2200000},{"year":"300","pop":3400000},{"year":"400","pop":1800000},{"year":"500","pop":2300000},{"year":"600","pop":3800000},{"year":"700","pop":5600000},{"year":"800","pop":7200000},{"year":"900","pop":10500000},{"year":"1000","pop":16000000}]}}/>
+  <caption>人口統計から、疫病・戦争・農業革命・大規模移民などの関連事件へ移動できる構造とします。グラフは説明用データです。</caption>
+</box>
+
+民族別人口、宗教別人口、年齢構成、移住経路、離散共同体の分布なども歴史地図と接続します。
+
+## 52. 検証条件
+
+| 試験 | 期待される挙動 |
+|---|---|
+| 出生・死亡なし | 世界人口が保存される |
+| 大規模移住 | 世界人口が移住だけでは変化しない |
+| 複数感染症 | 死亡者が二重計上されない |
+| 食糧不足 | 生存条件が悪化する |
+| 農業技術革新 | 人口収容能力が拡大する |
+| 医療技術革新 | 死亡率が改善し得る |
+| 交易路途絶 | 輸入依存都市が影響を受ける |
+| 人口減少 | 労働力・扶養構造が変化する |
+| 難民受入 | 繁栄・統合・負担の複数結果を許容 |
+| 長期的多文化共存 | 少数民族が維持され得る |
+| 民族融合 | 新民族と複数起源が保存される |
+| 国家分裂 | 民族が直ちに分裂しない |
+| 民族復興 | 歴史的系譜から再活性化できる |
+| 小規模人口集団 | 端数処理による強制消滅がない |
+
+---
+
+# SM-03 正式仕様選択
+
+<card gap={3}>
+  <row align="center"><title size="lg">SM-03 採用項目</title><spacer/><text color="secondary">{selected.length} / {rules.length}</text></row>
+  <box background="surface-tertiary" height="6px" radius="full"><box background="#729bc9" height="100%" width={`${selected.length/rules.length*100}%`} radius="full"/></box>
+  <row>
+    <button size="sm" variant="outline" onClick={()=>setSelected(rules.map(r=>r[0]))}>全選択</button>
+    <button size="sm" variant="ghost" onClick={()=>setSelected([])}>全解除</button>
+  </row>
+  {#each sections as s}
+    <divider/>
+    <title size="md">{s.n}</title>
+    {#each s.r as r}
+      <checkbox checked={selected.includes(r[0])} onChange={v=>setSelected(old=>v?[...old,r[0]]:old.filter(x=>x!==r[0]))}>
+        <box gap={1}><text weight="medium">{r[0]}</text><caption>{r[1]}</caption></box>
+      </checkbox>
+    {/each}
+  {/each}
+  <button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS数理シミュレーションモデルSM-03："+rules.filter(r=>selected.includes(r[0])).map(r=>r[0]+"="+r[1]).join("、")+"。"+(selected.length===rules.length?"全":"選択した")+selected.length+"項目を採用し、SM-04 食糧・農業・生存基盤の数理モデル設計に進みましょう。")}>採用を確定しSM-04へ進む</button>
+</card>
+
+今回の52項目について、数式・評価軸の重み・民族形成閾値・更新間隔は設計候補です。長期計算、人口集団数の増大に対する性能試験、係数の最適化はまだ実施していません。GitHub本体も未変更です。
+
+次のSM-04では、農業生産、食糧備蓄、栄養状態、飢饉、食糧価格、農業革命、食糧輸入依存などを設計します。
+
+これによって、地理・人口・食糧という文明の三つの基本的な構成要素が接続され、都市の自然発生と文明の成長・衰退を支える基盤が完成します。

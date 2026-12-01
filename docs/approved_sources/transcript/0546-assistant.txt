@@ -1,0 +1,944 @@
+# CIVITAS — DS-10 外交・条約・軍事・抵抗勢力
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-09 全56項目確定**
+  <spacer/>
+  <caption>詳細設計 10 / 14</caption>
+</row>
+<box height="6px" radius="full" background="surface-tertiary"><box height="100%" width="71.43%" background="#729bc9" radius="full"/></box>
+
+今回は、これまで設計した国家、宗教、思想、民族、王朝、産業、金融を、国際政治と軍事に接続します。
+
+CIVITASでは、戦争を単なる領土拡張の手段として扱いません。戦争によって国家が統合されることもあれば、勝利した国家が財政破綻し、敗戦国の文化や宗教が逆に世界へ広がることもあります。
+
+**軍事的勝利、政治的勝利、経済的勝利、文明的勝利を独立して評価する設計とします。**
+
+---
+
+## 1. 外交関係の多層構造
+
+正式仕様10で確定した十二種類の外交評価軸を採用します。
+
+<card gap={3}>
+  <title>アウレリア帝国からポルト共和国への外交評価</title>
+  {#each [{n:"現在好感度",v:25},{n:"歴史的怨恨",v:75},{n:"歴史的恩義",v:60},{n:"外交的信頼",v:55},{n:"脅威認識",v:20},{n:"共通脅威",v:85},{n:"思想親和性",v:15},{n:"宗教親和性",v:30},{n:"文化親近性",v:45},{n:"経済相互依存",v:90},{n:"権威依存",v:65},{n:"戦略利益一致",v:80}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/><text tabularNums={true}>{p.v}</text></row>
+      <box height="9px" background="surface-tertiary" radius="sm"><box height="100%" width={`${p.v}%`} background={["歴史的怨恨","脅威認識"].includes(p.n)?"#b87972":"#729bc9"}/></box>
+    </box>
+  {/each}
+  <caption>架空の外交関係。思想的には対立していても、共通の敵と経済的依存によって協力できる状態です。</caption>
+</card>
+
+### DiplomaticRelation
+
+| 属性名 | 管理内容 |
+|---|---|
+| `relationId` | 外交関係ID |
+| `sourceActorId` | 評価主体 |
+| `targetActorId` | 評価対象 |
+| `relationProfile` | 十二種類の評価軸 |
+| `historicalEventIds` | 関係を形成した事件 |
+| `treatyIds` | 有効な条約 |
+| `perceivedProfile` | 相手についての認識 |
+| `lastUpdatedAt` | 更新時点 |
+
+外交関係には方向性を持たせます。A国がB国を信頼していても、B国がA国を信頼しているとは限りません。
+
+## 2. 外交主体の独立性
+
+外交活動を国家だけに限定しません。
+
+| 主体 | 外交活動の例 |
+|---|---|
+| 国家・政府 | 国交・同盟・講和 |
+| 地方政府 | 地域間協力・自治交渉 |
+| 王朝・家系 | 婚姻・王位継承 |
+| 宗教組織 | 宗教会議・聖地保護 |
+| 権威機関 | 国家承認・制裁 |
+| 政党 | 国際的政治協力 |
+| 企業・金融機関 | 経済協定・借款 |
+| 抵抗勢力 | 外国支援・独立交渉 |
+| 亡命政府 | 外交承認・復国支援 |
+| 国際組織 | 集団安全保障・仲裁 |
+
+各主体が行使できる外交権限は、DS-03の主権・自治権・委任関係によって制約します。
+
+## 3. 歴史的怨恨と恩義
+
+現在の政府間関係とは独立して、歴史的な記憶を保存します。
+
+<card gap={2}>
+  <title>二国家間の関係変化</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"hatred","label":"歴史的怨恨"},{"dataKey":"trust","label":"外交的信頼"},{"dataKey":"gratitude","label":"歴史的恩義"}],"data":[{"year":"400","hatred":10,"trust":70,"gratitude":30},{"year":"420","hatred":95,"trust":5,"gratitude":30},{"year":"450","hatred":85,"trust":15,"gratitude":28},{"year":"480","hatred":70,"trust":40,"gratitude":25},{"year":"510","hatred":60,"trust":65,"gratitude":60},{"year":"540","hatred":48,"trust":80,"gratitude":75},{"year":"570","hatred":40,"trust":85,"gratitude":72},{"year":"600","hatred":65,"trust":35,"gratitude":65}]}}/>
+  <caption>架空の例。戦争後の和解と共同防衛を経て、過去の事件が再び政治問題化する過程。</caption>
+</card>
+
+歴史的記憶は国家だけでなく、民族、宗教、王朝、地域、政党にも帰属します。
+
+国家が滅亡しても、その民族や王朝が記憶を継承できます。世代交代による減衰、教育による継承、謝罪、共同記念事業、政治的な再活性化を許容します。
+
+---
+
+## 4. 条約の独立管理
+
+正式仕様10の十四種類の基本条約を採用します。
+
+<grid columns={2} gap={2}>
+  {#each ["国交樹立","不可侵条約","相互防衛","軍事同盟","通商条約","自由貿易","通行・駐留","研究協力","宗教保護","難民保護","王朝間協定","中立保障","講和条約","軍備制限"] as n,i}
+    <grid-item><box border radius="md" padding={2}><caption>{String(i+1).padStart(2,"0")}</caption><text weight="medium">{n}</text></box></grid-item>
+  {/each}
+</grid>
+
+一つの条約に複数の条項を含めることも可能です。
+
+### Treaty
+
+| 属性名 | 管理内容 |
+|---|---|
+| `treatyId` | 条約ID |
+| `participantIds` | 締約主体 |
+| `signatories` | 署名者・署名時の資格 |
+| `clauseIds` | 条約条項 |
+| `signedAt` | 締結時点 |
+| `effectiveFrom` | 発効時点 |
+| `expiresAt` | 有効期限 |
+| `ratificationStatus` | 批准状態 |
+| `withdrawalRules` | 脱退条件 |
+| `enforcementRules` | 履行・違反対応 |
+| `status` | 有効・停止・失効など |
+
+### TreatyClause
+
+条約そのものと条約の個別条項を分離します。
+
+例えば、軍事同盟が存続していても、特定の駐留条項だけが停止されることがあります。
+
+## 5. 条約の履行と違反
+
+条約締結は、その義務が必ず履行されることを意味しません。
+
+以下の状態を区別します。
+
+| 状態 | 内容 |
+|---|---|
+| 正常履行 | 条約義務を履行 |
+| 部分履行 | 一部の義務のみ履行 |
+| 履行不能 | 財政・軍事・行政上の制約 |
+| 履行拒否 | 政治的判断による拒否 |
+| 条約違反 | 条項に反する行為 |
+| 履行停止 | 合意または一方的停止 |
+| 再交渉 | 条件変更 |
+| 脱退・失効 | 条約関係の終了 |
+
+条約違反の事実と、各国が違反だと認識しているかどうかも分離します。
+
+## 6. 同盟と国際勢力均衡
+
+同盟数や加盟国数に固定上限を設けません。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 255" width="100%">
+    <ellipse cx="93" cy="123" rx="82" ry="105" fill="#729bc9" fillOpacity=".09" stroke="#729bc9" strokeDasharray="5 4"/>
+    <ellipse cx="253" cy="123" rx="77" ry="105" fill="#b87972" fillOpacity=".09" stroke="#b87972" strokeDasharray="5 4"/>
+    <g strokeWidth="2" fill="none">
+      <path d="M85 62 L55 150 L132 176 Z" stroke="#729bc9"/>
+      <path d="M255 62 L220 155 L286 177 Z" stroke="#b87972"/>
+      <path d="M85 62 L255 62" stroke="#b87972" strokeDasharray="5 4"/>
+      <path d="M132 176 L220 155" stroke="#b99a54" strokeDasharray="3 3"/>
+    </g>
+    {#each [{x:85,y:62,n:"A帝国",c:"#729bc9",r:25},{x:55,y:150,n:"B国",c:"#729bc9",r:20},{x:132,y:176,n:"C国",c:"#729bc9",r:20},{x:255,y:62,n:"D帝国",c:"#b87972",r:25},{x:220,y:155,n:"E国",c:"#b87972",r:20},{x:286,y:177,n:"F国",c:"#b87972",r:20},{x:170,y:238,n:"中立都市",c:"#6fa68e",r:15}] as p}
+      <circle cx={p.x} cy={p.y} r={p.r} fill={p.c} fillOpacity=".24" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="10" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="93" y="16" textAnchor="middle" fontSize="11" fill="currentColor">第一同盟圏</text>
+    <text x="253" y="16" textAnchor="middle" fontSize="11" fill="currentColor">第二同盟圏</text>
+  </svg>
+  <row wrap="wrap">
+    <caption><text color="#729bc9" inline={true}>━</text> 同盟</caption>
+    <caption><text color="#b87972" inline={true}>┄</text> 敵対</caption>
+    <caption><text color="#b99a54" inline={true}>┄</text> 経済交流</caption>
+  </row>
+</card>
+
+敵対する同盟圏の間でも、貿易、学術交流、巡礼、王朝婚姻が継続できるものとします。
+
+国家は脅威に対して、対抗同盟、強国への接近、中立、自主防衛、仲裁などを選択します。
+
+## 7. 外交情報と認識の誤差
+
+神視点のプレイヤーが知る世界と、各国家が認識している世界を分離します。
+
+### IntelligenceAssessment
+
+| 属性名 | 管理内容 |
+|---|---|
+| `observerId` | 情報評価主体 |
+| `targetId` | 評価対象 |
+| `estimatedAttributes` | 推定された情報 |
+| `sourceIds` | 情報源 |
+| `confidence` | 信頼度 |
+| `observedAt` | 観測時点 |
+| `receivedAt` | 情報到着時点 |
+| `verificationStatus` | 検証状態 |
+
+外交上の誤解、古い情報、誤った軍事力評価によって、合理的とはいえない戦争が発生することも許容します。
+
+---
+
+## 8. 戦争の分類
+
+正式仕様11の十四種類の戦争属性を採用します。
+
+<grid columns={2} gap={2}>
+  {#each ["領土戦争","覇権戦争","宗教戦争","思想戦争","王位継承戦争","権威戦争","独立戦争","解放戦争","革命戦争","再統一戦争","代理戦争","経済戦争","予防戦争","懲罰戦争"] as n}
+    <grid-item><box border radius="md" padding={2}>{n}</box></grid-item>
+  {/each}
+</grid>
+
+これらは排他的な分類ではありません。
+
+例えば、ある戦争が宗教戦争であると同時に、王位継承戦争、覇権戦争、経済戦争でもあることを許容します。
+
+## 9. 戦争目的の独立管理
+
+戦争目的を三種類に分離します。
+
+| 目的 | 例 |
+|---|---|
+| 公式目的 | 聖地の解放 |
+| 実際の政策目的 | 港湾・交易路の支配 |
+| 国内政治目的 | 政権の求心力回復 |
+
+さらに、参戦主体ごとに異なる目的を持たせます。
+
+同じ同盟側に属していても、戦後に獲得したいものが一致するとは限りません。
+
+### War
+
+| 属性名 | 管理内容 |
+|---|---|
+| `warId` | 戦争ID |
+| `warTypeTags` | 戦争属性 |
+| `originEventIds` | 開戦原因 |
+| `coalitionIds` | 交戦陣営 |
+| `participantIds` | 参戦主体 |
+| `objectiveIds` | 戦争目的 |
+| `theaterIds` | 戦域 |
+| `startedAt` | 開戦時点 |
+| `endedAt` | 終戦時点 |
+| `parentConflictIds` | 関連・先行紛争 |
+| `peaceSettlementIds` | 講和条件 |
+| `status` | 交戦・停戦・終結など |
+
+## 10. 開戦判断
+
+戦争の発生を単純な敵対度だけで決定しません。
+
+{@body const [threat,setThreat]=DIL.useState(70)}
+{@body const [advantage,setAdvantage]=DIL.useState(65)}
+{@body const [finance,setFinance]=DIL.useState(55)}
+{@body const [support,setSupport]=DIL.useState(60)}
+{@body const [peace,setPeace]=DIL.useState(50)}
+{@body const [fatigue,setFatigue]=DIL.useState(20)}
+{@body const tendency=Math.max(0,Math.min(100,threat*.25+advantage*.25+finance*.15+support*.15+(100-peace)*.1+(100-fatigue)*.1))}
+<card gap={3}>
+  <title>開戦判断の概念モデル</title>
+  {#each [{n:"脅威認識",v:threat,f:setThreat},{n:"認識上の軍事的優位",v:advantage,f:setAdvantage},{n:"財政的余力",v:finance,f:setFinance},{n:"国内の戦争支持",v:support,f:setSupport},{n:"外交的解決の可能性",v:peace,f:setPeace},{n:"戦争疲労",v:fatigue,f:setFatigue}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}</row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>開戦方向への圧力指数</caption>
+  <title size="2xl">{tendency.toFixed(1)} / 100</title>
+  <box height="12px" radius="full" background="surface-tertiary"><box height="100%" width={`${tendency}%`} background="#b87972"/></box>
+  <caption>説明用の暫定モデルです。実際の開戦確率や正式な判定式ではありません。</caption>
+</card>
+
+指導者の性格、誤認、宗教的権威、同盟義務、政党間競争なども最終的な意思決定に接続します。
+
+---
+
+## 11. 軍事力の多次元管理
+
+正式仕様11の十種類の軍事評価軸を採用します。
+
+<card gap={2}>
+  <title>二国家の軍事力比較</title>
+  <row><caption><text color="#729bc9" inline={true}>●</text> アウレリア帝国</caption><caption><text color="#b99a54" inline={true}>●</text> ポルト共和国</caption></row>
+  <svg viewBox="0 0 340 320" width="100%">
+    {#each [20,40,60,80,100] as r}
+      <polygon points={Array.from({length:10},(_,i)=>`${170+Math.sin(i*Math.PI/5)*r},${155-Math.cos(i*Math.PI/5)*r}`).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".15"/>
+    {/each}
+    {#each ["兵員動員","装備","軍事技術","訓練・経験","指揮","士気","兵站","工業動員","財政持続","組織忠誠"] as n,i}
+      <line x1="170" y1="155" x2={170+Math.sin(i*Math.PI/5)*100} y2={155-Math.cos(i*Math.PI/5)*100} stroke="currentColor" strokeOpacity=".15"/>
+      <text x={170+Math.sin(i*Math.PI/5)*128} y={159-Math.cos(i*Math.PI/5)*128} textAnchor="middle" fontSize="10" fill="currentColor">{n}</text>
+    {/each}
+    {#each [{v:[95,75,60,65,70,55,40,80,35,65],c:"#729bc9"},{v:[35,85,95,85,80,75,90,60,95,80],c:"#b99a54"}] as p}
+      <polygon points={p.v.map((v,i)=>`${170+Math.sin(i*Math.PI/5)*v},${155-Math.cos(i*Math.PI/5)*v}`).join(" ")} fill={p.c} fillOpacity=".13" stroke={p.c} strokeWidth="2"/>
+    {/each}
+  </svg>
+  <caption>架空の比較。兵員数の多さだけでは軍事的優位を決定しません。</caption>
+</card>
+
+潜在的軍事力、動員済み軍事力、実際に維持可能な軍事力を分離します。
+
+## 12. 軍事組織の独立性
+
+### MilitaryOrganization
+
+| 属性名 | 管理内容 |
+|---|---|
+| `organizationId` | 軍事組織ID |
+| `founderId` | 創設主体 |
+| `legalAuthorityId` | 法的指揮権者 |
+| `commanderId` | 指揮官 |
+| `personnelCohortIds` | 所属兵員 |
+| `equipmentInventoryIds` | 装備在庫 |
+| `fundingAccountIds` | 財源 |
+| `loyaltyRelations` | 忠誠対象 |
+| `operationalRegions` | 活動地域 |
+| `militaryProfile` | 軍事評価軸 |
+| `status` | 活動・解体・再編など |
+
+国家軍、王室軍、貴族軍、地方軍、宗教軍、革命軍、共同防衛軍などを許容します。
+
+政府が崩壊しても軍事組織が存続し、地方政権や新国家の母体になる可能性があります。
+
+## 13. 軍事動員と人口収支
+
+兵士は一般人口とは別に生成しません。
+
+DS-05の人口集団と接続し、軍事動員による労働力減少、軍事費、負傷、死亡、復員、職業転換を管理します。
+
+同一人物を複数の軍事組織の兵員として重複計上しないようにします。
+
+## 14. 軍事力と経済的持続性
+
+{@body const [army,setArmy]=DIL.useState(70)}
+{@body const [supply,setSupply]=DIL.useState(60)}
+{@body const [budget,setBudget]=DIL.useState(45)}
+{@body const [morale,setMorale]=DIL.useState(80)}
+<card gap={3}>
+  <title>軍事力の持続可能性</title>
+  {#each [{n:"潜在的軍事力",v:army,f:setArmy},{n:"物資供給充足率",v:supply,f:setSupply},{n:"軍事財政充足率",v:budget,f:setBudget},{n:"士気・組織維持能力",v:morale,f:setMorale}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}%</row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>維持可能な軍事力の参考指数</caption>
+  <title size="2xl">{(army*Math.min(supply,budget,morale)/100).toFixed(1)}</title>
+  <caption>最も不足する要素によって軍事力が制約される簡易例。正式な計算式は数理設計段階で決定します。</caption>
+</card>
+
+戦争による軍事需要は産業を発展させることもありますが、長期化すれば民間消費、公共投資、国家財政を圧迫します。
+
+## 15. 戦域と戦争の抽象化
+
+約3,000陸地タイルの世界において、軍事活動は地域・戦域単位で処理します。
+
+個々の兵士や兵器の操作ではなく、地理、人口、軍事組織、補給能力、財政、統治能力の相互作用を中心にします。
+
+これにより、数千年の歴史を高速にシミュレーションできる設計を目指します。
+
+---
+
+## 16. 領有・占領・統治の分離
+
+<card gap={3}>
+  <title>ある占領地域の状態</title>
+  {#each [{n:"法的領有権",v:100,c:"#729bc9",s:"旧王国が主張"},{n:"軍事的支配",v:90,c:"#b87972",s:"帝国軍"},{n:"行政的支配",v:45,c:"#b87972",s:"帝国政府"},{n:"経済的統合",v:35,c:"#b99a54",s:"帝国経済圏"},{n:"住民の新政府支持",v:20,c:"#6fa68e",s:"低い支持"},{n:"旧国家への帰属意識",v:85,c:"#729bc9",s:"強い帰属"}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/>{p.v}%</row>
+      <box height="11px" radius="sm" background="surface-tertiary"><box height="100%" width={`${p.v}%`} background={p.c}/></box>
+      <caption>{p.s}</caption>
+    </box>
+  {/each}
+</card>
+
+地図上の国境が変化しただけでは、国家統合が完了したことにはしません。
+
+## 17. 占領政策
+
+正式仕様11の八種類の占領政策を独立管理します。
+
+| 評価軸 | 管理内容 |
+|---|---|
+| 地方自治 | 旧行政制度の維持 |
+| 文化寛容 | 言語・文化の保護 |
+| 宗教寛容 | 信仰・宗教施設の保護 |
+| 経済収奪 | 占領地域からの資源移転 |
+| 復興投資 | インフラ・産業への投資 |
+| 政治参加 | 住民の政治的権利 |
+| 旧権威尊重 | 王朝・宗教・官位の扱い |
+| 強制統治 | 強制的な支配への依存 |
+
+政策によって占領地の経済、住民支持、抵抗運動、国際的評価が変化します。
+
+占領者が軍事的には優位であっても、行政費用や抵抗運動によって統治を維持できなくなることがあります。
+
+## 18. 戦争疲労
+
+戦争疲労を以下の要素から構成します。
+
+- 人的損失と家族への影響
+- 軍事費・増税・国家債務
+- 食糧不足・物価上昇
+- 産業・住宅・交通網の損傷
+- 戦争期間と戦果への失望
+- 政治的分裂と政府への不信
+- 難民・人口流出
+- 戦争目的への支持の低下
+
+社会階級、民族、地域、政党ごとに戦争疲労が異なることを許容します。
+
+## 19. 戦争と国内政治
+
+<box border radius="lg" padding={3} align="center" gap={1}>
+  {#each ["長期戦争","財政赤字・物価上昇・人的損失","政府への支持低下","反戦運動・地方政府の自立","政権交代・革命・内戦","講和・国家再編・統治回復"] as n,i}
+    <box width="100%" background="surface" padding={2} radius="md" align="center">{n}</box>
+    {#if i<5}<icon name="arrow-down" color="secondary" size="sm"/>{/if}
+  {/each}
+  <caption>想定される因果経路の一例。必ず革命に至るわけではありません。</caption>
+</box>
+
+反対に、共通の敵との戦争が民族意識を形成し、国家統合や連邦成立を促進することもあります。
+
+---
+
+## 20. 内戦の独立管理
+
+内戦は既存国家内で複数の政治主体が統治権を争う状態として管理します。
+
+### CivilConflict
+
+| 属性名 | 管理内容 |
+|---|---|
+| `conflictId` | 内戦ID |
+| `contestedStateId` | 争われる国家 |
+| `claimantIds` | 統治権を主張する主体 |
+| `governmentIds` | 競合政府 |
+| `territorialControlIds` | 地域別支配 |
+| `legitimacyClaims` | 正統性主張 |
+| `fundingRelations` | 財源・外国支援 |
+| `warIds` | 関連戦争 |
+| `settlementIds` | 和解・講和 |
+
+内戦が政権交代だけで終わる場合と、国家分裂、国際分割、外国による保護国化に至る場合を区別します。
+
+## 21. 外国介入
+
+外国介入は軍事参戦だけではありません。
+
+| 介入形態 | 内容 |
+|---|---|
+| 外交承認 | 対抗政府などの承認 |
+| 経済支援 | 資金・借款・物資 |
+| 人道支援 | 難民・医療・食糧支援 |
+| 軍事支援 | 軍事組織への支援 |
+| 義勇兵参加 | 外国人による参加 |
+| 直接介入 | 国家としての参戦 |
+| 国際監視 | 停戦・選挙・条約監視 |
+| 仲裁 | 講和・政治的解決 |
+
+支援を受けた勢力が必ず支援国の意向に従うわけではありません。
+
+支援額、依存度、政治的影響力、自主性を独立管理します。
+
+## 22. 代理戦争と冷戦
+
+直接戦争を行わず、複数の地域で競争する状態を許容します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 235" width="100%">
+    <rect x="15" y="12" width="130" height="48" rx="7" fill="#729bc9" fillOpacity=".15" stroke="#729bc9"/>
+    <rect x="195" y="12" width="130" height="48" rx="7" fill="#b87972" fillOpacity=".15" stroke="#b87972"/>
+    <text x="80" y="41" fontSize="13" textAnchor="middle" fill="currentColor">西方連邦</text>
+    <text x="260" y="41" fontSize="13" textAnchor="middle" fill="currentColor">東方帝国</text>
+    <g strokeWidth="1.8" fill="none">
+      <path d="M80 60 L75 110 M80 60 L135 175" stroke="#729bc9"/>
+      <path d="M260 60 L265 110 M260 60 L205 175" stroke="#b87972"/>
+      <path d="M130 134 H210 M160 199 H180" stroke="#b87972" strokeDasharray="4 4"/>
+    </g>
+    {#each [{x:20,y:110,n:"北部政府",c:"#729bc9"},{x:210,y:110,n:"南部政府",c:"#b87972"},{x:50,y:175,n:"独立運動",c:"#729bc9"},{x:180,y:175,n:"旧王朝軍",c:"#b87972"}] as p}
+      <rect x={p.x} y={p.y} width="110" height="48" rx="6" fill={p.c} fillOpacity=".12" stroke={p.c}/>
+      <text x={p.x+55} y={p.y+28} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>大国同士は直接交戦せず、地域の政治勢力を支援して影響力を競う架空の構造。</caption>
+</card>
+
+冷戦には、思想競争、軍備競争、経済競争、学術競争、外交承認競争を含めます。
+
+緊張緩和、部分協力、和解、再対立への可逆的な変化も管理します。
+
+## 23. 世界大戦
+
+世界大戦の判定を単純な参戦国数に依存させません。
+
+世界人口に占める参戦国人口、世界経済に占める参戦国経済、戦域の大陸数、主要文明圏の関与、国際交易への影響などを評価します。
+
+複数の地域戦争が一つの世界大戦に統合されることや、世界大戦終結後も地域戦争が継続することを許容します。
+
+---
+
+## 24. 戦争の終結
+
+戦争には複数の終結形態を設定します。
+
+| 終結形態 | 内容 |
+|---|---|
+| 無条件降伏 | 一方の全面的敗北 |
+| 条件付き降伏 | 一定条件を伴う降伏 |
+| 交渉講和 | 相互の譲歩 |
+| 現状維持講和 | 大きな変更なし |
+| 停戦 | 戦闘停止、紛争は継続 |
+| 一方的撤退 | 参戦主体の離脱 |
+| 政府崩壊 | 交戦主体の統治能力喪失 |
+| 国際仲裁 | 第三者による解決 |
+
+停戦と終戦を分離し、長期にわたる未解決紛争を許容します。
+
+## 25. 講和条件
+
+### PeaceSettlement
+
+| 属性名 | 管理内容 |
+|---|---|
+| `settlementId` | 講和ID |
+| `warId` | 対象戦争 |
+| `participantIds` | 交渉主体 |
+| `territorialTerms` | 領土・国境 |
+| `sovereigntyTerms` | 独立・主権 |
+| `financialTerms` | 賠償・債務 |
+| `politicalTerms` | 政体・王位継承 |
+| `authorityTerms` | 権威承認 |
+| `militaryTerms` | 軍備・駐留 |
+| `rightsTerms` | 自治・住民の権利 |
+| `economicTerms` | 通商・経済協定 |
+| `monitoringRelations` | 履行監視 |
+
+講和条約によって発生した債務、領土移転、政権交代、人口移動は、それぞれの正本管理システムに接続します。
+
+## 26. 勝利と敗北の多次元評価
+
+<card gap={3}>
+  <title>戦勝国の戦後評価</title>
+  {#each [{n:"軍事的成果",v:90},{n:"領土的成果",v:85},{n:"政治的成果",v:40},{n:"経済的成果",v:-75},{n:"外交的成果",v:-35},{n:"文化的成果",v:15},{n:"宗教・権威的成果",v:-25},{n:"国内社会への成果",v:-60}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/><text color={p.v<0?"danger":"success"}>{p.v>0?"+":""}{p.v}</text></row>
+      <svg viewBox="0 0 300 12" width="100%" height="12px">
+        <rect width="300" height="12" rx="3" fill="currentColor" opacity=".07"/>
+        <rect x={p.v<0?150+p.v*1.5:150} y="1" width={Math.abs(p.v)*1.5} height="10" rx="2" fill={p.v<0?"#b87972":"#6fa68e"}/>
+        <line x1="150" x2="150" y1="0" y2="12" stroke="currentColor" strokeOpacity=".5"/>
+      </svg>
+    </box>
+  {/each}
+  <caption>架空の評価例。領土を獲得したにもかかわらず、財政と社会が深刻な損失を受けています。</caption>
+</card>
+
+勝敗は単一の数値に集約せず、参戦主体ごとの戦争目的達成度も保存します。
+
+## 27. 戦後復興
+
+戦後復興には、人口帰還、住宅再建、産業復旧、交通網修復、債務整理、行政再建、教育再開、社会的和解などが必要です。
+
+軍事的支配が終了しても、経済的・社会的な戦争の影響は数世代にわたって残り得ます。
+
+---
+
+# DS-10-B 辺境・抵抗勢力
+
+ここからは、正式仕様17で確定した辺境地域と非国家主体を具体的なデータ構造に落とし込みます。
+
+## 28. 辺境地域の四分類
+
+<grid columns={2} gap={2}>
+  {#each [{n:"自然未開発型",s:"地理・気候などによる未開発",c:"#6fa68e"},{n:"開拓移住型",s:"新しい移住・定住地域",c:"#729bc9"},{n:"荒廃型",s:"戦争・災害・経済崩壊",c:"#b87972"},{n:"政治的辺境型",s:"中央政府の実効支配低下",c:"#b99a54"}] as p}
+    <grid-item><box border radius="md" padding={3} gap={1}><box size="12px" background={p.c} radius="sm"/>**{p.n}**<caption>{p.s}</caption></box></grid-item>
+  {/each}
+</grid>
+
+辺境は地図の端にある地域とは限りません。首都の近隣であっても、行政・治安・経済が崩壊すれば政治的辺境となります。
+
+四種類の属性は重複可能とします。
+
+## 29. 実効統治の六分野
+
+正式仕様17の六種類の統治能力を採用します。
+
+<card gap={3}>
+  <title>一つの地域における統治主体の並存</title>
+  {#each [{n:"行政",a:40,b:35,c:15},{n:"徴税",a:55,b:20,c:15},{n:"治安",a:25,b:45,c:20},{n:"司法",a:30,b:20,c:40},{n:"公共サービス",a:20,b:25,c:35},{n:"住民支持",a:15,b:40,c:30}] as p}
+    <box gap={1}>
+      <text size="sm">{p.n}</text>
+      <row gap={0} height="20px" radius="sm" clip={true}>
+        {#each [{v:p.a,c:"#729bc9"},{v:p.b,c:"#b87972"},{v:p.c,c:"#6fa68e"},{v:100-p.a-p.b-p.c,c:"#8c8c8c"}] as q}
+          <box width={`${q.v}%`} background={q.c} align="center" justify="center"><text size="xs" color="#ffffff">{q.v>=15?q.v+"%":""}</text></box>
+        {/each}
+      </row>
+    </box>
+  {/each}
+  <row wrap="wrap">
+    {#each [["中央政府","#729bc9"],["抵抗勢力","#b87972"],["自治共同体","#6fa68e"],["未充足・その他","#8c8c8c"]] as p}
+      <row gap={1}><box size="10px" background={p[1]}/><caption>{p[0]}</caption></row>
+    {/each}
+  </row>
+  <caption>分野別の担当・支持構成を示す架空の例。統治能力そのものは別途評価します。</caption>
+</card>
+
+同一タイル内で中央政府、地方政府、自治共同体、抵抗勢力が異なる役割を担うことを許容します。
+
+## 30. 抵抗勢力の十二属性
+
+| 分類 | 主な目的 |
+|---|---|
+| 王朝復古勢力 | 旧王朝の復興 |
+| 亡命政府 | 旧国家の再建 |
+| 解放運動 | 占領からの解放 |
+| 民族独立運動 | 民族国家の形成 |
+| 地方自治勢力 | 地域自治の獲得 |
+| 宗教共同体 | 信仰・宗教制度の維持 |
+| 革命勢力 | 政治制度の変革 |
+| 再統一運動 | 分裂国家の統合 |
+| 地方軍閥 | 地域的権力の維持 |
+| 商業共同体 | 交易・経済秩序の維持 |
+| 市民自治共同体 | 自治・公共サービス |
+| 略奪勢力 | 強制的な資源獲得 |
+
+これらは重複可能な属性であり、すべての非国家主体を暴力的な組織として扱うわけではありません。
+
+## 31. 非国家主体のデータ構造
+
+### NonStateActor
+
+| 属性名 | 管理内容 |
+|---|---|
+| `actorId` | 永久ID |
+| `actorTypeTags` | 十二種類の属性 |
+| `founderIds` | 創設者 |
+| `leaderIds` | 指導者 |
+| `parentActorIds` | 起源・系譜 |
+| `objectiveIds` | 政治・社会的目的 |
+| `ideologyRelations` | 思想 |
+| `religionRelations` | 宗教 |
+| `supportRelations` | 住民支持 |
+| `governanceRelations` | 地域統治 |
+| `financialAccountIds` | 財政・資産 |
+| `militaryOrganizationIds` | 軍事組織 |
+| `externalSupportIds` | 外部支援 |
+| `recognitionRelations` | 外交承認 |
+| `status` | 活動・休止・統合・消滅 |
+
+DS-06の政治組織やDS-03の亡命政府と重複する場合は、同じ主体IDを参照し、別組織として二重計上しません。
+
+## 32. 抵抗勢力の独立経済
+
+抵抗勢力や自治共同体は、外国からの援助がなくても経済活動を維持できる可能性があります。
+
+<card gap={2}>
+  <title>ある自治共同体の年間財源構成</title>
+  <Chart content={{"chartType":"pie","nameKey":"source","valueKey":"amount","data":[{"source":"地域農業・産業","amount":30},{"source":"商業・交易","amount":25},{"source":"地域徴税","amount":20},{"source":"住民・離散共同体の寄付","amount":15},{"source":"外国支援","amount":10}]}}/>
+  <caption>架空の財源構成。DS-08の実体経済とDS-09の金融台帳を使用します。</caption>
+</card>
+
+放棄された工場、住宅、道路、農地などの再利用も可能とします。
+
+中央政府の経済活動が縮小する一方で、辺境の経済活動が発展することを許容します。
+
+## 33. 抵抗勢力の政治的発展
+
+<box border radius="lg" padding={3} align="center" gap={1}>
+  {#each ["地域共同体・政治運動","継続的な住民支持","独立した経済・行政能力","自治政府・対抗政府","事実上の独立国家","国際承認・正式な国家成立"] as n,i}
+    <box width="100%" padding={2} radius="md" background="surface" align="center">{n}</box>
+    {#if i<5}<icon name="arrow-down" color="secondary" size="sm"/>{/if}
+  {/each}
+  <caption>国家形成への一経路。自治状態の維持や既存国家への再統合も可能です。</caption>
+</box>
+
+抵抗勢力の人口規模だけで国家形成を判定せず、DS-03の国家存続能力と接続します。
+
+## 34. 抵抗勢力間の関係
+
+複数の抵抗勢力が同じ地域で活動できます。
+
+協力、共同戦線、競争、対立、合併、分裂、和平、統合を許容します。
+
+同じ旧王朝の復興を目指す組織同士であっても、後継者や復興後の政治制度をめぐって対立することがあります。
+
+## 35. 中央政府の辺境政策
+
+中央政府は、辺境化に対して軍事的対応以外の選択肢も持ちます。
+
+| 政策 | 主な目的 |
+|---|---|
+| 公共投資 | 生活・産業の復興 |
+| 地方自治 | 統治負担の軽減 |
+| 政治参加 | 住民支持の回復 |
+| 権利保障 | 社会的対立の緩和 |
+| 財政支援 | 地域経済の安定 |
+| 交渉・和解 | 抵抗勢力との共存 |
+| 制度改革 | 対立原因の解消 |
+| 強制統治 | 中央政府による支配回復 |
+
+政策の効果は地域の歴史、民族構成、宗教、経済状態、政府への信頼によって異なります。
+
+---
+
+## 36. 国内統治負担と外交能力
+
+{@body const [capacity,setCapacity]=DIL.useState(100)}
+{@body const [domestic,setDomestic]=DIL.useState(45)}
+{@body const [occupation,setOccupation]=DIL.useState(25)}
+{@body const [foreign,setForeign]=DIL.useState(20)}
+{@body const remaining=capacity-domestic-occupation-foreign}
+<card gap={3}>
+  <title>国家の統治資源配分</title>
+  {#each [{n:"国家の利用可能な統治資源",v:capacity,f:setCapacity},{n:"国内行政・治安維持",v:domestic,f:setDomestic},{n:"占領地・辺境地域の統治",v:occupation,f:setOccupation},{n:"外交・国外活動",v:foreign,f:setForeign}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}</row>
+      <slider min={0} max={150} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>残存する統治資源</caption>
+  <title size="2xl" color={remaining<0?"danger":"success"}>{remaining}</title>
+  <text size="sm">{remaining<0?"統治需要が能力を超過しています。":remaining<20?"新規の国外活動に利用できる余力が少ない状態です。":"新規政策や国外活動に利用できる余力があります。"}</text>
+  <caption>説明用の単一資源モデル。実装では財政、人員、行政能力、軍事力を分離します。</caption>
+</card>
+
+巨大帝国ほど必ず強いとは限りません。
+
+領土拡張によって統治費用が増加し、結果として外交的影響力が低下することもあります。
+
+## 37. 原初六文明の解放戦争
+
+DS-07で確定した三度の解放戦争失敗規則を接続します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <row align="center"><icon name="landmark" size="lg"/><box flex={1}>**原初文明の都市陥落**<caption>旧権威・亡命組織が存続</caption></box></row>
+  <divider/>
+  {#each [1,2,3] as i}
+    <row align="center"><icon name="x-circle" color="danger"/><box flex={1}>第{i}次解放戦争の失敗</box></row>
+  {/each}
+  <divider/>
+  <row align="center"><icon name="map-pin" color="secondary" size="lg"/><box flex={1}>**権威所在地の移転**<caption>軍事奪還を主要方針とする段階を終了</caption></box></row>
+  <divider/>
+  <row align="center"><icon name="sprout" color="success" size="lg"/><box flex={1}>**新たな権威拠点の再建**<caption>外交・学術・宗教・経済活動による復興</caption></box></row>
+</box>
+
+失敗回数は同一解放運動における終結した戦争単位で計上します。
+
+指導者交代や支援国変更によって回数をリセットしません。ただし、将来の平和的帰還、占領国の崩壊、交渉による返還は可能です。
+
+## 38. 外国人の安全と外交問題
+
+旅行者、巡礼者、商人、研究者などが外国で被害を受けた場合、外交問題が発生する可能性があります。
+
+### DiplomaticIncident
+
+| 属性名 | 管理内容 |
+|---|---|
+| `incidentId` | 外交事件ID |
+| `locationId` | 発生地域 |
+| `affectedActorIds` | 被害主体 |
+| `legalTerritorialOwnerId` | 法的領有主体 |
+| `effectiveControllerIds` | 実効統治主体 |
+| `responsibleActorIds` | 責任主体 |
+| `evidenceIds` | 証拠・情報源 |
+| `responseIds` | 外交対応 |
+| `resolutionStatus` | 解決状態 |
+
+法的領有国と実際の責任主体を区別します。
+
+抗議、謝罪、補償、共同調査、仲裁、制裁、国際介入などの対応を許容します。
+
+## 39. 外国軍駐留と主権
+
+外国軍の存在を直ちに領土支配とみなしません。
+
+駐留協定、受入国の同意、期間、管轄権、財政負担、住民支持、実際の政治的影響力を管理します。
+
+一時的な駐留が長期化し、保護国化や事実上の従属へ発展することも、協定終了によって完全撤退することも可能です。
+
+## 40. 資源と国際安全保障
+
+資源をめぐる国際対立はDS-02、DS-08、DS-09と接続します。
+
+資源不足、輸入依存、供給先集中、代替資源の存在、戦略備蓄、国際価格、金融制裁によって国家の外交政策が変化します。
+
+資源をめぐる競争が必ず戦争になるわけではなく、共同開発、国際管理、通商協定、供給先の多様化などによる解決も許容します。
+
+---
+
+## 41. 文明の崩壊と再生
+
+<card gap={3}>
+  <title>架空の帝国崩壊過程</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"central","label":"中央政府の統治能力"},{"dataKey":"local","label":"地方自治能力"},{"dataKey":"economy","label":"地域経済活動"}],"data":[{"year":"900","central":95,"local":15,"economy":90},{"year":"920","central":80,"local":25,"economy":80},{"year":"940","central":45,"local":45,"economy":50},{"year":"960","central":15,"local":70,"economy":35},{"year":"980","central":5,"local":85,"economy":45},{"year":"1000","central":5,"local":90,"economy":65},{"year":"1020","central":5,"local":95,"economy":85}]}}/>
+  <caption>中央政府が消滅しても、地方社会が独自に復興する架空の例。</caption>
+</card>
+
+国家の崩壊と文明の崩壊を同一視しません。
+
+国家が消滅しても、宗教施設、学術機関、商業共同体、地方自治組織が知識・技術・文化を保存できます。
+
+逆に、国家が存続していても、文明の発展能力が著しく低下することがあります。
+
+## 42. 戦争史とLEGACY
+
+<card gap={3}>
+  <title>架空の歴史 — アウレリア帝国の勝利と崩壊</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>**810年　大陸統一戦争**
+
+      帝国が大陸の主要国家に対して戦争を開始。</list-item>
+    <list-item>**835年　帝国の軍事的勝利**
+
+      大陸人口の75%を統治下に置く。</list-item>
+    <list-item>**850年　財政危機**
+
+      戦費と占領地維持費によってポルト銀行への依存が増大。</list-item>
+    <list-item>**870年　地方自治運動**
+
+      旧王国の貴族と商業共同体が自治を要求。</list-item>
+    <list-item>**885年　帝国継承戦争**
+
+      皇帝の死後、複数の対抗政府が成立。</list-item>
+    <list-item>**910年　帝国解体**
+
+      旧帝国領から複数の国家と自治都市が成立。</list-item>
+    <list-item>**960年　大陸共同市場の成立**
+
+      旧帝国諸国が経済的な再統合を開始。</list-item>
+  </list>
+  <caption>設計上想定される架空の歴史。実際のシミュレーション結果ではありません。</caption>
+</card>
+
+世界大戦、百年平和、帝国崩壊、独立、民族解放、歴史的和解、権威復興などをLEGACY候補とします。
+
+---
+
+## 43. 管理主体とデータ構造
+
+DS-10では、以下の44種類の管理主体・構造を提案します。
+
+| データ構造 | 管理対象 |
+|---|---|
+| `DiplomaticRelation` | 外交関係 |
+| `DiplomaticMemory` | 歴史的怨恨・恩義 |
+| `DiplomaticMission` | 外交使節・代表機関 |
+| `DiplomaticNegotiation` | 外交交渉 |
+| `DiplomaticIncident` | 外交事件 |
+| `DiplomaticResponse` | 外交対応 |
+| `Treaty` | 条約 |
+| `TreatyClause` | 条約条項 |
+| `TreatyMembership` | 締約主体 |
+| `TreatyCompliance` | 条約履行 |
+| `AllianceRelation` | 同盟関係 |
+| `ThreatAssessment` | 脅威評価 |
+| `IntelligenceAssessment` | 情報・推定 |
+| `SanctionDecision` | 制裁決定 |
+| `War` | 戦争 |
+| `WarObjective` | 戦争目的 |
+| `WarCoalition` | 交戦陣営 |
+| `WarParticipation` | 参戦関係 |
+| `WarTheater` | 戦域 |
+| `MilitaryOrganization` | 軍事組織 |
+| `MilitaryCommandRelation` | 指揮権 |
+| `MilitaryPersonnel` | 軍事人員参照 |
+| `MilitaryCapability` | 軍事能力 |
+| `MilitaryMobilization` | 軍事動員 |
+| `MilitarySupply` | 軍事物資供給 |
+| `MilitaryPresence` | 軍事的存在・駐留 |
+| `TerritorialControl` | 地域別実効支配 |
+| `OccupationAdministration` | 占領行政 |
+| `OccupationPolicy` | 占領政策 |
+| `WarImpact` | 戦争による損失 |
+| `WarFatigue` | 戦争疲労 |
+| `CivilConflict` | 内戦 |
+| `ForeignIntervention` | 外国介入 |
+| `ColdWarRelation` | 冷戦関係 |
+| `PeaceSettlement` | 講和 |
+| `WarOutcomeAssessment` | 戦争成果評価 |
+| `ReconstructionProgram` | 戦後復興 |
+| `FrontierProfile` | 辺境状態 |
+| `NonStateActor` | 非国家主体 |
+| `LocalGovernanceRelation` | 地域統治関係 |
+| `ActorSupportRelation` | 支持関係 |
+| `ExternalSupportAgreement` | 外部支援協定 |
+| `LiberationMovement` | 解放運動 |
+| `SecurityGuarantee` | 安全保障・中立保障 |
+
+### 更新責任
+
+| 管理対象 | 正本管理 |
+|---|---|
+| 地理・交通・土地 | DS-02 |
+| 法的領有・主権・政府 | DS-03 |
+| 指導者・王朝・官位 | DS-04 |
+| 人口・民族・難民 | DS-05 |
+| 政党・政治組織 | DS-06 |
+| 宗教・権威・承認 | DS-07 |
+| 軍需産業・物資・物流 | DS-08 |
+| 軍事費・債務・金融制裁 | DS-09 |
+| 外交・軍事・実効支配 | DS-10 |
+| 医療・技術・環境被害 | DS-11 |
+| 文化財・旅行 | DS-12 |
+| 歴史・事件・LEGACY | DS-13 |
+
+軍事システムが人口や財政を独自に書き換えるのではなく、共通の更新要求を通じて各システムの台帳を更新します。
+
+---
+
+# DS-10 正式選択
+
+{@body const rules=[["外交関係","正式仕様10の十二種類の外交評価軸を独立管理"],["外交の方向性","主体間の非対称な外交評価を許容"],["外交主体","国家・地方政府・王朝・宗教・政党・企業・非国家主体などの外交活動を許容"],["外交権限","主権・自治権・委任関係による外交権限の制約を管理"],["歴史的記憶","歴史的怨恨・恩義・現在好感度を分離"],["記憶の継承","民族・王朝・宗教・地域・政党による歴史的記憶の継承と変化を許容"],["条約管理","十四種類の基本条約を永久IDで管理"],["条約条項","条約と個別条項・批准・発効・期限・脱退条件を分離"],["条約履行","条約義務・履行能力・履行拒否・違反・再交渉を管理"],["同盟形成","同盟数・加盟国数に固定上限を設けず自然な形成と解体を許容"],["勢力均衡","対抗同盟・強国への接近・中立・自主防衛・仲裁を許容"],["外交情報","実際の世界状態と各主体の推定・認識・情報到着時点を分離"],["戦争分類","正式仕様11の十四種類の戦争属性と重複分類を採用"],["戦争目的","公式目的・実際の政策目的・国内政治目的を分離"],["参戦主体","陣営・参戦時期・個別戦争目的・離脱を管理"],["開戦判断","外交・軍事・財政・国内政治・指導者・不確実性による開戦判断"],["軍事評価","正式仕様11の十種類の軍事評価軸を独立管理"],["軍事組織","軍事組織を国家・政府から独立した永久IDで管理"],["軍事忠誠","法的指揮権・実際の指揮・組織忠誠・財源を分離"],["軍事動員","人口集団・労働供給・動員・復員・人的損失を接続"],["軍事経済","軍事力と物資供給・工業動員・財政持続能力を接続"],["戦域管理","軍事活動を地域・戦域単位で抽象化"],["実効支配","法的領有・軍事支配・行政支配・経済統合・住民支持を分離"],["占領政策","正式仕様11の八種類の占領政策評価軸を採用"],["戦争疲労","人的・経済的・財政的・政治的負担を階級・地域別に管理"],["国内政治","戦争による政権交代・革命・国家統合・国家分裂を許容"],["内戦管理","競合政府・正統性主張・領域支配・財源・外国支援を管理"],["外国介入","八種類の外国介入形態と介入段階を管理"],["支援と自主性","外国支援・依存度・政策影響力・自主性を分離"],["代理戦争","直接参戦を伴わない国際的な政治・軍事競争を許容"],["冷戦","思想・軍備・経済・学術・外交承認競争と緊張緩和を管理"],["世界大戦","世界人口・経済・大陸・文明圏・交易への影響による世界大戦判定"],["戦争終結","降伏・講和・停戦・撤退・政府崩壊・仲裁を分離"],["講和条件","領土・主権・賠償・政治制度・権威・軍備・人権・経済条件を管理"],["戦争成果","軍事・領土・政治・経済・外交・文化・権威・社会的成果を独立評価"],["戦後復興","人口帰還・産業・交通・財政・行政・社会的和解を接続"],["辺境分類","四種類の辺境属性と重複状態を管理"],["地方統治","六種類の実効統治分野と複数統治主体の並存を許容"],["抵抗勢力","正式仕様17の十二種類の非国家主体属性を採用"],["非国家主体","非国家主体の永久ID・指導者・目的・系譜・財政・統治を管理"],["抵抗勢力の支持","住民支持・組織所属・実効支配・政治的正統性を分離"],["辺境経済","地域生産・交易・徴税・寄付・外国支援による独立経済を許容"],["放棄資産","荒廃・放棄された設備・住宅・農地・交通網の再利用を許容"],["抵抗勢力の発展","共同体・政治運動・自治政府・事実上の国家・正式国家への移行を許容"],["勢力間関係","非国家主体間の協力・競争・合併・分裂・和解を許容"],["辺境政策","投資・自治・政治参加・権利保障・交渉・制度改革・強制統治を許容"],["統治負担","国内行政・占領地・辺境化による外交・軍事・財政能力の制約を管理"],["解放戦争","同一解放運動の三度の終結戦争失敗による軍事奪還方針終了を管理"],["権威移転","原初文明の権威所在地移転・再建・将来の平和的帰還を許容"],["外交事件","外国人の被害と法的領有主体・実効統治主体・責任主体を分離"],["外国軍駐留","駐留協定・同意・期間・管轄権・政治的影響力を管理"],["資源安全保障","資源依存・供給途絶・国際競争・共同開発・代替供給を接続"],["文明の存続","国家崩壊と文明崩壊を分離し地方社会による知識・文化保存を許容"],["歴史保存","外交・条約・戦争・軍事組織・抵抗勢力・講和の歴史と系譜を永久保存"],["データ接続","外交・軍事関連の44管理主体・構造と更新責任を共通管理"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-10</caption>
+  <title size="lg">外交・条約・軍事・抵抗勢力</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-10-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / {rules.length}</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-10："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?`全${rules.length}項目を採用し、DS-11 学術・技術・医療・環境の詳細データスキーマ設計に進みましょう。`:"未採用項目を再検討しましょう。"))}>DS-10を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・条約・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・作品・旅行"],["DS-13","歴史・事件・LEGACY"],["DS-14","世界状態・保存・再現性"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i<9?"check-circle":i===9?"circle-dot":"circle"} color={i<9?"success":i===9?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{i<9?"確定":i===9?"確認中":i===10?"次工程":"未確定"}</caption>
+    </row>
+  {/each}
+</box>
+
+今回提案した44管理構造、戦争成果の八評価軸、戦争終結の分類、軍事活動の地域単位での抽象化は、今回の確認を経て正式採用するものです。各シミュレーターの数値や計算式は説明用であり、正式な係数設定や性能検証はまだ行っていません。GitHubおよびゲーム本体も未変更です。
+
+## 次工程 — DS-11
+
+次は学術・技術・医療・環境です。
+
+特に重要なのは、科学技術を単純に時間とともに増加する数値として扱わないことです。
+
+文明が崩壊すれば技術を失い、宗教施設に保存された古代の文献が数百年後の科学革命を引き起こす。疫病によって労働者の社会的地位が向上し、気候変動によって文明の中心地が移動する。
+
+こうした歴史的な非連続性を、CIVITASの世界に組み込んでいきます。

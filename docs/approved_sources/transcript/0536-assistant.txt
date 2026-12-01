@@ -1,0 +1,662 @@
+# CIVITAS — DS-05 人口・民族・階級・言語・帰属意識
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-04 全30項目確定**
+  <spacer/>
+  <caption>詳細設計 5 / 14</caption>
+</row>
+<box height={6} radius="full" background="surface-tertiary"><box height="100%" width="35.71%" radius="full" background="#729bc9"/></box>
+
+今回は、CIVITASの世界を構成する最も基本的な存在である人口を設計します。
+
+国家は滅亡し、王朝は交代し、宗教や思想も変化します。しかし、そこに暮らす人々の歴史は連続しています。
+
+**国家の歴史と住民の歴史を分離し、人口そのものが文明を形成する仕組み**を構築します。
+
+---
+
+## 1. 人口集団の基本構造
+
+一般住民は人口集団（PopulationCohort）として管理し、歴史的に重要な人物はDS-04のPersonとして個別管理します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 320" width="100%">
+    {#each [{x:170,y:25,n:"年齢・性別",c:"#729bc9"},{x:280,y:80,n:"民族・祖先",c:"#b99a54"},{x:280,y:160,n:"言語・文化",c:"#8e7cae"},{x:280,y:240,n:"宗教・思想",c:"#8e7cae"},{x:170,y:295,n:"帰属意識",c:"#ad7972"},{x:60,y:240,n:"階級・職業",c:"#6fa68e"},{x:60,y:160,n:"法的身分",c:"#729bc9"},{x:60,y:80,n:"居住地・資産",c:"#6fa68e"}] as p}
+      <line x1="170" y1="160" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".35"/>
+      <rect x={p.x-48} y={p.y-18} width="96" height="36" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="160" r="47" fill="#729bc9" fillOpacity=".18" stroke="#729bc9" strokeWidth="2"/>
+    <text x="170" y="155" fontSize="16" fontWeight="bold" textAnchor="middle" fill="currentColor">人口集団</text>
+    <text x="170" y="175" fontSize="10" textAnchor="middle" fill="currentColor">Cohort ID</text>
+  </svg>
+</card>
+
+同じ都市に住む住民でも、民族、宗教、言語、階級、法的身分などが異なれば、異なる人口集団として管理できます。
+
+ただし、すべての属性の組み合わせについて無条件に集団を生成すると計算量が膨大になるため、必要に応じて分割・統合する方式を採用します。
+
+## 2. 人口集団のデータスキーマ
+
+### PopulationCohort
+
+| 属性名 | 管理内容 |
+|---|---|
+| `cohortId` | 人口集団の永久ID |
+| `populationCount` | 所属人口 |
+| `ageSexDistribution` | 年齢・性別構成 |
+| `residenceId` | 居住地 |
+| `presenceRelations` | 現在地・滞在先 |
+| `ancestryProfile` | 祖先構成 |
+| `ethnicRelations` | 民族的帰属 |
+| `languageProfile` | 言語能力・使用言語 |
+| `religiousProfile` | 宗教・宗派・信仰強度 |
+| `ideologyProfile` | 思想支持構成 |
+| `classProfile` | 社会階級 |
+| `occupationProfile` | 職業構成 |
+| `legalStatusRelations` | 法的身分 |
+| `identityProfile` | 多層的帰属意識 |
+| `educationProfile` | 教育・識字・技能 |
+| `healthProfile` | 健康・栄養状態 |
+| `assetAccountId` | 集団資産台帳 |
+| `originRelations` | 出身地・移住履歴 |
+| `lineageRelations` | 分割・統合の系譜 |
+
+人口、資産、技能、信仰などの正本は、それぞれの責任システムが管理します。
+
+## 3. 人口集団の分割と統合
+
+<card gap={2}>
+  <svg viewBox="0 0 340 245" width="100%">
+    <rect x="85" y="10" width="170" height="45" rx="6" fill="#729bc9" fillOpacity=".18" stroke="#729bc9"/>
+    <text x="170" y="28" textAnchor="middle" fontSize="12" fill="currentColor">アウレリア系農民</text>
+    <text x="170" y="45" textAnchor="middle" fontSize="13" fill="currentColor">10,000人</text>
+    <path d="M170 55 V85 H60 V110 M170 85 V110 M170 85 H280 V110" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [{x:60,n:"農村残留",p:"7,000人",c:"#6fa68e"},{x:170,n:"都市移住",p:"2,000人",c:"#729bc9"},{x:280,n:"国外移住",p:"1,000人",c:"#b99a54"}] as p}
+      <rect x={p.x-48} y="110" width="96" height="48" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y="129" fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <text x={p.x} y="147" fontSize="12" textAnchor="middle" fill="currentColor">{p.p}</text>
+    {/each}
+    <path d="M170 158 V188" stroke="currentColor" strokeOpacity=".4"/>
+    <rect x="110" y="188" width="120" height="40" rx="5" fill="#8e7cae" fillOpacity=".18" stroke="#8e7cae"/>
+    <text x="170" y="205" fontSize="11" textAnchor="middle" fill="currentColor">労働者・職人へ転換</text>
+    <text x="170" y="220" fontSize="10" textAnchor="middle" fill="currentColor">新たな人口集団</text>
+  </svg>
+  <caption>分割後も元の人口集団との系譜関係を維持します。</caption>
+</card>
+
+分割・統合時には人口だけでなく、資産、年齢構成、技能、免疫状態、文化的属性なども適切に引き継ぎます。
+
+少数民族を計算効率だけを理由に消滅させることはしません。必要に応じて小規模集団を圧縮表現しながら、その存在と属性を保持します。
+
+また、重要人物を人口集団から個別化する際にも、世界人口が増加しないようにします。
+
+---
+
+# 4. 年齢構成と人口動態
+
+正式仕様15で確定した六つの年齢区分を基本表示に採用します。
+
+<card gap={2}>
+  <title>人口ピラミッド</title>
+  <caption>架空の農業国家と工業国家の比較</caption>
+  {@body const [demography,setDemography]=DIL.useState("agrarian")}
+  {@body const ages=["75歳以上","60–74歳","45–59歳","30–44歳","15–29歳","0–14歳"]}
+  {@body const ageData=demography==="agrarian"?[[.8,1.2],[2.5,3.3],[5,5.5],[9,9],[14,13.7],[18.5,17.5]]:[[5,7],[9,10],[11,11],[10,10],[8,8],[5.5,5.5]]}
+  <segmented-control value={demography} onChange={setDemography} options={[{"label":"農業社会","value":"agrarian"},{"label":"工業社会","value":"industrial"}]}/>
+  <row justify="between"><caption>男性</caption><caption>女性</caption></row>
+  <svg viewBox="0 0 340 225" width="100%">
+    {#each ages as a,i}
+      <rect x={132-ageData[i][0]*6.3} y={i*33+5} width={ageData[i][0]*6.3} height="25" rx="2" fill="#729bc9"/>
+      <rect x="208" y={i*33+5} width={ageData[i][1]*6.3} height="25" rx="2" fill="#b99a85"/>
+      <text x="170" y={i*33+21} textAnchor="middle" fontSize="10" fill="currentColor">{a}</text>
+      <text x={128-ageData[i][0]*6.3} y={i*33+21} textAnchor="end" fontSize="9" fill="currentColor">{ageData[i][0]}%</text>
+      <text x={212+ageData[i][1]*6.3} y={i*33+21} fontSize="9" fill="currentColor">{ageData[i][1]}%</text>
+    {/each}
+  </svg>
+  <caption>説明用の仮想人口構成。内部計算ではより細かな年齢区分を使用できる設計とします。</caption>
+</card>
+
+出生率・死亡率は時代によって自動的に決まるのではなく、栄養、医療、衛生、所得、教育、家族制度、住宅事情、戦争、疫病などから変化します。
+
+人口転換も不可逆的なものにはしません。文明崩壊によって平均寿命が低下し、出生率が再び上昇する可能性もあります。
+
+## 5. 人口収支
+
+人口システムには厳密な保存則を適用します。
+
+\[
+P_{t+1}=P_t+B-D+I-E
+\]
+
+| 記号 | 意味 |
+|---|---|
+| P | 人口 |
+| B | 出生 |
+| D | 死亡 |
+| I | 転入 |
+| E | 転出 |
+
+世界全体では、移住による人口の純増減はゼロになります。
+
+戦争による死亡、疫病による死亡、難民化、捕虜化、国外移住を重複して計上しないことも重要です。
+
+## 6. 地域の人口収容能力
+
+人口収容能力を土地面積だけで決定しません。
+
+{@body const capacityNames=["食糧供給","住宅供給","医療・衛生","雇用・所得","交通・物流","水・エネルギー"]}
+{@body const [capacity,setCapacity]=DIL.useState([90,75,65,85,70,95])}
+<card gap={3}>
+  <title>地域の生活基盤モデル</title>
+  {#each capacityNames as n,i}
+    <box gap={1}>
+      <row><label>{n}</label><spacer/>{capacity[i]}</row>
+      <slider min={0} max={100} step={5} value={capacity[i]} onChange={v=>setCapacity(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>総合生活基盤指数</caption>
+      <title size="2xl">{Math.pow(capacity.reduce((a,b)=>a*b,1),1/6).toFixed(1)}</title>
+    </grid-item>
+    <grid-item>
+      <caption>最大の制約要因</caption>
+      <title size="lg">{capacityNames[capacity.indexOf(Math.min(...capacity))]}</title>
+    </grid-item>
+  </grid>
+  <caption>幾何平均による説明用モデルです。実際の人口収容能力や死亡率の算定式ではありません。</caption>
+</card>
+
+食糧を大量に輸入できる商業都市は、農地が少なくても大都市に発展できます。
+
+しかし、戦争や経済制裁によって輸入が途絶えれば、人口維持能力が急速に低下する可能性があります。
+
+---
+
+# 7. 民族の独立管理
+
+民族を国家の別名として扱わず、また、単一の血統によって定義しません。
+
+### EthnicGroup
+
+| 属性名 | 内容 |
+|---|---|
+| `ethnicGroupId` | 民族ID |
+| `originTime` | 民族形成時点 |
+| `originRegionIds` | 形成地域 |
+| `parentGroupIds` | 起源となった民族 |
+| `languageRelations` | 言語との関係 |
+| `cultureRelations` | 文化との関係 |
+| `ancestryRelations` | 祖先との関係 |
+| `homelandClaims` | 祖国・故地の認識 |
+| `historicalMemoryIds` | 歴史的記憶 |
+| `diasporaRelations` | 離散共同体 |
+| `successorGroupIds` | 後継民族 |
+| `status` | 活動・休眠・消滅・復興 |
+
+民族形成には、祖先、言語、文化、歴史的経験、自己認識、社会的承認が関係します。
+
+祖先が同じでも別の民族が形成されることがあり、逆に祖先が異なっていても共通の民族意識が形成されることがあります。
+
+## 8. 民族の融合と分裂
+
+<card gap={2}>
+  <svg viewBox="0 0 340 275" width="100%">
+    {#each [{x:85,n:"アウレリア民族",c:"#729bc9"},{x:255,n:"ノヴァ民族",c:"#b99a54"}] as p}
+      <rect x={p.x-65} y="10" width="130" height="35" rx="5" fill={p.c} fillOpacity=".2" stroke={p.c}/>
+      <text x={p.x} y="32" fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <path d="M85 45 V70 H170 V90 M255 45 V70 H170" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    <rect x="95" y="90" width="150" height="45" rx="5" fill="#6fa68e" fillOpacity=".18" stroke="#6fa68e"/>
+    <text x="170" y="108" fontSize="12" textAnchor="middle" fill="currentColor">共通の生活圏</text>
+    <text x="170" y="124" fontSize="10" textAnchor="middle" fill="currentColor">婚姻・交易・教育・共通言語</text>
+    <path d="M170 135 V160 H60 V185 M170 160 V185 M170 160 H280 V185" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [{x:60,n:"旧民族存続",c:"#729bc9"},{x:170,n:"新民族形成",c:"#6fa68e"},{x:280,n:"旧民族存続",c:"#b99a54"}] as p}
+      <rect x={p.x-48} y="185" width="96" height="40" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y="210" fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="255" fontSize="11" textAnchor="middle" fill="currentColor">複数の民族的帰属が並存することも可能</text>
+  </svg>
+</card>
+
+新民族が形成されたからといって、旧民族が必ず消滅するわけではありません。
+
+また、数百年前に消滅したと考えられていた民族が、歴史書、文学作品、宗教的伝承などを契機として復興する可能性もあります。
+
+その際、実際の祖先との連続性と、新たに形成された民族意識を区別します。
+
+---
+
+## 9. 言語の独立管理
+
+### Language
+
+| 属性名 | 内容 |
+|---|---|
+| `languageId` | 言語ID |
+| `parentLanguageIds` | 起源言語 |
+| `originRegionIds` | 発祥地域 |
+| `linguisticRelations` | 他言語との類似性 |
+| `writingSystemIds` | 使用文字体系 |
+| `standardizationLevel` | 標準化の程度 |
+| `literaryTraditionIds` | 文学的伝統 |
+| `officialUseRelations` | 公用語としての地位 |
+| `status` | 活動・衰退・消滅・復興 |
+
+言語の分裂、融合、方言化、標準語化、共通語化を許容します。
+
+文字体系も言語とは独立管理します。異なる言語が同じ文字を使用したり、一つの言語が複数の文字体系を使用したりすることが可能です。
+
+## 10. 多言語社会
+
+<card gap={2}>
+  <title>ポルト自由都市</title>
+  <caption>架空の国際商業都市における言語使用率</caption>
+  {#each [["ポルト語",72,45],["アウレリア語",58,30],["ノヴァ語",35,20],["古典サクラ語",12,5]] as x}
+    **{x[0]}**
+    <row><caption>使用可能</caption><box flex={1} height={9} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#729bc9"/></box>{x[1]}%</row>
+    <row><caption>第一言語</caption><box flex={1} height={9} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[2]}%`} background="#b99a54"/></box>{x[2]}%</row>
+  {/each}
+  <caption>複数言語を使用できる住民がいるため、使用可能率の合計は100%を超えます。</caption>
+</card>
+
+言語能力には、母語、日常会話、商業利用、学術利用、読み書きなどの違いを持たせます。
+
+言語の普及は、交易、教育、婚姻、宗教、行政、移民、文学、観光などによって進行します。
+
+古典語が日常生活から消滅しても、宗教や学術の言語として存続することも可能です。
+
+---
+
+# 11. 社会階級
+
+正式仕様06で確定した十一種類の基本階級を採用します。
+
+| 社会階級 | 主な社会的基盤 |
+|---|---|
+| 王族 | 王朝・世襲的権威 |
+| 貴族・領主 | 土地・爵位・特権 |
+| 資本家 | 生産資本・金融資産 |
+| 商人 | 商業・交易 |
+| 労働者・職人 | 労働・技能 |
+| 農民 | 農業生産 |
+| 軍人 | 軍事組織 |
+| 聖職者 | 宗教組織・権威 |
+| 知識人 | 学術・教育・文化 |
+| 官僚 | 行政機構 |
+| 無産・困窮層 | 資産・所得の不足 |
+
+社会階級と職業は分離します。
+
+貴族でありながら軍人として活動する人物や、農業を営みながら大きな金融資産を持つ人物も存在できます。
+
+人口統計上の主階級は重複計上しませんが、副次的な階級属性や社会的役割は複数保持できます。
+
+## 12. 人口比率と実効権力
+
+<card gap={2}>
+  <title>ある封建王国の階級構造</title>
+  {#each [["王族",0.1,15],["貴族・領主",1.9,32],["資本家",2,8],["商人",5,10],["労働者・職人",15,4],["農民",55,5],["軍人",4,12],["聖職者",3,8],["知識人",2,2],["官僚",2,3],["無産・困窮層",10,1]] as x}
+    <box gap={1}>
+      **{x[0]}**
+      <row><caption>人口</caption><box flex={1} height={7} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#729bc9"/></box><text size="xs">{x[1]}%</text></row>
+      <row><caption>権力</caption><box flex={1} height={7} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[2]}%`} background="#b99a54"/></box><text size="xs">{x[2]}%</text></row>
+    </box>
+  {/each}
+  <caption>架空の政治的意思決定における権力配分。実際には財政・軍事・立法などの分野別に算定します。</caption>
+</card>
+
+人口の過半数を占める農民が、政治的にはほとんど発言力を持たない社会も成立します。
+
+一方、工業化によって労働者が増加し、労働組合や政党を形成することで、人口構成を変えずに政治的権力を獲得することも可能です。
+
+## 13. 階級間移動
+
+階級は世代を超えて固定されるとは限りません。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 260" width="100%">
+    {#each [{x:60,y:30,n:"農民"},{x:170,y:30,n:"職人"},{x:280,y:30,n:"商人"},{x:60,y:120,n:"軍人"},{x:170,y:120,n:"知識人"},{x:280,y:120,n:"資本家"},{x:60,y:210,n:"貴族"},{x:170,y:210,n:"官僚"},{x:280,y:210,n:"困窮層"}] as p}
+      <rect x={p.x-42} y={p.y-17} width="84" height="34" rx="5" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <g stroke="#6fa68e" strokeWidth="1.6" fill="none">
+      <path d="M102 30 H128 M212 30 H238 M280 47 V103 M60 47 V103 M60 137 V193 M170 47 V103 M170 137 V193"/>
+    </g>
+    <g stroke="#ad7972" strokeWidth="1.6" fill="none" strokeDasharray="4 3">
+      <path d="M280 137 V193 M212 210 H238 M102 210 Q170 255 238 210"/>
+    </g>
+  </svg>
+  <caption>階級移動経路の例。緑は教育・蓄財・職業変化など、赤の破線は失業・没落などによる移動を表します。</caption>
+</card>
+
+教育、経済発展、戦争、革命、財産没収、相続、身分制度の変更などによって階級構造が変化します。
+
+貴族の没落によって旧貴族が知識人や資本家となり、新しい政治思想の担い手になることもあります。
+
+---
+
+# 14. 法的身分と人権
+
+社会階級とは別に、正式仕様12-Cの九種類の法的身分を管理します。
+
+| 法的身分 | 管理内容 |
+|---|---|
+| 完全市民 | 完全な市民権 |
+| 制限市民 | 一部の権利を制限 |
+| 外国人 | 外国籍・滞在資格 |
+| 農奴 | 土地・領主への従属 |
+| 債務隷属者 | 債務による自由の制約 |
+| 契約労働者 | 契約に基づく労働 |
+| 戦争捕虜 | 戦争による拘束 |
+| 奴隷 | 強制的な隷属状態 |
+| 解放民 | 隷属から解放された人々 |
+
+法的身分は重複可能ですが、矛盾する身分や権利関係については制度上の整合性を検証します。
+
+## 15. 法律上の権利と実際の権利
+
+<card gap={2}>
+  <title>解放民の権利状況</title>
+  <caption>奴隷制廃止から20年後の架空社会</caption>
+  {#each [["人身の自由",100,90],["移動",100,85],["財産",100,65],["職業選択",100,60],["婚姻・家族",100,85],["教育",90,40],["信仰",100,95],["言論・結社",80,45],["司法",100,50],["政治参加",60,15]] as x}
+    <box gap={1}>
+      **{x[0]}**
+      <row><caption>法的</caption><box flex={1} height={7} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#729bc9"/></box>{x[1]}</row>
+      <row><caption>実際</caption><box flex={1} height={7} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[2]}%`} background="#b99a54"/></box>{x[2]}</row>
+    </box>
+  {/each}
+</card>
+
+奴隷制が法的に廃止されても、教育、財産形成、政治参加などの格差が長期間残る可能性があります。
+
+反対に、地方自治体や宗教共同体が中央政府より先に権利を保障する場合もあります。
+
+こうした法制度と社会の実態の乖離を、政治運動、人口移動、社会統合、歴史的記憶へ接続します。
+
+---
+
+# 16. 多層的な帰属意識
+
+CIVITASでは、一人の人間が複数の共同体に同時に帰属できるようにします。
+
+正式仕様12-Bで採用した十一種類の帰属意識を維持します。
+
+{@body const identities=["祖先・民族","言語","宗教","都市","地域","社会階級","王朝","国家","政治共同体","文明","思想"]}
+{@body const [identityEra,setIdentityEra]=DIL.useState("early")}
+{@body const identityValues=identityEra==="early"?[95,85,80,85,90,45,75,25,10,40,15]:identityEra==="union"?[85,85,75,80,85,55,45,65,75,70,40]:[80,85,65,75,75,60,20,90,95,85,55]}
+<card gap={3}>
+  <title>統合国家における帰属意識の変化</title>
+  <segmented-control value={identityEra} onChange={setIdentityEra} options={[{"label":"統合前","value":"early"},{"label":"統合50年","value":"union"},{"label":"統合150年","value":"late"}]}/>
+  {#each identities as n,i}
+    <box gap={1}>
+      <row><text size="sm">{n}</text><spacer/>{identityValues[i]}</row>
+      <box height={9} radius="sm" background="surface-tertiary"><box height="100%" width={`${identityValues[i]}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>架空の統合成功例。各指標は独立しており、合計100にはなりません。統合年数による固定的な変化を意味しません。</caption>
+</card>
+
+民族への帰属意識を失うことなく、新しい国家や連邦への帰属意識を獲得できます。
+
+これは多民族帝国や連邦国家の安定性を表現する上で、非常に重要な仕組みです。
+
+## 17. 帰属意識の形成
+
+帰属意識の形成には、正式仕様12-Bの十二要因を接続します。
+
+| 形成要因 | 主な影響 |
+|---|---|
+| 世代交代 | 新しい社会環境への適応 |
+| 異民族間婚姻 | 家族・文化的関係 |
+| 共通言語 | 意思疎通 |
+| 共通教育 | 知識・歴史認識 |
+| 共通市場 | 経済的共同体 |
+| 国内人口移動 | 地域間交流 |
+| 共同防衛・解放戦争 | 共通の歴史的経験 |
+| 政治参加 | 政治共同体への帰属 |
+| 法的平等 | 社会的信頼 |
+| 共通の繁栄 | 経済的連帯 |
+| 文化・芸術 | 共通の文化的象徴 |
+| 国旗・祭典・記念日 | 集団的記憶 |
+
+旅行や巡礼も、文化的理解や帰属意識の変化に接続します。
+
+一方で、差別、迫害、経済格差、政治的排除などによって、形成された共通意識が再び弱まる可能性もあります。
+
+---
+
+# 18. 人口移動の詳細管理
+
+正式仕様15で確定した十種類の人口移動を採用します。
+
+<grid columns={2} gap={2}>
+  {#each [["briefcase","経済移民"],["sprout","開拓移民"],["graduation-cap","学術移民"],["church","宗教移民"],["flag","政治亡命"],["shield-alert","戦争難民"],["cloud-rain","環境難民"],["users","強制移民"],["lock","捕虜・奴隷移送"],["house","帰還移民"]] as x}
+    <grid-item>
+      <row border radius="md" padding={2} align="center">
+        <icon name={x[0]} color="secondary" size="lg"/>
+        <text size="sm">{x[1]}</text>
+      </row>
+    </grid-item>
+  {/each}
+</grid>
+
+### MigrationFlow
+
+| 属性名 | 内容 |
+|---|---|
+| `migrationId` | 移動ID |
+| `sourceCohortIds` | 移動元人口集団 |
+| `originLocationId` | 出発地 |
+| `destinationId` | 目的地 |
+| `routeId` | 移動経路 |
+| `departureTime` | 出発時点 |
+| `arrivalTime` | 到着時点 |
+| `populationCount` | 移動人口 |
+| `motivationProfile` | 複数の移動理由 |
+| `voluntariness` | 自発性・強制性 |
+| `assetTransferIds` | 移転資産 |
+| `legalStatusChanges` | 法的身分の変化 |
+| `relatedEventIds` | 戦争・災害などの原因 |
+
+移動中の人口も世界人口に含めます。移動経路上での出生・死亡・感染・目的地変更なども処理できる構造とします。
+
+## 19. 移住と旅行の区別
+
+| 属性 | 移住 | 旅行 |
+|---|---|---|
+| 居住地 | 原則変更 | 原則維持 |
+| 現在地 | 変更 | 一時的に変更 |
+| 資産 | 一部移転 | 主に消費支出 |
+| 雇用 | 変更可能 | 原則維持 |
+| 帰属意識 | 長期的に変化 | 交流によって変化 |
+| 人口統計 | 居住人口が変化 | 滞在人口が変化 |
+| 感染症 | 伝播する | 伝播する |
+
+旅行者が訪問先を気に入り、そのまま移住することも可能です。
+
+居住人口と滞在人口を区別することで、観光都市の一時的な人口増加、交通需要、感染症の拡大を整合的に表現できます。
+
+---
+
+## 20. 移民の受入能力と社会統合
+
+移民が流入しただけで、民族対立が自動的に発生するような設計にはしません。
+
+{@body const integrationNames=["経済・雇用","言語","政治参加","法的権利","文化的交流","共同体への帰属"]}
+{@body const [integration,setIntegration]=DIL.useState([85,70,30,65,80,45])}
+<card gap={3}>
+  <title>移民共同体の社会統合</title>
+  {#each integrationNames as n,i}
+    <box gap={1}>
+      <row><label>{n}</label><spacer/>{integration[i]}</row>
+      <slider min={0} max={100} step={5} value={integration[i]} onChange={v=>setIntegration(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>統合状況の特徴</caption>
+  **{integrationNames[integration.indexOf(Math.max(...integration))]}の統合が最も進んでいます。**
+  <text size="sm">{integrationNames[integration.indexOf(Math.min(...integration))]}については相対的に統合が進んでいません。</text>
+  <caption>説明用プロファイル。各指標から紛争発生を直接判定するものではありません。</caption>
+</card>
+
+経済的に成功した移民共同体が、政治的には排除されている社会も存在できます。
+
+また、文化的な独自性を維持しながら、政治的・経済的に十分統合された多文化社会も成立します。
+
+**社会統合と文化的同化を別の現象として管理します。**
+
+## 21. 離散民族と祖国
+
+離散共同体（DiasporaCommunity）を独立管理します。
+
+管理対象は、居住国、出身地域、民族意識、宗教、送金、交易ネットワーク、祖国との交流、政治運動、帰還希望などです。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 250" width="100%">
+    {#each [{x:65,y:45,n:"北方共同体"},{x:275,y:45,n:"東方共同体"},{x:65,y:205,n:"西方共同体"},{x:275,y:205,n:"南方共同体"}] as p}
+      <path d={`M${p.x} ${p.y} L170 125`} stroke="#729bc9" strokeOpacity=".7" strokeWidth="2" strokeDasharray="5 3"/>
+      <rect x={p.x-52} y={p.y-18} width="104" height="36" rx="5" fill="#729bc9" fillOpacity=".18" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="125" r="44" fill="#b99a54" fillOpacity=".2" stroke="#b99a54" strokeWidth="2"/>
+    <text x="170" y="120" fontSize="13" textAnchor="middle" fill="currentColor">歴史的祖国</text>
+    <text x="170" y="137" fontSize="10" textAnchor="middle" fill="currentColor">旧国家・故地</text>
+  </svg>
+  <caption>国外に分散した共同体が、送金・文化・宗教・交易を通じて関係を維持する構造。</caption>
+</card>
+
+離散民族は領土を保有していなくても、経済的・文化的・政治的影響力を持つことができます。
+
+数世代後、国外で発展した共同体が祖国の復興を支援する可能性もあります。
+
+ただし、歴史的祖国への帰属意識は、現在の領有権や住民の意思を自動的に上回るものではありません。
+
+---
+
+# 22. 人口・文化の長期的変化
+
+例えば、次のような歴史を自然発生させることができます。
+
+<card gap={2}>
+  <title>架空の文明史 — ポルト人の誕生</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **120年　商業都市の発展**
+
+      アウレリア人とノヴァ人が交易のために集住する。
+    </list-item>
+    <list-item>
+      **185年　共通商業語の成立**
+
+      異なる言語を話す商人たちの間で共通語が発達する。
+    </list-item>
+    <list-item>
+      **260年　自治都市の成立**
+
+      民族にかかわらず一定の市民権が認められる。
+    </list-item>
+    <list-item>
+      **340年　共同防衛戦争**
+
+      住民が外部勢力に対して共同で都市を防衛する。
+    </list-item>
+    <list-item>
+      **420年　ポルト人意識の形成**
+
+      都市への帰属意識が、新しい民族的自己認識へと発展する。
+    </list-item>
+    <list-item>
+      **680年　海外離散共同体の発展**
+
+      ポルト人の商業ネットワークが複数の大陸に拡大する。
+    </list-item>
+    <list-item>
+      **910年　祖国の占領**
+
+      国外共同体が旧都市の文化保存と復興運動を支援する。
+    </list-item>
+  </list>
+</card>
+
+ここでポルト人は、ゲーム開始時に用意された民族ではありません。
+
+数百年にわたる人口移動、交易、言語形成、政治参加、共同の歴史的経験によって誕生した民族です。
+
+---
+
+## 23. 管理主体と更新責任
+
+| データ主体・構造 | 更新責任 |
+|---|---|
+| `PopulationCohort` | 人口 |
+| `DemographicProfile` | 人口動態 |
+| `HouseholdProfile` | 家族・人口 |
+| `EthnicGroup` | 民族 |
+| `AncestryProfile` | 人口・系譜 |
+| `EthnicAffiliation` | 民族的帰属 |
+| `Language` | 言語 |
+| `WritingSystem` | 文字・文化 |
+| `LanguageUsage` | 言語普及 |
+| `SocialClass` | 社会階級 |
+| `Occupation` | 労働・産業 |
+| `ClassMembership` | 階級所属 |
+| `LegalStatus` | 法制度 |
+| `RightsProfile` | 人権・法制度 |
+| `IdentityAffiliation` | 帰属意識 |
+| `MigrationFlow` | 人口移動 |
+| `TemporaryPresence` | 旅行・一時滞在 |
+| `DiasporaCommunity` | 離散共同体 |
+| `IntegrationProfile` | 社会統合 |
+| `PopulationLineage` | 集団の分割・統合履歴 |
+| `PopulationBalance` | 人口収支・検証 |
+
+以上の21種類の管理主体・構造を接続します。数値プロファイルや集計構造については、必ずしも独立した永久IDを必要としません。
+
+---
+
+# DS-05 正式選択
+
+{@body const rules=[["人口集団","一般住民を属性別人口集団として管理"],["重要人物との接続","個別人物と人口集団の二重計上を防止"],["人口基本データ","年齢・性別・居住地・民族・宗教・階級・技能・資産などを接続"],["集団分割統合","人口・資産・属性・系譜を維持した分割統合を許容"],["少数集団","計算効率化による少数民族・少数宗教の恣意的消滅を防止"],["人口動態","六年齢区分を基本表示とし出生・死亡・世代交代を管理"],["人口転換","医療・栄養・教育・経済・社会制度による可逆的な人口転換"],["人口収支","出生・死亡・移動による人口保存則を厳密に管理"],["人口収容能力","食糧・住宅・医療・雇用・物流・水資源などによる人口維持能力"],["民族管理","民族を国家・祖先・言語・文化とは独立した永久IDで管理"],["民族形成","祖先・言語・文化・歴史・自己認識・社会的承認による民族形成"],["民族系譜","民族の融合・分裂・消滅・復興と複数の起源を管理"],["言語管理","言語の永久ID・起源・分裂・融合・標準化・復興を管理"],["文字体系","文字体系を言語とは独立管理"],["多言語社会","母語・使用言語・公用語・識字・言語能力を分離"],["社会階級","正式仕様06の十一種類の社会階級を管理"],["職業と階級","職業・主階級・副次的社会属性を分離"],["階級権力","人口比率・資産・軍事力・政治的実効権力を独立管理"],["階級移動","教育・蓄財・相続・失業・革命などによる階級移動"],["法的身分","九種類の法的身分と重複・状態遷移を管理"],["人権","十種類の権利について法律上の保障と実際の享受を分離"],["帰属意識","十一種類の多層的帰属意識を独立管理"],["帰属形成","正式仕様12-Bの十二要因と旅行・交流による帰属意識の変化"],["人口移動","十種類の人口移動と複数の移動理由を管理"],["移動経路","移動人口・経路・移動中の状態・資産・法的身分を管理"],["旅行と移住","居住人口・滞在人口・移動中人口を区別"],["社会統合","経済・言語・政治・法的権利・文化・帰属意識の六分野を管理"],["多文化共存","社会統合と文化的同化を分離し文化的独自性の維持を許容"],["離散共同体","国外共同体・送金・交易・文化保存・政治運動・帰還を管理"],["祖国認識","歴史的祖国・領有権・法的権利・現在の住民意思を分離"],["歴史保存","人口集団・民族・言語・階級・帰属意識の歴史と系譜を保存"],["データ接続","人口関連の21管理主体・構造と更新責任を共通管理"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-05</caption>
+  <title size="lg">人口・民族・階級・言語・帰属意識</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-05-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / 32</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-05："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全32項目を採用し、DS-06 思想・政党・派閥・議会の詳細データスキーマ設計に進みましょう。":"未採用項目を再検討しましょう。"))}>DS-05を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・作品・旅行"],["DS-13","歴史・事件・LEGACY"],["DS-14","世界状態・保存・再現性"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i<4?"check-circle":i===4?"circle-dot":"circle"} color={i<4?"success":i===4?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{i<4?"確定":i===4?"確認中":i===5?"次工程":"未確定"}</caption>
+    </row>
+  {/each}
+</box>
+
+今回の21管理主体への分類、属性名、生活基盤の評価方法、言語能力の詳細区分は新たな設計提案です。人口集団の圧縮精度、出生率・死亡率、民族形成条件、社会統合速度、具体的な計算負荷についてはPhase 3で検証します。GitHubへの保存・実装・動作試験はまだ行っていません。
+
+今回の設計で特に面白いのは、**文明が新しい人々を生み出し、その人々がまた新しい文明を生み出す循環**です。
+
+帝国が成立することで新しい国民意識が形成され、帝国が滅亡した後もその意識が残り、数百年後に再統一運動が始まる。
+
+国家の統合と分裂が、単なる地図上の色の変化ではなく、人々の意識と歴史的記憶の変化を伴うようになります。

@@ -1,0 +1,430 @@
+IM-01の全44項目を正式採用します。
+
+# CIVITAS IM-02
+## 時間管理・実行スケジューラー
+
+今回の設計は、CIVITASの長期シミュレーションを成立させる極めて重要な部分です。
+
+感染症は数日で拡大し、金融市場は短期間で変動する一方、民族形成や宗教の普及、文明の興亡には数十年から数百年を要します。
+
+これらを同一の時間刻みで計算するのではなく、**一つの世界時間の上で、異なる速度で動く複数の時計を管理する仕組み**を採用します。
+
+---
+
+## 1. 世界時間の統一
+
+CIVITASでは、世界全体に共通する仮想時間を設定します。
+
+| 時間単位 | 初期設計 |
+|---|---|
+| 基本時間単位 | 1日 |
+| 1週間 | 7日 |
+| 1か月 | 30日 |
+| 1四半期 | 90日 |
+| 1年 | 360日 |
+| 世代 | 約25〜30年 |
+| 世界時間の上限 | 設けない |
+
+内部時間は整数の日数で管理し、必要なモデルのみ日未満の内部計算を許容します。
+
+360日暦を採用する理由は、月・四半期・年の境界を整合させ、長期計算を単純化するためです。これは実際の地球の暦を再現するものではなく、CIVITAS独自の暦としての提案です。
+
+ゲーム内の暦と、プレイヤーが操作している現実の時間は完全に分離します。
+
+## 2. 多重時間刻み方式
+
+<box border radius="lg" padding={3} gap={3}>
+  <title>各モデルが持つ時間尺度</title>
+  <svg viewBox="0 0 340 280" width="100%">
+    {#each ["日","週","月","四半期","年","10年","100年"] as t,i}
+      <text x={105+i*36} y="17" fontSize="9" fill="currentColor" textAnchor="middle">{t}</text>
+      <line x1={105+i*36} x2={105+i*36} y1="27" y2="265" stroke="currentColor" strokeOpacity=".12" strokeDasharray="3 3"/>
+    {/each}
+    {#each [{n:"感染症",a:0,b:3,c:"#b68b83"},{n:"戦争・災害",a:0,b:4,c:"#b68b83"},{n:"金融・物流",a:0,b:4,c:"#b89b63"},{n:"農業・産業",a:2,b:4,c:"#b89b63"},{n:"人口動態",a:3,b:4,c:"#729d91"},{n:"政治・外交",a:2,b:5,c:"#7896b5"},{n:"科学・技術",a:2,b:5,c:"#7896b5"},{n:"思想・宗教",a:3,b:6,c:"#9b83b8"},{n:"民族・文化",a:3,b:6,c:"#9b83b8"},{n:"文明・歴史",a:4,b:6,c:"#929292"}] as p,i}
+      <text x="3" y={43+i*23} fontSize="11" fill="currentColor">{p.n}</text>
+      <rect x={99+p.a*36} y={31+i*23} width={(p.b-p.a)*36+12} height="15" rx="4" fill={p.c} fillOpacity=".8"/>
+    {/each}
+  </svg>
+  <caption>主な計算・変化の時間尺度を示した概念図。実際の更新間隔は処理項目ごとに設定します。</caption>
+</box>
+
+例えば宗教モデル全体を年に一度だけ実行するのではなく、宗教財政は毎月、信仰人口の変化は四半期ごと、宗教改革は年単位で評価するように分割します。
+
+## 3. 18モデルの標準更新間隔
+
+以下を初期設定とします。
+
+| モデル | 主な更新間隔 | 即時処理の例 |
+|---|---|---|
+| SM-01 共通数理 | 各計算時 | 整合性違反 |
+| SM-02 地理・交通 | 月・年 | 地形変化 |
+| SM-03 人口・民族 | 四半期・年 | 死亡・難民 |
+| SM-04 食糧・農業 | 月・季節 | 食糧危機 |
+| SM-05 実体経済 | 月 | 設備破壊 |
+| SM-06 金融・財政 | 日・月・年 | 債務不履行 |
+| SM-07 国家・統治 | 月・四半期 | 政府崩壊 |
+| SM-08 思想・政党 | 四半期・年 | 選挙・革命 |
+| SM-09 宗教 | 四半期・年 | 宗教指導者死亡 |
+| SM-10 人物・王朝 | 年・事件時 | 王位継承 |
+| SM-11 国家統合 | 四半期・年 | 独立・統合 |
+| SM-12 外交 | 月・四半期 | 外交危機 |
+| SM-13 戦争 | 日・週・月 | 開戦・停戦 |
+| SM-14 辺境 | 月・四半期 | 統治崩壊 |
+| SM-15 科学・医療 | 日・月・年 | 感染症流行 |
+| SM-16 環境・災害 | 日・月・年 | 自然災害 |
+| SM-17 文化・観光 | 月・四半期・年 | 文化財破壊 |
+| SM-18 歴史 | 事件時・年 | LEGACY成立 |
+
+ここで重要なのは、定期更新を待つ必要がない事件を別途処理することです。
+
+王が1月に死亡した場合、12月の人物モデル更新まで王位が空席になるような不自然な処理は行いません。
+
+---
+
+## 4. 四種類のスケジューラー
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"Periodic Scheduler",j:"定期実行",d:"人口、農業、経済、教育など",i:"calendar-days"},{n:"Event Scheduler",j:"事件駆動実行",d:"死亡、革命、開戦、災害、国家成立など",i:"zap"},{n:"Adaptive Scheduler",j:"適応型実行",d:"感染症、金融危機、急速な環境変化など",i:"activity"},{n:"Historical Scheduler",j:"歴史評価実行",d:"黄金時代、LEGACY、時代区分、歴史再評価など",i:"book-open"}] as p}
+    <row align="start">
+      <box background="surface" radius="md" size="44px" align="center" justify="center"><icon name={p.i} size="xl"/></box>
+      <box flex={1} gap=1>
+        **{p.j}**
+        <caption>{p.n}</caption>
+        <text size="sm">{p.d}</text>
+      </box>
+    </row>
+    {#if p.i!=="book-open"}<divider/>{/if}
+  {/each}
+</box>
+
+四つのスケジューラーは共通の世界時間を参照し、次に処理すべき時刻を統合エンジンへ登録します。
+
+何も起きない期間については、安全に省略できる計算だけを省略します。
+
+## 5. 適応型時間刻み
+
+平穏な時代と危機の時代で、必要な計算頻度は異なります。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>平時と危機における計算密度</title>
+  <svg viewBox="0 0 340 175" width="100%">
+    <rect x="135" y="20" width="112" height="115" fill="#b68b83" fillOpacity=".10" rx="4"/>
+    <text x="70" y="13" fontSize="10" fill="currentColor" textAnchor="middle">平時</text>
+    <text x="191" y="13" fontSize="10" fill="#b68b83" textAnchor="middle">危機発生</text>
+    <text x="290" y="13" fontSize="10" fill="currentColor" textAnchor="middle">回復期</text>
+    <path d="M15 109 L45 108 L75 110 L105 105 L130 103 L145 85 L155 48 L169 29 L183 44 L195 60 L209 78 L225 90 L247 101 L275 107 L325 109" fill="none" stroke="#b68b83" strokeWidth="2.5" strokeLinejoin="round"/>
+    <line x1="15" y1="135" x2="325" y2="135" stroke="currentColor" strokeOpacity=".5"/>
+    {#each [15,55,95,135,142,149,156,163,170,177,184,191,198,205,212,219,226,237,250,270,295,325] as x}
+      <line x1={x} y1="130" x2={x} y2="141" stroke="#7896b5" strokeWidth="2"/>
+    {/each}
+    <text x="170" y="158" textAnchor="middle" fontSize="10" fill="currentColor">時間経過・各目盛りは計算時点</text>
+  </svg>
+  <caption>概念図：危機の発生に応じて計算間隔を短縮し、安定後に通常間隔へ戻します。</caption>
+</box>
+
+適応型計算の対象は、感染症、戦争、金融危機、飢饉、大規模移民、災害、政治危機などです。
+
+ただし、計算間隔を短くしたこと自体が、事件の発生確率を高めてはなりません。
+
+---
+
+## 6. 時間刻みと確率の整合性
+
+年間発生確率10％の事件を考えます。
+
+月ごとに10％の確率で判定すると、年間発生確率は約71.8％になってしまいます。
+
+そこで、SM-01で採用したハザード率による時間補正を使用します。
+
+\[
+p(\Delta t)=1-e^{-\lambda\Delta t}
+\]
+
+年間確率を \(P\) とすると、
+
+\[
+\lambda=-\ln(1-P)
+\]
+
+です。
+
+{@body const [annual,setAnnual]=DIL.useState(10)}
+{@body const [interval,setInterval]=DIL.useState("12")}
+{@body const steps=Number(interval)}
+{@body const corrected=1-Math.pow(1-annual/100,1/steps)}
+<card gap={3}>
+  <title>時間刻みと事件発生確率</title>
+  <row><label>年間発生確率</label><spacer/><title size="xl">{annual}%</title></row>
+  <slider min={1} max={95} step={1} value={annual} onChange={setAnnual}/>
+  <segmented-control value={interval} onChange={setInterval} options={[{label:"年",value:"1"},{label:"四半期",value:"4"},{label:"月",value:"12"},{label:"日",value:"360"}]}/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>1回の正しい判定確率</caption>
+      <title size="2xl" color="success">{(corrected*100).toFixed(3)}%</title>
+    </grid-item>
+    <grid-item>
+      <caption>年間判定回数</caption>
+      <title size="2xl">{steps}回</title>
+    </grid-item>
+  </grid>
+  <divider/>
+  {#each [{n:"時間補正あり",v:annual,c:"#729d91"},{n:"時間補正なし",v:100*(1-Math.pow(1-annual/100,steps)),c:"#b68b83"}] as p}
+    <box gap={1}>
+      <row><text>{p.n}</text><spacer/><text weight="medium" tabularNums={true}>{p.v.toFixed(2)}%</text></row>
+      <box height="16px" radius="sm" background="surface-tertiary"><box height="100%" width={`${p.v}%`} background={p.c} radius="sm"/></box>
+    </box>
+  {/each}
+  <caption>一定ハザードを仮定した年間発生確率の比較です。</caption>
+</card>
+
+なお、確率補正だけでは同じシードから完全に同じ歴史が生成される保証にはなりません。
+
+そのため、確率的事件には累積ハザードと固定乱数閾値を使用する方式も採用候補とします。詳細はIM-06で設計します。
+
+## 7. 一回の統合処理サイクル
+
+IM-01のREAD・PROPOSE・COMMITを、時間管理に接続します。
+
+<box border radius="lg" padding={3} gap={1}>
+  {#each [{n:"01",t:"次回実行時刻の決定",d:"全スケジューラーから最も早い処理時刻を選択"},{n:"02",t:"世界状態の確定",d:"参照用スナップショットを準備"},{n:"03",t:"対象モデルの実行",d:"同一処理段階のモデルが状態を参照"},{n:"04",t:"更新・資源要求の収集",d:"人口・財政・物資・制度変更など"},{n:"05",t:"競合解決",d:"資源制約・優先順位・同時競合を評価"},{n:"06",t:"整合性検証",d:"人口保存・資源保存・金融台帳など"},{n:"07",t:"状態変更確定",d:"原子的なCOMMIT処理"},{n:"08",t:"事件通知・追加処理",d:"継承・外交反応・歴史記録など"},{n:"09",t:"次回処理予約",d:"各モデルの次回更新時刻を登録"}] as p,i}
+    <row align="start">
+      <box background="surface" radius="md" size="36px" align="center" justify="center"><text color="secondary" weight="medium">{p.n}</text></box>
+      <box flex={1} gap=1>**{p.t}**<caption>{p.d}</caption></box>
+    </row>
+    {#if i<8}<box padding={{left:3}}><icon name="arrow-down" color="secondary" size="sm"/></box>{/if}
+  {/each}
+</box>
+
+同一時刻に複数の事件が発生した場合は、依存関係に基づく処理段階を設けます。
+
+同じ時刻の事件でも、原因と結果の順序を内部的に識別します。
+
+---
+
+## 8. 事件連鎖と時間遅延
+
+例えば、ある地域で大地震が発生した場合を考えます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <caption>仮想的な災害後の歴史展開</caption>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **発生当日**
+
+      地震発生、建物損壊、人的被害、交通遮断。
+    </list-item>
+    <list-item>
+      **数日〜数週間**
+
+      医療逼迫、物流不足、避難、緊急財政支出。
+    </list-item>
+    <list-item>
+      **数か月**
+
+      産業停滞、税収減少、人口流出、外国援助。
+    </list-item>
+    <list-item>
+      **数年**
+
+      復興、産業移転、地方自治拡大、政治制度変化の可能性。
+    </list-item>
+    <list-item>
+      **数十年〜数百年**
+
+      災害の伝承、記念文化、宗教的解釈、歴史的再評価。
+    </list-item>
+  </list>
+</box>
+
+これらすべてを地震発生時に一括確定することは禁止します。
+
+それぞれの時点における人口、経済、行政、社会環境によって、その後の結果を決定します。
+
+### 事件の無限連鎖防止
+
+同一時刻に革命、国家分裂、外交危機、戦争などが互いを誘発し続ける可能性があります。
+
+そのため、同一事件の重複処理を防止し、処理済みイベントIDを管理します。
+
+さらに、同一時刻の処理回数に技術的な安全制限を設けます。制限到達時には計算を停止して診断情報を保存し、事件を勝手に削除しません。
+
+これは歴史事件数への上限ではなく、プログラムの異常動作を検出するための仕組みです。
+
+---
+
+## 9. 一括実行と逐次実行の同一性
+
+CIVITASの重要な品質基準とします。
+
+<box border radius="lg" padding={3} gap={3}>
+  <box background="surface" radius="md" padding={2} align="center">
+    **同一初期世界**
+    <caption>同一シード・係数・バージョン・介入履歴</caption>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={2} align="center" gap={2}>
+        **逐次実行**
+        {#each ["+1年","+1年","+1年","…","+1年"] as s}
+          <box background="surface" radius="sm" padding={1} width="100%" align="center"><text size="sm">{s}</text></box>
+        {/each}
+        <caption>10,000回</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center" gap={2}>
+        **一括実行**
+        <box background="surface" radius="sm" height="160px" width="100%" align="center" justify="center"><title size="xl">+10,000年</title></box>
+        <caption>1回の操作</caption>
+      </box>
+    </grid-item>
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/><spacer/><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={3} align="center">
+    <icon name="equal" size="2xl" color="success"/>
+    **同一の最終世界状態・歴史記録**
+    <caption>正規化された世界状態ハッシュによる検証</caption>
+  </box>
+</box>
+
+一括実行は、世界の変化を省略した簡易計算ではありません。
+
+内部では同じスケジューラー、同じ乱数処理、同じモデルを実行し、画面描画や不要な中間集計だけを省略します。
+
+操作速度によって歴史が変わることを禁止します。
+
+## 10. プレイヤーの時間操作
+
+従来のCIVITASの時間操作を継承し、次の構成にします。
+
+{@body const [yearStep,setYearStep]=DIL.useState("100")}
+{@body const [speed,setSpeed]=DIL.useState("4")}
+{@body const [autoStop,setAutoStop]=DIL.useState(false)}
+<card gap={3}>
+  <caption>CIVITAS — TIME CONTROL 設計プレビュー</caption>
+  <row align="center">
+    <box flex={1} gap=0><caption>WORLD YEAR</caption><title size="2xl" tabularNums={true}>1248</title></box>
+    <icon name="pause-circle" size="3xl" color="secondary"/>
+  </row>
+  <label>自動進行速度</label>
+  <segmented-control value={speed} onChange={setSpeed} options={[{label:"×1",value:"1"},{label:"×2",value:"2"},{label:"×4",value:"4"},{label:"×8",value:"8"},{label:"×16",value:"16"}]}/>
+  <label>一括実行年数</label>
+  <radio-group direction="col" value={yearStep} onChange={setYearStep}>
+    {#each ["1","10","100","1000","10000"] as n}
+      <radio value={n}>+{Number(n).toLocaleString("ja-JP")}年</radio>
+    {/each}
+  </radio-group>
+  <divider/>
+  <checkbox checked={autoStop} onChange={setAutoStop}>重大事件発生時に自動停止</checkbox>
+  <box background="surface" radius="md" padding={3} gap={1}>
+    <caption>設定上の実行終了予定</caption>
+    <title size="xl">{(1248+Number(yearStep)).toLocaleString("ja-JP")}年</title>
+    <caption>{autoStop?"重大事件による途中停止あり":"重大事件による途中停止なし"}</caption>
+  </box>
+  <caption>操作設定のプレビューです。実際の世界計算はまだ接続していません。</caption>
+</card>
+
+一括実行中も、途中停止、進捗確認、重大事件の確認、チェックポイント保存を可能にします。
+
+## 11. 計算時間と描画時間の分離
+
+世界計算はWeb Workerで実行し、画面描画とは独立させる設計を採用します。
+
+| 処理 | 実行方式 |
+|---|---|
+| 世界シミュレーション | Web Worker |
+| 地図描画 | メインスレッド |
+| UI操作 | メインスレッド |
+| 歴史集計 | バックグラウンド処理 |
+| 自動保存 | 確定状態の非同期保存 |
+| 進捗表示 | 定期的な状態通知 |
+
+これにより、10000年の計算中でも、可能な限り停止ボタンや画面操作が機能するようにします。
+
+以前のCIVITASで生じた画面操作不能やヘッドラインによる画面の上下動も、回帰試験の対象に含めます。
+
+## 12. 時間管理の初期係数
+
+| パラメーター | 初期案 |
+|---|---:|
+| 世界暦 | 360日／年 |
+| 経済標準更新 | 30日 |
+| 人口標準更新 | 90日 |
+| 感染症標準更新 | 1日 |
+| 人物・制度長期評価 | 360日 |
+| 世界統計保存 | 1年 |
+| 国家統計保存 | 10年 |
+| 地域統計保存 | 10〜50年 |
+| 完全チェックポイント | 100年 |
+| 長期歴史再評価 | 10年 |
+| 重大事件自動停止 | 初期OFF |
+
+完全チェックポイントの間隔は保存容量と復元性能を測定した後に調整します。
+
+歴史イベント自体は発生時に記録し、統計保存間隔によって消失させません。
+
+---
+
+# IM-02 正式仕様選択
+
+{@body const groups=[
+["A 世界時間",["世界時間統一=全モデル共通の仮想世界時間","整数時間=整数日数による内部時間管理","世界暦=360日暦を初期設定","内部時間細分化=必要なモデルの日未満計算を許容","現実時間分離=世界時間と現実時間を分離","時間無上限=世界時間の固定上限を禁止","暦表示分離=内部時間と表示用暦を分離"]],
+["B 多重時間刻み",["多重時間刻み=モデル別・処理別更新間隔","モデル内時間分離=同一モデル内の異なる更新間隔","定期実行=定期スケジューラー","事件駆動=事件駆動スケジューラー","適応型実行=適応型スケジューラー","歴史評価実行=歴史評価スケジューラー","共通時刻管理=全スケジューラーの共通時間参照","次回実行予約=処理別の次回実行時刻管理","空白期間処理=整合性を維持した不要計算の省略"]],
+["C 適応型計算",["危機検出=感染症・戦争・金融危機などの状態変化検出","時間刻み短縮=急速な状態変化に応じた計算間隔短縮","時間刻み回復=安定後の通常計算間隔復帰","適応型非強制性=計算頻度による事件発生の強制を禁止","確率時間補正=ハザード率による発生確率補正","累積ハザード=時間分割に依存しない確率的事件管理","適応型決定論=同一条件による適応型計算の再現性"]],
+["D 統合処理",["処理サイクル=九段階の統合処理サイクル","時刻選択=最も早い予約時刻の選択","状態参照=処理段階ごとの共通スナップショット","対象モデル選択=実行時刻に到達したモデルの選択","提案収集=更新提案と資源要求の収集","競合解決=同時資源競合の確定前解決","整合性検証=状態確定前の保存則検証","原子的確定=状態変更の原子的COMMIT","事件通知=確定後のイベント通知","同時刻処理=同一時刻内の因果順序管理"]],
+["E 事件連鎖",["事件即時性=定期更新を待たない重要事件処理","事件遅延=原因と結果の時間差管理","連鎖非強制性=固定的な事件連鎖を禁止","状態依存反応=後続事件を発生時点の状態から判定","重複防止=処理済みイベントID管理","因果順序=同一時刻内の原因と結果の識別","無限連鎖防止=異常な同一時刻処理の検出","異常停止=安全制限到達時の停止と診断保存","事件保存=異常処理時の事件無断削除禁止"]],
+["F 決定論的実行",["逐次一括整合=逐次実行と一括実行の結果一致","速度独立性=操作速度と世界結果の分離","描画独立性=画面描画頻度と世界結果の分離","乱数独立性=実行操作による乱数系列変化の禁止","停止再開整合=一時停止と再開による結果変化の禁止","保存復元整合=保存復元後の同一歴史継続","世界ハッシュ=正規化世界状態ハッシュによる一致検証"]],
+["G 時間操作",["時間操作=一時停止・自動進行・速度変更","一括実行=1・10・100・1000・10000年進行","途中停止=一括実行中の安全な途中停止","進捗表示=実行済み時間と終了予定時間の表示","重大事件停止=任意の重大事件自動停止","停止初期値=重大事件自動停止の初期OFF","途中保存=確定状態でのチェックポイント保存","観測独立性=観測操作による世界状態変化の禁止"]],
+["H 実行環境",["計算描画分離=世界計算と画面描画の分離","Worker実行=Web Workerによる世界計算","UI応答性=長期計算中の画面操作維持","状態通知=計算進捗と確定状態の通知","描画省略=一括実行中の不要描画省略","非同期保存=確定状態の非同期保存","固定画面=ヘッドライン更新による画面上下動防止"]],
+["I 歴史時間管理",["事件即時保存=事件発生時の永久記録","統計間隔=世界・国家・地域別の統計保存間隔","チェックポイント=定期的な完全世界状態保存","保存間隔調整=容量・復元性能による保存間隔調整","歴史再評価=定期的・事件駆動の歴史再評価","履歴保持=保存間隔変更による永久歴史消失禁止"]],
+["J 管理・検証",["時間係数管理=更新間隔と時間関連係数の独立管理","更新責任=スケジューラーと各モデルの責任分離","モデル接続=SM-01〜SM-18の時間管理接続","時間整合検証=時刻・因果・確率・保存則の検証","長期実行検証=数千年・数万年の逐次一括整合試験","性能検証=計算速度・停止応答・メモリ使用量の検証","回帰試験=従来の操作不能・画面変動の再発防止"]]
+]}
+{@body const all=groups.flatMap(g=>g[1])}
+{@body const [selected,setSelected]=DIL.useState(all)}
+{@body const [expanded,setExpanded]=DIL.useState([])}
+<card gap={3}>
+  <row><title size="lg">IM-02 採用項目</title><spacer/><text color="secondary" tabularNums={true}>{selected.length} / {all.length}</text></row>
+  <box height="7px" background="surface-tertiary" radius="full"><box height="100%" width={`${selected.length/all.length*100}%`} background="#7896b5" radius="full"/></box>
+  <row wrap="wrap">
+    <button size="sm" variant="outline" onClick={()=>setSelected(all)}>全項目採用</button>
+    <button size="sm" variant="outline" onClick={()=>setSelected([])}>全解除</button>
+    <button size="sm" variant="ghost" onClick={()=>setExpanded(expanded.length===groups.length?[]:groups.map(g=>g[0]))}>{expanded.length===groups.length?"折りたたむ":"すべて展開"}</button>
+  </row>
+  {#each groups as g}
+    <divider/>
+    <row align="center">
+      <checkbox checked={g[1].every(p=>selected.includes(p))} onChange={v=>setSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+      <pressable flex={1} onClick={()=>setExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+        <row>
+          <box flex={1} gap=1>**{g[0]}**<caption>{g[1].filter(p=>selected.includes(p)).length} / {g[1].length} 項目</caption></box>
+          <icon name={expanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/>
+        </row>
+      </pressable>
+    </row>
+    {#if expanded.includes(g[0])}
+      <box padding={2} gap={2}>
+        {#each g[1] as p}
+          <checkbox checked={selected.includes(p)} onChange={v=>setSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p.split("=")[0]}<caption>{p.split("=")[1]}</caption></checkbox>
+        {/each}
+      </box>
+    {/if}
+  {/each}
+  <divider/>
+  <button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-02："+all.filter(p=>selected.includes(p)).join("、")+"。"+(selected.length===all.length?"全":"選択した")+selected.length+"項目を採用し、IM-03 モデル間依存関係・循環処理の設計に進みましょう。")}>{selected.length}項目を採用してIM-03へ進む</button>
+</card>
+
+今回の360日暦、更新間隔、チェックポイント間隔は新規の初期設計案です。実際の性能や決定論的再現性はまだ検証しておらず、GitHub上のゲームも変更していません。
+
+---
+
+## 次回 IM-03 モデル間依存関係・循環処理
+
+次回は、CIVITASの創発性の核心部分に入ります。
+
+例えば、
+
+**戦争 → 財政悪化 → 教育予算削減 → 技術停滞 → 産業競争力低下 → 失業 → 政治的不満 → 革命 → 外交関係変化**
+
+という長期的な連鎖が生まれる一方で、外国援助、制度改革、技術導入、宗教共同体の支援などによって、その連鎖が途中で断ち切られる可能性もあります。
+
+18モデル間のこうした正負のフィードバックを整理し、循環参照による計算異常を防ぎながら、歴史的な因果関係を自然に発生させる統合設計を行います。

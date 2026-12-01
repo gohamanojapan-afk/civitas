@@ -1,0 +1,936 @@
+# CIVITAS — DS-07 宗教・宗派・権威・承認
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-06 全38項目確定**
+  <spacer/>
+  <caption>詳細設計 7 / 14</caption>
+</row>
+<box height={6} radius="full" background="surface-tertiary"><box height="100%" width="50%" radius="full" background="#729bc9"/></box>
+
+今回は、CIVITASの文明史において極めて重要な、宗教と権威のデータ構造を設計します。
+
+宗教は単に住民の信仰を表すものではありません。国家の正統性、王位継承、学術研究、外交、戦争、経済、文化、民族形成にも影響します。
+
+そして、**領土を持たない宗教的権威が、広大な帝国の皇帝を上回る影響力を持つことも可能にします。**
+
+---
+
+## 1. 宗教・権威システムの全体構造
+
+<card gap={2}>
+  <svg viewBox="0 0 340 345" width="100%">
+    <g fill="none" stroke="currentColor" strokeOpacity=".4">
+      <path d="M170 44 V65 M170 103 V120 H80 V138 M170 120 H260 V138 M80 176 V196 M260 176 V196 M80 234 V255 H170 V275 M260 234 V255 H170"/>
+      <path d="M145 294 H10 V25 H105" strokeDasharray="4 4"/>
+      <path d="M145 157 H195 M145 215 H195"/>
+    </g>
+    {#each [{x:170,y:25,n:"祖霊信仰・自然信仰",c:"#b99a54"},{x:170,y:84,n:"宗教家・教義の成立",c:"#8e7cae"},{x:80,y:157,n:"宗教・宗派",c:"#8e7cae"},{x:260,y:157,n:"聖職者・宗教組織",c:"#729bc9"},{x:80,y:215,n:"信者・社会・文化",c:"#6fa68e"},{x:260,y:215,n:"宗教的権威",c:"#b99a54"},{x:170,y:294,n:"国家・王朝・政治秩序",c:"#ad7972"}] as p}
+      <rect x={p.x-65} y={p.y-19} width="130" height="38" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>信仰、宗教組織、権威、国家が相互に影響する循環構造。</caption>
+</card>
+
+宗教、宗派、宗教組織、聖職者、聖地、宗教的権威は、それぞれ独立した主体として管理します。
+
+---
+
+# 2. 宗教の自然発生
+
+ゲーム開始時には、完成された世界宗教を配置しません。
+
+初期住民の信仰は、祖先、自然、精霊、死後の世界、地域の伝承などを中心としたものになります。
+
+<card gap={2}>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **地域的信仰**
+
+      祖霊信仰・自然崇拝・精霊信仰などが存在する。
+    </list-item>
+    <list-item>
+      **宗教家の出現**
+
+      宗教家が既存の信仰に新しい解釈や倫理観を与える。
+    </list-item>
+    <list-item>
+      **教義の体系化**
+
+      弟子や信者が集まり、教義や儀礼が形成される。
+    </list-item>
+    <list-item>
+      **宗教組織の成立**
+
+      聖職者、宗教施設、教育機関などが発展する。
+    </list-item>
+    <list-item>
+      **広域宗教への発展**
+
+      布教、交易、移民、王族の改宗などによって拡大する。
+    </list-item>
+  </list>
+  <caption>宗教発展の一例。すべての宗教がこの順序で発展する必要はありません。</caption>
+</card>
+
+宗教の成立と普及は独立した現象です。新宗教が成立しても、ほとんど信者を獲得できずに休眠することもあります。
+
+## 3. 宗教の基本データ
+
+### Religion
+
+| 属性名 | 管理内容 |
+|---|---|
+| `religionId` | 宗教の永久ID |
+| `founderRelations` | 開祖・共同創始者 |
+| `originTime` | 成立時点 |
+| `originLocationId` | 発祥地域 |
+| `parentReligionIds` | 起源となった宗教 |
+| `sourceTraditionIds` | 起源となった民間信仰 |
+| `doctrineProfileId` | 基本教義 |
+| `scriptureRelations` | 聖典・宗教文書 |
+| `denominationRelations` | 宗派 |
+| `organizationRelations` | 宗教組織 |
+| `holySiteRelations` | 聖地 |
+| `historicalEventIds` | 関連する歴史的事件 |
+| `status` | 活動・衰退・休眠・復興 |
+
+信者数、信仰地域、国教採用国家数などは、人口・国家システムから取得する派生データとします。
+
+---
+
+# 4. 宗教教義の十二評価軸
+
+正式仕様09で確定した十二種類の評価軸を採用します。
+
+{@body const axes=["超自然性","来世重視","教義厳格性","人間の平等性","個人の自由","共同体重視","王権神授性","聖職者権威","宗教統治志向","排他性","布教志向","学術寛容性"]}
+{@body const faiths=[{n:"天命教",v:[90,80,85,35,30,75,95,90,85,70,85,40]},{n:"慈光教",v:[75,90,55,95,80,85,15,60,20,15,90,85]},{n:"自然調和教",v:[65,35,25,85,90,70,10,25,10,10,30,95]}]}
+{@body const [fa,setFa]=DIL.useState("0")}
+{@body const [fb,setFb]=DIL.useState("1")}
+<card gap={3}>
+  <title>宗教教義の比較</title>
+  <grid columns={2}>
+    <grid-item><select value={fa} onChange={setFa} options={faiths.map((p,i)=>({label:p.n,value:String(i)}))}/></grid-item>
+    <grid-item><select value={fb} onChange={setFb} options={faiths.map((p,i)=>({label:p.n,value:String(i)}))}/></grid-item>
+  </grid>
+  <svg viewBox="0 0 360 330" width="100%">
+    {#each [.25,.5,.75,1] as s}
+      <polygon points={axes.map((_,i)=>`${180+105*s*Math.sin(i*Math.PI/6)},${165-105*s*Math.cos(i*Math.PI/6)}`).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".15"/>
+    {/each}
+    {#each axes as n,i}
+      <line x1="180" y1="165" x2={180+105*Math.sin(i*Math.PI/6)} y2={165-105*Math.cos(i*Math.PI/6)} stroke="currentColor" strokeOpacity=".15"/>
+      <text x={180+132*Math.sin(i*Math.PI/6)} y={169-132*Math.cos(i*Math.PI/6)} textAnchor="middle" fontSize="10" fill="currentColor">{n}</text>
+    {/each}
+    {#each [{v:faiths[Number(fa)].v,c:"#729bc9"},{v:faiths[Number(fb)].v,c:"#b99a54"}] as p}
+      <polygon points={p.v.map((v,i)=>`${180+1.05*v*Math.sin(i*Math.PI/6)},${165-1.05*v*Math.cos(i*Math.PI/6)}`).join(" ")} fill={p.c} fillOpacity=".18" stroke={p.c} strokeWidth="2"/>
+    {/each}
+  </svg>
+  <row justify="center">
+    <box size="10px" background="#729bc9"/><caption>{faiths[Number(fa)].n}</caption>
+    <box size="10px" background="#b99a54"/><caption>{faiths[Number(fb)].n}</caption>
+  </row>
+  {#each axes as n,i}
+    <box gap={1}>
+      <caption>{n}</caption>
+      <row><box flex={1} height={7} background="surface-tertiary"><box height="100%" width={`${faiths[Number(fa)].v[i]}%`} background="#729bc9"/></box><text size="xs">{faiths[Number(fa)].v[i]}</text></row>
+      <row><box flex={1} height={7} background="surface-tertiary"><box height="100%" width={`${faiths[Number(fb)].v[i]}%`} background="#b99a54"/></box><text size="xs">{faiths[Number(fb)].v[i]}</text></row>
+    </box>
+  {/each}
+  <caption>架空の宗教による説明用プロファイル。初期配置される宗教ではありません。</caption>
+</card>
+
+さらに、商業の奨励、共同所有、国家主権の尊重、自然環境への倫理観などを補助教義として保持します。
+
+教義の評価軸は将来拡張可能とします。
+
+## 5. 宗教の制度的構造
+
+教義とは別に、八種類の制度的構造を管理します。
+
+| 構造 | 管理内容 |
+|---|---|
+| 神学 | 神・世界・人間についての体系 |
+| 聖典 | 教義を記録した文書 |
+| 聖職者制度 | 聖職者の資格・階級 |
+| 宗教組織 | 教団・寺院・教会など |
+| 最高指導者制度 | 法王・教主・評議会など |
+| 救済制度 | 救済・修行・儀礼 |
+| 聖地制度 | 聖地の認定・巡礼 |
+| 宗教施設 | 礼拝・教育・慈善施設 |
+
+最高指導者を持たない宗教や、地方ごとに独立した宗教組織を持つ宗教も成立できます。
+
+---
+
+# 6. 宗派と宗教改革
+
+宗教の分裂には複数の原因を設定します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 280" width="100%">
+    <g fill="none" stroke="currentColor" strokeOpacity=".4">
+      <path d="M170 48 V65 H60 V90 M170 65 V90 M170 65 H280 V90 M60 128 V150 H110 V185 M170 128 V150 H110 M280 128 V185"/>
+    </g>
+    {#each [{x:170,y:30,n:"原初慈光教",c:"#b99a54"},{x:60,y:109,n:"正統派",c:"#729bc9"},{x:170,y:109,n:"改革派",c:"#6fa68e"},{x:280,y:109,n:"東方教会",c:"#8e7cae"},{x:110,y:204,n:"合同教会",c:"#6fa68e"},{x:280,y:204,n:"東方神秘派",c:"#8e7cae"}] as p}
+      <rect x={p.x-49} y={p.y-19} width="98" height="38" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="258" fontSize="11" textAnchor="middle" fill="currentColor">分裂・改革・和解・再統合</text>
+  </svg>
+</card>
+
+宗派分裂の原因には、教義の解釈、聖職者の任命権、最高指導者の継承、地域文化、国家の介入、宗教改革などがあります。
+
+宗派数には固定上限を設けません。ただし、信者数、財政、組織力、聖職者の確保などによって自然に制約されます。
+
+### Denomination
+
+| 属性名 | 管理内容 |
+|---|---|
+| `denominationId` | 宗派ID |
+| `rootReligionId` | 所属する根源宗教 |
+| `parentDenominationIds` | 起源宗派 |
+| `founderRelations` | 宗派創始者 |
+| `doctrineVersionId` | 宗派固有の教義 |
+| `schismEventId` | 分裂・成立事件 |
+| `organizationRelations` | 所属宗教組織 |
+| `authorityRelations` | 承認する宗教的権威 |
+| `recognitionRelations` | 他宗派からの承認 |
+| `status` | 活動・休眠・統合など |
+
+最高指導者の対立が発生しても、必ず宗派分裂に至るとは限りません。
+
+---
+
+# 7. 信仰人口と信仰強度
+
+宗教への所属と、実際の信仰の強さを分離します。
+
+<card gap={2}>
+  <title>ある王国の宗教構成</title>
+  <Chart content={{"chartType":"pie","nameKey":"name","valueKey":"value","data":[{"name":"慈光教正統派","value":45},{"name":"慈光教改革派","value":25},{"name":"天命教","value":15},{"name":"民間信仰","value":10},{"name":"無所属","value":5}]}}/>
+  <divider/>
+  **宗教別の信仰・組織状況**
+  {#each [{n:"慈光教正統派",v:[65,90,45]},{n:"慈光教改革派",v:[90,55,75]},{n:"天命教",v:[85,35,30]},{n:"民間信仰",v:[70,15,65]}] as p}
+    <box gap={1}>
+      **{p.n}**
+      {#each ["信仰強度","組織力","日常的実践"] as n,i}
+        <row>
+          <caption>{n}</caption>
+          <box flex={1} height={8} background="surface-tertiary"><box height="100%" width={`${p.v[i]}%`} background={["#729bc9","#b99a54","#6fa68e"][i]}/></box>
+          <text size="xs">{p.v[i]}</text>
+        </row>
+      {/each}
+    </box>
+  {/each}
+  <caption>架空の宗教構成。主要宗教所属は合計100%、信仰強度などは独立指標です。</caption>
+</card>
+
+### ReligiousAffiliation
+
+| 属性名 | 管理内容 |
+|---|---|
+| `cohortId` | 人口集団 |
+| `religionId` | 宗教 |
+| `denominationId` | 宗派 |
+| `primaryAffiliationCount` | 主要所属人口 |
+| `beliefIntensity` | 信仰強度 |
+| `ritualParticipation` | 宗教活動参加 |
+| `institutionalTrust` | 宗教組織への信頼 |
+| `publicExpression` | 公然とした信仰表明 |
+| `hiddenAffiliation` | 非公開の信仰 |
+| `secondaryTraditions` | 副次的な宗教的伝統 |
+
+複数の宗教的伝統を持つ住民も許容しますが、主要所属人口の集計では二重計上を防止します。
+
+## 8. 宗教の伝播
+
+正式仕様09の九種類の伝播経路を採用します。
+
+<grid columns={3} gap={2}>
+  {#each [["users","家庭・世代継承"],["book-open","宣教師"],["ship","交易"],["footprints","人口移動"],["graduation-cap","教育"],["crown","王族の改宗"],["landmark","国家政策"],["heart-handshake","慈善活動"],["heart","婚姻"]] as p}
+    <grid-item>
+      <box border radius="md" padding={2} align="center" gap={1}>
+        <icon name={p[0]} size="xl" color="secondary"/>
+        <text size="sm" textAlign="center">{p[1]}</text>
+      </box>
+    </grid-item>
+  {/each}
+</grid>
+
+国王の改宗によって宗教の政治的地位が変化しても、全国民が即座に改宗することはありません。
+
+巡礼、観光、文学作品、宗教音楽なども、これらの伝播経路と接続します。
+
+---
+
+# 9. 宗教組織と聖職者
+
+### ReligiousOrganization
+
+| 属性名 | 管理内容 |
+|---|---|
+| `organizationId` | 宗教組織ID |
+| `religionRelations` | 所属宗教・宗派 |
+| `charterId` | 組織憲章 |
+| `leadershipRelations` | 指導者・評議会 |
+| `clergyRelations` | 聖職者 |
+| `institutionRelations` | 宗教施設 |
+| `appointmentRights` | 聖職者任命権 |
+| `assetAccountId` | 資産・財政 |
+| `educationRelations` | 教育機関 |
+| `charityRelations` | 慈善・医療活動 |
+| `jurisdictionRelations` | 活動地域 |
+| `authorityRelations` | 宗教的権威 |
+
+聖職者はDS-04のPersonと接続します。
+
+聖職者でありながら科学者、思想家、政治家、国家元首として活動する人物も存在できます。
+
+宗教組織は土地、建造物、教育機関、企業などを保有できますが、資産の正本は経済・金融システムが管理します。
+
+## 10. 宗教と思想の相互発展
+
+宗教家が新しい政治思想や経済思想を発明する仕組みをDS-06と接続します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 260" width="100%">
+    <g fill="none" stroke="currentColor" strokeOpacity=".4">
+      <path d="M170 48 V70 H60 V90 M170 70 V90 M170 70 H280 V90 M60 128 V155 H170 V185 M170 128 V185 M280 128 V155 H170"/>
+    </g>
+    {#each [{x:170,y:30,n:"慈光教の平等思想",c:"#8e7cae"},{x:60,y:109,n:"人権思想",c:"#729bc9"},{x:170,y:109,n:"共同所有論",c:"#6fa68e"},{x:280,y:109,n:"議会主義",c:"#b99a54"},{x:170,y:204,n:"新たな宗教改革",c:"#8e7cae"}] as p}
+      <rect x={p.x-50} y={p.y-19} width="100" height="38" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>宗教から政治・経済思想が生まれ、それらが宗教改革を促す例。</caption>
+</card>
+
+宗教から生まれた思想が、やがて宗教から独立し、他宗教の信者や無宗教の住民にも支持されることを許容します。
+
+---
+
+# 11. 国家の宗教政策
+
+国家の宗教政策を六種類の評価軸で管理します。
+
+{@body const policyNames=["宗教的寛容性","国教支援","政教分離","宗教組織の統制","布教の自由","宗教財産の保護"]}
+{@body const [policy,setPolicy]=DIL.useState([85,70,40,25,90,95])}
+<card gap={3}>
+  <title>国家宗教政策の設定例</title>
+  {#each policyNames as n,i}
+    <box gap={1}>
+      <row><label>{n}</label><spacer/>{policy[i]}</row>
+      <slider min={0} max={100} step={5} value={policy[i]} onChange={v=>setPolicy(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  <text size="sm">国教支援が強くても、他宗教への寛容性や布教の自由を維持する国家は成立できます。</text>
+  <caption>説明用の政策設定。実際の政策決定は政府・議会・権力構造に依存します。</caption>
+</card>
+
+法律上の宗教政策と、地方行政や社会における実際の宗教的自由は分離します。
+
+## 12. 宗教迫害と信仰の変化
+
+宗教迫害が必ず信仰の衰退につながる設計にはしません。
+
+| 迫害による現象 | 起こり得る結果 |
+|---|---|
+| 宗教施設の閉鎖 | 組織力低下 |
+| 聖職者の追放 | 国外への宗教伝播 |
+| 宗教活動の禁止 | 地下宗教組織の形成 |
+| 信者への差別 | 改宗・移住・抵抗運動 |
+| 宗教家の死 | 殉教者としての伝承 |
+| 迫害の長期化 | 信仰の消滅または結束強化 |
+| 迫害の解除 | 宗教復興・再組織化 |
+
+迫害の事実、住民の経験、歴史的怨恨、後世の宗教的解釈を独立して保存します。
+
+## 13. 世俗化と宗教復興
+
+従来採用した**自動世俗化係数0**を維持します。
+
+科学技術が進歩したという理由だけで、宗教支持率が自動的に低下することはありません。
+
+ただし、社会環境や思想の変化によって世俗化が自然に発生することは許容します。
+
+<card gap={2}>
+  <title>宗教と社会の長期的変化</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"science","label":"科学技術指数"},{"dataKey":"faith","label":"信仰強度"},{"dataKey":"church","label":"宗教組織の影響力"}],"data":[{"year":"100","science":10,"faith":80,"church":75},{"year":"200","science":20,"faith":85,"church":85},{"year":"300","science":35,"faith":90,"church":90},{"year":"400","science":50,"faith":65,"church":55},{"year":"500","science":65,"faith":45,"church":35},{"year":"600","science":75,"faith":70,"church":45},{"year":"700","science":85,"faith":85,"church":65},{"year":"800","science":95,"faith":75,"church":50}]}}/>
+  <caption>架空の推移。科学技術、信仰、宗教組織の影響力は独立して変化します。</caption>
+</card>
+
+宗教への無所属、信仰強度の低下、政教分離、教育・医療の世俗化も、それぞれ異なる現象として管理します。
+
+---
+
+# 14. 聖地と巡礼
+
+聖地は宗教組織や国家から独立した永久IDを持ちます。
+
+### HolySite
+
+| 属性名 | 管理内容 |
+|---|---|
+| `holySiteId` | 聖地ID |
+| `locationId` | 地理的位置 |
+| `religionRelations` | 関連宗教・宗派 |
+| `originEventIds` | 聖地成立の背景 |
+| `artifactRelations` | 聖遺物・宗教作品 |
+| `custodianRelations` | 管理者 |
+| `accessRights` | 巡礼・訪問権 |
+| `sacredSignificance` | 宗教的重要性 |
+| `preservationState` | 保存・荒廃状態 |
+
+一つの聖地を複数の宗教が神聖視することも可能です。
+
+聖地の法的領有、宗教的帰属、施設所有、管理権、巡礼権は分離します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 260" width="100%">
+    <g stroke="#b99a54" strokeWidth="2" strokeDasharray="5 4" fill="none">
+      <path d="M65 45 Q170 45 170 130 M275 45 Q170 45 170 130 M65 215 Q65 130 170 130 M275 215 Q275 130 170 130"/>
+    </g>
+    {#each [{x:65,y:45,n:"北方王国"},{x:275,y:45,n:"東方帝国"},{x:65,y:215,n:"西方連邦"},{x:275,y:215,n:"南方共和国"}] as p}
+      <rect x={p.x-50} y={p.y-17} width="100" height="34" rx="5" fill="#729bc9" fillOpacity=".15" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="130" r="46" fill="#b99a54" fillOpacity=".2" stroke="#b99a54" strokeWidth="2"/>
+    <text x="170" y="126" textAnchor="middle" fontSize="14" fill="currentColor">聖地</text>
+    <text x="170" y="144" textAnchor="middle" fontSize="10" fill="currentColor">巡礼都市</text>
+  </svg>
+  <caption>国家や宗派の境界を越える巡礼ネットワーク。</caption>
+</card>
+
+巡礼によって交通網、宿泊業、商業、宗教施設が発展します。一方、聖地へのアクセス制限は外交問題や宗教対立の原因になり得ます。
+
+---
+
+# 15. 権威の独立管理
+
+ここからが、CIVITAS独自の文明構造の中核になります。
+
+権威は国家そのものではなく、他者から承認されることで成立する影響力です。
+
+正式仕様08の六種類の権威を管理します。
+
+<grid columns={2} gap={2}>
+  {#each [["book-open","思想的権威","思想・学派の正統性"],["church","宗教的権威","信仰・教義・聖職者"],["graduation-cap","学術的権威","知識・学位・研究"],["coins","経済的権威","信用・金融・商業"],["crown","政治的権威","王位・官位・統治"],["scroll","歴史的権威","伝統・系譜・歴史"]] as p}
+    <grid-item>
+      <box border radius="md" padding={3} gap={1}>
+        <icon name={p[0]} size="xl" color="secondary"/>
+        **{p[1]}**
+        <caption>{p[2]}</caption>
+      </box>
+    </grid-item>
+  {/each}
+</grid>
+
+### Authority
+
+| 属性名 | 管理内容 |
+|---|---|
+| `authorityId` | 権威の永久ID |
+| `civilizationLineageRelations` | 文明系譜との関係 |
+| `holderRelations` | 権威保有者 |
+| `authorityProfile` | 六種類の権威 |
+| `seatLocationId` | 現在の権威所在地 |
+| `originalSeatLocationId` | 歴史的所在地 |
+| `foundationEventIds` | 権威成立の背景 |
+| `recognitionRelations` | 他主体からの承認 |
+| `delegatedRights` | 委任された権限 |
+| `dependencyRelations` | 外部への依存 |
+| `successionRelations` | 権威の継承 |
+| `status` | 活動・亡命・休眠など |
+
+権威保有者は都市、国家、宗教組織、人物、学術機関などになり得ます。
+
+## 16. 原初六文明の系譜
+
+原初六文明の系譜は永久に六つとします。
+
+ただし、その系譜に属する権威機関の数は固定しません。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 280" width="100%">
+    <g stroke="currentColor" strokeOpacity=".4" fill="none">
+      <path d="M170 48 V68 H60 V95 M170 68 V95 M170 68 H280 V95 M60 133 V160 H170 V185 M170 133 V185 M280 133 V160 H170"/>
+    </g>
+    {#each [{x:170,y:30,n:"原初サクラ文明",c:"#b99a54"},{x:60,y:114,n:"旧宗教庁",c:"#8e7cae"},{x:170,y:114,n:"亡命宗教庁",c:"#729bc9"},{x:280,y:114,n:"学術評議会",c:"#6fa68e"},{x:170,y:204,n:"再統合された権威",c:"#b99a54"}] as p}
+      <rect x={p.x-52} y={p.y-19} width="104" height="38" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="258" fontSize="11" textAnchor="middle" fill="currentColor">文明系譜は維持され、権威機関は変化する</text>
+  </svg>
+</card>
+
+原初六文明に直接由来しない新しい権威も成立できます。ただし、それを第七の原初文明として登録することはありません。
+
+後発の権威が原初文明を上回る影響力を獲得することも可能です。
+
+---
+
+# 17. 承認の独立管理
+
+権威は自ら宣言しただけでは成立しません。
+
+誰が、誰を、何について承認しているのかを関係データとして管理します。
+
+### RecognitionRelation
+
+| 属性名 | 管理内容 |
+|---|---|
+| `recognitionId` | 承認関係ID |
+| `recognizerId` | 承認する主体 |
+| `recognizedId` | 承認される主体 |
+| `recognitionType` | 承認の種類 |
+| `authorityDomain` | 対象となる権威分野 |
+| `recognitionStrength` | 承認の強さ |
+| `legalEffect` | 法的効力 |
+| `practicalCompliance` | 実際の遵守 |
+| `conditions` | 承認条件 |
+| `validFrom` | 承認開始 |
+| `validUntil` | 承認終了 |
+| `evidenceRelations` | 承認の根拠 |
+
+例えば、ある皇帝を宗教的には正統と認めながら、政治的には敵対する国家も存在できます。
+
+## 18. 八種類の権威的権限
+
+正式仕様08の八種類を採用します。
+
+| 権限 | 主な効果 |
+|---|---|
+| 王権承認 | 王・皇帝の正統性 |
+| 国家承認 | 国家の成立・独立 |
+| 官位授与 | 官位・爵位の付与 |
+| 宗教職任命 | 聖職者・教主の任命 |
+| 学術認定 | 学位・学術資格 |
+| 思想的認定 | 学派・思想の正統性 |
+| 統治委任 | 地域・国家の統治権 |
+| 権威継承認定 | 後継権威の正統性 |
+
+権限の保有、委任、行使、他者による承認を分離します。
+
+## 19. 権威の階層的委任
+
+<card gap={2}>
+  <svg viewBox="0 0 340 300" width="100%">
+    <g fill="none" stroke="currentColor" strokeOpacity=".45">
+      <path d="M170 48 V85 M170 123 V145 H85 V170 M170 145 H255 V170 M85 208 V245 M255 208 V245"/>
+    </g>
+    {#each [{x:170,y:30,n:"サクラ宗教庁",c:"#b99a54"},{x:170,y:104,n:"神聖帝国皇帝",c:"#8e7cae"},{x:85,y:189,n:"北方王",c:"#729bc9"},{x:255,y:189,n:"南方王",c:"#729bc9"},{x:85,y:263,n:"地方領主",c:"#6fa68e"},{x:255,y:263,n:"地方総督",c:"#6fa68e"}] as p}
+      <rect x={p.x-65} y={p.y-18} width="130" height="36" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="180" y="69" fontSize="10" fill="currentColor">皇帝承認</text>
+    <text x="180" y="138" fontSize="10" fill="currentColor">王位・統治委任</text>
+    <text x="95" y="230" fontSize="10" fill="currentColor">任命</text>
+    <text x="265" y="230" fontSize="10" fill="currentColor">任命</text>
+  </svg>
+  <caption>権威が階層的に委任される架空の政治秩序。</caption>
+</card>
+
+委任を受けた主体がさらに権限を委任することも可能ですが、その権限の範囲や再委任の可否を管理します。
+
+循環的な委任によって存在しない権限が無限に生成されないよう、検証処理を設けます。
+
+---
+
+# 20. 官位・承認の乱発と権威の衰退
+
+権威を持つ都市や宗教組織は、王位承認や官位授与を政治的・経済的資源として利用できます。
+
+しかし、乱発すれば権威そのものが低下する可能性があります。
+
+{@body const [grant,setGrant]=DIL.useState(20)}
+{@body const [qualification,setQualification]=DIL.useState(80)}
+{@body const [credibility,setCredibility]=DIL.useState(90)}
+{@body const legitimacy=Math.max(0,Math.min(100,credibility*(.4+.6*qualification/100)*(1-.65*Math.pow(grant/100,1.5))))}
+<card gap={3}>
+  <title>権威の乱発モデル</title>
+  <box gap={1}>
+    <row><label>授与の過剰度</label><spacer/>{grant}</row>
+    <slider min={0} max={100} value={grant} onChange={setGrant}/>
+  </box>
+  <box gap={1}>
+    <row><label>受領者の資格適合度</label><spacer/>{qualification}</row>
+    <slider min={0} max={100} value={qualification} onChange={setQualification}/>
+  </box>
+  <box gap={1}>
+    <row><label>権威機関への既存の信頼</label><spacer/>{credibility}</row>
+    <slider min={0} max={100} value={credibility} onChange={setCredibility}/>
+  </box>
+  <divider/>
+  <caption>授与された権威の信用指数</caption>
+  <title size="2xl" color={legitimacy>=70?"success":legitimacy<35?"danger":"default"}>{legitimacy.toFixed(1)} / 100</title>
+  <box height={12} radius="full" background="surface-tertiary"><box height="100%" width={`${legitimacy}%`} background={legitimacy>=70?"#6fa68e":legitimacy<35?"#ad7972":"#b99a54"}/></box>
+  <caption>説明用の仮計算式です。正式な権威評価モデルはPhase 3で設計します。</caption>
+</card>
+
+重要なのは授与件数そのものではなく、資格要件、権限の希少性、承認者の信頼、社会的な受容との関係です。
+
+## 21. 権威による制裁
+
+正式仕様08の八種類の制裁を採用します。
+
+<card gap={2}>
+  {#each [["警告・勧告","#92949c"],["公的非難","#92949c"],["交流制限","#b99a54"],["官位・王権承認撤回","#b99a54"],["破門・非正統認定","#ad7972"],["対抗統治者の承認","#ad7972"],["退位要求・解放運動支持","#ad7972"],["聖戦・国際介入要請","#b85d57"]] as p,i}
+    <row align="center">
+      <box size="29px" radius="sm" background={p[1]} align="center" justify="center"><text color="#ffffff">{i+1}</text></box>
+      <box flex={1}>{p[0]}</box>
+    </row>
+    {#if i<7}<row><box width="29px" align="center"><icon name="arrow-down" size="xs" color="secondary"/></box></row>{/if}
+  {/each}
+  <caption>制裁強度の参考順序。必ず段階的に実施されるわけではありません。</caption>
+</card>
+
+国家は権威による制裁を拒否できます。
+
+制裁が無視され続ければ、制裁を発した権威の影響力が低下することもあります。
+
+破門された国王の後継者が、宗教的権威と和解することも可能です。
+
+---
+
+# 22. 対立する権威と対立教皇
+
+同じ宗教を信仰する国家同士が、異なる宗教的最高指導者を承認する状態を許容します。
+
+{@body const [recognitions,setRecognitions]=DIL.useState([0,0,1,1,2,2])}
+{@body const countries=["サクラ王国","北方帝国","ポルト連邦","東方王国","自由都市同盟","南方共和国"]}
+{@body const weights=[30,25,15,12,10,8]}
+{@body const recNames=["旧宗教庁","対立宗教庁","中立・未承認"]}
+{@body const recColors=["#729bc9","#b99a54","#92949c"]}
+<card gap={3}>
+  <title>宗教的権威の分裂</title>
+  <caption>各国家が承認する宗教庁を変更できます。</caption>
+  {#each countries as n,i}
+    <box gap={1}>
+      <row><text size="sm">{n}</text><spacer/><caption>影響重み {weights[i]}</caption></row>
+      <segmented-control size="md" value={String(recognitions[i])} onChange={v=>setRecognitions(old=>old.map((x,j)=>i===j?Number(v):x))} options={[{"label":"旧宗教庁","value":"0"},{"label":"対立宗教庁","value":"1"},{"label":"中立","value":"2"}]}/>
+    </box>
+  {/each}
+  <divider/>
+  {#each recNames as n,i}
+    <box gap={1}>
+      <row>**{n}**<spacer/>{weights.reduce((a,w,j)=>a+(recognitions[j]===i?w:0),0)}%</row>
+      <box height={13} background="surface-tertiary" radius="sm"><box height="100%" width={`${weights.reduce((a,w,j)=>a+(recognitions[j]===i?w:0),0)}%`} background={recColors[i]}/></box>
+    </box>
+  {/each}
+  <caption>架空の排他的承認モデル。正式設計では分野別承認や複数権威への同時承認も可能です。</caption>
+</card>
+
+対立宗教庁が原初都市の宗教庁より強い権威を獲得することも可能です。
+
+宗教的教義がほぼ同一であっても、聖職者任命権、王位承認権、宗教財産の管理権などを巡って戦争が発生し得ます。
+
+---
+
+# 23. 権威の占領・亡命・移転
+
+正式仕様14で採用した、原初都市の陥落と権威の移転を詳細データ構造に接続します。
+
+<card gap={2}>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **原初都市の陥落**
+
+      都市が外国勢力に占領される。
+    </list-item>
+    <list-item>
+      **権威の分裂**
+
+      占領地に残った権威と、国外へ逃れた権威が並存する。
+    </list-item>
+    <list-item>
+      **解放戦争**
+
+      亡命権威が支援国と協力して旧都市の奪還を目指す。
+    </list-item>
+    <list-item>
+      **三度の解放戦争失敗**
+
+      同一解放運動は軍事的奪還を主目的とする段階を終了する。
+    </list-item>
+    <list-item>
+      **権威所在地の移転**
+
+      支援国の都市に新たな権威機関を設置する。
+    </list-item>
+    <list-item>
+      **権威の再建**
+
+      宗教・学術・金融・外交などの機能を再構築する。
+    </list-item>
+  </list>
+</card>
+
+失敗回数は戦闘単位ではなく、終結した解放戦争単位で管理します。
+
+適切な受入国が存在しない場合には、権威機関の休眠や活動停止も許容します。
+
+将来の外交交渉、占領国の崩壊、平和的返還によって旧都市へ帰還する可能性は残します。
+
+## 24. 移転した権威の再建
+
+<card gap={2}>
+  <title>サクラ宗教庁の亡命</title>
+  <caption>移転前を100とした機能残存率の参考例</caption>
+  {#each [["歴史的権威",65],["思想的影響力",40],["宗教的権威",35],["学術機能",15],["金融機能",5],["外交自主性",10]] as p}
+    <box gap={1}>
+      <row><text size="sm">{p[0]}</text><spacer/>{p[1]}%</row>
+      <box height={10} background="surface-tertiary" radius="sm"><box height="100%" width={`${p[1]}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <divider/>
+  <row align="center">
+    <box flex={1}>
+      <caption>支援国への依存度</caption>
+      <title size="2xl">90%</title>
+    </box>
+    <box flex={1}>
+      <caption>文明系譜</caption>
+      **維持**
+    </box>
+  </row>
+  <caption>以前採用した参考値。実際の残存率は占領状況、移転資産、人材、承認関係によって変化します。</caption>
+</card>
+
+移転できるものは人材、文書、資金、組織、承認関係などです。
+
+旧都市の建造物、土地、聖地そのものが移転先に複製されることはありません。
+
+## 25. 権威所在地の選択
+
+移転先の評価には八種類の要因を使用します。
+
+| 評価要因 | 内容 |
+|---|---|
+| 安全性 | 戦争・迫害からの保護 |
+| 支援国の安定性 | 政治・経済の持続性 |
+| 思想・宗教親和性 | 教義・思想の近さ |
+| 学術基盤 | 研究・教育機関 |
+| 経済基盤 | 資金・商業・雇用 |
+| 交通利便性 | 他地域との接続 |
+| 住民の受容性 | 亡命者への社会的態度 |
+| 自主性 | 支援国からの独立性 |
+
+支援国の首都が必ず移転先になるとは限りません。
+
+新たな所在地が発展して、やがて独立した都市国家になることも許容します。
+
+---
+
+# 26. 原初六文明の影響力
+
+文明間の相対的影響力と、国家が権威に依存する絶対的な程度を区別します。
+
+{@body const civs=["サクラ","リベルタ","アカデミア","ポルト","フォルム","コンコルディア"]}
+{@body const civColors=["#b99a54","#729bc9","#8e7cae","#6fa68e","#ad7972","#92949c"]}
+{@body const domains=["思想","宗教","学術","経済","政治","歴史"]}
+{@body const profiles=[[45,95,30,25,80,95],[90,30,65,45,65,50],[70,20,98,50,30,65],[45,25,55,98,50,45],[65,55,40,60,95,75],[55,80,65,55,60,80]]}
+{@body const [domain,setDomain]=DIL.useState("1")}
+{@body const [dep,setDep]=DIL.useState(75)}
+{@body const totalInfluence=profiles.reduce((a,p)=>a+p[Number(domain)],0)}
+<card gap={3}>
+  <title>原初六文明の権威分布</title>
+  <select value={domain} onChange={setDomain} options={domains.map((n,i)=>({label:n+"的権威",value:String(i)}))}/>
+  <row height="25px" gap={0} radius="sm" clip={true}>
+    {#each civs as n,i}
+      <box width={`${100*profiles[i][Number(domain)]/totalInfluence}%`} background={civColors[i]}/>
+    {/each}
+  </row>
+  {#each civs as n,i}
+    <row align="center">
+      <box size="11px" background={civColors[i]} radius="sm"/>
+      <box flex={1}>{n}</box>
+      {(100*profiles[i][Number(domain)]/totalInfluence).toFixed(1)}%
+    </row>
+  {/each}
+  <divider/>
+  <box gap={1}>
+    <row><label>対象国家の権威依存度</label><spacer/>{dep}%</row>
+    <slider min={0} max={100} step={5} value={dep} onChange={setDep}/>
+  </box>
+  <caption>対象国家に対するサクラの依存影響指数</caption>
+  <title size="2xl">{(dep*profiles[0][Number(domain)]/totalInfluence).toFixed(1)}</title>
+  <caption>説明用モデル。六文明間の相対比率は100%ですが、後発権威を含む世界全体の影響力とは別の集計です。</caption>
+</card>
+
+原初六文明がすべて衰退している時代でも、六文明間の相対比率は計算できます。ただし、全文明の影響力がゼロの場合は比率を未定義として扱います。
+
+世界全体における権威の強さは別途表示します。
+
+---
+
+# 27. 宗教・権威と外交
+
+宗教的親和性が高いことと、外交関係が良好であることを同一視しません。
+
+<card gap={2}>
+  <title>宗教庁間の関係</title>
+  <caption>架空の現在関係指数 −100〜100</caption>
+  <svg viewBox="0 0 340 255" width="100%">
+    {#each ["サクラ","リベルタ","ポルト","フォルム","コンコルディア"] as n,i}
+      <text x="95" y={68+i*35} fontSize="10" textAnchor="end" fill="currentColor">{n}</text>
+      <text transform={`translate(${120+i*42},43) rotate(-45)`} fontSize="10" fill="currentColor">{n}</text>
+    {/each}
+    {#each [[0,-65,35,70,15],[-80,0,65,-45,50],[40,55,0,15,70],[75,-50,20,0,-30],[25,65,80,-40,0]] as r,i}
+      {#each r as v,j}
+        <rect x={101+j*42} y={48+i*35} width="38" height="31" rx="3" fill={i===j?"#92949c":v>0?"#6fa68e":"#ad7972"} fillOpacity={i===j?.15:.2+Math.abs(v)/125}/>
+        <text x={120+j*42} y={68+i*35} fontSize="11" textAnchor="middle" fill="currentColor">{i===j?"—":v>0?`+${v}`:v}</text>
+      {/each}
+    {/each}
+    <text x="170" y="243" textAnchor="middle" fontSize="10" fill="currentColor">行：評価主体　列：評価対象</text>
+  </svg>
+  <caption>関係は非対称です。宗教組織の関係と、その宗教を信仰する国家の外交関係も独立します。</caption>
+</card>
+
+異端認定、破門、聖地占領、宗教家の追放などによって関係が悪化し、宗教会議、共同慈善活動、聖地共同管理、学術交流などによって改善する可能性があります。
+
+---
+
+# 28. 宗教・権威の歴史的連続性
+
+例えば、次のような歴史を自然発生させることが可能になります。
+
+<card gap={2}>
+  <title>架空の文明史 — 二つのサクラ宗教庁</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **85年　天命教の成立**
+
+      宗教家セリウスがサクラ都市で王権神授の教義を体系化する。
+    </list-item>
+    <list-item>
+      **210年　神聖帝国の成立**
+
+      サクラ宗教庁が初代皇帝を承認する。
+    </list-item>
+    <list-item>
+      **465年　サクラ都市陥落**
+
+      皇帝が宗教庁の任命権を掌握するため、都市を占領する。
+    </list-item>
+    <list-item>
+      **510年　亡命宗教庁の成立**
+
+      旧教主が三度の解放戦争に失敗し、ポルトへ権威所在地を移す。
+    </list-item>
+    <list-item>
+      **640年　権威の逆転**
+
+      亡命宗教庁が国際的な承認を獲得し、旧宗教庁の影響力を上回る。
+    </list-item>
+    <list-item>
+      **815年　ポルト宗教改革**
+
+      亡命宗教庁から新しい宗教思想と立憲思想が誕生する。
+    </list-item>
+    <list-item>
+      **980年　二宗教庁の和解**
+
+      帝国崩壊後、双方が聖地の共同管理と宗教職の相互承認に合意する。
+    </list-item>
+  </list>
+  <caption>設計上可能となる架空の歴史であり、実際のシミュレーション結果ではありません。</caption>
+</card>
+
+この歴史では、宗教、国家、原初都市、宗教庁、権威、教主のすべてが異なるIDを持ちます。
+
+そのため、千年後の世界でも、それぞれの歴史を独立して追跡できます。
+
+---
+
+# 29. 管理主体と更新責任
+
+今回の詳細スキーマでは、以下の32種類の管理主体・構造を提案します。
+
+| データ構造 | 管理対象 |
+|---|---|
+| `FolkTradition` | 民間信仰 |
+| `Religion` | 宗教 |
+| `ReligiousDoctrine` | 教義 |
+| `DoctrineVersion` | 教義の改訂履歴 |
+| `Denomination` | 宗派 |
+| `ReligiousLineage` | 宗教・宗派系譜 |
+| `ReligiousAffiliation` | 信仰人口 |
+| `ReligiousTransmission` | 宗教伝播 |
+| `ReligiousOrganization` | 宗教組織 |
+| `ClergyMembership` | 聖職者所属 |
+| `ReligiousOffice` | 宗教職 |
+| `ReligiousAppointment` | 宗教職任命 |
+| `ReligiousInstitution` | 宗教施設 |
+| `ScriptureRelation` | 聖典との関係 |
+| `HolySite` | 聖地 |
+| `HolySiteCustody` | 聖地管理権 |
+| `PilgrimageRelation` | 巡礼との関係 |
+| `ReligiousPolicy` | 国家宗教政策 |
+| `ReligiousRestriction` | 宗教活動制限 |
+| `ReligiousRelation` | 宗教・宗派間関係 |
+| `CivilizationLineage` | 原初文明系譜 |
+| `Authority` | 権威主体 |
+| `AuthorityProfile` | 六種類の権威 |
+| `AuthoritySeat` | 権威所在地 |
+| `AuthorityRight` | 権威的権限 |
+| `AuthorityDelegation` | 権限委任 |
+| `RecognitionRelation` | 承認関係 |
+| `AuthoritySanction` | 権威による制裁 |
+| `AuthoritySuccession` | 権威継承 |
+| `AuthorityRelocation` | 権威移転 |
+| `LiberationMovement` | 解放運動 |
+| `AuthorityDependency` | 権威依存関係 |
+
+これらのうち、人口、資産、人物、外交、戦争、旅行、文化作品などは既存・後続スキーマの正本を参照します。
+
+特に`LiberationMovement`はDS-10の抵抗勢力と共通の主体を使用し、宗教システム側に別の解放組織を重複生成しないようにします。
+
+---
+
+# DS-07 正式選択
+
+{@body const rules=[["宗教の独立性","宗教・宗派・宗教組織・聖職者・聖地・権威を独立管理"],["宗教の自然発生","祖霊信仰・自然信仰・民間信仰から新宗教が自然成立"],["宗教基本データ","開祖・発祥地・成立時点・教義・聖典・系譜を管理"],["教義評価軸","正式仕様09の十二種類の教義評価軸と補助教義を採用"],["宗教制度","八種類の宗教制度と組織形態を独立管理"],["宗派管理","宗派の永久ID・教義・創始者・成立事件・承認関係を管理"],["宗教改革","教義改訂・宗派分裂・融合・和解・再統合を許容"],["宗派数","宗教数・宗派数に固定上限を設けず自然な存続条件で制約"],["信仰人口","主要宗教所属・副次的伝統・信仰強度・宗教活動を分離"],["潜在信仰","公然とした信仰・地下信仰・宗教組織への信頼を分離"],["宗教伝播","正式仕様09の九種類の伝播経路を採用"],["宗教組織","教団・宗教施設・教育・慈善・財政・組織能力を管理"],["聖職者","個別人物・聖職者所属・宗教職・任命関係を接続"],["宗教財産","宗教組織の資産と国家・個人資産を分離"],["宗教と思想","宗教家による政治・経済・社会思想の発明と宗教改革を許容"],["国家宗教政策","六種類の宗教政策評価軸を管理"],["宗教的自由","法律上の宗教政策と実際の信仰・活動の自由を分離"],["宗教迫害","迫害による衰退・地下化・亡命・結束・復興を許容"],["世俗化","自動世俗化係数0を維持し社会的要因による世俗化を許容"],["宗教復興","科学技術の進歩と独立した信仰・宗教組織の復興を許容"],["聖地管理","聖地の永久ID・宗教的帰属・管理者・歴史を管理"],["聖地権益","領有・施設所有・宗教的帰属・管理権・巡礼権を分離"],["巡礼","宗教的旅行・交通網・観光経済・国際交流を接続"],["権威の独立性","権威を国家・都市・宗教組織・人物から独立管理"],["権威評価軸","正式仕様08の六種類の権威を採用"],["原初六文明","六文明の永久系譜と変動する権威機関数を分離"],["後発権威","原初六文明に属さない新権威の成立と影響力の逆転を許容"],["承認関係","承認主体・対象・分野・強度・条件・期間・実効性を管理"],["権威的権限","八種類の権威的権限を独立管理"],["権限委任","権限の保有・委任・再委任・行使・承認を分離"],["権威乱発","過剰授与・資格不適合・売官などによる権威の信用低下を許容"],["権威制裁","八種類の制裁と国家による拒否・和解を許容"],["対立権威","同一宗教内の複数最高指導者・対立教皇・競合承認を許容"],["権威占領","都市占領・権威分裂・傀儡化・亡命を独立管理"],["解放戦争","同一解放運動の三度の戦争失敗による軍事奪還方針の終了"],["権威移転","支援国への権威所在地移転と移転可能資産を管理"],["権威再建","移転後の権威・人材・経済・承認関係の再建を許容"],["移転先選択","八種類の所在地評価要因による移転先選択"],["権威の自主性","支援国への依存・自主性・正統性・独立を分離"],["影響力","六文明間の相対影響力・世界全体の影響力・国家の依存度を分離"],["宗教外交","宗教組織間関係・国家外交・教義親和性・歴史的怨恨を分離"],["歴史保存","宗教・宗派・権威・聖地・承認・移転の歴史を永久保存"],["データ接続","宗教・権威関連の32管理主体・構造と更新責任を共通管理"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-07</caption>
+  <title size="lg">宗教・宗派・権威・承認</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-07-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / {rules.length}</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-07："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全43項目を採用し、DS-08 産業・企業・商品・物流の詳細データスキーマ設計に進みましょう。":"未採用項目を再検討しましょう。"))}>DS-07を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・作品・旅行"],["DS-13","歴史・事件・LEGACY"],["DS-14","世界状態・保存・再現性"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i<6?"check-circle":i===6?"circle-dot":"circle"} color={i<6?"success":i===6?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{i<6?"確定":i===6?"確認中":i===7?"次工程":"未確定"}</caption>
+    </row>
+  {/each}
+</box>
+
+今回の32管理主体への分類、属性名、権威委任の循環防止規則は詳細設計上の提案です。宗教発生率、布教速度、権威の評価式、承認撤回の影響、移転後の再建速度はPhase 3で検証します。GitHubへの保存・実装・動作試験はまだ行っていません。
+
+今回の設計によって、**領土を失っても文明は滅びない**というCIVITASの特徴が、データ構造として明確になりました。
+
+国家は軍事力によって都市を占領できます。しかし、その都市が数百年かけて築いた宗教的・学術的・歴史的権威まで、同時に獲得できるとは限りません。
+
+むしろ占領によって人材や権威が国外へ流出し、征服者自身が衰退する。その一方で、亡命者を受け入れた小国が新しい文明の中心地へ成長する。
+
+こうした歴史の逆転を自然に発生させられる設計にしていきます。

@@ -1,0 +1,960 @@
+# CIVITAS — DS-08 産業・企業・商品・物流
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-07 全43項目確定**
+  <spacer/>
+  <caption>詳細設計 8 / 14</caption>
+</row>
+<box height={6} radius="full" background="surface-tertiary"><box height="100%" width="57.14%" radius="full" background="#729bc9"/></box>
+
+今回はCIVITASの実体経済を構成するデータ構造を設計します。
+
+これまでのCIVITASでは、農業力・工業力・商業力という集約された指標を中心に経済を表現してきました。
+
+新しい設計では、資源、商品、企業、労働者、生産設備、消費市場、物流網を接続します。
+
+**国家が発展するにつれて産業分業が進み、繁栄する一方で、他国への経済的依存も深まる。** そのような文明の発展を表現することが今回の重要な目的です。
+
+---
+
+## 1. 実体経済の全体構造
+
+<card gap={2}>
+  <svg viewBox="0 0 340 340" width="100%">
+    <g stroke="currentColor" strokeOpacity=".4" fill="none">
+      <path d="M170 48 V75 M170 113 V140 M170 178 V205 M170 243 V270"/>
+      <path d="M235 289 H320 V94 H235" strokeDasharray="4 4"/>
+      <path d="M105 159 H20 V94 H105" strokeDasharray="4 4"/>
+    </g>
+    {#each [{y:29,n:"土地・天然資源",c:"#6fa68e"},{y:94,n:"企業・労働・生産設備",c:"#729bc9"},{y:159,n:"原材料・中間財・製品",c:"#b99a54"},{y:224,n:"物流・市場・交易",c:"#8e7cae"},{y:289,n:"家計・企業・政府の消費",c:"#ad7972"}] as p}
+      <rect x="105" y={p.y-19} width="130" height="38" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x="170" y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="32" y="130" fontSize="10" fill="currentColor">再投入</text>
+    <text x="280" y="200" fontSize="10" fill="currentColor">需要</text>
+  </svg>
+  <caption>実物の生産・流通・消費と、需要による生産活動へのフィードバック。</caption>
+</card>
+
+DS-08では実物経済を管理し、次のDS-09で貨幣・金融・財政との接続を設計します。
+
+---
+
+## 2. 十二種類の産業分類
+
+正式仕様16に基づき、以下の十二産業を基本分類として提案します。
+
+<grid columns={3} gap={2}>
+  {#each [["wheat","農林水産業"],["pickaxe","鉱業"],["zap","エネルギー産業"],["factory","基礎素材産業"],["hammer","加工製造業"],["cpu","先端製造業"],["building-2","建設業"],["truck","交通・物流業"],["store","商業"],["landmark","金融業"],["hotel","観光・サービス業"],["graduation-cap","知識・公共サービス"]] as p}
+    <grid-item>
+      <box border radius="md" padding={2} align="center" gap={2}>
+        <icon name={p[0]} size="2xl" color="secondary"/>
+        <text size="sm" textAlign="center">{p[1]}</text>
+      </box>
+    </grid-item>
+  {/each}
+</grid>
+
+産業分類は統計上の分類であり、実際の商品や事業の種類を十二種類に制限するものではありません。
+
+例えば、製鉄業、造船業、自動車産業、半導体産業などは、技術の発展に伴って個別の産業として成立できます。
+
+### Industry
+
+| 属性名 | 管理内容 |
+|---|---|
+| `industryId` | 産業の永久ID |
+| `categoryId` | 基本産業分類 |
+| `originTime` | 産業成立時点 |
+| `parentIndustryIds` | 派生元産業 |
+| `productionRecipeIds` | 生産工程 |
+| `requiredTechnologyIds` | 必要技術 |
+| `productIds` | 生産商品 |
+| `skillRequirements` | 必要技能 |
+| `status` | 発展・成熟・衰退・休眠 |
+
+産業の成立時期は固定せず、技術・資源・需要・資本の組み合わせによって自然に決定します。
+
+## 3. 商品の独立管理
+
+商品は産業や企業とは独立した永久IDを持ちます。
+
+| 商品分類 | 具体例 |
+|---|---|
+| 食糧 | 穀物、魚、肉 |
+| 原材料 | 木材、鉄鉱石、綿花 |
+| エネルギー | 薪、石炭、石油、電力 |
+| 中間財 | 鉄鋼、繊維、化学素材 |
+| 資本財 | 農機具、工作機械、船舶 |
+| 消費財 | 衣服、家具、家電 |
+| 公共・軍事財 | 医療用品、防衛装備 |
+| サービス | 輸送、教育、宿泊、医療 |
+
+### Commodity
+
+| 属性名 | 管理内容 |
+|---|---|
+| `commodityId` | 商品ID |
+| `categoryId` | 商品分類 |
+| `measurementUnit` | 重量・体積・個数など |
+| `qualityGrades` | 品質区分 |
+| `storageRequirements` | 保管条件 |
+| `shelfLife` | 保存可能期間 |
+| `transportRequirements` | 輸送条件 |
+| `substituteRelations` | 代替商品 |
+| `productionRecipeIds` | 生産方法 |
+| `technologyRelations` | 関連技術 |
+| `discoveryTime` | 商品成立時点 |
+
+サービスは物資と同じ在庫処理を行わず、提供能力と実際の利用量を管理します。
+
+電力など、貯蔵に特殊な設備を必要とする商品についても個別の制約を設けます。
+
+---
+
+## 4. 多段階のサプライチェーン
+
+産業は四段階の生産構造を基本とします。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 300" width="100%">
+    {#each [{y:8,n:"第1段階　資源採取",a:["鉄鉱石","石炭","石灰石"],c:"#6fa68e"},{y:82,n:"第2段階　基礎素材",a:["鉄鋼","燃料","セメント"],c:"#b99a54"},{y:156,n:"第3段階　加工製造",a:["部品","機械","建材"],c:"#729bc9"},{y:230,n:"第4段階　高度製造",a:["車両","船舶","精密機器"],c:"#8e7cae"}] as p,i}
+      <text x="170" y={p.y+13} fontSize="12" fontWeight="bold" textAnchor="middle" fill="currentColor">{p.n}</text>
+      {#each p.a as n,j}
+        <rect x={10+j*110} y={p.y+23} width="100" height="29" rx="4" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+        <text x={60+j*110} y={p.y+41} fontSize="11" textAnchor="middle" fill="currentColor">{n}</text>
+        {#if i<3}<path d={`M${60+j*110} ${p.y+52} V${p.y+69}`} stroke="currentColor" strokeOpacity=".5"/>{/if}
+      {/each}
+    {/each}
+  </svg>
+  <caption>四段階の産業構造の一例。実際の生産工程は分岐・合流・再利用を含むネットワークになります。</caption>
+</card>
+
+重要なのは、高度な工業技術を持つ国家でも、原材料がなければ生産できないという点です。
+
+### ProductionRecipe
+
+| 属性名 | 管理内容 |
+|---|---|
+| `recipeId` | 生産工程ID |
+| `inputRequirements` | 必要原材料と数量 |
+| `outputProducts` | 生産物と数量 |
+| `byproducts` | 副産物 |
+| `wasteOutputs` | 廃棄物 |
+| `energyRequirements` | 必要エネルギー |
+| `laborRequirements` | 労働量・技能 |
+| `equipmentRequirements` | 必要設備 |
+| `technologyRequirements` | 必要技術 |
+| `productionTime` | 生産所要時間 |
+| `efficiencyModifiers` | 生産効率に影響する条件 |
+
+同じ商品でも、異なる技術や原材料による複数の生産方法を許容します。
+
+## 5. 原材料不足と生産停止
+
+{@body const [iron,setIron]=DIL.useState(100)}
+{@body const [energy,setEnergy]=DIL.useState(100)}
+{@body const [labor,setLabor]=DIL.useState(90)}
+{@body const [equipment,setEquipment]=DIL.useState(95)}
+{@body const [logistics,setLogistics]=DIL.useState(100)}
+{@body const output=Math.min(iron,energy,labor,equipment,logistics)}
+<card gap={3}>
+  <title>工場稼働シミュレーター</title>
+  <caption>各生産要素の充足率を変更してください。</caption>
+  {#each [{n:"原材料",v:iron,f:setIron},{n:"エネルギー",v:energy,f:setEnergy},{n:"労働力",v:labor,f:setLabor},{n:"生産設備",v:equipment,f:setEquipment},{n:"物流能力",v:logistics,f:setLogistics}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}%</row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>実際の生産能力</caption>
+  <title size="2xl" color={output>=75?"success":output<35?"danger":"default"}>{output}%</title>
+  <box height={18} background="surface-tertiary" radius="sm"><box height="100%" width={`${output}%`} background={output>=75?"#6fa68e":output<35?"#ad7972":"#b99a54"}/></box>
+  <text size="sm">生産制約：{[{n:"原材料",v:iron},{n:"エネルギー",v:energy},{n:"労働力",v:labor},{n:"生産設備",v:equipment},{n:"物流能力",v:logistics}].filter(p=>p.v===output).map(p=>p.n).join("・")}</text>
+  <caption>代替手段のない生産工程を想定した簡易モデル。正式な数理モデルはPhase 3で確定します。</caption>
+</card>
+
+この仕組みによって、鉱山を持たない工業国、食糧輸入に依存する都市国家、海外のエネルギー資源に依存する帝国などが自然に成立します。
+
+---
+
+## 6. 企業の自然発生
+
+企業を国家とは独立した経済主体として管理します。
+
+企業の形態には、以下のようなものを想定します。
+
+| 経営形態 | 特徴 |
+|---|---|
+| 家族経営 | 家系による事業継承 |
+| 商家 | 交易・金融・商業 |
+| 職人組合 | 技能・生産の共同管理 |
+| 協同組合 | 構成員による共同所有 |
+| 民間企業 | 個人・民間資本による所有 |
+| 株式会社 | 株式による資本調達 |
+| 財閥 | 複数産業・企業への支配 |
+| 国営企業 | 国家による所有 |
+| 宗教組織事業 | 宗教団体による経営 |
+| 多国籍企業 | 国境を越えた事業展開 |
+
+これらは固定された歴史的順序で出現するものではありません。
+
+### Enterprise
+
+| 属性名 | 管理内容 |
+|---|---|
+| `enterpriseId` | 企業の永久ID |
+| `founderRelations` | 創業者 |
+| `foundationTime` | 創業時点 |
+| `headquartersId` | 本社所在地 |
+| `legalJurisdictionId` | 法的管轄 |
+| `ownershipRelations` | 所有者・株主 |
+| `managementRelations` | 経営者 |
+| `facilityRelations` | 生産設備・事業所 |
+| `industryRelations` | 事業分野 |
+| `financialAccountId` | 財務台帳参照 |
+| `employmentRelations` | 雇用関係 |
+| `parentEnterpriseRelations` | 親会社・企業集団 |
+| `status` | 営業・休眠・破産・清算など |
+
+国家が滅亡しても、その国に存在した企業が自動的に消滅することはありません。
+
+## 7. 企業と家系・国家の関係
+
+DS-04で設計した家系と企業を接続します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 285" width="100%">
+    <g stroke="currentColor" strokeOpacity=".4" fill="none">
+      <path d="M170 48 V75 H85 V95 M170 75 H255 V95 M85 133 V160 H60 V190 M85 160 H170 V190 M255 133 V160 H280 V190"/>
+    </g>
+    {#each [{x:170,y:29,n:"アストリア家",c:"#b99a54"},{x:85,y:114,n:"商業持株会社",c:"#729bc9"},{x:255,y:114,n:"アストリア銀行",c:"#8e7cae"},{x:60,y:209,n:"造船会社",c:"#6fa68e"},{x:170,y:209,n:"鉄鋼会社",c:"#6fa68e"},{x:280,y:209,n:"海外銀行",c:"#6fa68e"}] as p}
+      <rect x={p.x-49} y={p.y-19} width="98" height="38" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="264" fontSize="11" textAnchor="middle" fill="currentColor">家系・所有権・経営権・企業は独立</text>
+  </svg>
+</card>
+
+王族や貴族が産業資本家へ転身することも、商人の家系が財閥を形成して政治的影響力を獲得することも可能になります。
+
+一方、国家による国有化、民営化、革命による資産没収、企業の海外移転なども許容します。
+
+## 8. 企業の存続と再編
+
+企業には、創業から消滅までの歴史を持たせます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <row justify="center"><box background="surface" radius="md" padding={2}>創業</box></row>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <row justify="center"><box background="surface" radius="md" padding={2}>成長・事業拡大</box></row>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={3} gap={1}>
+    {#each ["合併・買収","成熟・継続","経営危機"] as n}
+      <grid-item><box border radius="md" padding={2} align="center"><text size="sm">{n}</text></box></grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={3} gap={1}>
+    {#each ["企業集団化","事業転換","破産・再建"] as n}
+      <grid-item><box border radius="md" padding={2} align="center"><text size="sm">{n}</text></box></grid-item>
+    {/each}
+  </grid>
+</box>
+
+企業の破産は、生産設備の物理的消滅を意味しません。
+
+破産した企業の工場が、他企業、地方政府、協同組合、辺境の自治共同体などに引き継がれることも可能です。
+
+---
+
+## 9. 生産設備の独立管理
+
+技術、企業、生産設備を分離します。
+
+### ProductionFacility
+
+| 属性名 | 管理内容 |
+|---|---|
+| `facilityId` | 設備・工場ID |
+| `locationId` | 所在地 |
+| `ownerId` | 法的所有者 |
+| `operatorId` | 実際の運営主体 |
+| `constructionTime` | 建設時点 |
+| `landUseRelationId` | 使用土地 |
+| `installedEquipment` | 導入設備 |
+| `productionRecipeIds` | 実行可能な生産工程 |
+| `designCapacity` | 設計生産能力 |
+| `condition` | 設備の状態 |
+| `utilizationRate` | 稼働率 |
+| `maintenanceDemand` | 維持管理需要 |
+| `damageState` | 損傷・荒廃 |
+| `status` | 建設中・稼働・休止・廃墟など |
+
+<card gap={3}>
+  <title>ある工業都市の生産設備</title>
+  {#each [{n:"設計生産能力",v:100,c:"#729bc9"},{n:"設備の健全性",v:85,c:"#6fa68e"},{n:"技術適合度",v:90,c:"#8e7cae"},{n:"原材料充足率",v:40,c:"#b99a54"},{n:"実際の稼働率",v:38,c:"#ad7972"}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/>{p.v}%</row>
+      <box height={12} radius="sm" background="surface-tertiary"><box height="100%" width={`${p.v}%`} background={p.c}/></box>
+    </box>
+  {/each}
+  <caption>技術と設備が残っていても、原材料不足によって工業生産は低下します。数値は架空の例です。</caption>
+</card>
+
+工場が休止しても、技術知識や熟練労働者が残っていれば、経済復興時に再稼働できる可能性があります。
+
+## 10. 技術と産業能力の分離
+
+正式仕様18の四層構造を接続します。
+
+| 技術段階 | 意味 |
+|---|---|
+| 理論知識 | 原理を理解している |
+| 実用技術 | 実際に製品を開発できる |
+| 生産能力 | 国内で製造できる |
+| 社会普及 | 社会で広く利用されている |
+
+例えば、先進国から自動車を輸入している国が、自動車を国内で製造できるとは限りません。
+
+<card gap={2}>
+  <title>技術能力の国家間比較</title>
+  {#each [{n:"アカデミア共和国",v:[95,85,35,75]},{n:"フォルム工業帝国",v:[80,90,95,90]},{n:"ポルト商業連邦",v:[50,40,15,85]}] as p}
+    **{p.n}**
+    {#each ["理論知識","実用技術","国内生産","社会普及"] as n,i}
+      <row>
+        <box width="76px"><caption>{n}</caption></box>
+        <box flex={1} height={9} background="surface-tertiary"><box height="100%" width={`${p.v[i]}%`} background={["#8e7cae","#729bc9","#b99a54","#6fa68e"][i]}/></box>
+        <text size="xs">{p.v[i]}</text>
+      </row>
+    {/each}
+    <divider/>
+  {/each}
+  <caption>架空の比較。学術大国、工業大国、輸入依存型商業国家が異なる発展を遂げます。</caption>
+</card>
+
+---
+
+## 11. 労働市場と技能
+
+人口集団の管理をDS-05と接続します。
+
+### EmploymentRelation
+
+| 属性名 | 管理内容 |
+|---|---|
+| `employmentId` | 雇用関係ID |
+| `employerId` | 雇用主体 |
+| `workerCohortId` | 労働人口集団 |
+| `workplaceId` | 就業場所 |
+| `occupationId` | 職業 |
+| `workerCount` | 労働者数 |
+| `skillProfile` | 技能構成 |
+| `workingHours` | 労働時間 |
+| `contractType` | 雇用・契約形態 |
+| `wageRelationId` | 賃金契約 |
+| `workingConditions` | 労働環境 |
+
+労働者数と労働時間を分離し、複数の職業を持つ住民についても労働供給の二重計上を防止します。
+
+## 12. 産業構造の変化
+
+産業構造は技術だけでなく、所得、教育、人口、国際分業などによって変化します。
+
+<card gap={2}>
+  <title>文明発展に伴う就業構造</title>
+  <svg viewBox="0 0 340 235" width="100%">
+    {#each [0,25,50,75,100] as v}
+      <line x1="34" y1={190-v*1.65} x2="330" y2={190-v*1.65} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="29" y={194-v*1.65} fontSize="9" textAnchor="end" fill="currentColor">{v}%</text>
+    {/each}
+    {#each [[80,10,10,0],[65,20,13,2],[40,35,20,5],[20,40,30,10],[10,30,40,20],[5,20,45,30]] as p,i}
+      {#each p as v,j}
+        <rect x={44+i*49} y={190-1.65*p.slice(0,j+1).reduce((a,b)=>a+b,0)} width="31" height={v*1.65} fill={["#6fa68e","#729bc9","#b99a54","#8e7cae"][j]}/>
+      {/each}
+      <text x={59+i*49} y="208" fontSize="10" textAnchor="middle" fill="currentColor">{i*200}</text>
+    {/each}
+    <text x="180" y="230" fontSize="10" textAnchor="middle" fill="currentColor">文明年</text>
+  </svg>
+  <row wrap="wrap">
+    {#each [["農業","#6fa68e"],["工業","#729bc9"],["商業・サービス","#b99a54"],["知識産業","#8e7cae"]] as p}
+      <row gap={1}><box size="9px" background={p[1]}/><caption>{p[0]}</caption></row>
+    {/each}
+  </row>
+  <caption>説明用の産業発展例。産業構造の逆行や脱工業化も許容します。</caption>
+</card>
+
+経済崩壊によって工業労働者が農業に戻ることや、高度な技能を持つ住民が国外に移住することも可能です。
+
+## 13. 産業と社会階級
+
+産業の発展を社会階級の変化に接続します。
+
+農業の発展は地主や農民の経済力に、商業の発展は商人や金融家の影響力に、工業化は資本家や労働者の組織力に影響します。
+
+ただし、工業化が必ず民主化や共産主義の成立を引き起こすような固定的な因果関係は設けません。
+
+政治思想、社会制度、宗教、労働環境、教育などとの相互作用によって政治的変化が生じる設計とします。
+
+---
+
+## 14. 在庫と物資保存則
+
+すべての物資について、生産・消費・輸送・保管を共通台帳で管理します。
+
+\[
+\begin{aligned}
+I_{t+1}={}&I_t+P+M+R\\
+&-C-X-S-L
+\end{aligned}
+\]
+
+| 記号 | 意味 |
+|---|---|
+| \(I\) | 在庫 |
+| \(P\) | 生産 |
+| \(M\) | 外部からの受入 |
+| \(R\) | 再利用・回収 |
+| \(C\) | 消費・生産工程への投入 |
+| \(X\) | 外部への搬出 |
+| \(S\) | 廃棄・腐敗 |
+| \(L\) | 災害・戦争などによる損失 |
+
+輸送中の商品は、出発地の在庫から減少し、輸送中在庫として管理され、到着時に目的地の在庫へ加算されます。
+
+商品の所有権移転と物理的な移動は別の処理です。
+
+### Inventory
+
+| 属性名 | 管理内容 |
+|---|---|
+| `inventoryId` | 在庫ID |
+| `commodityId` | 商品 |
+| `ownerId` | 所有者 |
+| `locationId` | 保管場所 |
+| `quantity` | 保有数量 |
+| `reservedQuantity` | 契約・用途確保済み数量 |
+| `qualityGrade` | 品質 |
+| `expirationTime` | 保存期限 |
+| `custodianId` | 管理者 |
+
+## 15. 食糧安全保障
+
+食糧は通常の商品であると同時に、人口維持に直結する重要な資源として扱います。
+
+{@body const [foodProd,setFoodProd]=DIL.useState(75)}
+{@body const [foodImport,setFoodImport]=DIL.useState(30)}
+{@body const [foodStock,setFoodStock]=DIL.useState(50)}
+{@body const [foodLoss,setFoodLoss]=DIL.useState(5)}
+{@body const balance=foodProd+foodImport-foodLoss-100}
+<card gap={3}>
+  <title>国家の食糧需給</title>
+  <caption>年間食糧需要を100単位とした場合</caption>
+  {#each [{n:"国内生産",v:foodProd,f:setFoodProd,max:150},{n:"輸入",v:foodImport,f:setFoodImport,max:100},{n:"備蓄",v:foodStock,f:setFoodStock,max:300},{n:"腐敗・その他損失",v:foodLoss,f:setFoodLoss,max:30}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}</row>
+      <slider min={0} max={p.max} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>食糧自給率</caption>
+      <title size="2xl">{foodProd}%</title>
+    </grid-item>
+    <grid-item>
+      <caption>年間需給差</caption>
+      <title size="2xl" color={balance<0?"danger":"success"}>{balance>=0?"+":""}{balance}</title>
+    </grid-item>
+    <grid-item>
+      <caption>年間供給充足率</caption>
+      <title size="xl">{Math.max(0,foodProd+foodImport-foodLoss)}%</title>
+    </grid-item>
+    <grid-item>
+      <caption>備蓄による不足補填期間</caption>
+      <title size="xl">{balance<0?`${(foodStock/-balance*12).toFixed(1)}か月`:"不足なし"}</title>
+    </grid-item>
+  </grid>
+  <caption>需要と供給が一定の場合の簡易計算。実際には価格・人口・輸入先・備蓄放出能力も変動します。</caption>
+</card>
+
+自給率が低くても、安定した交易網と十分な購買力を持つ国家は繁栄できます。
+
+反対に、交易網が崩壊すると、農業生産力が低い大都市は急速に衰退する可能性があります。
+
+備蓄目標は国家の政策とし、旧仕様の二年分という値を全国家に強制しません。
+
+---
+
+## 16. 市場と需要の独立管理
+
+市場は国家の国境と一致するとは限りません。
+
+都市市場、地方市場、国内市場、国際市場、共通市場などが重複して存在できます。
+
+### Market
+
+| 属性名 | 管理内容 |
+|---|---|
+| `marketId` | 市場ID |
+| `locationRelations` | 市場の地理的範囲 |
+| `participantRelations` | 市場参加者 |
+| `commodityRelations` | 取扱商品 |
+| `currencyRelations` | 使用通貨 |
+| `accessConditions` | 市場参加条件 |
+| `tradeRestrictions` | 取引制限 |
+| `marketDepth` | 市場規模・取引の厚み |
+| `competitionProfile` | 競争・独占状況 |
+| `priceObservationIds` | 価格観測履歴 |
+
+商品の需要は、家計消費、企業の中間投入、設備投資、政府調達、軍事需要、備蓄、国外需要などから形成されます。
+
+## 17. 商品価格の形成
+
+価格は単純に生産費だけで決定されません。
+
+{@body const [demand,setDemand]=DIL.useState(100)}
+{@body const [supply,setSupply]=DIL.useState(100)}
+{@body const [transportCost,setTransportCost]=DIL.useState(10)}
+{@body const [tariff,setTariff]=DIL.useState(0)}
+{@body const [scarcity,setScarcity]=DIL.useState(0)}
+{@body const price=(100*Math.pow(demand/Math.max(1,supply),.65)+transportCost)*(1+tariff/100)*(1+scarcity/100)}
+<card gap={3}>
+  <title>商品価格形成モデル</title>
+  {#each [{n:"需要指数",v:demand,f:setDemand,min:10,max:200},{n:"供給指数",v:supply,f:setSupply,min:10,max:200},{n:"輸送費",v:transportCost,f:setTransportCost,min:0,max:100},{n:"関税率（%）",v:tariff,f:setTariff,min:0,max:100},{n:"将来の不足に対する価格上乗せ（%）",v:scarcity,f:setScarcity,min:0,max:100}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}</row>
+      <slider min={p.min} max={p.max} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <caption>参考市場価格</caption>
+  <title size="2xl">{price.toFixed(1)}</title>
+  <caption>基準価格100の説明用モデル。正式な価格形成式ではありません。</caption>
+</card>
+
+同一の商品でも、地域によって価格が異なることを許容します。
+
+商人は地域間の価格差と輸送費を比較し、利益を得られる交易経路を形成します。
+
+---
+
+## 18. 物流と輸送中の商品
+
+DS-02で確定した交通網を使用します。
+
+### Shipment
+
+| 属性名 | 管理内容 |
+|---|---|
+| `shipmentId` | 貨物輸送ID |
+| `commodityId` | 輸送商品 |
+| `quantity` | 輸送数量 |
+| `ownerId` | 商品所有者 |
+| `carrierId` | 運送主体 |
+| `originLocationId` | 出発地 |
+| `destinationLocationId` | 目的地 |
+| `routeId` | 輸送経路 |
+| `departureTime` | 出発時点 |
+| `expectedArrivalTime` | 到着予定 |
+| `currentLocation` | 現在位置 |
+| `transportCost` | 輸送費 |
+| `lossQuantity` | 輸送中損失 |
+| `status` | 輸送中・遅延・到着・中断など |
+
+<card gap={2}>
+  <svg viewBox="0 0 340 215" width="100%">
+    <path d="M65 50 L170 50 L275 50 L275 155 L170 155 L65 155 Z M65 50 L170 155 M170 50 L275 155" stroke="currentColor" strokeOpacity=".22" strokeWidth="3" fill="none"/>
+    <path d="M65 50 L170 50 L275 50 L275 155" stroke="#b99a54" strokeWidth="4" fill="none"/>
+    <path d="M65 50 L170 155 L275 155" stroke="#6fa68e" strokeWidth="3" strokeDasharray="6 4" fill="none"/>
+    {#each [{x:65,y:50,n:"鉱山"},{x:170,y:50,n:"製鉄都市"},{x:275,y:50,n:"港湾"},{x:275,y:155,n:"工業都市"},{x:170,y:155,n:"中継都市"},{x:65,y:155,n:"農業都市"}] as p}
+      <circle cx={p.x} cy={p.y} r="10" fill="#729bc9" stroke="currentColor" strokeOpacity=".3"/>
+      <text x={p.x} y={p.y+28} textAnchor="middle" fontSize="11" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <row><box width="22px" height="3px" background="#b99a54"/><caption>主要物流経路</caption></row>
+  <row><box width="22px" height="3px" background="#6fa68e"/><caption>代替物流経路</caption></row>
+</card>
+
+戦争、災害、疫病、関税、治安悪化によって主要経路が使えなくなれば、代替経路を探索します。
+
+代替経路が存在しても、輸送容量や費用の制約によって、従来と同量の輸送が可能とは限りません。
+
+## 19. 物流容量の競合
+
+同じ交通網を以下の需要が利用します。
+
+| 輸送需要 | 主な利用主体 |
+|---|---|
+| 食糧輸送 | 家計・政府・商人 |
+| 工業物流 | 企業 |
+| 一般旅客 | 住民 |
+| 観光・巡礼 | 旅行者 |
+| 人口移動 | 移民・難民 |
+| 軍事輸送 | 軍隊・政府 |
+| 救援輸送 | 政府・慈善組織 |
+
+貨物容量と旅客容量は別々に管理しつつ、道路、港湾、車両など共通設備の利用競合も表現します。
+
+戦時中に軍事輸送が優先され、民間の食糧供給が圧迫されることも可能です。
+
+---
+
+## 20. 国際分業と経済的依存
+
+ここは以前検討した、国家分裂後の経済崩壊にも直結する部分です。
+
+<card gap={2}>
+  <title>四国家による国際分業</title>
+  <svg viewBox="0 0 340 270" width="100%">
+    <g fill="none" strokeWidth="2.5">
+      <path d="M105 55 Q170 15 235 55" stroke="#6fa68e"/>
+      <path d="M275 83 V180" stroke="#b99a54"/>
+      <path d="M235 205 Q170 250 105 205" stroke="#729bc9"/>
+      <path d="M65 180 V83" stroke="#8e7cae"/>
+      <path d="M105 83 L235 180 M235 83 L105 180" stroke="currentColor" strokeOpacity=".3" strokeDasharray="4 4"/>
+    </g>
+    {#each [{x:65,y:55,n:"北方王国",s:"食糧",c:"#6fa68e"},{x:275,y:55,n:"東方王国",s:"資源",c:"#b99a54"},{x:275,y:205,n:"フォルム帝国",s:"工業製品",c:"#729bc9"},{x:65,y:205,n:"ポルト連邦",s:"金融・物流",c:"#8e7cae"}] as p}
+      <rect x={p.x-52} y={p.y-28} width="104" height="56" rx="7" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y-4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <text x={p.x} y={p.y+14} fontSize="11" textAnchor="middle" fill={p.c}>{p.s}</text>
+    {/each}
+    <text x="170" y="132" textAnchor="middle" fontSize="13" fontWeight="bold" fill="currentColor">相互依存</text>
+  </svg>
+</card>
+
+各国家が比較優位を持つ産業に特化することで、経済全体の生産性が向上します。
+
+しかし、特化が進むほど、交易相手の政治的変化や経済危機の影響を受けやすくなります。
+
+## 21. 政治的独立と経済的独立
+
+国家ごとの経済依存度を、商品・産業・相手国別に管理します。
+
+<card gap={3}>
+  <title>フォルム帝国の国外依存度</title>
+  {#each [{n:"食糧",v:70},{n:"鉄鉱石",v:85},{n:"エネルギー",v:90},{n:"基礎素材",v:30},{n:"工業製品",v:10},{n:"金融サービス",v:60},{n:"物流サービス",v:75}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/>{p.v}%</row>
+      <row gap={0} height="13px" radius="sm" clip={true}>
+        <box width={`${100-p.v}%`} background="#729bc9"/>
+        <box width={`${p.v}%`} background="#b99a54"/>
+      </row>
+    </box>
+  {/each}
+  <row>
+    <box size="10px" background="#729bc9"/><caption>国内供給</caption>
+    <box size="10px" background="#b99a54"/><caption>国外供給</caption>
+  </row>
+  <caption>架空の依存構造。輸入依存度と供給途絶リスクは別の指標です。</caption>
+</card>
+
+輸入依存度に加え、輸入先の集中度、代替可能性、備蓄、国内増産能力、物流経路の冗長性を管理します。
+
+輸入依存度90%でも、多数の安定した供給国が存在すれば、必ずしも危険な状態ではありません。
+
+## 22. 国家分裂によるサプライチェーンの崩壊
+
+{@body const [border,setBorder]=DIL.useState(80)}
+{@body const [domestic,setDomestic]=DIL.useState(30)}
+{@body const [alternative,setAlternative]=DIL.useState(10)}
+{@body const [reserve,setReserve]=DIL.useState(5)}
+{@body const availability=Math.min(100,domestic+(100-domestic)*(1-border/100)+alternative+reserve)}
+<card gap={3}>
+  <title>国家分裂後の産業稼働モデル</title>
+  <caption>旧帝国内で供給されていた重要原材料を想定します。</caption>
+  {#each [{n:"国境による旧供給網の阻害率",v:border,f:setBorder},{n:"国内調達可能割合",v:domestic,f:setDomestic},{n:"新たな輸入先による補填",v:alternative,f:setAlternative},{n:"備蓄からの補填",v:reserve,f:setReserve}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}%</row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item>
+      <caption>分裂前の供給充足率</caption>
+      <title size="2xl">100%</title>
+    </grid-item>
+    <grid-item>
+      <caption>分裂後の供給充足率</caption>
+      <title size="2xl" color={availability<60?"danger":"default"}>{availability.toFixed(0)}%</title>
+    </grid-item>
+  </grid>
+  <box height={20} background="surface-tertiary" radius="sm"><box height="100%" width={`${availability}%`} background="#729bc9"/></box>
+  <caption>単一原材料の供給を想定した簡易モデル。備蓄からの補填は永続できません。</caption>
+</card>
+
+国家分裂後の経済的混乱は、以下のような連鎖を生む可能性があります。
+
+<box border radius="lg" padding={3} align="center" gap={1}>
+  {#each ["国家分裂・国境形成","従来の国内物流が国際物流へ変化","関税・通行制限・供給不足","工業生産低下・物価上昇","失業・税収減少","インフラ維持能力低下","人口流出・都市衰退","辺境化・地方勢力の台頭"] as n,i}
+    <box width="100%" background="surface" radius="md" padding={2} align="center"><text size="sm">{n}</text></box>
+    {#if i<7}<icon name="arrow-down" color="secondary" size="sm"/>{/if}
+  {/each}
+</box>
+
+もちろん、新国家が自由貿易協定を締結したり、新しい産業を育成したりすることで、分裂前より繁栄する可能性も残します。
+
+---
+
+## 23. 経済制裁と貿易戦争
+
+経済制裁を商品・企業・国家・輸送経路ごとに管理します。
+
+| 制裁の種類 | 経済への影響 |
+|---|---|
+| 関税引き上げ | 輸入価格上昇 |
+| 輸出禁止 | 特定商品の供給減少 |
+| 輸入禁止 | 相手国の販売市場縮小 |
+| 技術輸出制限 | 高度産業の発展阻害 |
+| 通過・寄港制限 | 物流費用上昇 |
+| 企業取引制限 | 国際事業の縮小 |
+| 金融制裁 | 決済・資金調達の制約 |
+
+制裁の発動国も、輸出市場の喪失や輸入価格上昇などの影響を受けます。
+
+金融制裁の具体的な台帳処理はDS-09、外交的な制裁決定はDS-10が担当します。
+
+## 24. 資源の戦略的重要性
+
+資源の価値は時代によって変化します。
+
+<card gap={2}>
+  <title>技術発展と資源の重要性</title>
+  <Chart content={{"chartType":"line","xKey":"era","series":[{"dataKey":"wood","label":"木材"},{"dataKey":"coal","label":"石炭"},{"dataKey":"oil","label":"石油"},{"dataKey":"rare","label":"希少金属"}],"data":[{"era":"A","wood":90,"coal":5,"oil":0,"rare":0},{"era":"B","wood":95,"coal":20,"oil":5,"rare":5},{"era":"C","wood":65,"coal":95,"oil":15,"rare":10},{"era":"D","wood":50,"coal":85,"oil":95,"rare":30},{"era":"E","wood":45,"coal":50,"oil":90,"rare":70},{"era":"F","wood":40,"coal":25,"oil":55,"rare":95}]}}/>
+  <caption>架空の技術発展に伴う重要性の変化。固定された時代順序ではありません。</caption>
+</card>
+
+それまで価値の低かった辺境地域が、新技術の成立によって世界的な資源供給地へ変化することもあります。
+
+この変化をDS-10の外交・軍事・辺境介入と接続します。
+
+## 25. 産業集積と都市圏
+
+企業は立地条件に応じて集中することがあります。
+
+立地評価には、資源へのアクセス、労働力、技能、交通網、消費市場、金融、土地価格、税制、治安、関連企業の存在などを使用します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 280" width="100%">
+    <circle cx="170" cy="140" r="105" fill="#729bc9" fillOpacity=".04" stroke="#729bc9" strokeDasharray="5 4"/>
+    <circle cx="170" cy="140" r="55" fill="#b99a54" fillOpacity=".12" stroke="#b99a54"/>
+    {#each [{x:170,y:40,n:"研究都市",c:"#8e7cae"},{x:270,y:95,n:"工業都市",c:"#729bc9"},{x:260,y:210,n:"港湾都市",c:"#729bc9"},{x:80,y:210,n:"住宅都市",c:"#6fa68e"},{x:65,y:95,n:"素材工業",c:"#b99a54"}] as p}
+      <line x1="170" y1="140" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".35" strokeWidth="2"/>
+      <circle cx={p.x} cy={p.y} r="24" fill={p.c} fillOpacity=".25" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="10" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="135" fontSize="13" textAnchor="middle" fill="currentColor">商業・金融</text>
+    <text x="170" y="152" fontSize="11" textAnchor="middle" fill="currentColor">中心都市</text>
+  </svg>
+  <caption>産業分業によって形成される広域経済圏。</caption>
+</card>
+
+行政上は異なる国家に属していても、交通網と経済活動によって一つの都市圏が形成されることを許容します。
+
+---
+
+## 26. 観光・巡礼・サービス産業
+
+正式仕様15-Bの旅行システムを実体経済と接続します。
+
+観光地には宿泊施設、飲食店、交通事業者、案内業、文化施設、宗教施設などが成立します。
+
+観光収入によって発展した都市が、戦争や疫病による旅行者の減少で経済危機に陥ることもあります。
+
+サービス産業については、在庫の代わりに提供可能時間、施設収容能力、人員、実際の利用量を管理します。
+
+## 27. 辺境地域の経済活動
+
+国家の統治が弱まっても、経済活動がすべて停止するわけではありません。
+
+辺境地域には独自の農業、商業、工業、物流、非公式市場が成立できます。
+
+| 既存資産 | 新たな利用主体の例 |
+|---|---|
+| 放棄された農地 | 自治共同体 |
+| 廃工場 | 労働者協同組合 |
+| 旧軍事施設 | 地方政府 |
+| 廃止された港湾 | 商業共同体 |
+| 旧銀行施設 | 地域金融組織 |
+| 放棄された住宅 | 移民・難民共同体 |
+
+法的所有権、実際の使用者、運営主体、収益の帰属を分離します。
+
+これによって、辺境の抵抗勢力が経済的基盤を形成し、地方政府や新国家へ成長する過程を表現できます。
+
+## 28. 産業の衰退と復興
+
+産業の衰退には複数の形態があります。
+
+- 原材料不足による一時的な生産停止
+- 需要減少による慢性的な低稼働
+- 技術革新による旧産業の陳腐化
+- 熟練労働者の流出による生産能力低下
+- 戦争や災害による設備の物理的破壊
+- 企業破産や金融危機による資金不足
+
+これらを単一の工業力低下として扱わず、原因を個別に管理します。
+
+そのため、復興に必要な条件も地域ごとに異なります。
+
+---
+
+## 29. 経済発展の歴史的記録
+
+産業、企業、商品、交通網の歴史を永久IDによって追跡します。
+
+<card gap={2}>
+  <title>架空の企業史 — アストリア造船所</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **320年　創業**
+
+      港湾都市に小規模な家族経営の造船所が成立。
+    </list-item>
+    <list-item>
+      **415年　国際交易の拡大**
+
+      商船需要の増加によって大規模造船企業へ発展。
+    </list-item>
+    <list-item>
+      **580年　産業革命**
+
+      新しい動力技術を導入し、世界有数の工業企業となる。
+    </list-item>
+    <list-item>
+      **712年　帝国分裂**
+
+      鉄鋼供給網を失い、工場稼働率が急落する。
+    </list-item>
+    <list-item>
+      **730年　企業破産**
+
+      企業は清算されるが、造船設備は残存する。
+    </list-item>
+    <list-item>
+      **745年　労働者による再建**
+
+      旧従業員が協同組合を設立し、生産を再開する。
+    </list-item>
+    <list-item>
+      **890年　産業遺産への登録**
+
+      旧造船所の一部が文明を代表する歴史的建造物となる。
+    </list-item>
+  </list>
+  <caption>設計上可能となる架空の歴史。実際のシミュレーション結果ではありません。</caption>
+</card>
+
+企業が消滅しても、その企業の技術、設備、創業家、労働者、文化的遺産が別の主体に継承される可能性があります。
+
+---
+
+## 30. 管理主体とデータ構造
+
+DS-08では、以下の34種類の管理主体・構造を提案します。
+
+| データ構造 | 管理対象 |
+|---|---|
+| `Industry` | 産業 |
+| `IndustryLineage` | 産業の系譜 |
+| `Commodity` | 商品 |
+| `CommodityGrade` | 商品品質 |
+| `CommoditySubstitution` | 代替商品関係 |
+| `ProductionRecipe` | 生産工程 |
+| `ProductionBatch` | 生産処理単位 |
+| `Enterprise` | 企業 |
+| `EnterpriseOwnership` | 企業所有関係 |
+| `EnterpriseManagement` | 経営関係 |
+| `EnterpriseGroup` | 企業集団 |
+| `EnterpriseSuccession` | 企業承継 |
+| `ProductionFacility` | 生産施設 |
+| `Equipment` | 生産設備 |
+| `FacilityOperation` | 設備運営関係 |
+| `MaintenanceRecord` | 設備維持管理 |
+| `EmploymentRelation` | 雇用関係 |
+| `Occupation` | 職業 |
+| `SkillProfile` | 技能構成 |
+| `Inventory` | 商品在庫 |
+| `MaterialTransaction` | 物資移動・消費記録 |
+| `StorageFacility` | 保管施設 |
+| `StrategicReserve` | 戦略備蓄 |
+| `Market` | 市場 |
+| `MarketParticipant` | 市場参加関係 |
+| `DemandProfile` | 商品需要 |
+| `PriceObservation` | 商品価格観測 |
+| `TradeContract` | 取引契約 |
+| `Shipment` | 貨物輸送 |
+| `TransportAllocation` | 物流容量配分 |
+| `SupplyDependency` | 供給依存関係 |
+| `TradeRestriction` | 貿易制限 |
+| `EconomicCluster` | 産業集積・経済圏 |
+| `ServiceCapacity` | サービス提供能力 |
+
+### 更新責任
+
+| 管理内容 | 正本を管理するシステム |
+|---|---|
+| 土地・資源・交通網 | DS-02 |
+| 国家・経済統合制度 | DS-03 |
+| 人物・家系 | DS-04 |
+| 人口・技能・階級 | DS-05 |
+| 生産・企業・物資 | DS-08 |
+| 貨幣・資産評価・債務 | DS-09 |
+| 外交・制裁決定・軍事 | DS-10 |
+| 技術知識・研究 | DS-11 |
+| 旅行者・観光目的 | DS-12 |
+| 歴史・事件 | DS-13 |
+
+34種類すべてを個別の巨大なデータベースとして実装する必要はありません。主体、関係、構造化属性、取引記録を適切に区別し、処理負荷を抑えます。
+
+---
+
+# DS-08 正式選択
+
+{@body const rules=[["産業の独立性","産業を国家・企業・商品・技術から独立した永久IDで管理"],["産業分類","十二種類の基本産業分類と拡張可能な個別産業を採用"],["産業の自然発生","技術・資源・需要・資本による新産業の成立を許容"],["商品管理","商品を独立IDで管理し数量単位・品質・保存条件を保持"],["商品代替","商品間の代替可能性と複数の生産方法を管理"],["生産構造","四段階の産業構造と多段階サプライチェーンを採用"],["生産工程","原材料・エネルギー・労働・設備・技術・生産物・副産物を管理"],["生産制約","原材料・労働・設備・エネルギー・物流不足による生産制約を許容"],["企業の独立性","企業を国家・創業者・家系から独立した永久IDで管理"],["企業形態","家族経営・商家・協同組合・株式会社・国営企業などの自然形成を許容"],["企業基本データ","創業・本社・事業所・所有・経営・雇用・財務を接続"],["企業所有","企業の所有権・経営権・実効支配を分離"],["企業集団","親子会社・持株会社・財閥・多国籍企業を許容"],["企業再編","合併・買収・分割・国有化・民営化・破産・再建を管理"],["企業承継","企業消滅後も設備・技能・資産・企業系譜を保存"],["生産設備","工場・生産設備を企業・技術とは独立管理"],["設備能力","設計能力・設備状態・技術適合度・実際の稼働率を分離"],["設備維持","設備の維持・老朽化・損傷・休止・再稼働を管理"],["技術接続","理論知識・実用技術・生産能力・社会普及を分離"],["労働市場","人口集団・雇用・職業・技能・労働時間を接続"],["労働供給","就業人口・労働時間・複数就業の二重計上を防止"],["産業構造","産業別雇用・生産・資本・需要の変化と脱工業化を許容"],["社会階級","産業発展と資産・階級・政治的影響力の変化を接続"],["物資保存則","生産・投入・消費・輸送・腐敗・廃棄・損失を共通管理"],["在庫管理","所有者・保管場所・数量・品質・予約済み在庫を管理"],["食糧安全保障","食糧生産・消費・輸入・備蓄・物流を人口維持と接続"],["戦略備蓄","備蓄目標・保管能力・放出・補充を政策として管理"],["市場管理","地域市場・国内市場・国際市場・共通市場の重複を許容"],["商品需要","家計・企業・政府・軍事・設備投資・備蓄・国外需要を管理"],["価格形成","需給・費用・在庫・競争・期待・輸送費による地域別価格形成"],["物流管理","貨物の出発地・目的地・経路・数量・輸送中状態を管理"],["物流容量","貨物・旅客・軍事・救援輸送による容量競合を管理"],["経路代替","物流経路の中断・代替・費用・容量制約を管理"],["国際分業","比較優位・産業特化・国際サプライチェーンの自然形成"],["経済依存","商品別・産業別・相手国別の供給依存を管理"],["供給途絶リスク","輸入依存・供給先集中・代替可能性・備蓄・増産能力を分離"],["国家分裂","政治的独立と経済的自立を分離し供給網の崩壊・再建を許容"],["経済制裁","商品・企業・国家・物流経路別の制裁と双方への影響を管理"],["資源価値","技術・需要・希少性による資源の戦略的重要性の変化"],["産業集積","企業立地・産業集積・国境を越えた都市経済圏の形成"],["サービス産業","観光・巡礼・教育・医療などの提供能力と利用量を管理"],["辺境経済","自治共同体・抵抗勢力・非公式市場による独立した経済活動を許容"],["産業衰退","設備破壊・技能流出・需要不足・資金不足などの原因を独立管理"],["歴史保存","産業・企業・商品・設備・交易網の歴史と継承を永久保存"],["データ接続","産業関連の34管理主体・構造と更新責任を共通管理"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-08</caption>
+  <title size="lg">産業・企業・商品・物流</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-08-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / {rules.length}</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-08："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全45項目を採用し、DS-09 通貨・金融・財政・資産の詳細データスキーマ設計に進みましょう。":"未採用項目を再検討しましょう。"))}>DS-08を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・作品・旅行"],["DS-13","歴史・事件・LEGACY"],["DS-14","世界状態・保存・再現性"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i<7?"check-circle":i===7?"circle-dot":"circle"} color={i<7?"success":i===7?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{i<7?"確定":i===7?"確認中":i===8?"次工程":"未確定"}</caption>
+    </row>
+  {/each}
+</box>
+
+今回の十二産業の具体的分類、十種類の企業形態、34管理構造、備蓄目標の政策化は詳細設計上の提案です。数理モデル、商品数の増加に伴う計算負荷、物資保存則の実装検証は今後の課題です。GitHubへの保存やゲーム本体の変更はまだ行っていません。
+
+## 次工程への展望
+
+今回の設計で、経済的な繁栄と脆弱性を同時に表現できる基盤が整いました。
+
+次のDS-09では、ここに貨幣、銀行、信用創造、中央銀行、国債、株式市場、為替、財政赤字、資産バブル、金融危機を接続します。
+
+**領土も軍事力も小さい商業都市国家が、世界の金融を支配する。反対に、広大な領土と巨大な工業力を持つ帝国が、債務危機によって崩壊する。**
+
+そうした歴史も自然に発生する経済システムを設計していきましょう。

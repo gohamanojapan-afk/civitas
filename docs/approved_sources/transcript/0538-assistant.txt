@@ -1,0 +1,660 @@
+# CIVITAS — DS-06 思想・政党・派閥・議会
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-05 全32項目確定**
+  <spacer/>
+  <caption>詳細設計 6 / 14</caption>
+</row>
+<box height={6} radius="full" background="surface-tertiary"><box height="100%" width="42.86%" radius="full" background="#729bc9"/></box>
+
+今回は、思想が誕生し、人々に支持され、政治組織を形成し、国家制度を変革するまでのデータ構造を設計します。
+
+特に重要なのは、**思想の普及、政党の成長、議会での議席獲得、実際の権力掌握を、それぞれ異なる現象として扱うこと**です。
+
+政党が消滅しても思想は残り、革命が失敗しても、その思想が数百年後に復興する可能性があります。
+
+---
+
+## 1. 政治システムの全体構造
+
+<card gap={2}>
+  <svg viewBox="0 0 340 335" width="100%">
+    {#each [{x:170,y:25,n:"思想家・宗教家",c:"#b99a54"},{x:170,y:90,n:"思想・学派",c:"#8e7cae"},{x:75,y:155,n:"人口・支持者",c:"#6fa68e"},{x:265,y:155,n:"政党・政治組織",c:"#729bc9"},{x:75,y:220,n:"社会運動・革命",c:"#ad7972"},{x:265,y:220,n:"議会・派閥",c:"#729bc9"},{x:170,y:300,n:"政府・政治制度",c:"#b99a54"}] as p}
+      <rect x={p.x-65} y={p.y-19} width="130" height="38" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+    <g stroke="currentColor" strokeOpacity=".45" fill="none" strokeWidth="1.4">
+      <path d="M170 44 V71 M170 109 V120 H75 V136 M170 120 H265 V136 M140 155 H200 M75 174 V201 M265 174 V201 M75 239 V260 H170 V281 M265 239 V260 H170"/>
+      <path d="M105 300 H5 V90 H105" strokeDasharray="4 4"/>
+    </g>
+  </svg>
+  <caption>思想が社会を変革し、変革された社会が再び新しい思想を生み出す循環構造。</caption>
+</card>
+
+思想から国家制度への変化は一方向ではありません。国家の経済政策、戦争、宗教政策、社会的不平等などが、新しい思想の誕生を促すこともあります。
+
+## 2. 思想の基本データ
+
+### Idea
+
+| 属性名 | 管理内容 |
+|---|---|
+| `ideaId` | 思想の永久ID |
+| `founderRelations` | 創始者・共同創始者 |
+| `originTime` | 成立時点 |
+| `originLocationId` | 成立地域 |
+| `parentIdeaIds` | 起源となった思想 |
+| `domainTags` | 政治・経済・社会・宗教・哲学 |
+| `doctrineProfile` | 思想の基本的主張 |
+| `foundationEventIds` | 成立の背景となった事件 |
+| `artifactRelations` | 著作・宣言・論文 |
+| `schoolRelations` | 学派・思想的系譜 |
+| `revisionRelations` | 改訂・派生思想 |
+| `status` | 活動・衰退・休眠・復興 |
+
+支持人口や採用国家数は、人口システムや国家制度から集計する派生データとします。
+
+思想の原典は保存し、後世の改訂によって創始者の思想そのものが書き換えられないようにします。
+
+## 3. 政治思想の十二評価軸
+
+正式仕様05で採用した十二種類の評価軸を維持します。
+
+{@body const axes=["世襲性","民意重視","法治性","中央集権性","国家必要性","個人主義","経済的平等性","財産共有性","宗教依存性","伝統重視","排他性","拡張志向"]}
+{@body const presets=[{n:"王権主義",v:[95,15,35,70,85,30,25,15,85,90,45,50]},{n:"立憲主義",v:[55,75,95,45,80,80,55,20,40,60,25,30]},{n:"民主主義",v:[5,95,90,40,75,90,70,30,20,35,15,25]},{n:"共産主義",v:[5,75,65,65,70,40,95,95,10,20,40,45]},{n:"全体主義",v:[20,10,15,98,98,5,40,45,40,65,95,85]},{n:"帝国主義",v:[75,25,45,85,90,30,30,20,65,75,45,98]},{n:"無政府主義",v:[0,90,35,5,0,90,80,70,10,20,10,5]}]}
+{@body const [ideaA,setIdeaA]=DIL.useState("1")}
+{@body const [ideaB,setIdeaB]=DIL.useState("2")}
+<card gap={3}>
+  <title>政治思想の比較</title>
+  <grid columns={2}>
+    <grid-item>
+      <select value={ideaA} onChange={setIdeaA} options={presets.map((p,i)=>({label:p.n,value:String(i)}))}/>
+    </grid-item>
+    <grid-item>
+      <select value={ideaB} onChange={setIdeaB} options={presets.map((p,i)=>({label:p.n,value:String(i)}))}/>
+    </grid-item>
+  </grid>
+  <svg viewBox="0 0 350 325" width="100%">
+    {#each [.25,.5,.75,1] as s}
+      <polygon points={axes.map((_,i)=>`${175+105*s*Math.sin(i*Math.PI/6)},${160-105*s*Math.cos(i*Math.PI/6)}`).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".15"/>
+    {/each}
+    {#each axes as n,i}
+      <line x1="175" y1="160" x2={175+105*Math.sin(i*Math.PI/6)} y2={160-105*Math.cos(i*Math.PI/6)} stroke="currentColor" strokeOpacity=".15"/>
+      <text x={175+132*Math.sin(i*Math.PI/6)} y={164-132*Math.cos(i*Math.PI/6)} textAnchor="middle" fontSize="10" fill="currentColor">{n}</text>
+    {/each}
+    {#each [{v:presets[Number(ideaA)].v,c:"#729bc9"},{v:presets[Number(ideaB)].v,c:"#b99a54"}] as p}
+      <polygon points={p.v.map((v,i)=>`${175+1.05*v*Math.sin(i*Math.PI/6)},${160-1.05*v*Math.cos(i*Math.PI/6)}`).join(" ")} fill={p.c} fillOpacity=".18" stroke={p.c} strokeWidth="2"/>
+    {/each}
+  </svg>
+  <row justify="center">
+    <box size="10px" background="#729bc9"/><caption>{presets[Number(ideaA)].n}</caption>
+    <box size="10px" background="#b99a54"/><caption>{presets[Number(ideaB)].n}</caption>
+  </row>
+  {#each axes as n,i}
+    <box gap={1}>
+      <caption>{n}</caption>
+      <row><box flex={1} height={7} background="surface-tertiary"><box height="100%" width={`${presets[Number(ideaA)].v[i]}%`} background="#729bc9"/></box><text size="xs">{presets[Number(ideaA)].v[i]}</text></row>
+      <row><box flex={1} height={7} background="surface-tertiary"><box height="100%" width={`${presets[Number(ideaB)].v[i]}%`} background="#b99a54"/></box><text size="xs">{presets[Number(ideaB)].v[i]}</text></row>
+    </box>
+  {/each}
+  <caption>正式仕様05の参考プロファイル。現実の政治思想を一律に定義するものではなく、ゲーム内の思想生成に用いる参考値です。</caption>
+</card>
+
+七種類の思想は分類上の参考モデルであり、ゲーム開始時から存在する思想ではありません。
+
+文明の発展に伴って、思想家が独自の思想を発明することを基本とします。
+
+---
+
+## 4. 思想の進化と系譜
+
+思想には生物の系譜に似た分岐・融合構造を持たせます。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 310" width="100%">
+    <g fill="none" stroke="currentColor" strokeOpacity=".4">
+      <path d="M170 48 V65 H85 V85 M170 65 H255 V85 M85 123 V150 H60 V170 M85 150 H170 V170 M255 123 V150 H170 M255 150 H280 V170 M170 208 V245"/>
+    </g>
+    {#each [{x:170,y:30,n:"神聖王権論",c:"#b99a54"},{x:85,y:104,n:"立憲王権論",c:"#729bc9"},{x:255,y:104,n:"宗教的平等論",c:"#8e7cae"},{x:60,y:189,n:"議会主義",c:"#729bc9"},{x:170,y:189,n:"共同体民主論",c:"#6fa68e"},{x:280,y:189,n:"共同所有論",c:"#ad7972"},{x:170,y:264,n:"連邦共同体論",c:"#6fa68e"}] as p}
+      <rect x={p.x-53} y={p.y-18} width="106" height="36" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>架空の思想系譜。異なる思想が融合して新思想を形成することも可能です。</caption>
+</card>
+
+思想の変化は、原典の改訂、異なる解釈、新学派の成立、他思想との融合、独立した発明に分類します。
+
+派生思想が原典より広く普及することも、原典への回帰運動が発生することも許容します。
+
+## 5. 思想の親和性と対立
+
+思想間の関係を単純な友好・敵対だけで管理しません。
+
+| 評価軸 | 内容 |
+|---|---|
+| 教義的類似性 | 思想内容の近さ |
+| 歴史的系譜 | 共通の起源 |
+| 正統性競争 | 正統な後継思想を巡る対立 |
+| 支持層競争 | 同じ社会階級などの支持獲得競争 |
+| 歴史的怨恨 | 迫害・革命・戦争の記憶 |
+| 政治的協力 | 現在の共通利益 |
+| 制度的両立性 | 同一制度内での共存可能性 |
+
+例えば、思想的に極めて近い二つの政党が、どちらが正統な革命思想の継承者であるかを巡って激しく対立することもあります。
+
+逆に、思想的に遠い政党同士が独裁政権に対抗するために連携することも可能です。
+
+---
+
+# 6. 思想の支持と普及
+
+思想の普及には、人口集団との関係データを使用します。
+
+### IdeaAdherence
+
+| 属性 | 内容 |
+|---|---|
+| `ideaId` | 支持対象の思想 |
+| `cohortId` | 人口集団 |
+| `supporterCount` | 支持人口 |
+| `commitmentLevel` | 思想への傾倒度 |
+| `publicExpression` | 公然と表明する程度 |
+| `politicalParticipation` | 政治活動への参加度 |
+| `transmissionSources` | 思想を獲得した経路 |
+| `persecutionExposure` | 迫害・抑圧の経験 |
+
+思想への共感、積極的支持、政治活動への参加、政党への所属を分離します。
+
+<card gap={2}>
+  <title>ある革命思想の社会的浸透</title>
+  <caption>人口100万人の架空国家</caption>
+  {#each [["思想を認知",800000],["思想に共感",450000],["主要な支持思想",280000],["政治運動に参加",85000],["政党に所属",30000],["中核活動家",3500]] as x}
+    <box gap={1}>
+      <row><text size="sm">{x[0]}</text><spacer/>{x[1].toLocaleString()}人</row>
+      <box height={15} radius="sm" background="surface-tertiary"><box height="100%" width={`${x[1]/10000}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>説明用の段階的浸透例。実際には思想支持と政党所属が常に包含関係になるとは限りません。</caption>
+</card>
+
+複数思想への共感は重複可能とし、主要支持思想による人口統計では二重計上を防止します。
+
+## 7. 思想の伝播経路
+
+思想は以下のような経路を通じて普及します。
+
+| 経路 | 主な伝播媒体 |
+|---|---|
+| 教育 | 学校・大学・師弟関係 |
+| 宗教 | 聖職者・宗教組織 |
+| 交易 | 商人・国際市場 |
+| 人口移動 | 移民・難民・亡命者 |
+| 旅行 | 観光・巡礼・留学 |
+| 文化 | 文学・芸術・演劇 |
+| 情報技術 | 印刷・通信・情報網 |
+| 政治活動 | 政党・演説・社会運動 |
+| 外国支援 | 資金・思想教育・国際組織 |
+
+思想の伝播速度は、交通網、識字率、言語能力、情報統制、社会的不満、思想への需要などによって変化します。
+
+原初六文明の都市は思想形成の有力な拠点となりますが、思想家の誕生をそこに限定しません。
+
+---
+
+# 8. 政治組織と政党
+
+政党制度が成立する以前にも、政治的な組織は存在します。
+
+<grid columns={2} gap={2}>
+  {#each [["crown","宮廷派閥","王位・宮廷人事"],["shield","貴族同盟・軍閥","領地・軍事力"],["landmark","政党","議会・政権獲得"],["users","労働組合","労働者の利益"],["book-open","思想結社","思想の普及"],["church","宗教政治組織","信仰・宗教的権利"],["flag","解放運動","独立・自治・復興"],["coins","経済利益団体","商業・産業政策"]] as x}
+    <grid-item>
+      <box border radius="md" padding={3} gap={1}>
+        <icon name={x[0]} size="xl" color="secondary"/>
+        **{x[1]}**
+        <caption>{x[2]}</caption>
+      </box>
+    </grid-item>
+  {/each}
+</grid>
+
+これらを共通のPoliticalOrganization構造から派生させます。
+
+### PoliticalOrganization
+
+| 属性名 | 管理内容 |
+|---|---|
+| `organizationId` | 政治組織ID |
+| `organizationTypes` | 組織の種類 |
+| `founderRelations` | 創設者 |
+| `leadershipRelations` | 指導者・執行部 |
+| `ideaRelations` | 支持思想 |
+| `platformId` | 政策綱領 |
+| `membershipRelations` | 構成員 |
+| `factionRelations` | 内部派閥 |
+| `jurisdictionRelations` | 活動地域・合法性 |
+| `assetAccountId` | 資産・財政台帳 |
+| `organizationalCapacity` | 組織力 |
+| `traitProfile` | 組織の性格 |
+| `predecessorRelations` | 前身組織 |
+| `successorRelations` | 後継組織 |
+
+政治組織が政党へ転換する際にも、その歴史的連続性を維持できる構造とします。
+
+## 9. 政党の名称と支持基盤
+
+政党名は思想だけでなく、民族、宗教、地域、階級、歴史的人物などから自然に生成します。
+
+| 架空の政党名 | 支持基盤 |
+|---|---|
+| アストリア立憲党 | 民族・立憲思想 |
+| 聖光民主同盟 | 宗教・民主思想 |
+| 北方農民党 | 地域・農民 |
+| ポルト自由商業党 | 都市・商人 |
+| 王統復興党 | 旧王朝・王党派 |
+| エリアス共同体党 | 思想家・共同体思想 |
+
+政党名に含まれる思想と、実際の政策綱領が次第に乖離することも許容します。
+
+## 10. 政治組織の性格
+
+正式仕様06の十種類の組織特性を採用します。
+
+{@body const traits=["清廉性","正統性重視","目的至上性","暴力許容性","寛容性","妥協性","秘密主義","権力志向","組織忠誠心","法治尊重"]}
+{@body const partyProfiles=[{n:"立憲改革党",v:[85,80,25,10,85,90,20,45,65,95]},{n:"革命前衛党",v:[65,90,95,80,25,15,85,85,95,20]},{n:"国民統合党",v:[55,60,85,65,20,35,70,95,90,40]}]}
+{@body const [partyIndex,setPartyIndex]=DIL.useState("0")}
+<card gap={3}>
+  <title>政治組織の性格プロファイル</title>
+  <select value={partyIndex} onChange={setPartyIndex} options={partyProfiles.map((p,i)=>({label:p.n,value:String(i)}))}/>
+  {#each traits as n,i}
+    <box gap={1}>
+      <row><text size="sm">{n}</text><spacer/>{partyProfiles[Number(partyIndex)].v[i]}</row>
+      <box height={9} radius="sm" background="surface-tertiary"><box height="100%" width={`${partyProfiles[Number(partyIndex)].v[i]}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+  <caption>架空の政党の比較。特定の思想から組織の性格を自動的に決定するものではありません。</caption>
+</card>
+
+同じ民主主義を掲げる政党でも、法治を尊重する政党と、目的のために法を軽視する政党が存在し得ます。
+
+思想と組織の行動特性を分離することで、政治の多様性を表現します。
+
+---
+
+# 11. 政党内部の派閥
+
+政党を一枚岩の組織として扱いません。
+
+<card gap={3}>
+  <title>アストリア国民党</title>
+  <caption>架空の政党・党員12万人</caption>
+  <row height="28px" gap={0} clip={true} radius="md">
+    {#each [[35,"#729bc9"],[30,"#b99a54"],[20,"#6fa68e"],[15,"#8e7cae"]] as x}
+      <box width={`${x[0]}%`} background={x[1]} align="center" justify="center"><text color="#ffffff" size="xs">{x[0]}%</text></box>
+    {/each}
+  </row>
+  {#each [["立憲改革派",35,"#729bc9","議会改革・法治"],["王統保守派",30,"#b99a54","王朝・伝統"],["社会改革派",20,"#6fa68e","労働・福祉"],["地方自治派",15,"#8e7cae","分権・地域利益"]] as x}
+    <row align="center">
+      <box size="12px" radius="sm" background={x[2]}/>
+      <box flex={1} gap={0}>**{x[0]}**<caption>{x[3]}</caption></box>
+      {x[1]}%
+    </row>
+  {/each}
+</card>
+
+### Faction
+
+| 属性名 | 管理内容 |
+|---|---|
+| `factionId` | 派閥ID |
+| `parentOrganizationId` | 所属政治組織 |
+| `leaderRelations` | 派閥指導者 |
+| `ideaRelations` | 支持思想 |
+| `policyProfile` | 政策的主張 |
+| `membershipRelations` | 所属構成員 |
+| `resourceRelations` | 資金・人脈・組織資源 |
+| `loyaltyRelations` | 党本部への忠誠 |
+| `rivalryRelations` | 他派閥との関係 |
+| `originEventId` | 派閥成立事件 |
+
+派閥の党員数、資金力、議席数、執行部への影響力は独立管理します。
+
+少数派閥が有力な政治家や資金提供者を抱えることで、党内の主導権を獲得することも可能です。
+
+## 12. 政党の合併と分裂
+
+<card gap={2}>
+  <svg viewBox="0 0 340 300" width="100%">
+    {#each [{x:85,n:"立憲党",c:"#729bc9"},{x:255,n:"民主党",c:"#6fa68e"}] as p}
+      <rect x={p.x-60} y="10" width="120" height="38" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y="34" fontSize="13" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <path d="M85 48 V65 H170 V85 M255 48 V65 H170" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    <rect x="65" y="85" width="210" height="90" rx="6" fill="#92949c" fillOpacity=".12" stroke="currentColor" strokeOpacity=".3"/>
+    <text x="170" y="106" fontSize="13" textAnchor="middle" fill="currentColor">立憲民主連合</text>
+    <rect x="80" y="119" width="100" height="38" rx="4" fill="#729bc9" fillOpacity=".2" stroke="#729bc9"/>
+    <rect x="180" y="119" width="80" height="38" rx="4" fill="#6fa68e" fillOpacity=".2" stroke="#6fa68e"/>
+    <text x="130" y="142" fontSize="11" textAnchor="middle" fill="currentColor">旧立憲派</text>
+    <text x="220" y="142" fontSize="11" textAnchor="middle" fill="currentColor">旧民主派</text>
+    <path d="M170 175 V200 H85 V220 M170 200 H255 V220" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [{x:85,n:"立憲民主党",c:"#729bc9"},{x:255,n:"社会民主党",c:"#ad7972"}] as p}
+      <rect x={p.x-65} y="220" width="130" height="38" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y="244" fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="282" fontSize="11" textAnchor="middle" fill="currentColor">合併後の政策対立による再分裂</text>
+  </svg>
+  <caption>合併によって旧政党の系譜や支持基盤が直ちに消滅することはありません。</caption>
+</card>
+
+合併時には、旧組織の財産、構成員、地方支部、議員、思想的伝統を引き継ぎます。
+
+分裂時には、それらを新組織へ配分し、旧組織との承継関係を保存します。
+
+---
+
+# 13. 政党の合法性と地下活動
+
+政党の合法性は世界共通の属性ではなく、国家・行政区画・統治政府ごとに管理します。
+
+<card gap={2}>
+  {#each [["合法政党","公然と政治活動が可能"],["活動制限","集会・出版・資金調達などを制限"],["非合法化","法的な政治活動資格を喪失"],["迫害・地下活動","非公開組織や秘密の支持基盤が形成"],["亡命組織","外国から政治活動を継続"],["再合法化","政権交代・和解・制度改革による復帰"]] as x,i}
+    <row align="center">
+      <box size="30px" radius="md" background="surface-tertiary" align="center" justify="center"><text size="sm">{i+1}</text></box>
+      <box flex={1} gap={0}>**{x[0]}**<caption>{x[1]}</caption></box>
+    </row>
+    {#if i<5}<row><box width="30px" align="center"><icon name="arrow-down-up" size="sm" color="secondary"/></box></row>{/if}
+  {/each}
+  <caption>可逆的な状態遷移の例。すべての段階を順番に経る必要はありません。</caption>
+</card>
+
+同じ政党がある国では合法であり、別の国では非合法である状態も許容します。
+
+また、政党への支持、思想への支持、地下組織の活動規模を分離することで、弾圧が思想の消滅につながる場合と、逆に支持を強める場合の双方を表現します。
+
+## 14. 政党の資金と組織維持
+
+政治組織にも経済的な存続条件を設けます。
+
+収入源には党費、寄付、政党助成金、家系資産、関連企業、外国支援などがあり、支出には人件費、事務所、選挙活動、出版、組織維持費などがあります。
+
+資金不足、支持者減少、指導者不在、組織分裂によって政党が衰退することを許容します。
+
+旧仕様にあった「支持率5%未満が3年間続けば消滅」といった固定条件は、最新の統合原則に従って必須条件とはしません。
+
+小規模でも強固な組織基盤や資金源を持つ政党は存続できます。
+
+## 15. 外国による政治支援
+
+<card gap={2}>
+  <svg viewBox="0 0 340 220" width="100%">
+    {#each [{x:80,y:35,n:"外国政府",c:"#b99a54"},{x:260,y:35,n:"外国の同系政党",c:"#8e7cae"},{x:170,y:115,n:"国内野党",c:"#729bc9"},{x:170,y:190,n:"国内支持者",c:"#6fa68e"}] as p}
+      <rect x={p.x-65} y={p.y-18} width="130" height="36" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <path d="M80 53 L135 97 M260 53 L205 97 M170 133 V172" stroke="currentColor" strokeOpacity=".5" fill="none"/>
+    <text x="88" y="82" fontSize="10" fill="currentColor">資金・承認</text>
+    <text x="225" y="82" fontSize="10" fill="currentColor">思想・交流</text>
+    <text x="180" y="157" fontSize="10" fill="currentColor">支持・参加</text>
+  </svg>
+</card>
+
+外国支援を受けたからといって、直ちに外国の傀儡になるわけではありません。
+
+資金依存、思想的親和性、政策への影響、指導者への影響、組織の自主性を独立管理します。
+
+外国支援の発覚が国内支持の低下や外交問題につながることもあります。
+
+---
+
+# 16. 議会の独立管理
+
+議会を民主主義国家だけの制度に限定しません。
+
+貴族会議、身分制議会、都市代表会議、宗教評議会、連邦議会なども共通構造で管理します。
+
+### Legislature
+
+| 属性名 | 管理内容 |
+|---|---|
+| `legislatureId` | 議会ID |
+| `jurisdictionId` | 管轄国家・地域・国際組織 |
+| `chamberIds` | 議院 |
+| `representationRuleId` | 代表選出制度 |
+| `legislativeAuthority` | 法的立法権 |
+| `effectiveInfluence` | 実際の政治的影響力 |
+| `votingRuleId` | 議決制度 |
+| `termRelations` | 任期・会期 |
+| `coalitionRelations` | 連立・会派 |
+| `status` | 活動・停止・解散など |
+
+一院制、二院制、多院制を許容し、議院ごとに選出方法や権限を設定します。
+
+## 17. 議席配分と選挙制度
+
+同じ民意であっても、選挙制度によって議会の構成が変わります。
+
+{@body const parties=[{n:"立憲党",c:"#729bc9",v:36},{n:"民主党",c:"#6fa68e",v:29},{n:"社会党",c:"#ad7972",v:18},{n:"保守党",c:"#b99a54",v:12},{n:"自治党",c:"#8e7cae",v:5}]}
+{@body const [system,setSystem]=DIL.useState("pr")}
+{@body const seats=system==="pr"?[36,29,18,12,5]:system==="district"?[48,34,10,7,1]:[42,32,14,9,3]}
+<card gap={3}>
+  <title>選挙制度と議会構成</title>
+  <segmented-control value={system} onChange={setSystem} options={[{"label":"比例代表","value":"pr"},{"label":"小選挙区","value":"district"},{"label":"混合型","value":"mixed"}]}/>
+  <svg viewBox="0 0 340 195" width="100%">
+    {#each Array.from({length:100},(_,i)=>i) as i}
+      <circle cx={170+(55+Math.floor(i/20)*23)*Math.cos(Math.PI+(i%20+.5)*Math.PI/20)} cy={170+(55+Math.floor(i/20)*23)*Math.sin(Math.PI+(i%20+.5)*Math.PI/20)} r="4.3" fill={parties[seats.findIndex((_,j)=>i<seats.slice(0,j+1).reduce((a,b)=>a+b,0))].c}/>
+    {/each}
+    <text x="170" y="155" textAnchor="middle" fontSize="24" fontWeight="bold" fill="currentColor">100</text>
+    <text x="170" y="173" textAnchor="middle" fontSize="11" fill="currentColor">議席</text>
+  </svg>
+  {#each parties as p,i}
+    <row>
+      <box size="11px" radius="sm" background={p.c}/>
+      <box flex={1}>{p.n}</box>
+      <caption>得票 {p.v}%</caption>
+      <text weight="medium" tabularNums={true}>{seats[i]}議席</text>
+    </row>
+  {/each}
+  <caption>架空の選挙結果。小選挙区・混合型の議席は説明用の仮定であり、実際には選挙区別の得票から計算します。</caption>
+</card>
+
+選挙権、被選挙権、選挙区、投票率、議席配分、任命議員、世襲議員を独立管理します。
+
+## 18. 連立政権と議会内協力
+
+{@body const [coalition,setCoalition]=DIL.useState([true,false,false,true,false])}
+{@body const coalitionSeats=parties.reduce((a,p,i)=>a+(coalition[i]?p.v:0),0)}
+<card gap={3}>
+  <title>連立政権形成モデル</title>
+  <caption>比例代表制・全100議席の例</caption>
+  {#each parties as p,i}
+    <row align="center">
+      <checkbox checked={coalition[i]} onChange={v=>setCoalition(old=>old.map((x,j)=>i===j?v:x))}>{p.n}</checkbox>
+      <spacer/>
+      {p.v}議席
+    </row>
+  {/each}
+  <divider/>
+  <row align="center">
+    <box flex={1} gap={1}>
+      <caption>連立参加政党の合計</caption>
+      <title size="2xl">{coalitionSeats} / 100</title>
+    </box>
+    <text color={coalitionSeats>=51?"success":"secondary"} weight="medium">{coalitionSeats>=51?"過半数獲得":"過半数未達"}</text>
+  </row>
+  <box height="24px" background="surface-tertiary" radius="sm" clip={true}>
+    <svg viewBox="0 0 300 24" width="100%" height="24px" preserveAspectRatio="none">
+      <rect x="0" y="0" width={coalitionSeats*3} height="24" fill="#729bc9"/>
+      <line x1="153" y1="0" x2="153" y2="24" stroke="currentColor" strokeWidth="2" strokeDasharray="3 2"/>
+    </svg>
+  </box>
+  <caption>議席上の過半数を示すモデルです。実際の連立成立には政策合意、派閥の同意、指導者間の交渉などが必要です。</caption>
+</card>
+
+連立政権だけでなく、閣外協力、少数与党、挙国一致内閣、野党共闘なども許容します。
+
+連立参加によって政党内部に新たな派閥対立が発生することもあります。
+
+---
+
+## 19. 都市圏議会と地方代表
+
+以前のCIVITASで採用した、都市住民の選出代表と周辺領主・地方総督が同じ議会に参加する制度を継承します。
+
+<card gap={2}>
+  <svg viewBox="0 0 340 255" width="100%">
+    <circle cx="170" cy="115" r="105" fill="#729bc9" fillOpacity=".06" stroke="#729bc9" strokeDasharray="5 4"/>
+    <circle cx="170" cy="115" r="48" fill="#729bc9" fillOpacity=".22" stroke="#729bc9"/>
+    <text x="170" y="110" textAnchor="middle" fontSize="14" fill="currentColor">中心都市</text>
+    <text x="170" y="128" textAnchor="middle" fontSize="11" fill="currentColor">選出代表</text>
+    {#each [{x:80,y:65,n:"北部領主"},{x:260,y:65,n:"東部総督"},{x:80,y:175,n:"農村代表"},{x:260,y:175,n:"自治都市"}] as p}
+      <line x1="170" y1="115" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".3"/>
+      <rect x={p.x-38} y={p.y-17} width="76" height="34" rx="5" fill="#b99a54" fillOpacity=".2" stroke="#b99a54"/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <text x="170" y="244" textAnchor="middle" fontSize="12" fill="currentColor">都市圏共同議会</text>
+  </svg>
+</card>
+
+代表権を人口比例、地域平等、身分別、経済負担比例などで構成できるようにします。
+
+都市の成長によって都市代表の議席が増え、旧領主の政治的影響力が相対的に低下することも可能です。
+
+## 20. 民意・議席・実効権力の分離
+
+<card gap={2}>
+  <title>政治的権力の多層構造</title>
+  {#each [{n:"民主改革党",v:[45,52,40,15]},{n:"王統保守党",v:[20,18,25,35]},{n:"軍事秩序党",v:[10,8,20,40]},{n:"その他",v:[25,22,15,10]}] as p}
+    **{p.n}**
+    {#each ["民意","議席","法的権限","実効権力"] as n,i}
+      <row>
+        <caption>{n}</caption>
+        <box flex={1} height={8} background="surface-tertiary"><box height="100%" width={`${p.v[i]}%`} background={["#729bc9","#6fa68e","#8e7cae","#b99a54"][i]}/></box>
+        <text size="xs">{p.v[i]}%</text>
+      </row>
+    {/each}
+    <divider/>
+  {/each}
+  <caption>架空の国家における特定の政治的意思決定分野の比較。</caption>
+</card>
+
+議会で過半数を獲得しても、軍部、王室、官僚組織、宗教組織などが実権を保持していれば、直ちに政権を掌握できるとは限りません。
+
+---
+
+# 21. 政治体制の変革
+
+政治体制の変化には複数の経路を設けます。
+
+| 変革経路 | 主な特徴 |
+|---|---|
+| 法的制度改革 | 既存制度内での変更 |
+| 選挙による政権交代 | 政治的多数派の変化 |
+| 憲法制定・改正 | 統治構造の変更 |
+| 王権の自主的制限 | 立憲化・権限委任 |
+| 民衆革命 | 既存秩序への集団的抵抗 |
+| 軍事クーデター | 軍事組織による権力掌握 |
+| 宮廷政変 | 王族・貴族による政権変更 |
+| 外国介入 | 外部勢力による政治変革 |
+| 国家崩壊・再建 | 統治機構の再形成 |
+
+革命の成功を単一の思想支持率によって決定しません。
+
+民意、組織力、軍事組織の忠誠、政府の行政能力、財政状態、外国支援、支配層の分裂などを接続します。
+
+また、無政府主義思想への支持と、政府崩壊による無政府状態は明確に区別します。
+
+## 22. 政治思想の長期的な盛衰
+
+<card gap={2}>
+  <title>ある文明圏の思想支持率</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"royal","label":"王権主義"},{"dataKey":"constitutional","label":"立憲主義"},{"dataKey":"democracy","label":"民主主義"},{"dataKey":"communal","label":"共同所有思想"},{"dataKey":"order","label":"全体主義"}],"data":[{"year":"200","royal":100,"constitutional":0,"democracy":0,"communal":0,"order":0},{"year":"300","royal":75,"constitutional":20,"democracy":0,"communal":5,"order":0},{"year":"400","royal":45,"constitutional":40,"democracy":10,"communal":5,"order":0},{"year":"500","royal":20,"constitutional":35,"democracy":30,"communal":10,"order":5},{"year":"600","royal":10,"constitutional":15,"democracy":25,"communal":30,"order":20},{"year":"700","royal":8,"constitutional":12,"democracy":15,"communal":15,"order":50},{"year":"800","royal":35,"constitutional":30,"democracy":15,"communal":10,"order":10},{"year":"900","royal":20,"constitutional":25,"democracy":40,"communal":10,"order":5}]}}/>
+  <caption>架空の主要支持思想の構成比。実際のシミュレーション結果ではありません。</caption>
+</card>
+
+民主化が進んだ後に王政復古が起こることも、共産主義国家が市場経済を導入することも、帝国が連邦民主制へ移行することも可能です。
+
+歴史の発展方向は固定しません。
+
+---
+
+# 23. 管理主体と更新責任
+
+今回の詳細スキーマでは、以下の25種類の管理主体・データ構造を提案します。
+
+| データ構造 | 管理対象 |
+|---|---|
+| `Idea` | 思想 |
+| `DoctrineProfile` | 思想内容 |
+| `IdeaLineage` | 思想系譜 |
+| `IdeaSchool` | 学派 |
+| `IdeaAdherence` | 思想支持 |
+| `IdeaRelation` | 思想間関係 |
+| `IdeaTransmission` | 思想伝播 |
+| `PoliticalOrganization` | 政治組織・政党 |
+| `PoliticalPlatform` | 政策綱領 |
+| `OrganizationMembership` | 組織所属 |
+| `Faction` | 派閥 |
+| `FactionMembership` | 派閥所属 |
+| `OrganizationTraitProfile` | 組織特性 |
+| `OrganizationSuccession` | 合併・分裂・承継 |
+| `PoliticalLegalStatus` | 合法性・活動制限 |
+| `PoliticalSupportRelation` | 国内外の政治支援 |
+| `Legislature` | 議会 |
+| `Chamber` | 議院 |
+| `LegislativeSeat` | 議席・代表者 |
+| `ElectoralDistrict` | 選挙区 |
+| `ElectoralRule` | 選挙制度 |
+| `Election` | 選挙事件・結果 |
+| `ParliamentaryGroup` | 議会会派 |
+| `CoalitionAgreement` | 連立・協力協定 |
+| `PoliticalMovement` | 社会運動・革命運動 |
+
+思想支持人口は人口システム、資金移転は金融システム、議席は選挙・議会システム、政府の成立は国家・政府システムが正本を管理します。
+
+政治システムが他のシステムの数値を直接書き換えることはせず、DS-01で採用した変更要求と検証処理を通じて接続します。
+
+---
+
+# DS-06 正式選択
+
+{@body const rules=[["思想の独立性","思想を国家・政党・宗教・創始者から独立した永久IDで管理"],["思想基本データ","創始者・成立地域・成立時点・背景事件・著作・系譜を管理"],["思想評価軸","正式仕様05の十二種類の政治思想評価軸を採用"],["思想の自然生成","既存思想を初期配置せず思想家による発明を許容"],["思想分類","政治・経済・社会・宗教・哲学の重複分類を許容"],["思想系譜","思想の改訂・分裂・融合・派生・独立発明を管理"],["原典保存","創始者の原典と後世の解釈・改訂を分離"],["思想間関係","類似性・系譜・正統性競争・支持層競争・怨恨・協力・制度的両立性を管理"],["思想支持","認知・共感・主要支持・政治参加・組織所属を分離"],["支持人口","複数思想への共感と主要支持思想の人口収支を管理"],["思想伝播","教育・宗教・交易・移住・旅行・文化・情報・政治活動・外国支援を管理"],["思想拠点","原初六文明の思想形成上の優位性と他地域での思想発明を許容"],["政治組織","政党・宮廷派閥・貴族同盟・軍閥・利益団体などを共通構造で管理"],["政党データ","創設者・指導者・綱領・所属・財政・組織力・系譜を管理"],["政党名称","民族・宗教・地域・階級・思想・人物などから名称を自然生成"],["組織特性","正式仕様06の十種類の政治組織特性を独立管理"],["思想と行動","掲げる思想・政策綱領・組織特性・実際の行動を分離"],["派閥管理","派閥の永久ID・指導者・思想・構成員・資源・忠誠を管理"],["派閥権力","派閥の人数・資金・議席・党内実効権力を分離"],["政党合併","旧政党の系譜・支持基盤・派閥・資産を維持した合併を許容"],["政党分裂","派閥独立・組織分裂・資産配分・承継関係を管理"],["合法性","国家・地域・政府ごとの合法性・制限・非合法化・再合法化を管理"],["地下活動","地下組織・亡命組織・秘密支持と公然活動を分離"],["組織存続","資金・支持・指導者・組織能力による自然な存続と衰退"],["外国支援","外国政府・政党・宗教・権威などによる政治支援を管理"],["政治的依存","外国支援・政策影響・組織自主性・依存度を分離"],["議会管理","議会・議院・議席・代表制度・立法権を独立管理"],["代表制度","一院制・多院制・身分制・選挙制・任命制などを許容"],["選挙制度","選挙権・被選挙権・選挙区・投票率・議席配分を管理"],["議会会派","政党所属と議会内の会派所属を分離"],["連立協定","連立政権・閣外協力・少数与党・野党共闘を管理"],["都市圏議会","都市代表・周辺領主・総督・地方代表の共同議会を許容"],["実効権力","民意・議席・法的権限・実際の権力を独立管理"],["政治変革","制度改革・選挙・革命・政変・外国介入・国家再建を許容"],["革命判定","支持率だけでなく組織・軍事・行政・財政・外国支援などを接続"],["無政府状態","無政府主義思想と政府崩壊による無政府状態を分離"],["歴史保存","思想・政党・派閥・選挙・政治運動の消滅後も歴史と系譜を保存"],["データ接続","政治関連の25管理主体・構造と更新責任を共通管理"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-06</caption>
+  <title size="lg">思想・政党・派閥・議会</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-06-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / {rules.length}</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-06："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全38項目を採用し、DS-07 宗教・宗派・権威・承認の詳細データスキーマ設計に進みましょう。":"未採用項目を再検討しましょう。"))}>DS-06を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・作品・旅行"],["DS-13","歴史・事件・LEGACY"],["DS-14","世界状態・保存・再現性"]] as x,i}
+    <row align="center">
+      <icon name={i<5?"check-circle":i===5?"circle-dot":"circle"} color={i<5?"success":i===5?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{i<5?"確定":i===5?"確認中":i===6?"次工程":"未確定"}</caption>
+    </row>
+  {/each}
+</box>
+
+今回追加した思想間の七評価軸、政治組織の共通構造、25種類のデータ構造は詳細設計案です。思想伝播率、政党生成条件、革命発生確率、選挙計算などの数理モデルはPhase 3で決定します。GitHubへの保存・実装・動作検証はまだ行っていません。
+
+今回の設計で特に面白くなるのは、**思想そのものが国家や人物よりも長い寿命を持つこと**です。
+
+ある王国で迫害された思想家が外国へ亡命する。その思想家の著作が隣国で普及し、政党が成立する。やがて隣国が連邦国家を形成し、数世代後には思想家の祖国でも革命が起こる。しかし、その革命を指導する政党の思想は、すでに創始者の原典とは大きく異なっている。
+
+CIVITASでは、こうした思想の数百年にわたる旅路を、国家史とは独立した歴史として追跡できるようにします。

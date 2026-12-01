@@ -1,0 +1,337 @@
+# CIVITAS — PHASE 4 全モデル統合・実装設計
+
+SM-18の全138項目を正式採用します。
+
+これで、18種類すべての数理シミュレーションモデルの基本設計が完了しました。
+
+ここからは、個々のモデルの精緻化以上に、**それぞれのモデルが互いに矛盾せず、一つの世界として機能すること**が重要になります。
+
+<card gap={3}>
+  <caption>CIVITAS DEVELOPMENT ROADMAP</caption>
+  {#each [{n:"01",t:"正式仕様・統合原則",s:"完了"},{n:"02",t:"データ構造・保存設計",s:"完了"},{n:"03",t:"全18種類の数理モデル",s:"完了"},{n:"04",t:"全モデル統合・実装設計",s:"設計開始"},{n:"05",t:"実装・単体試験・統合試験",s:"未着手"},{n:"06",t:"長期検証・係数較正",s:"未着手"},{n:"07",t:"GitHub公開・運用",s:"未着手"}] as p,i}
+    <row align="center">
+      <icon name={i<3?"check-circle":i===3?"circle-dot":"circle"} color={i<3?"success":i===3?"#7896b5":"secondary"} size="xl"/>
+      <box flex={1} gap=0><caption>PHASE {p.n}</caption>**{p.t}**</box>
+      <caption>{p.s}</caption>
+    </row>
+  {/each}
+</card>
+
+## 1. PHASE 4の全体構成
+
+統合設計を12段階に分けることを提案します。
+
+| ID | 統合設計項目 |
+|---|---|
+| IM-01 | 全体アーキテクチャ |
+| IM-02 | 時間管理・実行スケジューラー |
+| IM-03 | モデル間依存関係・循環処理 |
+| IM-04 | 更新責任・トランザクション |
+| IM-05 | 資源配分・保存則 |
+| IM-06 | 確率処理・決定論的再現性 |
+| IM-07 | 初期世界生成 |
+| IM-08 | 計算量・性能・メモリ管理 |
+| IM-09 | UI・世界観測システム |
+| IM-10 | 保存・復元・バージョン移行 |
+| IM-11 | 検証・係数較正・異常検出 |
+| IM-12 | GitHub構成・段階的実装計画 |
+
+---
+
+# IM-01 全体アーキテクチャ
+
+## 2. 18種類のモデルの再配置
+
+これまで設計したモデルを、実装上の六つの機能層に整理します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"基盤層",c:"#929292",m:[["SM-01","共通数理原則"],["SM-02","地理・土地・資源・交通"]]},{n:"自然・生命層",c:"#729d91",m:[["SM-03","人口・民族・移住"],["SM-04","食糧・農業・生存"],["SM-16","気候・環境・災害"]]},{n:"経済・発展層",c:"#b89b63",m:[["SM-05","都市・産業・実体経済"],["SM-06","貨幣・金融・財政"],["SM-15","科学・技術・医療"]]},{n:"社会・統治層",c:"#7896b5",m:[["SM-07","国家・統治・制度"],["SM-08","思想・階級・政党"],["SM-09","宗教・信仰"],["SM-10","人物・王朝・権威"],["SM-17","文化・芸術・観光"]]},{n:"国際・変動層",c:"#b68b83",m:[["SM-11","国家統合・分裂・帝国"],["SM-12","外交・国際関係"],["SM-13","戦争・占領・復興"],["SM-14","辺境・抵抗勢力"]]},{n:"歴史層",c:"#9b83b8",m:[["SM-18","歴史・LEGACY・文明変遷"]]}] as g}
+    <box border radius="md" padding={3} gap={2}>
+      <row><box size="10px" background={g.c} radius="sm"/><title size="md">{g.n}</title><spacer/><caption>{g.m.length}モデル</caption></row>
+      {#each g.m as m}
+        <row><text color="secondary" size="xs" width="52px">{m[0]}</text><text>{m[1]}</text></row>
+      {/each}
+    </box>
+  {/each}
+</box>
+
+この分類は実装上の責任分担であり、上から下への一方向の実行順序を意味しません。
+
+例えば、戦争は経済に影響し、経済は人口に影響し、人口は政治制度に影響し、政治制度は再び戦争に影響します。
+
+## 3. CIVITAS統合エンジン
+
+18種類のモデルを直接互いに接続すると、最大306通りの方向付きモデル間接続が生じます。
+
+これを避けるため、共通の世界状態と更新管理機構を中心とした設計にします。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 350 405" width="100%">
+    {#each [{x:175,y:42,n:"自然・生命",c:"#729d91"},{x:285,y:115,n:"経済・発展",c:"#b89b63"},{x:285,y:245,n:"社会・統治",c:"#7896b5"},{x:175,y:318,n:"国際・変動",c:"#b68b83"},{x:65,y:245,n:"歴史",c:"#9b83b8"},{x:65,y:115,n:"基盤",c:"#929292"}] as p}
+      <path d={`M175 180 L${p.x} ${p.y}`} stroke={p.c} strokeWidth="2" strokeOpacity=".65"/>
+      <rect x={p.x-49} y={p.y-22} width="98" height="44" rx="7" fill={p.c} fillOpacity=".16" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="175" cy="180" r="60" fill="#7896b5" fillOpacity=".14" stroke="#7896b5" strokeWidth="2"/>
+    <circle cx="175" cy="180" r="51" fill="none" stroke="#7896b5" strokeOpacity=".4"/>
+    <text x="175" y="158" fontSize="11" textAnchor="middle" fill="currentColor">CIVITAS CORE</text>
+    <text x="175" y="181" fontSize="16" fontWeight="bold" textAnchor="middle" fill="currentColor">世界状態</text>
+    <text x="175" y="201" fontSize="10" textAnchor="middle" fill="currentColor">更新・資源・時間管理</text>
+    <path d="M175 340 V360" stroke="currentColor" strokeOpacity=".4" strokeDasharray="3 3"/>
+    <rect x="65" y="360" width="220" height="35" rx="6" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    <text x="175" y="382" fontSize="12" textAnchor="middle" fill="currentColor">世界地図・統計・HISTORIA</text>
+  </svg>
+  <caption>共通世界状態を中心とする統合アーキテクチャ</caption>
+</box>
+
+各モデルは必要な世界情報を参照しますが、他のモデルが管理するデータを無制限に直接変更することは禁止します。
+
+## 4. エンジンの八つの構成要素
+
+| 構成要素 | 責任 |
+|---|---|
+| WORLD STATE | 現在の世界状態 |
+| MODEL REGISTRY | 18モデルの登録・管理 |
+| SCHEDULER | 時間・実行順序 |
+| RESOURCE ALLOCATOR | 資源競合・配分 |
+| TRANSACTION MANAGER | 状態変更・整合性 |
+| RANDOM ENGINE | 確率処理・再現性 |
+| EVENT BUS | 事件通知・因果関係 |
+| HISTORY ARCHIVE | 永久歴史保存 |
+
+この八つをCIVITAS COREの主要構成要素とします。
+
+---
+
+## 5. 世界状態の一元管理
+
+例えば、ある国家の人口が100万人だったとします。
+
+戦争モデル、経済モデル、宗教モデル、政治モデルが、それぞれ独自に100万人という人口データを持つ設計にはしません。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="surface" radius="md" padding={3} align="center">
+    <caption>WORLD STATE</caption>
+    <title size="2xl" tabularNums={true}>1,000,000人</title>
+    **人口の唯一の正本**
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each [{n:"政治モデル",d:"有権者・支持人口"},{n:"宗教モデル",d:"信仰・宗派人口"},{n:"経済モデル",d:"労働人口・消費者"},{n:"軍事モデル",d:"動員人口・軍人"},{n:"医療モデル",d:"患者・医療需要"},{n:"文化モデル",d:"文化・旅行人口"}] as p}
+      <grid-item><box border radius="md" padding={2} gap={1}>**{p.n}**<caption>{p.d}</caption></box></grid-item>
+    {/each}
+  </grid>
+  <caption>各モデルは共通人口データの異なる側面を参照します。</caption>
+</box>
+
+これにより、戦争で死亡した人物が別のモデルでは生存し続ける、といった矛盾を防止します。
+
+人口だけでなく、土地、資源、貨幣、設備、人物、国家、宗教、文化財についても同じ原則を適用します。
+
+## 6. 読み取り・提案・確定の分離
+
+各モデルの状態変更を三段階に分けます。
+
+1. **READ**：現在の世界状態を読み取る。
+2. **PROPOSE**：必要な資源や状態変更を提案する。
+3. **COMMIT**：競合解決と整合性検証を経て変更を確定する。
+
+この仕組みが特に重要になるのは、複数モデルが同じ資源を要求する場合です。
+
+{@body const [budget,setBudget]=DIL.useState(100)}
+{@body const [mil,setMil]=DIL.useState(40)}
+{@body const [med,setMed]=DIL.useState(30)}
+{@body const [edu,setEdu]=DIL.useState(25)}
+{@body const [infra,setInfra]=DIL.useState(35)}
+{@body const demands=[{n:"軍事",v:mil,c:"#b68b83"},{n:"医療",v:med,c:"#729d91"},{n:"教育・研究",v:edu,c:"#7896b5"},{n:"インフラ",v:infra,c:"#b89b63"}]}
+{@body const total=demands.reduce((a,p)=>a+p.v,0)}
+{@body const ratio=total?Math.min(1,budget/total):1}
+<card gap={3}>
+  <title>資源競合の統合処理</title>
+  <caption>国家予算を複数のモデルが要求する場合の簡易実験</caption>
+  <row><label>利用可能予算</label><spacer/><title size="xl">{budget}</title></row>
+  <slider min={20} max={200} step={5} value={budget} onChange={setBudget}/>
+  {#each [{n:"軍事モデル",v:mil,s:setMil},{n:"医療モデル",v:med,s:setMed},{n:"教育・研究モデル",v:edu,s:setEdu},{n:"インフラモデル",v:infra,s:setInfra}] as p}
+    <box gap={1}>
+      <row><label>{p.n}の要求額</label><spacer/><text tabularNums={true}>{p.v}</text></row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.s}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={3}>
+    <grid-item><caption>要求総額</caption><title size="xl" tabularNums={true}>{total}</title></grid-item>
+    <grid-item><caption>確定支出</caption><title size="xl" tabularNums={true}>{Math.min(total,budget)}</title></grid-item>
+    <grid-item><caption>未充足要求</caption><title size="xl" color={total>budget?"warning":"default"} tabularNums={true}>{Math.max(0,total-budget)}</title></grid-item>
+  </grid>
+  <box direction="row" height="24px" radius="sm" clip={true} background="surface-tertiary" gap={0}>
+    {#each demands as p}
+      <box background={p.c} width={`${p.v*ratio/budget*100}%`}/>
+    {/each}
+  </box>
+  {#each demands as p}
+    <box gap={1}>
+      <row><box size="9px" background={p.c} radius="sm"/><text>{p.n}</text><spacer/><text tabularNums={true}>{(p.v*ratio).toFixed(1)} / {p.v}</text></row>
+      <box height="7px" background="surface-tertiary" radius="full"><box height="100%" width={`${p.v?ratio*100:0}%`} background={p.c} radius="full"/></box>
+    </box>
+  {/each}
+  <caption>説明用の比例配分モデルです。実際には政治的優先順位、最低必要量、契約、緊急性などをIM-05で設計します。</caption>
+</card>
+
+軍事モデルが40、医療モデルが30の支出を要求したとしても、要求しただけでは実際の支出になりません。
+
+財政モデルが資金調達能力を評価し、必要なら増税や国債発行を提案します。その後、政治制度に従って予算が配分されます。
+
+このように、各モデルの判断を現実的な資源制約に接続します。
+
+---
+
+## 7. モデル間通信
+
+モデル間の通信を五種類に分類します。
+
+| 通信形式 | 具体例 |
+|---|---|
+| 状態参照 | 農業が気温を参照 |
+| 資源要求 | 医療が医薬品を要求 |
+| 状態変更提案 | 戦争が人口損失を報告 |
+| 事件通知 | 王の死亡を継承モデルへ通知 |
+| 派生評価 | 国家の正統性を再計算 |
+
+### 王の死亡を例にした統合処理
+
+<box border radius="lg" padding={3} gap={1}>
+  <box border radius="md" padding={2} align="center">
+    <caption>SM-03・SM-15</caption>
+    **国王の死亡確定**
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box background="surface" radius="md" padding={2} align="center">
+    **EVENT BUS**
+    <caption>死亡イベントIDを発行</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each [{n:"SM-10",d:"王位継承判定"},{n:"SM-07",d:"統治機構の更新"},{n:"SM-08",d:"国内政治勢力の変化"},{n:"SM-12",d:"外交関係の再評価"},{n:"SM-09",d:"宗教的承認の評価"},{n:"SM-18",d:"死亡・継承の歴史保存"}] as p}
+      <grid-item><box border radius="md" padding={2} gap={1}><caption>{p.n}</caption>**{p.d}**</box></grid-item>
+    {/each}
+  </grid>
+</box>
+
+各モデルは死亡イベントを参照しますが、死亡処理自体は一度しか行いません。
+
+王の死亡によって必ず内戦が起きるわけでもありません。継承制度や候補者の正統性、国内政治勢力の判断によって、その後の歴史が変化します。
+
+## 8. 同時発生する事象の処理
+
+CIVITASでは、処理順序だけで有利・不利が生まれないことが重要です。
+
+例えば二つの国家が、同じ未開拓地域への進出を同時に希望したとします。
+
+先に計算された国家が自動的にその土地を取得する設計は避けます。
+
+両国の提案を集め、人口、距離、開拓能力、資金、既存住民の意思、外交交渉などを評価した後に結果を確定します。
+
+これは以下の事象にも適用します。
+
+- 国家形成・領土取得
+- 人口移動・労働力獲得
+- 資源購入・交易
+- 政党間競争・選挙
+- 王位継承
+- 宗教・思想の普及
+- 企業間競争
+- 国際共同体への加盟
+
+すべてを完全同時に計算するのではなく、同時性が必要な競合を特定し、処理単位ごとに解決します。
+
+---
+
+## 9. 実装ファイルのモジュール化
+
+従来のCIVITASは単一のHTMLファイルを中心に開発してきましたが、今回の規模では独立したモジュール構成が望ましいと考えます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <row><icon name="folder-open" color="#b89b63"/><text weight="medium">civitas/</text></row>
+  {#each [{n:"index.html",d:"ゲーム起動画面",folder:false},{n:"docs/",d:"正式仕様・数理モデル・統合仕様",folder:true},{n:"src/core/",d:"統合エンジン",folder:true},{n:"src/models/",d:"SM-01〜SM-18",folder:true},{n:"src/data/",d:"データ構造・世界生成",folder:true},{n:"src/ui/",d:"地図・操作画面・百科事典",folder:true},{n:"src/history/",d:"歴史・LEGACY・HISTORIA",folder:true},{n:"src/storage/",d:"保存・圧縮・復元",folder:true},{n:"src/workers/",d:"バックグラウンド計算",folder:true},{n:"config/",d:"係数・初期設定",folder:true},{n:"assets/",d:"地理データ・表示素材",folder:true},{n:"tests/",d:"単体・統合・長期試験",folder:true}] as p}
+    <row align="start">
+      <box width="12px"/>
+      <icon name={p.folder?"folder":"file-code"} color={p.folder?"#b89b63":"secondary"}/>
+      <box flex={1} gap=0><text weight="medium">{p.n}</text><caption>{p.d}</caption></box>
+    </row>
+  {/each}
+</box>
+
+この構造であれば、例えば宗教モデルを改良する際に、金融モデルや地図表示まで書き直す必要がなくなります。
+
+また、以前のバージョンアップで実装済みの機能が失われる問題に対しても、独立した仕様書と試験によって対処できます。
+
+## 10. 仕様と実装の追跡管理
+
+正式仕様の各項目に対して、実装状況を追跡します。
+
+| 仕様IDの例 | 対象 | 現状 |
+|---|---|---|
+| SM-03-001 | 人口保存 | 設計済み |
+| SM-09-001 | 宗教独立性 | 設計済み |
+| SM-13-001 | 戦争永久ID | 設計済み |
+| SM-18-001 | 歴史五階層 | 設計済み |
+
+各仕様には以下の状態を持たせます。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each ["正式採用","詳細設計完了","実装完了","単体試験合格","統合試験合格","長期検証合格"] as n,i}
+    <row><icon name={i===0?"check-circle":"circle"} color={i===0?"success":"secondary"}/><text>{n}</text></row>
+    {#if i<5}<box padding={{left:2}}><icon name="arrow-down" color="secondary" size="sm"/></box>{/if}
+  {/each}
+</box>
+
+仕様が存在することと、実装されて正常に動作することを明確に区別します。
+
+---
+
+# IM-01 正式仕様選択
+
+{@body const im1=[
+["A 全体構造",["18モデルの六機能層への分類","機能層と実行順序の分離","共通統合エンジン","八種類のコア構成要素","モデルの独立性","モデル間の双方向フィードバック"]],
+["B 世界状態",["世界状態の唯一の正本","永久IDによる主体参照","人口の一元管理","土地・資源・設備の一元管理","貨幣・金融台帳の一元管理","派生情報と正本の分離","歴史情報と現在状態の分離"]],
+["C 更新処理",["READ・PROPOSE・COMMITの三段階処理","他モデル管理データの無断変更禁止","更新提案の独立管理","資源競合の確定前解決","状態変更前の整合性検証","状態変更の原子的確定","異常時の変更取り消し","同時競合の公平な処理"]],
+["D モデル間通信",["五種類のモデル間通信","共通イベントバス","イベントIDによる因果参照","同一事件の重複処理防止","状態参照と変更権限の分離","事件通知からの確率的反応","固定的な連鎖事件発生の禁止"]],
+["E 実装構造",["単一HTML依存からのモジュール化","18モデルの独立ファイル管理","統合エンジンとモデルの分離","計算とUIの分離","係数とプログラムの分離","地理データの独立管理","歴史・保存処理の独立管理","GitHub Pagesでの動作維持"]],
+["F 仕様追跡",["全正式仕様への識別子付与","仕様と実装箇所の対応管理","仕様と検証試験の対応管理","六段階の実装状況管理","既存機能の回帰試験","未実装機能の明示","仕様変更履歴の永久保存","仕様承認と実装完了の分離"]]
+]}
+{@body const imAll=im1.flatMap(g=>g[1])}
+{@body const [imSelected,setImSelected]=DIL.useState(imAll)}
+{@body const [imExpanded,setImExpanded]=DIL.useState([])}
+<card gap={3}>
+  <row><title size="lg">IM-01 採用項目</title><spacer/><text color="secondary">{imSelected.length} / {imAll.length}</text></row>
+  <box height="7px" background="surface-tertiary" radius="full"><box height="100%" width={`${imSelected.length/imAll.length*100}%`} background="#7896b5" radius="full"/></box>
+  <row wrap="wrap">
+    <button size="sm" variant="outline" onClick={()=>setImSelected(imAll)}>全項目採用</button>
+    <button size="sm" variant="outline" onClick={()=>setImSelected([])}>全解除</button>
+    <button size="sm" variant="ghost" onClick={()=>setImExpanded(imExpanded.length===im1.length?[]:im1.map(g=>g[0]))}>{imExpanded.length===im1.length?"折りたたむ":"すべて展開"}</button>
+  </row>
+  {#each im1 as g}
+    <divider/>
+    <row>
+      <checkbox checked={g[1].every(p=>imSelected.includes(p))} onChange={v=>setImSelected(old=>v?[...new Set([...old,...g[1]])]:old.filter(p=>!g[1].includes(p)))}/>
+      <pressable flex={1} onClick={()=>setImExpanded(old=>old.includes(g[0])?old.filter(p=>p!==g[0]):[...old,g[0]])}>
+        <row><box flex={1} gap=1>**{g[0]}**<caption>{g[1].filter(p=>imSelected.includes(p)).length} / {g[1].length} 項目</caption></box><icon name={imExpanded.includes(g[0])?"chevron-up":"chevron-down"} color="secondary"/></row>
+      </pressable>
+    </row>
+    {#if imExpanded.includes(g[0])}
+      <box padding={2} gap={2}>
+        {#each g[1] as p}
+          <checkbox checked={imSelected.includes(p)} onChange={v=>setImSelected(old=>v?[...new Set([...old,p])]:old.filter(k=>k!==p))}>{p}</checkbox>
+        {/each}
+      </box>
+    {/if}
+  {/each}
+  <divider/>
+  <button block disabled={imSelected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS統合実装設計IM-01："+imAll.filter(p=>imSelected.includes(p)).join("、")+"。"+(imSelected.length===imAll.length?"全":"選択した")+imSelected.length+"項目を採用し、IM-02 時間管理・実行スケジューラーの設計に進みましょう。")}>{imSelected.length}項目を採用してIM-02へ進む</button>
+</card>
+
+今回の六機能層、八コア構成要素、ファイル構成は新たな設計提案です。既存のGitHub上のCIVITASは変更しておらず、実装や性能試験もまだ行っていません。
+
+次のIM-02では、感染症の日単位の変化から、経済の月単位の変化、人口・政治の年単位の変化、文明の数百年単位の変化までを、一つの時間軸上で整合的に処理する仕組みを設計します。
+
+特に、**1年ずつ観察した世界と、10000年を一括実行した世界で、同一条件なら同じ歴史が生まれること**を基本要件とします。

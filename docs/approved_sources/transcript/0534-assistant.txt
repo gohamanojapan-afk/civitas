@@ -1,0 +1,498 @@
+# CIVITAS — DS-04 人物・家系・王朝・官位
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-03 全29項目確定**
+  <spacer/>
+  <caption>詳細設計 4 / 14</caption>
+</row>
+<box height={6} radius="full" background="surface-tertiary"><box height="100%" width="28.57%" radius="full" background="#729bc9"/></box>
+
+今回は、文明史を動かす人物と、その人物が死去した後も存続する家系・王朝・官位を設計します。
+
+特に重要なのは、**人物の寿命と、その人物が築いた権力・思想・財産・権威の寿命を分離すること**です。
+
+一人の人物が死去したことによって、その人物の築いた国家や企業、宗教組織、学派が直ちに消滅することはありません。しかし、後継者の能力によって、それらの組織が繁栄することも崩壊することもあります。
+
+---
+
+## 1. 人物を中心とするデータ構造
+
+<card gap={2}>
+  <svg viewBox="0 0 340 330" width="100%">
+    {#each [{x:170,y:25,n:"血縁・婚姻",c:"#ad7972"},{x:280,y:80,n:"家系・王朝",c:"#b99a54"},{x:280,y:165,n:"官位・官職",c:"#729bc9"},{x:280,y:250,n:"財産・領地",c:"#6fa68e"},{x:170,y:305,n:"作品・発明",c:"#8e7cae"},{x:60,y:250,n:"思想・宗教",c:"#8e7cae"},{x:60,y:165,n:"所属組織",c:"#729bc9"},{x:60,y:80,n:"師弟・人脈",c:"#ad7972"}] as p}
+      <line x1="170" y1="165" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".35"/>
+      <rect x={p.x-48} y={p.y-18} width="96" height="36" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="165" r="45" fill="#b99a54" fillOpacity=".18" stroke="#b99a54" strokeWidth="2"/>
+    <text x="170" y="160" fontSize="17" fontWeight="bold" textAnchor="middle" fill="currentColor">人物</text>
+    <text x="170" y="180" fontSize="11" textAnchor="middle" fill="currentColor">Person ID</text>
+  </svg>
+  <caption>人物は国家に従属するデータではなく、複数の組織・制度・歴史に関与する独立主体です。</caption>
+</card>
+
+例えば、ある国王の次男が外国に亡命し、商人となって財産を築き、その子孫が銀行家として旧王朝の復興運動を支援することも可能になります。
+
+## 2. 人物の基本データ
+
+### Person
+
+| 属性名 | データ型・内容 |
+|---|---|
+| `personId` | 永久ID |
+| `birthTime` | 出生時点 |
+| `deathTime` | 死亡時点・null |
+| `birthLocationId` | 出生地 |
+| `residenceId` | 居住地 |
+| `currentLocationId` | 現在地 |
+| `cohortId` | 人口集団への参照 |
+| `familyRelations` | 家系との関係 |
+| `abilityProfile` | 能力評価 |
+| `personalityProfile` | 性格評価 |
+| `healthProfile` | 健康状態 |
+| `educationRelations` | 教育・師弟関係 |
+| `affiliationRelations` | 組織への所属 |
+| `identityRelations` | 民族・宗教・帰属意識 |
+| `assetAccountId` | 資産台帳への参照 |
+| `lifeStatus` | 生存・死亡・消息不明など |
+
+官職、爵位、領地、国籍、婚姻などは独立した関係データを正本とします。
+
+人物の年齢は出生時点から計算し、独立した数値として毎年更新する必要はありません。
+
+---
+
+## 3. 人物の能力
+
+正式仕様07で採用した八種類の能力を維持します。
+
+<card gap={2}>
+  <caption>PERSON-008421 ／ 架空の人物</caption>
+  <title size="xl">エリアス・アストリア</title>
+  <caption>42歳・王国宰相</caption>
+  <svg viewBox="0 0 340 285" width="100%">
+    {#each [.25,.5,.75,1] as s}
+      <polygon points={Array.from({length:8},(_,i)=>`${170+100*s*Math.sin(i*Math.PI/4)},${140-100*s*Math.cos(i*Math.PI/4)}`).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".18"/>
+    {/each}
+    {#each ["行政","軍事","外交","経済","学術","組織","求心力","政治判断"] as n,i}
+      <line x1="170" y1="140" x2={170+100*Math.sin(i*Math.PI/4)} y2={140-100*Math.cos(i*Math.PI/4)} stroke="currentColor" strokeOpacity=".15"/>
+      <text x={170+122*Math.sin(i*Math.PI/4)} y={144-122*Math.cos(i*Math.PI/4)} fontSize="11" textAnchor="middle" fill="currentColor">{n}</text>
+    {/each}
+    <polygon points={[88,35,92,84,65,80,70,94].map((v,i)=>`${170+v*Math.sin(i*Math.PI/4)},${140-v*Math.cos(i*Math.PI/4)}`).join(" ")} fill="#729bc9" fillOpacity=".25" stroke="#729bc9" strokeWidth="2"/>
+  </svg>
+  {#each [["行政",88],["軍事",35],["外交",92],["経済",84],["学術",65],["組織",80],["求心力",70],["政治判断",94]] as x}
+    <row><caption>{x[0]}</caption><box flex={1} height={7} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#729bc9"/></box><text size="sm">{x[1]}</text></row>
+  {/each}
+</card>
+
+能力は以下の要素から形成されます。
+
+- 生来の適性
+- 教育環境と師弟関係
+- 職務経験
+- 成功・失敗からの学習
+- 年齢と健康状態
+- 利用可能な知識や技術
+- 社会制度による能力発揮の機会
+
+能力の高い人物が必ず国王や宰相になるわけではありません。
+
+身分制度や宗教的差別によって才能を発揮できない人物が外国へ移住し、その国の発展に貢献することもあり得ます。
+
+## 4. 人物の性格
+
+能力とは別に、正式仕様07の八種類の性格指標を管理します。
+
+<card gap={2}>
+  <title>性格プロファイル</title>
+  {#each [["野心",85],["忠誠心",65],["清廉性",80],["寛容性",75],["慎重さ",90],["妥協性",70],["権威への敬意",45],["権力への執着",60]] as x}
+    <box gap={1}>
+      <row><text size="sm">{x[0]}</text><spacer/>{x[1]}</row>
+      <box height={8} background="surface-tertiary" radius="sm"><box height="100%" width={`${x[1]}%`} background="#b99a54"/></box>
+    </box>
+  {/each}
+  <caption>架空の人物の性格。能力の高さと人格的な評価は別のものです。</caption>
+</card>
+
+例えば、外交能力が高く妥協性も高い人物は、対立する国家間の和解に貢献するかもしれません。
+
+一方、同じ外交能力を持ちながら野心や権力への執着が強い人物は、国際組織を利用して自国の覇権を拡大する可能性があります。
+
+性格は生涯完全に固定するのではなく、戦争、迫害、教育、成功、挫折などの経験による変化も許容します。
+
+---
+
+## 5. 年齢・経験・能力の変化
+
+すべての能力が同じ年齢で最大になる必要はありません。
+
+<card gap={2}>
+  <title>人物の生涯と能力変化</title>
+  <Chart content={{"chartType":"line","xKey":"age","series":[{"dataKey":"physical","label":"身体的能力"},{"dataKey":"knowledge","label":"知識・経験"},{"dataKey":"judgment","label":"政治判断"},{"dataKey":"network","label":"社会的人脈"}],"data":[{"age":"10歳","physical":35,"knowledge":10,"judgment":5,"network":5},{"age":"20歳","physical":85,"knowledge":30,"judgment":20,"network":15},{"age":"30歳","physical":95,"knowledge":50,"judgment":45,"network":40},{"age":"40歳","physical":85,"knowledge":70,"judgment":70,"network":65},{"age":"50歳","physical":70,"knowledge":85,"judgment":85,"network":85},{"age":"60歳","physical":50,"knowledge":90,"judgment":90,"network":95},{"age":"70歳","physical":30,"knowledge":85,"judgment":80,"network":90},{"age":"80歳","physical":15,"knowledge":75,"judgment":65,"network":80}]}}/>
+  <caption>説明用の仮想曲線。実際の人物には個人差があり、固定的な年齢別能力曲線にはしません。</caption>
+</card>
+
+高齢の国王が軍事指揮能力を失っても、長年築いた外交関係や宗教的権威によって国家を安定させることができます。
+
+その国王の死去によって、個人に依存していた同盟関係や国内秩序が崩れる可能性もあります。
+
+## 6. 人物間の関係
+
+血縁だけでなく、社会的・政治的な人間関係を独立管理します。
+
+| 関係分類 | 具体例 |
+|---|---|
+| 血縁 | 親子・兄弟姉妹 |
+| 法的親族 | 養子・婚姻 |
+| 教育 | 師弟・学派 |
+| 政治 | 支援者・政敵 |
+| 経済 | 出資者・債権者・共同経営者 |
+| 宗教 | 師僧・宗教的指導者 |
+| 軍事 | 上官・部下 |
+| 個人的関係 | 友情・信頼・怨恨 |
+| 保護関係 | 庇護者・被保護者 |
+
+各関係には有効期間、信頼度、依存度、成立原因、関連事件を保存します。
+
+また、人物が抱く忠誠心は、国家、王朝、宗教、指導者、政党など、対象ごとに異なるものとして扱います。
+
+---
+
+# 7. 家系と王朝の独立管理
+
+家系は血縁・婚姻・社会的継承による集団です。王朝は統治権の継承に関係する歴史的な主体です。
+
+すべての名門家系が王朝である必要はありません。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 290" width="100%">
+    <path d="M170 45 V65 H85 V90 M170 65 H255 V90 M85 130 V155 H50 V180 M85 155 H135 V180 M255 130 V180" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [{x:170,y:25,n:"アストリア家",s:"始祖",c:"#b99a54"},{x:85,y:110,n:"王家本流",s:"王位継承",c:"#b99a54"},{x:255,y:110,n:"東方分家",s:"外国へ移住",c:"#729bc9"},{x:50,y:205,n:"王朝",s:"国家統治",c:"#b99a54"},{x:135,y:205,n:"貴族家",s:"地方領主",c:"#8e7cae"},{x:255,y:205,n:"商業家",s:"銀行・貿易",c:"#6fa68e"}] as p}
+      <rect x={p.x-42} y={p.y-20} width="84" height="40" rx="5" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y={p.y-2} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <text x={p.x} y={p.y+12} fontSize="9" textAnchor="middle" fill="currentColor">{p.s}</text>
+    {/each}
+    <path d="M255 225 V255 H50 V225" fill="none" stroke="#6fa68e" strokeWidth="2" strokeDasharray="5 3"/>
+    <text x="152" y="273" fontSize="11" textAnchor="middle" fill="currentColor">数世代後に王朝復興を資金援助</text>
+  </svg>
+  <caption>同じ家系から異なる社会的役割を持つ分家が発展する例。</caption>
+</box>
+
+### Family — 家系
+
+| 属性 | 内容 |
+|---|---|
+| `familyId` | 家系ID |
+| `founderRelations` | 始祖・創設者 |
+| `parentFamilyIds` | 起源となった家系 |
+| `branchRelations` | 本家・分家関係 |
+| `memberRelations` | 家系所属 |
+| `reputationProfile` | 社会的名声 |
+| `traditionRelations` | 家訓・伝統・文化 |
+| `collectiveAssetAccountId` | 家系共有資産 |
+| `historicalClaimIds` | 歴史的権利の主張 |
+
+### Dynasty — 王朝
+
+| 属性 | 内容 |
+|---|---|
+| `dynastyId` | 王朝ID |
+| `familyRelations` | 基盤となる家系 |
+| `founderId` | 王朝創設者 |
+| `reignRelations` | 統治した国家と期間 |
+| `successionRuleIds` | 継承制度 |
+| `recognitionRelations` | 王朝の正統性承認 |
+| `claimRelations` | 王位・領土への請求権 |
+| `status` | 統治・失脚・亡命・復興など |
+
+王朝が滅亡しても家系は存続でき、家系が存続していても王位継承権を失うことがあります。
+
+## 8. 名門家系の自然形成
+
+王族だけでなく、以下のような家系も世代を超えて発展します。
+
+<grid columns={2} gap={2}>
+  {#each [["crown","王族・貴族","統治権・領地・官位"],["landmark","政治家一族","議席・人脈・政治組織"],["coins","商業・金融家","資産・企業・信用"],["book-open","学術家系","教育・知識・研究機関"],["church","宗教家系","宗教的権威・伝統"],["shield","軍人家系","軍事経験・組織的信頼"]] as x}
+    <grid-item>
+      <box border radius="md" padding={3} gap={1}>
+        <icon name={x[0]} size="xl" color="secondary"/>
+        **{x[1]}**
+        <caption>{x[2]}</caption>
+      </box>
+    </grid-item>
+  {/each}
+</grid>
+
+家系の優位性は、能力がそのまま遺伝することだけで説明しません。
+
+財産、教育環境、社会的信用、職業上の人脈、政治的特権などが世代を超えて継承されることで、名門家系が形成されます。
+
+---
+
+# 9. 継承制度
+
+継承制度は文明ごと、国家ごと、組織ごとに異なるものとします。
+
+| 継承制度 | 主な特徴 |
+|---|---|
+| 長子相続 | 長子を優先 |
+| 男系継承 | 男系血統を優先 |
+| 分割相続 | 複数の相続人に分配 |
+| 年長者継承 | 家系内の年長者を優先 |
+| 指名継承 | 現職者による後継者指名 |
+| 選挙継承 | 貴族・議会・国民などによる選出 |
+| 宗教的承認 | 宗教機関による承認 |
+| 議会承認 | 立法機関による承認 |
+| 党内継承 | 政党内部の選出・指名 |
+
+複数の制度を組み合わせることも可能です。
+
+例えば、王族の中から貴族会議が候補者を選び、宗教機関が承認することで即位する制度です。
+
+王位、企業、財産、宗教職、政治的地位には、それぞれ異なる継承制度を適用できます。
+
+## 10. 後継者候補の評価
+
+{@body const candidates=[{n:"第一王子",v:[98,85,90,45,30,45,30,20],c:"#b99a54"},{n:"第二王子",v:[80,50,60,70,95,90,65,75],c:"#729bc9"},{n:"王弟",v:[65,35,95,85,45,60,90,50],c:"#8e7cae"}]}
+{@body const axes=["血統","前任者指名","宗教・権威","貴族・議会","民意","軍事","経済","外国支援"]}
+{@body const [weights,setWeights]=DIL.useState([30,10,15,15,10,10,5,5])}
+{@body const total=weights.reduce((a,b)=>a+b,0)}
+{@body const ranked=candidates.map(c=>({...c,score:total?c.v.reduce((a,b,i)=>a+b*weights[i],0)/total:0})).sort((a,b)=>b.score-a.score)}
+<card gap={3}>
+  <title>王位継承シミュレーター</title>
+  <caption>継承において何を重視する社会なのかを変更できます。</caption>
+  <segmented-control size="md" options={[{"label":"世襲重視","value":"blood"},{"label":"民意重視","value":"people"},{"label":"実力重視","value":"power"}]} onChange={v=>setWeights(v==="blood"?[30,10,15,15,10,10,5,5]:v==="people"?[5,5,5,20,45,5,10,5]:[5,5,5,10,10,35,20,10])}/>
+  {#each axes as n,i}
+    <box gap={1}>
+      <row><label>{n}</label><spacer/><text tabularNums={true}>{weights[i]}</text></row>
+      <slider min={0} max={50} step={5} value={weights[i]} onChange={v=>setWeights(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  **後継者候補の評価**
+  {#each ranked as c,i}
+    <box gap={1}>
+      <row><text weight="medium">{i+1}. {c.n}</text><spacer/><title size="md">{c.score.toFixed(1)}</title></row>
+      <box height={12} background="surface-tertiary" radius="sm"><box height="100%" width={`${c.score}%`} background={c.c}/></box>
+    </box>
+  {/each}
+  <button block variant="outline" onClick={()=>setWeights([30,10,15,15,10,10,5,5])}>初期設定に戻す</button>
+  <caption>説明用の加重平均モデルです。実際には法的資格、候補者の意思、各勢力の支持、交渉などを独立して判定します。</caption>
+</card>
+
+最も重要なのは、法的に正統な後継者と、実際に権力を掌握できる後継者が一致しない可能性です。
+
+この不一致が、摂政政治、傀儡政権、王朝交代、後継者戦争などにつながります。
+
+---
+
+## 11. 官位・官職・爵位・領地
+
+これらを同一のものとして扱わない設計を採用します。
+
+| 管理主体 | 意味 |
+|---|---|
+| `Rank` | 官位・序列 |
+| `Office` | 実際の職務 |
+| `Title` | 爵位・称号 |
+| `Appointment` | 任命関係 |
+| `Tenure` | 在任期間 |
+| `Estate` | 領地・財産 |
+| `PowerRelation` | 実効権力 |
+| `AppointmentAuthority` | 任命権 |
+
+<card gap={2}>
+  <caption>架空の人物比較</caption>
+  <title>官位と実際の権力</title>
+  {#each [{n:"宮廷最高位の大公",v:[95,15,20,90]},{n:"地方軍司令官",v:[40,95,75,35]},{n:"王国最大の銀行家",v:[10,65,98,50]}] as p}
+    **{p.n}**
+    {#each ["官位","政治的実権","経済力","儀礼的権威"] as n,i}
+      <row gap={2}>
+        <caption>{n}</caption>
+        <box flex={1} height={7} background="surface-tertiary" radius="sm"><box height="100%" width={`${p.v[i]}%`} background={["#b99a54","#729bc9","#6fa68e","#8e7cae"][i]}/></box>
+        <text size="xs">{p.v[i]}</text>
+      </row>
+    {/each}
+    <divider/>
+  {/each}
+</card>
+
+中央政府が弱体化しても、古い官位制度が残り続けることがあります。
+
+実際には独立した地方軍閥が、形式的には旧王朝の官位を求めるという現象も表現できます。
+
+## 12. 任命権と官位のインフレーション
+
+任命権は独立した政治的資源として管理します。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each ["権威機関が官位を授与","地方領主が官位を求めて忠誠を表明","権威機関の政治的影響力が増加","過剰な官位授与・売官が発生","官位の希少性と信用が低下","権威機関の影響力が衰退"] as n,i}
+    <box border radius="md" padding={2} align="center">{n}</box>
+    {#if i<5}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+</box>
+
+官位の数に固定上限を設けるのではなく、授与基準、社会的承認、希少性、実績との乖離によって価値が変動するようにします。
+
+また、同じ官位を異なる権威機関が授与し、どちらが正統かを争うことも可能です。
+
+---
+
+# 13. 同君連合と王朝外交
+
+一人の人物が複数の国家の元首を兼任できる構造を採用します。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 210" width="100%">
+    <rect x="100" y="10" width="140" height="40" rx="6" fill="#b99a54" fillOpacity=".2" stroke="#b99a54"/>
+    <text x="170" y="35" fontSize="13" textAnchor="middle" fill="currentColor">エリアス四世</text>
+    <path d="M170 50 V80 H85 V105 M170 80 H255 V105" fill="none" stroke="currentColor" strokeOpacity=".45"/>
+    {#each [{x:85,n:"北方王国",c:"#729bc9"},{x:255,n:"東方王国",c:"#6fa68e"}] as p}
+      <rect x={p.x-65} y="105" width="130" height="40" rx="6" fill={p.c} fillOpacity=".18" stroke={p.c}/>
+      <text x={p.x} y="130" fontSize="13" textAnchor="middle" fill="currentColor">{p.n}</text>
+      <text x={p.x} y="166" fontSize="10" textAnchor="middle" fill="currentColor">独自の政府・法律・財政</text>
+    {/each}
+    <path d="M85 180 H255" stroke="currentColor" strokeOpacity=".4" strokeDasharray="4 3"/>
+    <text x="170" y="201" fontSize="11" textAnchor="middle" fill="currentColor">国家IDは別々に維持</text>
+  </svg>
+</box>
+
+同君連合は、国家統合とは区別します。
+
+共通の国王を持つことで外交や経済の統合が進む可能性がありますが、次の世代で継承制度の違いによって再び分離することもあります。
+
+## 14. 後継者戦争と文明の衰退
+
+後継者争いは単なる人物間の争いではなく、国家全体に影響する事件として処理します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">有力な君主の死去</box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">複数の後継者による正統性の主張</box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    <grid-item><box border radius="md" padding={2} align="center">貴族・軍隊の分裂</box></grid-item>
+    <grid-item><box border radius="md" padding={2} align="center">外国勢力の介入</box></grid-item>
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">首都を中心とした内戦</box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    {#each ["首都の荒廃","人口・資産の流出","中央財政の崩壊","地方領主の自立"] as n}
+      <grid-item><box border radius="md" padding={2} align="center"><text size="sm">{n}</text></box></grid-item>
+    {/each}
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">旧王朝の権威だけが残る分権的時代</box>
+</box>
+
+これは起こり得る歴史の一例であり、後継者争いが必ず内戦に発展するわけではありません。
+
+妥協、共同統治、摂政の設置、領地の分割、候補者の自発的辞退などによる平和的解決も許容します。
+
+---
+
+## 15. 個人資産と家系資産
+
+人物の財産は、国家財政や所属組織の資産とは区別します。
+
+| 資産の帰属 | 例 |
+|---|---|
+| 個人資産 | 預金・株式・私有地 |
+| 家系共有資産 | 一族の共同所有地 |
+| 王室資産 | 王室として保有する財産 |
+| 国家資産 | 国庫・公共施設 |
+| 宗教組織資産 | 寺院・教会・基金 |
+| 企業資産 | 工場・設備・事業資金 |
+
+人物が死亡した場合、遺産相続、債務承継、相続税、没収、財団設立などを経済・金融システムに接続します。
+
+亡命した王族が個人資産を国外に持ち出し、その資産を利用して王朝復興を試みることも可能です。
+
+## 16. 人物の死後の影響力
+
+<card gap={2}>
+  <title>ある思想家の歴史的影響力</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"living","label":"生前の直接的影響"},{"dataKey":"legacy","label":"死後の歴史的影響"}],"data":[{"year":"400年","living":5,"legacy":0},{"year":"420年","living":25,"legacy":0},{"year":"440年","living":75,"legacy":0},{"year":"460年","living":90,"legacy":0},{"year":"480年","living":0,"legacy":60},{"year":"500年","living":0,"legacy":35},{"year":"600年","living":0,"legacy":10},{"year":"700年","living":0,"legacy":15},{"year":"800年","living":0,"legacy":85},{"year":"900年","living":0,"legacy":100}]}}/>
+  <caption>架空の例。死後に著作が忘れられ、数百年後に再発見される場合。</caption>
+</card>
+
+人物の死後も、著作、発明、宗教的伝承、弟子、家系、政治思想などを通じて影響力が存続します。
+
+さらに、後世の政治勢力がその人物を英雄として再評価することで、本人の生前の意図とは異なる思想運動が誕生することも許容します。
+
+## 17. 系譜の真実と社会的認識
+
+DS-01の三層構造を家系にも適用します。
+
+| データ | 内容 |
+|---|---|
+| 実際の血統 | システム上の生物学的親子関係 |
+| 法的血統 | 養子・婚姻・法的親子関係 |
+| 主張された血統 | 当事者が主張する系譜 |
+| 社会的承認 | 周囲が認める家系関係 |
+| 歴史的伝承 | 後世に伝わった系譜 |
+
+滅亡した王朝の子孫を名乗る人物が登場した場合、その人物が本当に子孫なのか、社会がそう信じているだけなのかを区別できます。
+
+神の視点では実際の血統を確認できますが、ゲーム内の人物は利用可能な史料や証言に基づいて判断します。
+
+---
+
+## 18. 人物関連の管理主体と更新責任
+
+| 管理主体 | 主な更新責任 |
+|---|---|
+| Person | 人物システム |
+| AbilityProfile | 教育・人物システム |
+| PersonalityProfile | 人物システム |
+| Kinship | 家系システム |
+| PersonalRelation | 人物システム |
+| Family | 家系システム |
+| Dynasty | 王朝システム |
+| SuccessionRule | 制度システム |
+| SuccessionClaim | 継承システム |
+| Rank | 官位制度システム |
+| Office | 行政・組織システム |
+| Title | 官位制度システム |
+| Appointment | 任命システム |
+| Tenure | 任命システム |
+| AppointmentAuthority | 権威システム |
+| Estate | 財産・経済システム |
+| Inheritance | 法制度・金融システム |
+| PosthumousReputation | 歴史・文化システム |
+
+人物の死亡による人口減少は人口システム、財産の移転は金融システム、官職の空席化は任命システムが担当します。すべてを同一の死亡事件IDに関連付けます。
+
+---
+
+# DS-04 正式選択
+
+{@body const rules=[["人物の独立性","人物を国家・組織から独立した永久IDで管理"],["人物基本データ","出生・死亡・所在地・健康・教育・所属・資産参照を管理"],["能力評価","正式仕様07の八種類の能力を独立管理"],["性格評価","八種類の性格指標を能力と分離して管理"],["能力形成","適性・教育・経験・年齢・健康・社会環境による能力変化"],["性格変化","人生経験による性格の変化を許容"],["人物関係","血縁・婚姻・師弟・友情・政敵・経済・保護関係を管理"],["忠誠心","国家・王朝・人物・宗教・政党など対象別の忠誠心を管理"],["家系管理","家系の永久ID・始祖・本家・分家・共有資産を管理"],["王朝管理","王朝を家系・国家とは独立して管理"],["名門家系","政治・金融・学術・宗教・軍事などの名門家系の自然形成"],["世代間継承","財産・教育・人脈・信用・特権・伝統の継承を管理"],["継承制度","複数の継承制度の組み合わせと自然変化を許容"],["継承対象","王位・財産・企業・官職・宗教職ごとに継承制度を管理"],["後継者評価","血統・指名・権威・議会・民意・軍事・経済・外国支援を独立評価"],["継承資格","法的継承資格・正統性・実力・実際の継承結果を分離"],["官位制度","文明ごとに独自の官位・官職・爵位制度を形成"],["権力の分離","官位・官職・爵位・領地・実効権力を独立管理"],["任命権","任命権を独立した政治的資源として管理"],["官位価値","過剰授与・売官・競合する任命権による官位価値の変動"],["同君連合","一人の人物による複数国家の元首兼任を許容"],["王朝外交","婚姻・継承・分家・王朝関係による外交と国家統合を許容"],["後継者争い","平和的解決・摂政・共同統治・内戦・国家分裂を許容"],["継承戦争","首都荒廃・人口流出・財政崩壊・地方自立との接続"],["資産帰属","個人・家系・王室・国家・宗教組織・企業の資産を分離"],["遺産相続","財産・債務・権利の継承と金融台帳を接続"],["死後の影響力","生前の影響力と死後の歴史的評価を独立管理"],["系譜認識","実際の血統・法的血統・主張・社会的承認・伝承を分離"],["人物の歴史保存","死亡・失脚・亡命・家系断絶後もIDと歴史を保存"],["データ接続","人物関連の18管理主体・構造と更新責任を共通管理"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-04</caption>
+  <title size="lg">人物・家系・王朝・官位</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-04-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / 30</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-04："+rules.map((r,i)=>r[0]+"="+(sel[i]?r[1]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全30項目を採用し、DS-05 人口・民族・階級・言語・帰属意識の詳細データスキーマ設計に進みましょう。":"未採用項目を再検討しましょう。"))}>DS-04を確定する</button>
+</card>
+
+---
+
+今回の18管理主体への分類、属性名、更新責任、後継者評価方法は設計提案です。人物の生成頻度、寿命分布、能力の継承率、家系の維持条件、後継者判定の数理モデルはPhase 3で決定します。GitHubへの保存と実装試験はまだ行っていません。
+
+今回の設計で特に興味深いのは、**国家の歴史とは異なる時間軸で、家系の歴史が進行すること**です。
+
+王朝が滅亡してから300年後、その分家が金融業で繁栄し、さらに200年後、その一族から革命思想家が誕生する。かつて王政を担った家系の子孫が、共和革命を指導することさえあり得ます。
+
+国家史、王朝史、家系史、人物史を独立させることで、CIVITASの歴史にこうした世代を超えた連続性が生まれます。

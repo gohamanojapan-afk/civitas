@@ -1,0 +1,1053 @@
+# CIVITAS — DS-13 歴史・事件・LEGACY
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-12 全59項目確定**
+  <spacer/>
+  <caption>詳細設計 13 / 14</caption>
+</row>
+<box height="6px" radius="full" background="surface-tertiary"><box height="100%" width="92.86%" background="#729bc9" radius="full"/></box>
+
+いよいよCIVITASの中核となる歴史記録システムです。
+
+これまで設計してきた国家、王朝、宗教、思想、経済、科学、文化などが、ここで一つの歴史として結び付きます。
+
+今回、特に重視したいのは、**歴史的事件の発生時点での重要性と、後世から見た歴史的重要性は異なる**という点です。
+
+例えば、小さな都市で一人の思想家が発表した論文が、300年後の世界革命の起源になるかもしれません。
+
+CIVITASでは、その因果関係を追跡できるようにします。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"EVENT",s:"実際に起こった出来事",i:"activity"},{n:"NEWS",s:"同時代に認識されたニュース",i:"newspaper"},{n:"LEGACY",s:"文明史に残る達成・変革・悲劇",i:"landmark"},{n:"CHRONICLE",s:"事件と因果関係を整理した年代記",i:"scroll-text"},{n:"HISTORIA",s:"史料に基づいて編纂された歴史書",i:"book-open"}] as p,i}
+    <row align="center" gap={3}>
+      <box background="surface" radius="md" size="48px" align="center" justify="center"><icon name={p.i} size="xl"/></box>
+      <box flex={1} gap={1}>
+        **{p.n}**
+        <caption>{p.s}</caption>
+      </box>
+    </row>
+    {#if i<4}<box padding={{left:4}}><icon name="arrow-down" color="secondary"/></box>{/if}
+  {/each}
+  <caption>五層の歴史記録構造。すべての事件がニュースやLEGACYになる必要はありません。</caption>
+</box>
+
+# DS-13-A EVENT — 歴史的事件
+
+## 1. 事件の独立性
+
+歴史的事件には永久IDを付与します。
+
+関連する国家、人物、王朝、宗教、企業などが消滅しても、事件の記録は残ります。
+
+事件を単なる文章ではなく、他のデータと接続可能な構造化された記録として管理します。
+
+## 2. 事件の基本データ構造
+
+### HistoricalEvent
+
+| 属性名 | 管理内容 |
+|---|---|
+| `eventId` | 事件の永久ID |
+| `categoryIds` | 事件分類 |
+| `startedAt` | 発生時点 |
+| `endedAt` | 終結時点 |
+| `locationIds` | 発生地域 |
+| `participantIds` | 関係主体 |
+| `affectedEntityIds` | 影響を受けた主体 |
+| `causeEventIds` | 原因となった事件 |
+| `parentEventId` | 上位事件 |
+| `outcomeRefs` | 結果・状態変化 |
+| `severityAtOccurrence` | 発生時点での重要度 |
+| `impactProfile` | 実際の影響 |
+| `sourceRefs` | 関連史料 |
+| `visibility` | 当時の情報公開状態 |
+| `originSystem` | 事件を生成したシステム |
+
+長期間継続する戦争や経済危機などは、開始・経過・終結を関連する事件として記録します。
+
+## 3. 歴史的事件の分類
+
+基本分類を24種類とすることを提案します。
+
+<grid columns={3} gap={2}>
+  {#each ["建国・滅亡","政治制度","選挙・政権","革命・政変","王朝・継承","外交・条約","戦争・講和","統合・分裂","独立・解放","宗教・宗派","思想・学派","権威・承認","人口・移民","民族・言語","階級・人権","産業・企業","通貨・金融","経済・財政","科学・技術","医療・疫病","環境・災害","文化・芸術","交通・交易","旅行・交流"] as n,i}
+    <grid-item><box border radius="md" padding={2}><caption>{String(i+1).padStart(2,"0")}</caption><text weight="medium" size="sm">{n}</text></box></grid-item>
+  {/each}
+</grid>
+
+複数分類を許容します。
+
+例えば、大疫病を契機とした革命は、医療・疫病、経済・財政、革命・政変の複合事件として記録できます。
+
+## 4. 事件の階層構造
+
+世界大戦のような大規模事件には、複数の下位事件が存在します。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 235" width="100%">
+    <g fill="none" stroke="currentColor" strokeOpacity=".4" strokeWidth="1.3">
+      <path d="M170 48 V65 H58 V85 M170 65 V85 M170 65 H282 V85"/>
+      <path d="M58 125 V150 H30 V170 M58 150 H86 V170 M170 125 V170 M282 125 V150 H254 V170 M282 150 H310 V170"/>
+    </g>
+    <rect x="100" y="8" width="140" height="40" rx="7" fill="#b87972" fillOpacity=".18" stroke="#b87972"/>
+    <text x="170" y="33" fontSize="14" textAnchor="middle" fill="currentColor">第一次世界大戦</text>
+    {#each [{x:8,n:"大陸西部戦争"},{x:120,n:"海上封鎖"},{x:232,n:"東部戦争"}] as p}
+      <rect x={p.x} y="85" width="100" height="40" rx="6" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={p.x+50} y="109" fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    {#each [{x:5,n:"首都陥落"},{x:61,n:"革命"},{x:145,n:"貿易危機"},{x:229,n:"独立"},{x:285,n:"講和"}] as p}
+      <rect x={p.x} y="170" width="50" height="36" rx="5" fill="none" stroke="currentColor" strokeOpacity=".3"/>
+      <text x={p.x+25} y="192" fontSize="10" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+  <caption>架空の事件構造。上位事件と下位事件を関連付け、被害や経済損失の二重集計を防止します。</caption>
+</box>
+
+## 5. 事件と世界状態の変化
+
+事件には、その結果として発生した状態変化を接続します。
+
+例えば、国家分裂事件では、旧国家の領土、新国家の成立、人口の国籍変更、資産・債務の承継、軍事組織の分割などが関連付けられます。
+
+事件記録そのものが世界状態を勝手に変更するのではなく、各担当システムが確定した変更を記録します。
+
+## 6. 事件の因果関係
+
+単純な時系列だけでなく、因果関係を管理します。
+
+<box border radius="lg" padding={3} gap={1}>
+  {#each [{n:"長期干ばつ",s:"環境"},{n:"農業生産の低下",s:"産業"},{n:"食糧価格の上昇",s:"経済"},{n:"都市住民の生活困窮",s:"社会"},{n:"新政治思想の普及",s:"思想"},{n:"革命と政府崩壊",s:"政治"},{n:"周辺諸国の介入",s:"外交"},{n:"国際秩序の再編",s:"文明史"}] as p,i}
+    <row>
+      <box flex={1} border radius="md" padding={2}>**{p.n}**</box>
+      <box width="64px"><caption>{p.s}</caption></box>
+    </row>
+    {#if i<7}<icon name="arrow-down" color="secondary"/>{/if}
+  {/each}
+</box>
+
+一つの事件が複数の原因を持ち、複数の結果を生むことを許容します。
+
+## 7. 因果関係の分類
+
+| 関係 | 内容 |
+|---|---|
+| 直接原因 | 事件を直接発生させた要因 |
+| 間接原因 | 背景となった要因 |
+| 促進要因 | 発生確率を高めた要因 |
+| 抑制要因 | 発生を抑制した要因 |
+| 引き金 | 最終的な発生契機 |
+| 結果 | 事件による状態変化 |
+| 波及効果 | 他地域・他分野への影響 |
+| 歴史的関連 | 後世に認識された関連性 |
+
+実際にシミュレーション内部で作用した因果関係と、後世の歴史家が推定した因果関係は分離します。
+
+---
+
+# DS-13-B NEWS — 同時代のニュース
+
+## 8. 事件の重要度
+
+正式仕様20に基づき、六種類の影響を評価します。
+
+{@body const dimensions=[["人的影響",25],["経済的影響",20],["地理的影響",15],["政治的影響",15],["文化的影響",10],["長期的影響の推定",15]]}
+<card gap={2}>
+  <title>事件重要度の暫定配分</title>
+  <row gap={0} height="30px" radius="sm" clip={true}>
+    {#each dimensions as p,i}
+      <box width={`${p[1]}%`} background={["#729bc9","#6fa68e","#b99a54","#b87972","#9985bc","#789da5"][i]} align="center" justify="center"><text color="#ffffff" weight="medium" size="xs">{p[1]}%</text></box>
+    {/each}
+  </row>
+  {#each dimensions as p,i}
+    <row><box size="10px" radius="sm" background={["#729bc9","#6fa68e","#b99a54","#b87972","#9985bc","#789da5"][i]}/><text size="sm">{p[0]}</text><spacer/>{p[1]}%</row>
+  {/each}
+  <caption>長期的影響は事件発生時点で利用可能な情報に基づく推定値とします。</caption>
+</card>
+
+## 9. ニュースの重要度判定
+
+{@body const [impact,setImpact]=DIL.useState([70,80,60,90,40,75])}
+{@body const score=impact.reduce((a,v,i)=>a+v*dimensions[i][1]/100,0)}
+<card gap={3}>
+  <title>NEWS重要度シミュレーター</title>
+  {#each dimensions as p,i}
+    <box gap={1}>
+      <row><label>{p[0]}</label><spacer/>{impact[i]}</row>
+      <slider min={0} max={100} step={5} value={impact[i]} onChange={v=>setImpact(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <divider/>
+  <row align="center">
+    <box flex={1}>
+      <caption>重要度</caption>
+      <title size="2xl" tabularNums={true}>{score.toFixed(1)}</title>
+    </box>
+    <badge color={score>=80?"danger":"secondary"}>{score>=90?"世界的号外":score>=80?"号外":score>=60?"重要ニュース":score>=30?"一般ニュース":"記録のみ"}</badge>
+  </row>
+  <box height="10px" radius="full" background="surface-tertiary"><box height="100%" width={`${score}%`} background={score>=80?"#b87972":"#729bc9"}/></box>
+</card>
+
+## 10. ニュース階層
+
+正式仕様20の最新案を優先し、以下の区分を採用候補とします。
+
+| 重要度 | 表示区分 |
+|---:|---|
+| 90–100 | 世界的号外 |
+| 80–89 | 号外 |
+| 60–79 | 重要ニュース |
+| 30–59 | 一般ニュース |
+| 0–29 | 歴史記録のみ |
+
+旧仕様では75以上を号外とする案も存在しました。今回は80以上を通常の号外とし、原初文明の陥落など特別な事件には強制通知条件を設けることで統合します。
+
+## 11. 地域的重要性と世界的重要性
+
+小国の王朝交代は、その国家では最大級の事件でも、世界全体では小さな事件かもしれません。
+
+<card gap={3}>
+  <title>同一事件に対する重要度の違い</title>
+  **小王国の王朝交代**
+  {#each [{n:"当該国家",v:95},{n:"隣接諸国",v:70},{n:"所属文明圏",v:45},{n:"世界全体",v:15}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/>{p.v}</row>
+      <box height="9px" radius="sm" background="surface-tertiary"><box height="100%" width={`${p.v}%`} background="#729bc9"/></box>
+    </box>
+  {/each}
+</card>
+
+地域別・国家別・文明圏別・世界全体のニュース重要度を独立管理します。
+
+## 12. 情報伝達の遅延
+
+ニュースは事件と同時に全世界へ伝わるとは限りません。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 165" width="100%">
+    {#each [{r:25,c:"#b87972"},{r:48,c:"#b99a54"},{r:73,c:"#729bc9"}] as p}
+      <circle cx="100" cy="82" r={p.r} fill={p.c} fillOpacity=".10" stroke={p.c}/>
+    {/each}
+    <circle cx="100" cy="82" r="5" fill="#b87972"/>
+    <g fontSize="11" fill="currentColor">
+      <text x="100" y="86" textAnchor="middle" dx="0" dy="-12">事件</text>
+      <text x="185" y="40">近隣地域：数日</text>
+      <text x="185" y="80">遠方の国家：数週間</text>
+      <text x="185" y="120">他大陸：数か月</text>
+    </g>
+    <g stroke="currentColor" strokeOpacity=".3" fill="none"><path d="M125 60 L180 37 M148 82 H180 M155 130 L180 117"/></g>
+  </svg>
+  <caption>前近代社会を想定した概念図。伝達時間は距離・交通・通信技術・情報規制によって変化します。</caption>
+</box>
+
+神視点のプレイヤーには即時表示できますが、NPCは情報が到着するまで事件を知らない場合があります。
+
+## 13. 報道内容の相違
+
+同じ事件でも、政府、宗教組織、政党、外国社会によって報道内容が異なることを許容します。
+
+<card gap={2}>
+  <caption>同一の架空事件に対する報道例</caption>
+  <box border radius="md" padding={3}>
+    <caption>帝国政府系新聞</caption>
+    **地方反乱が終結、国家秩序を回復**
+  </box>
+  <box border radius="md" padding={3}>
+    <caption>亡命政府系新聞</caption>
+    **独立運動が敗北、指導者ら国外へ**
+  </box>
+  <box border radius="md" padding={3}>
+    <caption>中立国の新聞</caption>
+    **帝国軍が自治地域を制圧、停戦成立**
+  </box>
+  <divider/>
+  <caption>神視点の事件記録</caption>
+  自治政府が軍事的に敗北し、実効支配を喪失。指導者の一部が国外へ亡命した。
+</card>
+
+報道の立場によって実際の事件記録を上書きしません。
+
+## 14. ニュース表示の固定化
+
+以前のバージョンで発生した、ニュース更新によってゲーム画面が上下に揺れる問題を防止します。
+
+<box border radius="lg" padding={2} gap={2}>
+  <row align="center">
+    <text weight="medium" size="sm">CIVITAS</text>
+    <spacer/>
+    <caption>1284年</caption>
+    <icon name="pause"/>
+  </row>
+  <box background="#182a39" height="145px" radius="md" align="center" justify="center">
+    <svg viewBox="0 0 300 145" width="100%" height="145px">
+      <path d="M115 14 L150 8 174 25 211 30 242 60 228 85 198 83 176 112 151 126 134 98 117 76 93 54Z" fill="#6d927c" stroke="#a2b7a7"/>
+      <path d="M69 18 L91 35 82 57 62 75 77 104 61 132 45 108 41 81 23 52 40 28Z" fill="#b69b62" stroke="#d3bf92"/>
+      <path d="M115 14 L150 8 174 25 165 52 135 66 117 76 93 54Z" fill="#9c777b" stroke="#c5a1a3"/>
+      <path d="M198 83 L228 85 249 105 235 124 210 114Z" fill="#8c83aa"/>
+      {#each [[139,42],[190,54],[58,44],[155,92],[226,109],[65,96]] as p}<circle cx={p[0]} cy={p[1]} r="3" fill="#fff2ce"/>{/each}
+    </svg>
+  </box>
+  <row justify="center" gap={2}>
+    {#each ["+1","+10","+100","+1000"] as n}<box border radius="sm" padding={2}><caption>{n}</caption></box>{/each}
+  </row>
+  <box border radius="md" height="84px" padding={2} gap={1}>
+    <row><text color="danger" weight="medium" size="xs">号外</text><caption>1284年</caption><spacer/><caption>1 / 8</caption></row>
+    <text weight="medium" maxLines={2} size="sm">サクラ文明の原初都市が解放され、亡命権威が帰還。</text>
+    <row><icon name="chevron-left" size="sm"/><icon name="chevron-right" size="sm"/><spacer/><caption>履歴・詳細</caption></row>
+  </box>
+  <caption>画面構成の概念図。ニュース欄の高さを固定し、長文は詳細画面で表示します。</caption>
+</box>
+
+固定84px、最大二行、アニメーションによる高さ変更なしを基本とします。
+
+## 15. 通知と自動停止
+
+重要ニュースによる自動停止は任意とし、初期設定はOFFとします。
+
+国家、人物、宗教、王朝、企業などをウォッチリストに登録し、関連事件のみ通知することも可能とします。
+
+大量の年数を進めた場合も、途中の重要事件は記録されます。
+
+---
+
+# DS-13-C LEGACY — 文明史上の遺産
+
+## 16. LEGACYの独立性
+
+LEGACYはニュースの重要度とは別の概念です。
+
+| NEWS | LEGACY |
+|---|---|
+| 事件発生時点の重要性 | 長期的な歴史的重要性 |
+| 一時的な事件も対象 | 持続的な変化や達成 |
+| 同時代の認識 | 後世からの評価も含む |
+| 報道範囲によって変化 | 文明史上の記録として保存 |
+
+大きな戦争がNEWSになる一方、数百年間にわたる平和はLEGACYになる可能性があります。
+
+## 17. LEGACYの分類
+
+基本分類を16種類とすることを提案します。
+
+<grid columns={2} gap={2}>
+  {#each [{n:"国家・帝国",i:"crown"},{n:"国際統合",i:"globe"},{n:"思想・政治制度",i:"landmark"},{n:"宗教・信仰",i:"church"},{n:"民族・文化",i:"users"},{n:"科学・技術",i:"flask-conical"},{n:"経済・産業",i:"factory"},{n:"通貨・金融",i:"coins"},{n:"人口・移民",i:"footprints"},{n:"人権・社会制度",i:"scale"},{n:"文学・芸術",i:"palette"},{n:"戦争・平和",i:"shield"},{n:"医療・公衆衛生",i:"heart-pulse"},{n:"環境・災害",i:"mountain"},{n:"文明の黄金時代",i:"sun"},{n:"文明の衰退・復興",i:"history"}] as p}
+    <grid-item><box border radius="md" padding={3} gap={2}><icon name={p.i} size="lg" color="secondary"/><text weight="medium" size="sm">{p.n}</text></box></grid-item>
+  {/each}
+</grid>
+
+達成だけでなく、文明史上の悲劇や重大な喪失もLEGACYとして保存します。
+
+## 18. LEGACYのデータ構造
+
+### Legacy
+
+| 属性名 | 管理内容 |
+|---|---|
+| `legacyId` | 永久ID |
+| `ruleId` | 判定規則 |
+| `categoryIds` | 分類 |
+| `subjectIds` | 達成・変化の主体 |
+| `scopeIds` | 対象地域・文明圏 |
+| `startedAt` | 条件成立開始時点 |
+| `achievedAt` | 達成確定時点 |
+| `endedAt` | 条件喪失時点 |
+| `metricValues` | 達成時の指標 |
+| `relatedEventIds` | 関連事件 |
+| `predecessorLegacyIds` | 関連する過去のLEGACY |
+| `status` | 継続・終了 |
+| `historicalAssessments` | 後世の歴史的評価 |
+
+一度成立したLEGACYは、条件を喪失しても削除しません。
+
+## 19. LEGACYの判定条件
+
+過去に検討した条件を引き継ぎ、暫定的な判定規則として整理します。
+
+| LEGACY | 暫定条件 |
+|---|---|
+| 大陸思想統一 | 主要支持思想90%以上を10年間維持 |
+| 大陸宗教統一 | 同一宗教系譜90%以上を10年間維持 |
+| 大陸政治統一 | 単一政治共同体による人口90%以上の実効統治 |
+| 世界帝国 | 世界人口50%以上の実効統治 |
+| 世紀の平和 | 対象範囲で100年間の持続的平和 |
+| 文明黄金時代 | 複数分野の持続的発展30年間 |
+| 民族大移動 | 20年間で世界人口10%相当の国境を越えた移住 |
+| 権威の大転換 | 長期的な権威中心の交代 |
+| 文明の暗黒時代 | 複数の文明維持能力の長期的低下 |
+| 文明復興 | 喪失した文明維持能力の持続的回復 |
+
+思想統一は政権の公式思想だけでは判定しません。宗教統一も国教指定ではなく、実際の信仰人口を使用します。
+
+## 20. LEGACYの持続判定
+
+{@body const [threshold,setThreshold]=DIL.useState(90)}
+{@body const [duration,setDuration]=DIL.useState("10")}
+{@body const shares=[70,78,85,89,92,93,95,88,92,94,95,96,97,96,98,98,97,96,95,94,92,88,86,92,94,96,97,98,98,99,99,98,98,97]}
+{@body const runs=shares.reduce((a,v,i)=>[...a,v>=threshold?(i?a[i-1]:0)+1:0],[])}
+{@body const hits=runs.map((v,i)=>v===Number(duration)?i:-1).filter(v=>v>=0)}
+<card gap={3}>
+  <title>大陸宗教統一の判定モデル</title>
+  <row><label>必要な信仰人口比率</label><spacer/>{threshold}%</row>
+  <slider min={70} max={100} step={1} value={threshold} onChange={setThreshold}/>
+  <label>必要な継続年数</label>
+  <segmented-control options={[{"label":"5年","value":"5"},{"label":"10年","value":"10"},{"label":"15年","value":"15"}]} value={duration} onChange={setDuration}/>
+  <svg viewBox="0 0 340 185" width="100%">
+    {#each [70,80,90,100] as v}
+      <line x1="30" x2="330" y1={145-(v-65)*3.5} y2={145-(v-65)*3.5} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="24" y={149-(v-65)*3.5} textAnchor="end" fontSize="10" fill="currentColor">{v}%</text>
+    {/each}
+    {#each shares as v,i}
+      {#if runs[i]>=Number(duration)}<rect x={30+i*300/33-4} y="22" width="9" height="123" fill="#6fa68e" fillOpacity=".15"/>{/if}
+    {/each}
+    <line x1="30" x2="330" y1={145-(threshold-65)*3.5} y2={145-(threshold-65)*3.5} stroke="#b87972" strokeDasharray="5 3"/>
+    <polyline points={shares.map((v,i)=>`${30+i*300/33},${145-(v-65)*3.5}`).join(" ")} fill="none" stroke="#729bc9" strokeWidth="2.5" strokeLinejoin="round"/>
+    {#each hits as i}
+      <circle cx={30+i*300/33} cy={145-(shares[i]-65)*3.5} r="5" fill="#6fa68e" stroke="currentColor" strokeWidth=".5"/>
+    {/each}
+    {#each [0,10,20,30] as i}<text x={30+i*300/33} y="163" fontSize="10" fill="currentColor" textAnchor="middle">{1200+i}年</text>{/each}
+  </svg>
+  <grid columns={2}>
+    <grid-item><caption>LEGACY成立回数</caption><title size="xl">{hits.length}回</title></grid-item>
+    <grid-item><caption>最初の達成年</caption><title size="xl">{hits.length?`${1200+hits[0]}年`:"未達成"}</title></grid-item>
+  </grid>
+  <caption>架空の信仰人口推移。条件を失った後に再達成した場合、新しいLEGACYとして記録できます。</caption>
+</card>
+
+一時的な閾値超過と、持続的な文明変化を区別します。
+
+実装時には短期的な変動によるLEGACYの乱発を防ぐため、条件喪失の確認期間も設定できるようにします。
+
+## 21. LEGACYの再達成
+
+例えば、ある大陸で宗教統一が成立した後、新宗教の登場によって統一状態が崩壊したとします。
+
+その後、再び同一宗教が大陸全体に普及した場合、第二次宗教統一として記録できます。
+
+過去の達成記録を上書きせず、達成期間と再達成の系譜を保存します。
+
+## 22. 世界記録
+
+文明史上の記録を独立管理します。
+
+<card gap={2}>
+  <caption>WORLD RECORDS — 架空の記録例</caption>
+  {#each [{n:"史上最大の帝国",v:"世界人口の64.2%",s:"アウレリア帝国・1428年"},{n:"最長存続王朝",v:"684年間",s:"アストリア王朝"},{n:"最長の平和期間",v:"218年間",s:"北方連邦"},{n:"最大都市",v:"人口1,240万人",s:"リベルタ・1820年"},{n:"最長寿の人物",v:"112歳",s:"学者マルクス"},{n:"最大の経済圏",v:"世界生産の72.5%",s:"大陸経済連合"}] as p,i}
+    <box gap={1}>
+      <caption>{p.n}</caption>
+      <title size="lg">{p.v}</title>
+      <text size="sm">{p.s}</text>
+    </box>
+    {#if i<5}<divider/>{/if}
+  {/each}
+</card>
+
+現在の世界一と、歴史上の世界記録を区別します。
+
+---
+
+# DS-13-D 時代区分と文明の興亡
+
+## 23. 時代の自然形成
+
+固定された古代・中世・近代・現代の進行を強制しません。
+
+世界の状態に応じて、時代名が自然に成立する仕組みとします。
+
+<box border radius="lg" padding={3} gap={3}>
+  <title>架空世界の時代区分</title>
+  {#each [{n:"原初文明時代",y:"0–280年",c:"#b99a54",w:28},{n:"諸王国時代",y:"280–640年",c:"#729bc9",w:36},{n:"宗教戦争時代",y:"640–790年",c:"#b87972",w:15},{n:"大陸帝国時代",y:"790–1210年",c:"#9985bc",w:42},{n:"学術革命時代",y:"1210–1450年",c:"#6fa68e",w:24},{n:"文明分裂時代",y:"1450–1630年",c:"#789da5",w:18},{n:"国際統合時代",y:"1630年以降",c:"#729bc9",w:37}] as p}
+    <box gap={1}>
+      <row><text weight="medium" size="sm">{p.n}</text><spacer/><caption>{p.y}</caption></row>
+      <box height="9px" width={`${p.w*2}%`} background={p.c} radius="sm"/>
+    </box>
+  {/each}
+  <caption>時代名と年代は説明用の架空例です。</caption>
+</box>
+
+## 24. 複数の時代区分
+
+同じ年でも、地域によって異なる歴史的段階に存在できます。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 190" width="100%">
+    {#each [{n:"世界",y:20,segs:[[0,95,"諸王国","#729bc9"],[95,145,"帝国時代","#9985bc"]]},{n:"西大陸",y:60,segs:[[0,150,"産業革命","#6fa68e"],[150,90,"黄金時代","#b99a54"]]},{n:"東大陸",y:100,segs:[[0,100,"宗教戦争","#b87972"],[100,140,"復興時代","#6fa68e"]]},{n:"南大陸",y:140,segs:[[0,65,"統一","#9985bc"],[65,175,"文明衰退","#888888"]]}] as p}
+      <text x="3" y={p.y+18} fontSize="11" fill="currentColor">{p.n}</text>
+      {#each p.segs as s}
+        <rect x={70+s[0]} y={p.y} width={s[1]-2} height="28" rx="3" fill={s[3]} fillOpacity=".25" stroke={s[3]}/>
+        <text x={70+s[0]+s[1]/2} y={p.y+18} textAnchor="middle" fontSize="10" fill="currentColor">{s[2]}</text>
+      {/each}
+    {/each}
+    <text x="70" y="184" fontSize="10" fill="currentColor">1000年</text>
+    <text x="310" y="184" textAnchor="end" fontSize="10" fill="currentColor">1500年</text>
+  </svg>
+</box>
+
+世界・大陸・文明圏・国家・地域の時代区分を独立管理します。
+
+## 25. 黄金時代
+
+黄金時代を単純なGDP成長だけで判定しません。
+
+文明維持能力、生活水準、学術、文化、政治的安定などの持続的な発展を評価します。
+
+<card gap={2}>
+  <title>文明の黄金時代の概念例</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"economy","label":"経済"},{"dataKey":"science","label":"科学・学術"},{"dataKey":"culture","label":"文化"},{"dataKey":"living","label":"生活水準"}],"data":[{"year":"1200","economy":30,"science":20,"culture":35,"living":25},{"year":"1210","economy":40,"science":35,"culture":40,"living":35},{"year":"1220","economy":55,"science":45,"culture":50,"living":45},{"year":"1230","economy":65,"science":60,"culture":65,"living":55},{"year":"1240","economy":80,"science":75,"culture":80,"living":70},{"year":"1250","economy":90,"science":85,"culture":95,"living":80},{"year":"1260","economy":75,"science":90,"culture":95,"living":70}]}}/>
+  <caption>架空の指標推移。複数分野が持続的に発展した期間を黄金時代として評価します。</caption>
+</card>
+
+商業黄金時代、学術黄金時代、文化黄金時代など、特定分野の黄金時代も許容します。
+
+## 26. 文明の暗黒時代
+
+文明の衰退は、すべての分野で同時に発生するとは限りません。
+
+<card gap={2}>
+  <title>国家崩壊後の文明維持能力</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"government","label":"行政・統治"},{"dataKey":"industry","label":"工業・物流"},{"dataKey":"knowledge","label":"知識保存"},{"dataKey":"culture","label":"文化継承"}],"data":[{"year":"800","government":95,"industry":90,"knowledge":85,"culture":90},{"year":"850","government":70,"industry":75,"knowledge":85,"culture":90},{"year":"900","government":15,"industry":30,"knowledge":70,"culture":85},{"year":"950","government":10,"industry":15,"knowledge":65,"culture":80},{"year":"1000","government":25,"industry":20,"knowledge":70,"culture":85},{"year":"1050","government":45,"industry":40,"knowledge":80,"culture":90},{"year":"1100","government":75,"industry":65,"knowledge":90,"culture":95}]}}/>
+  <caption>架空の例。国家が崩壊しても宗教施設や地方共同体が知識・文化を保存しています。</caption>
+</card>
+
+暗黒時代は永久的な文明消滅ではなく、復興可能な歴史的状態として扱います。
+
+## 27. 文明復興
+
+失われた知識の再発見、交通網の再建、国家再統合、産業再生、人口回復などを通じて文明が復興することを許容します。
+
+以前の文明を完全に復元する場合だけでなく、古い文明を基盤として新しい文明が成立する場合も記録します。
+
+---
+
+# DS-13-E 歴史認識・集合的記憶
+
+## 28. 三つの歴史
+
+正式仕様14で確定した歴史認識の分離を採用します。
+
+<grid columns={1} gap={2}>
+  <grid-item><box border radius="md" padding={3}>
+    <row><icon name="eye" color="secondary"/>**実際の歴史**</row>
+    シミュレーション内で実際に起きた出来事。神視点のプレイヤーが参照できます。
+  </box></grid-item>
+  <grid-item><box border radius="md" padding={3}>
+    <row><icon name="book-open" color="secondary"/>**伝えられた歴史**</row>
+    史料、文学、口承、宗教的伝承などによって社会に残った歴史。
+  </box></grid-item>
+  <grid-item><box border radius="md" padding={3}>
+    <row><icon name="landmark" color="secondary"/>**政治的に解釈された歴史**</row>
+    国家、民族、宗教、政党などが自らの立場から意味付けした歴史。
+  </box></grid-item>
+</grid>
+
+この三つは一致する場合も、乖離する場合もあります。
+
+## 29. 史料の管理
+
+### HistoricalSource
+
+| 属性名 | 管理内容 |
+|---|---|
+| `sourceId` | 史料の永久ID |
+| `artifactId` | 関連する作品 |
+| `authorIds` | 記録者 |
+| `createdAt` | 記録成立時点 |
+| `describedEventIds` | 記述対象事件 |
+| `sourceType` | 公文書・日記・碑文・口承など |
+| `accessibility` | 閲覧可能性 |
+| `preservationStatus` | 保存状態 |
+| `provenanceRefs` | 来歴 |
+| `authenticity` | 実際の真贋 |
+| `assessmentRefs` | 各主体による信頼性評価 |
+
+史料の真贋と、社会がその史料を本物と信じているかどうかを区別します。
+
+## 30. 集合的記憶
+
+国家、民族、宗教、王朝、地域共同体は、それぞれ異なる歴史的記憶を持ちます。
+
+### CollectiveMemory
+
+| 属性名 | 管理内容 |
+|---|---|
+| `memoryId` | 記憶のID |
+| `holderId` | 記憶を継承する主体 |
+| `eventIds` | 対象事件 |
+| `interpretationIds` | 歴史解釈 |
+| `awareness` | 社会的認知度 |
+| `emotionalValence` | 肯定的・否定的感情 |
+| `transmissionStrength` | 世代間継承力 |
+| `politicalSalience` | 現在の政治的重要性 |
+| `commemorationIds` | 記念行事など |
+
+## 31. 記憶の減衰と再活性化
+
+<card gap={2}>
+  <title>過去の戦争に対する歴史的記憶</title>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"awareness","label":"社会的認知度"},{"dataKey":"resentment","label":"歴史的怨恨"},{"dataKey":"political","label":"政治的重要性"}],"data":[{"year":"500","awareness":100,"resentment":95,"political":90},{"year":"550","awareness":90,"resentment":75,"political":65},{"year":"600","awareness":65,"resentment":50,"political":40},{"year":"650","awareness":40,"resentment":25,"political":15},{"year":"700","awareness":35,"resentment":20,"political":10},{"year":"750","awareness":80,"resentment":70,"political":90},{"year":"800","awareness":90,"resentment":40,"political":45},{"year":"850","awareness":85,"resentment":10,"political":20}]}}/>
+  <caption>架空の例。750年に歴史問題が政治的に再活性化し、その後の和解で怨恨が低下しています。</caption>
+</card>
+
+歴史をよく知っていることと、過去の相手国を憎んでいることは別の指標とします。
+
+## 32. 歴史教育と記念行事
+
+歴史的記憶の伝達経路として、学校教育、家庭、宗教儀式、記念碑、祝祭日、博物館、文学、政治運動などを管理します。
+
+建国記念日や革命記念日、戦争犠牲者の追悼日なども自然に成立できます。
+
+## 33. 歴史的和解
+
+共同研究、史料公開、文化財返還、謝罪、補償、共同追悼、人的交流などによって歴史的和解が進むことを許容します。
+
+和解は過去の事件を消去することではありません。
+
+歴史的事実を保存したまま、現在の関係が改善する仕組みとします。
+
+---
+
+# DS-13-F CHRONICLE — 年代記
+
+## 34. 年代記の自動編纂
+
+年代記は事件記録から自動生成します。
+
+<card gap={3}>
+  <caption>CHRONICLE — 架空の記録例</caption>
+  <title size="xl">サクラ文明年代記</title>
+  <caption>1200–1300年</caption>
+  <divider/>
+  {#each [{y:1204,n:"王朝継承",s:"第三代国王の死去により王位継承争いが発生。"},{y:1212,n:"国家分裂",s:"北部諸侯が独立し、二つの対抗王国が成立。"},{y:1235,n:"金融危機",s:"旧王国の債務承継問題から商業信用が縮小。"},{y:1258,n:"学術改革",s:"亡命学者によって新しい学術機関が設立。"},{y:1272,n:"国際同盟",s:"旧王国の後継諸国が共同市場を設立。"},{y:1298,n:"政治統合",s:"共同市場が連邦へ移行し、旧国家間の国境が開放。"}] as p}
+    <row align="start" gap={3}>
+      <box width="54px"><text weight="medium" tabularNums={true}>{p.y}年</text></box>
+      <box flex={1} gap={1}>
+        **{p.n}**
+        <text size="sm">{p.s}</text>
+      </box>
+    </row>
+  {/each}
+</card>
+
+## 35. 年代記の対象範囲
+
+世界全体だけでなく、国家、王朝、民族、宗教、思想、企業、都市、人物、文化作品、戦争など、任意の主体の年代記を生成できるようにします。
+
+例えば、ある企業の創業から世界的企業への成長、分割、国有化、破産までを一つの企業史として表示できます。
+
+## 36. 歴史的検索
+
+歴史記録は以下の条件で検索できるようにします。
+
+| 検索条件 | 例 |
+|---|---|
+| 年代 | 1000～1500年 |
+| 地域 | 西大陸 |
+| 国家 | サクラ帝国 |
+| 人物 | 特定の王朝の歴代君主 |
+| 事件分類 | 革命・政変 |
+| 重要度 | 80以上 |
+| LEGACY | 文明黄金時代 |
+| 因果関係 | 大疫病を原因とする事件 |
+| 関連主体 | 特定宗教の全宗派 |
+
+滅亡した国家や死亡した人物も検索対象に含めます。
+
+## 37. 歴史的因果関係の探索
+
+ある事件を選択すると、その原因と結果をたどれるようにします。
+
+<box border radius="lg" padding={3} gap={2}>
+  <caption>原因となった事件</caption>
+  <grid columns={2} gap={2}>
+    <grid-item><box border radius="md" padding={2}>農業危機</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>王位継承争い</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>国家債務増大</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>新思想の普及</box></grid-item>
+  </grid>
+  <box align="center"><icon name="arrow-down" color="secondary"/></box>
+  <box border={{size:1,color:"#729bc9"}} radius="md" padding={3} align="center">
+    **1280年　サクラ革命**
+    <caption>選択中の歴史的事件</caption>
+  </box>
+  <box align="center"><icon name="arrow-down" color="secondary"/></box>
+  <caption>結果として生じた事件</caption>
+  <grid columns={2} gap={2}>
+    <grid-item><box border radius="md" padding={2}>王朝亡命</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>共和政府成立</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>外国介入</box></grid-item>
+    <grid-item><box border radius="md" padding={2}>地方独立運動</box></grid-item>
+  </grid>
+</box>
+
+---
+
+# DS-13-G HISTORIA — 歴史書
+
+## 38. 歴史書の生成
+
+HISTORIAは年代記を単に文章化するだけでなく、事件の背景、社会構造、因果関係、歴史的意義を整理した歴史書として生成します。
+
+歴史書の記述は保存された事件ID、統計、人物、史料、因果関係に基づくものとします。
+
+存在しない事件を補完して歴史を創作しないことを原則とします。
+
+## 39. 歴史書の種類
+
+<grid columns={2} gap={2}>
+  {#each [{n:"世界通史",i:"globe"},{n:"文明史",i:"landmark"},{n:"国家史",i:"flag"},{n:"王朝史",i:"crown"},{n:"宗教史",i:"church"},{n:"思想史",i:"brain"},{n:"経済史",i:"coins"},{n:"科学技術史",i:"flask-conical"},{n:"戦争史",i:"shield"},{n:"民族・移民史",i:"users"},{n:"文化芸術史",i:"palette"},{n:"人物伝",i:"book-user"}] as p}
+    <grid-item><box border radius="md" padding={3} gap={2}><icon name={p.i} size="lg" color="secondary"/>{p.n}</box></grid-item>
+  {/each}
+</grid>
+
+## 40. 歴史書の視点
+
+三種類の歴史書を生成可能とします。
+
+| 視点 | 利用する情報 |
+|---|---|
+| 神視点の歴史書 | 実際の事件・内部因果関係 |
+| 同時代の歴史書 | 執筆時点で利用可能な情報 |
+| 後世の歴史書 | 残存史料・伝承・研究成果 |
+
+後世の歴史家が、神視点では誤っている歴史を記述することも許容します。
+
+ただし、その記述を実際の事件記録と混同しません。
+
+## 41. 歴史書のデータ構造
+
+### HistoriaVolume
+
+| 属性名 | 管理内容 |
+|---|---|
+| `volumeId` | 歴史書の永久ID |
+| `title` | 書名 |
+| `subjectIds` | 対象主体 |
+| `periodStart` | 対象期間開始 |
+| `periodEnd` | 対象期間終了 |
+| `perspectiveType` | 歴史記述の視点 |
+| `authorIds` | 執筆者 |
+| `chapterIds` | 章構成 |
+| `sourceEventIds` | 参照事件 |
+| `sourceArtifactIds` | 参照史料 |
+| `snapshotRefs` | 参照統計 |
+| `generatedAt` | 生成時点 |
+| `generatorVersion` | 編纂方式のバージョン |
+
+## 42. HISTORIAの表示例
+
+<box border radius="lg" padding={4} gap={3}>
+  <box background="#302b24" theme="dark" radius="md" padding={5} align="center" gap={3}>
+    <caption color="#c8b48d">HISTORIA CIVITATIS</caption>
+    <svg viewBox="0 0 180 120" width="150px">
+      <g fill="none" stroke="#c8b48d" strokeWidth="1.4">
+        <circle cx="90" cy="60" r="48"/>
+        <circle cx="90" cy="60" r="39"/>
+        <ellipse cx="90" cy="60" rx="19" ry="39"/>
+        <path d="M51 60 H129 M59 40 H121 M59 80 H121 M90 21 V99"/>
+        <path d="M36 60 H18 M144 60 H162 M90 6 V0 M90 114 V120"/>
+      </g>
+    </svg>
+    <title size="2xl" color="#eee3c9" textAlign="center">サクラ帝国
+二千年史</title>
+    <caption color="#c8b48d">建国・繁栄・分裂・復興</caption>
+    <divider color="#6c5e47"/>
+    <text color="#c8b48d" size="xs">CIVITAS HISTORICAL ARCHIVE</text>
+  </box>
+  <title>目次</title>
+  {#each ["第一章　原初都市の成立","第二章　諸王国と宗教の誕生","第三章　サクラ王朝の拡大","第四章　大陸統一と帝国の成立","第五章　帝国黄金時代","第六章　継承戦争と国家分裂","第七章　亡命権威と解放運動","第八章　学術・産業の復興","第九章　連邦の成立","第十章　帝国の歴史的遺産"] as n}
+    <text size="sm">{n}</text>
+  {/each}
+  <divider/>
+  <caption>架空の書籍デザイン例。実際のシミュレーション履歴から生成した歴史書ではありません。</caption>
+</box>
+
+## 43. 歴史書の生成方式
+
+GitHub Pages版では、外部AIを使用しなくても、事件データと統計からルールベースで年代記・歴史書を生成できる設計とします。
+
+より自然で詳細な歴史書を希望する場合には、歴史データをChatGPTに読み込ませて編纂する方法を併用できます。
+
+この方式なら、ゲーム本体の動作に外部AIサービスを必須としません。
+
+---
+
+# DS-13-H 歴史統計・歴史地図
+
+## 44. 歴史統計の保存
+
+記録頻度はデータの種類に応じて変更します。
+
+| 対象 | 暫定記録頻度 |
+|---|---|
+| 世界人口・経済 | 毎年 |
+| 世界の主要文明指標 | 毎年 |
+| 国家別主要統計 | 10年ごと |
+| 宗教・思想・民族分布 | 10年ごと |
+| 地域別詳細統計 | 10～50年ごと |
+| 重要人物 | 重要な状態変化時 |
+| 領土・国境 | 変更時 |
+| 重要事件 | 発生時 |
+| LEGACY | 成立・終了時 |
+
+疫病や経済危機など、短期間の変化が重要な場合は追加記録を許容します。
+
+## 45. 歴史地図
+
+任意の年代の世界地図を表示できるようにします。
+
+{@body const [mapEra,setMapEra]=DIL.useState("800")}
+{@body const eras={"200":{colors:["#729bc9","#b99a54","#9985bc","#6fa68e","#b87972","#789da5"],n:6,s:"諸王国が独立して存在"},"800":{colors:["#729bc9","#729bc9","#9985bc","#6fa68e","#6fa68e","#789da5"],n:4,s:"複数の大陸国家が成立"},"1400":{colors:["#729bc9","#729bc9","#729bc9","#729bc9","#6fa68e","#789da5"],n:3,s:"大陸帝国が広域を統治"},"2000":{colors:["#729bc9","#b99a54","#9985bc","#6fa68e","#6fa68e","#789da5"],n:5,s:"帝国分裂後、新しい政治秩序が成立"}}}
+<card gap={3}>
+  <row align="center"><title>歴史地図</title><spacer/><title size="lg">{mapEra}年</title></row>
+  <segmented-control options={[{"label":"200年","value":"200"},{"label":"800年","value":"800"},{"label":"1400年","value":"1400"},{"label":"2000年","value":"2000"}]} value={mapEra} onChange={setMapEra}/>
+  <box background="#182b3a" radius="md" clip={true}>
+    <svg viewBox="0 0 340 290" width="100%">
+      <g fill="none" stroke="#8fa7b8" strokeOpacity=".16">
+        {#each [35,70,105,135] as r}<circle cx="170" cy="145" r={r}/>{/each}
+        {#each [0,45,90,135,180,225,270,315] as a}<line x1="170" y1="145" x2={170+135*Math.cos(a*Math.PI/180)} y2={145+135*Math.sin(a*Math.PI/180)}/>{/each}
+      </g>
+      {#each ["M149 108 L180 80 215 76 240 99 226 126 190 139 170 128Z","M190 139 L226 126 254 144 245 180 218 197 191 174Z","M191 174 L218 197 207 239 177 263 157 224 168 195Z","M149 108 L170 128 139 148 105 140 76 112 89 81 119 87Z","M105 140 L139 148 117 177 123 214 97 239 74 204 82 166Z","M249 54 L281 68 290 93 267 104 246 84Z"] as d,i}
+        <path d={d} fill={eras[mapEra].colors[i]} stroke="#d6dedf" strokeOpacity=".7" strokeWidth="1.2"/>
+      {/each}
+      <circle cx="170" cy="145" r="3" fill="#fff"/>
+      <text x="170" y="155" dy="10" fontSize="9" fill="#d6dedf" textAnchor="middle">北極</text>
+    </svg>
+  </box>
+  <row><caption>政治共同体数</caption><spacer/><title>{eras[mapEra].n}</title></row>
+  <text size="sm">{eras[mapEra].s}</text>
+  <caption>操作イメージ用の模式地図です。正式版はDS-02で確定した実地球地理データを使用します。</caption>
+</card>
+
+歴史地図は国境だけでなく、民族、宗教、思想、人口、産業、交易網、権威圏などにも対応します。
+
+## 46. 歴史的比較
+
+二つの年代を選択して比較できるようにします。
+
+<card gap={2}>
+  <title>サクラ文明の歴史的比較</title>
+  <table>
+    <table-row>
+      <table-cell><caption>指標</caption></table-cell>
+      <table-cell align="end"><caption>1000年</caption></table-cell>
+      <table-cell align="end"><caption>1500年</caption></table-cell>
+    </table-row>
+    {#each [["人口","1,820万","4,350万"],["政治共同体数","12","3"],["都市数","84","210"],["識字率","18%","64%"],["平均寿命","34年","52年"],["産業生産指数","100","480"],["主要宗教数","4","7"],["学術機関数","12","96"]] as p}
+      <table-row><table-cell>{p[0]}</table-cell><table-cell align="end">{p[1]}</table-cell><table-cell align="end">{p[2]}</table-cell></table-row>
+    {/each}
+  </table>
+  <caption>架空の統計例です。</caption>
+</card>
+
+## 47. 歴史状態の復元
+
+過去の世界状態を参照するため、以下を組み合わせます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 130" width="100%">
+    <line x1="25" x2="315" y1="60" y2="60" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [25,120,215,310] as x,i}
+      <rect x={x-10} y="45" width="20" height="30" rx="4" fill="#729bc9"/>
+      <text x={x} y="95" fontSize="10" fill="currentColor" textAnchor="middle">{i*100}年</text>
+    {/each}
+    {#each [43,65,91,139,165,190,233,260,287] as x}
+      <circle cx={x} cy="60" r="4" fill="#b99a54"/>
+    {/each}
+    <text x="170" y="20" textAnchor="middle" fontSize="12" fill="currentColor">チェックポイントと差分記録</text>
+    <rect x="42" y="110" width="12" height="12" rx="2" fill="#729bc9"/>
+    <text x="60" y="120" fontSize="10" fill="currentColor">完全状態</text>
+    <circle cx="190" cy="116" r="4" fill="#b99a54"/>
+    <text x="201" y="120" fontSize="10" fill="currentColor">状態変化</text>
+  </svg>
+</box>
+
+歴史的統計を閲覧する機能と、過去の完全な世界状態を復元する機能は分離します。
+
+完全復元に必要な保存形式や決定論的再計算についてはDS-14で確定します。
+
+---
+
+# DS-13-I 歴史アーカイブと長期運用
+
+## 48. 歴史記録の保存階層
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"HOT",s:"現在進行中の事件・直近のニュース",c:"#b87972"},{n:"WARM",s:"頻繁に参照される近年の歴史",c:"#b99a54"},{n:"COLD",s:"古い歴史・滅亡国家・死亡人物の圧縮記録",c:"#729bc9"},{n:"CACHE",s:"検索結果・年代記・歴史書の再生成可能なデータ",c:"#6fa68e"}] as p}
+    <row gap={3}>
+      <box width="65px" background={p.c} radius="md" padding={2} align="center"><text color="#ffffff" weight="medium">{p.n}</text></box>
+      <box flex={1}><text size="sm">{p.s}</text></box>
+    </row>
+  {/each}
+</box>
+
+過去の事件を毎年のシミュレーション計算に読み込む必要はありません。
+
+必要な場合にアーカイブから参照する方式とします。
+
+## 49. 歴史記録の圧縮
+
+以前のCIVITASで問題になった、長期間のシミュレーション後に歴史データを保存・転送できなくなる問題を考慮します。
+
+永久IDの辞書化、反復データの圧縮、時系列差分、地域別・主体別インデックスなどを採用候補とします。
+
+重要な歴史的事件を単に古いという理由で削除しません。ただし、日常的な状態変化の集約や保存粒度の調整は許容します。
+
+## 50. 歴史データの独立出力
+
+ゲーム全体の保存ファイルとは別に、歴史データだけを出力できるようにします。
+
+| 出力形式 | 用途 |
+|---|---|
+| HISTORIA | 人間が読む歴史書 |
+| CHRONICLE | 年代記 |
+| HISTORY JSON | 構造化された事件記録 |
+| CSV | 統計分析 |
+| HTML | 閲覧可能な歴史資料 |
+| 圧縮アーカイブ | 長期保存・ChatGPTへの転送 |
+
+国家別・文明別・時代別などの部分出力も可能とします。
+
+## 51. 歴史に終点を設けない
+
+世界統一、世界帝国の成立、宗教統一、科学技術の高度発展などをゲーム終了条件にしません。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 245" width="100%">
+    {#each [{x:170,y:28,n:"文明成立"},{x:275,y:75,n:"発展・拡大"},{x:275,y:170,n:"統合・繁栄"},{x:170,y:217,n:"制度疲労"},{x:65,y:170,n:"分裂・衰退"},{x:65,y:75,n:"再建・復興"}] as p}
+      <rect x={p.x-49} y={p.y-17} width="98" height="34" rx="7" fill="#729bc9" fillOpacity=".1" stroke="#729bc9" strokeOpacity=".7"/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+    <g fill="none" stroke="currentColor" strokeOpacity=".55" strokeWidth="1.4">
+      <path d="M217 34 L251 55 m-8 0 l8 0 -3 -8"/>
+      <path d="M275 94 V150 m-5 -7 l5 7 5 -7"/>
+      <path d="M250 188 L216 209 m3 -8 l-3 8 9 -1"/>
+      <path d="M122 209 L88 188 m8 0 l-8 0 3 8"/>
+      <path d="M65 150 V94 m-5 7 l5 -7 5 7"/>
+      <path d="M88 55 L122 34 m-9 1 l9 -1 -3 8"/>
+    </g>
+    <text x="170" y="119" textAnchor="middle" fontSize="19" fontWeight="bold" fill="currentColor">CIVITAS</text>
+    <text x="170" y="139" textAnchor="middle" fontSize="11" fill="currentColor" opacity=".7">終わりのない文明史</text>
+  </svg>
+  <caption>文明がたどり得る経路の一例。必ずこの順序で循環するという意味ではありません。</caption>
+</box>
+
+世界帝国が成立した後に、数百年間の平和が訪れることも、再び国家が分裂することもあります。
+
+---
+
+# DS-13-J 管理主体と更新責任
+
+## 52. データ構造一覧
+
+歴史関連の36種類の管理主体・構造を提案します。
+
+| データ構造 | 管理対象 |
+|---|---|
+| `HistoricalEvent` | 歴史的事件 |
+| `EventCategory` | 事件分類 |
+| `EventParticipant` | 関係主体 |
+| `EventImpact` | 事件の影響 |
+| `EventOutcome` | 確定した状態変化 |
+| `EventCausalLink` | 因果関係 |
+| `EventHierarchy` | 事件の階層 |
+| `EventAssessment` | 事件の重要度評価 |
+| `NewsItem` | ニュース |
+| `NewsPerspective` | 報道視点 |
+| `NewsDistribution` | 情報伝達 |
+| `NotificationRule` | 通知条件 |
+| `Watchlist` | 監視対象 |
+| `Legacy` | 文明史上の遺産 |
+| `LegacyRule` | LEGACY判定規則 |
+| `LegacyProgress` | 達成条件の進捗 |
+| `LegacyAssessment` | 後世の歴史評価 |
+| `WorldRecord` | 世界記録 |
+| `HistoricalEra` | 時代区分 |
+| `CivilizationPeriod` | 黄金時代・衰退期など |
+| `HistoricalSource` | 歴史史料 |
+| `SourceAssessment` | 史料評価 |
+| `CollectiveMemory` | 集合的記憶 |
+| `Commemoration` | 記念行事 |
+| `HistoricalReconciliation` | 歴史的和解 |
+| `Chronicle` | 年代記 |
+| `ChronicleEntry` | 年代記の項目 |
+| `HistoriaVolume` | 歴史書 |
+| `HistoriaChapter` | 歴史書の章 |
+| `HistoriaCitation` | 歴史書の根拠参照 |
+| `HistoricalMetric` | 歴史統計 |
+| `HistoricalSnapshot` | 歴史的状態記録 |
+| `HistoricalMapLayer` | 歴史地図 |
+| `ArchiveIndex` | 歴史検索索引 |
+| `ArchiveSegment` | 歴史アーカイブ区画 |
+| `HistoryExport` | 歴史データ出力 |
+
+## 53. 更新責任
+
+| システム | 更新責任 |
+|---|---|
+| DS-02～12 | 各分野の実際の状態変化と事件生成 |
+| DS-13 EVENT | 確定事件の永久記録 |
+| DS-13 NEWS | 報道・重要度・通知 |
+| DS-13 LEGACY | 歴史的達成・時代判定 |
+| DS-13 CHRONICLE | 年代記の編纂 |
+| DS-13 HISTORIA | 歴史書の編纂 |
+| DS-14 | 世界保存・復元・再現性 |
+
+DS-13は歴史を記録・評価しますが、過去の世界状態を無断で変更する権限は持ちません。
+
+---
+
+# DS-13 正式選択
+
+{@body const rules=[["事件の独立性","歴史的事件を関連主体から独立した永久IDで管理"],["事件基本データ","発生時点・地域・関係主体・原因・結果・影響・史料を管理"],["事件分類","二十四種類の基本事件分類と重複分類を採用"],["事件階層","上位事件・下位事件・長期事件の階層構造を管理"],["事件収支","上位事件と下位事件による人口被害・経済損失の二重集計を防止"],["状態変化","事件と各担当システムによる確定状態変化を接続"],["因果関係","複数原因・複数結果・連鎖事件を管理"],["因果分類","八種類の因果関係分類を採用"],["因果認識","実際の因果関係と後世の推定・解釈を分離"],["事件重要度","六種類の事件重要度評価軸を採用"],["ニュース階層","世界的号外90以上・号外80以上・重要60以上・一般30以上を暫定採用"],["特別通知","原初文明陥落・解放などの特別通知条件を許容"],["地域的重要度","地域・国家・文明圏・世界全体の事件重要度を分離"],["情報伝達","事件発生と情報到着の時間差を管理"],["報道視点","国家・宗教・政党などによる異なる報道内容を許容"],["事実保存","報道・政治的解釈による実際の事件記録の上書きを禁止"],["ニュース表示","固定84px・最大二行・高さ変更なしのニュース欄を採用"],["ニュース履歴","前後移動・未読管理・履歴検索・詳細表示を管理"],["通知設定","ウォッチリストと任意の自動停止を採用し初期設定OFF"],["大量時間進行","長期間の一括進行中も重要事件を保存"],["LEGACYの独立性","同時代のニュース重要度と長期的歴史的重要性を分離"],["LEGACY分類","十六種類の基本LEGACY分類と達成・変革・悲劇を採用"],["LEGACY基本データ","達成主体・範囲・条件・期間・指標・関連事件を管理"],["LEGACY判定","過去の正式仕様に基づく持続的達成条件を採用し閾値は数理設計で検証"],["実態評価","公式思想・国教・法的領有ではなく実際の支持・信仰・実効統治を評価"],["持続判定","一時的閾値超過と持続的文明変化を分離"],["再達成","条件喪失後の再達成と旧LEGACYの永久保存を許容"],["世界記録","現在の世界一と歴史上の世界記録を分離"],["時代形成","固定時代進行を設けず世界状態から時代名を自然生成"],["地域別時代","世界・大陸・文明圏・国家・地域の時代区分を独立管理"],["黄金時代","複数分野の持続的発展と特定分野の黄金時代を許容"],["暗黒時代","文明維持能力の非同期的な衰退と知識・文化保存を許容"],["文明復興","失われた文明の復興と旧文明を基盤とした新文明成立を許容"],["歴史認識","実際の歴史・伝えられた歴史・政治的に解釈された歴史を分離"],["史料管理","史料の作者・成立時点・対象事件・来歴・保存状態を管理"],["史料評価","史料の実際の真贋と社会的信頼性評価を分離"],["集合的記憶","国家・民族・宗教・王朝・地域ごとの歴史的記憶を管理"],["記憶変化","歴史的認知・怨恨・政治的重要性の減衰と再活性化を許容"],["歴史教育","教育・口承・宗教・文化財・記念行事による記憶継承を管理"],["歴史的和解","歴史的事実を保存したまま怨恨低下・和解を許容"],["年代記","事件データに基づくCHRONICLEの自動編纂"],["年代記対象","国家・王朝・宗教・思想・企業・人物など任意主体の年代記を許容"],["歴史検索","年代・地域・主体・事件分類・重要度・因果関係による検索"],["因果探索","歴史的事件の原因と結果を相互参照可能にする"],["歴史書","保存された事件・統計・史料に基づくHISTORIAの編纂"],["歴史書分類","十二種類の基本歴史書分類と拡張を許容"],["歴史書視点","神視点・同時代・後世の歴史書を分離"],["歴史書根拠","歴史書の章・参照事件・史料・統計・生成方式を管理"],["生成方式","外部AIを必須としないルールベース編纂とChatGPTによる追加編纂を許容"],["歴史統計","データ種類別の記録頻度と重要事件時の追加記録を採用"],["歴史地図","任意年代の政治・民族・宗教・思想・経済・権威などの歴史地図を許容"],["歴史比較","異なる年代・国家・文明間の歴史統計比較を許容"],["歴史状態","歴史閲覧と完全世界状態復元を分離しチェックポイント・差分を接続"],["保存階層","HOT・WARM・COLD・CACHEの保存階層を採用"],["歴史圧縮","永久ID辞書化・時系列差分・圧縮・索引による長期保存を許容"],["歴史出力","歴史書・年代記・JSON・CSV・HTML・圧縮アーカイブの独立出力を許容"],["歴史の継続","世界統一・文明崩壊などによる固定ゲーム終了条件を設けない"],["歴史保存","滅亡国家・死亡人物・消滅組織・重要事件・LEGACYの歴史を永久保存"],["データ接続","歴史関連の36管理主体・構造と更新責任を共通管理"]]}
+{@body const [selected,setSelected]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-13</caption>
+  <title size="lg">歴史・事件・LEGACY</title>
+  {#each rules as r,i}
+    <checkbox checked={selected[i]} onChange={v=>setSelected(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-13-{String(i+1).padStart(2,"0")}　{r[0]}**
+
+      <text size="sm" color="secondary">{r[1]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center">
+    <caption>採用予定</caption>
+    <spacer/>
+    <title size="xl">{selected.filter(Boolean).length} / {rules.length}</title>
+  </row>
+  <button block variant="outline" onClick={()=>setSelected(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-13："+rules.map((r,i)=>r[0]+"="+(selected[i]?r[1]:"再検討")).join("、")+"。"+(selected.every(Boolean)?`全${rules.length}項目を採用し、DS-14 世界状態・保存・再現性の詳細データスキーマ設計に進みましょう。`:"未採用項目を再検討しましょう。"))}>DS-13を確定する</button>
+</card>
+
+---
+
+## 詳細設計の進捗
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・条約・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・作品・旅行"],["DS-13","歴史・事件・LEGACY"],["DS-14","世界状態・保存・再現性"]] as p,i}
+    <row align="center" gap={2}>
+      <icon name={i<12?"check-circle":i===12?"circle-dot":"circle"} color={i<12?"success":i===12?"#729bc9":"secondary"} size="sm"/>
+      <caption>{p[0]}</caption>
+      <box flex={1}><text size="sm">{p[1]}</text></box>
+      <caption>{i<12?"確定":i===12?"確認中":"次工程"}</caption>
+    </row>
+  {/each}
+</box>
+
+今回新たに提案した事件24分類、因果関係8分類、LEGACY16分類、歴史関連36管理構造は確認対象です。また、旧仕様と新仕様で異なっていた号外の閾値は80を優先しました。重要度の重み、LEGACYの閾値、保存容量、長期運用性能は未検証です。GitHubおよびゲーム本体への変更はまだ行っていません。
+
+## 次工程 — DS-14 世界状態・保存・再現性
+
+詳細データスキーマ設計の最終工程です。
+
+ここでは、特に以下の問題を解決する設計を行います。
+
+- 3,000陸地タイルと数千年間の歴史を処理する計算構造
+- 各システムの更新順序とデータ整合性
+- 決定論的乱数とシミュレーションの再現性
+- 過去の年代から異なる歴史へ分岐する世界線
+- 完全保存・圧縮・復元・自動保存
+- バージョンアップ時の旧データ互換性
+- GitHub Pages上での長期安定動作
+
+DS-14の確定後は、各データが実際にどのような数式と相互作用によって変化するのかを定義する、**PHASE 3 数理シミュレーションモデル設計**へ移行します。

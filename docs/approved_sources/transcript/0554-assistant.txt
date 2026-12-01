@@ -1,0 +1,1273 @@
+# CIVITAS — DS-14 世界状態・保存・再現性
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **DS-13 全59項目確定**
+  <spacer/>
+  <caption>詳細設計 14 / 14</caption>
+</row>
+<box height="7px" radius="full" background="surface-tertiary"><box height="100%" width="100%" background="#729bc9" radius="full"/></box>
+
+いよいよ詳細データスキーマ設計の最終工程です。
+
+DS-01からDS-13までに定義した文明の構成要素を、一つの世界として矛盾なく動かし、数千年、数万年にわたる歴史を保存できる構造を設計します。
+
+今回の設計では、特に次の原則を重視します。
+
+**CIVITASを単なるゲーム画面ではなく、独立した世界シミュレーションエンジンとして構築する。**
+
+画面表示、シミュレーション計算、歴史記録、保存処理を分離することで、将来的な機能追加やプラットフォーム移植にも対応できるようにします。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>CIVITAS 全体アーキテクチャ</title>
+  <box border radius="md" padding={3} align="center">
+    **USER INTERFACE**
+    <caption>地図・統計・百科事典・NEWS・HISTORIA</caption>
+  </box>
+  <box align="center"><icon name="arrow-down-up" color="secondary"/></box>
+  <box border radius="md" padding={3} align="center">
+    **WORLD CONTROLLER**
+    <caption>時間進行・操作・世界線・介入管理</caption>
+  </box>
+  <box align="center"><icon name="arrow-down-up" color="secondary"/></box>
+  <box border={{size:1,color:"#729bc9"}} radius="md" padding={3} gap={2}>
+    <title textAlign="center">SIMULATION ENGINE</title>
+    <grid columns={3} gap={1}>
+      {#each ["地理・環境","人口・社会","政治・行政","思想・宗教","産業・物流","通貨・金融","外交・軍事","科学・医療","文化・旅行"] as n}
+        <grid-item><box background="surface" radius="sm" padding={2} align="center"><text size="xs">{n}</text></box></grid-item>
+      {/each}
+    </grid>
+  </box>
+  <box align="center"><icon name="arrow-down-up" color="secondary"/></box>
+  <box background="surface" border radius="md" padding={3} align="center">
+    **WORLD STATE**
+    <caption>全システムが共有する唯一の世界状態</caption>
+  </box>
+  <box align="center"><icon name="arrow-down-up" color="secondary"/></box>
+  <grid columns={2} gap={2}>
+    <grid-item><box border radius="md" padding={3} align="center"><icon name="landmark" size="xl"/><text weight="medium" size="sm">歴史アーカイブ</text><caption>EVENT・LEGACY</caption></box></grid-item>
+    <grid-item><box border radius="md" padding={3} align="center"><icon name="database" size="xl"/><text weight="medium" size="sm">保存・復元</text><caption>SAVE・REPLAY</caption></box></grid-item>
+  </grid>
+</box>
+
+# DS-14-A 世界の独立性
+
+## 1. 世界の永久ID
+
+新しい世界を生成するたびに、独立したWorld IDを付与します。
+
+世界ごとに地理、初期人口、原初六文明の所在地、資源、乱数シード、シミュレーション条件を保持します。
+
+複数の世界を並行して保存し、比較することも可能とします。
+
+## 2. 世界の基本データ構造
+
+### World
+
+| 属性名 | 管理内容 |
+|---|---|
+| `worldId` | 世界の永久ID |
+| `name` | 世界名称 |
+| `createdAt` | 世界作成日時 |
+| `rootSeed` | 初期乱数シード |
+| `geographyId` | 地理データ |
+| `genesisConfigId` | 初期世界生成条件 |
+| `originalLineageIds` | 原初六文明の永久ID |
+| `branchIds` | 世界線 |
+| `engineVersion` | エンジンバージョン |
+| `schemaVersion` | データ構造バージョン |
+| `rulesetId` | シミュレーション規則 |
+| `parameterSetId` | 数理係数 |
+| `archiveRefs` | 歴史アーカイブ |
+
+## 3. 世界生成条件
+
+世界生成時に設定した条件を永久保存します。
+
+| 分野 | 初期条件 |
+|---|---|
+| 地理 | 北極中心の正距方位図法・実地球 |
+| 陸地 | 約3,000陸地タイル |
+| 人口 | 地理的条件に応じた先住人口 |
+| 文明 | 原初六文明 |
+| 国家 | 初期条件に応じた統治共同体 |
+| 宗教 | 自然信仰・祖霊信仰など |
+| 思想 | 体系化された思想は未成立 |
+| 技術 | 初期知識・技能 |
+| 経済 | 初期生産・交換・資産 |
+| 環境 | 気候・資源・生態系 |
+
+現実世界の地理を使用しますが、現代の国家、民族、都市、宗教をそのまま配置することはしません。
+
+## 4. 世界状態の一元管理
+
+人口、資産、領土、技術、政治権力などについて、正式な管理元を一つに限定します。
+
+例えば、国家の総人口は国家データに独立した人口を持たせるのではなく、所属する人口集団から集計します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>人口データの管理例</title>
+  <box background="surface" radius="md" padding={3} align="center">
+    **Population Cohorts**
+    <title size="2xl">1,000,000人</title>
+    <caption>正式な人口管理元</caption>
+  </box>
+  <box align="center"><icon name="arrow-down" color="secondary"/></box>
+  <grid columns={2} gap={2}>
+    {#each [{n:"国家別集計",v:"100万人"},{n:"民族別集計",v:"100万人"},{n:"宗教別集計",v:"100万人"},{n:"階級別集計",v:"100万人"}] as p}
+      <grid-item><box border radius="md" padding={2} align="center"><caption>{p.n}</caption><title>{p.v}</title></box></grid-item>
+    {/each}
+  </grid>
+  <caption>各集計は同じ人口を異なる視点から参照したものです。世界人口400万人とは計上しません。</caption>
+</box>
+
+集計結果は高速化のためにキャッシュできますが、正式データと不一致になった場合は再計算します。
+
+---
+
+# DS-14-B 時間管理とシミュレーション進行
+
+## 5. 世界時間と現実時間
+
+以下の時間を独立管理します。
+
+| 時間 | 内容 |
+|---|---|
+| 世界時間 | シミュレーション内の年代 |
+| 内部時間 | 計算処理に使用する時間 |
+| 現実時間 | 実際の処理時間 |
+| 表示時間 | プレイヤーが閲覧している年代 |
+| 情報時間 | NPCが情報を受け取った時点 |
+
+現在2000年まで進んだ世界で、500年の歴史地図を閲覧しても、世界時間は2000年のままとします。
+
+## 6. 多層的な時間刻み
+
+すべてのシステムを毎日更新すると、計算負荷が膨大になります。一方、すべてを年単位で更新すると、感染症や金融危機などを適切に表現できません。
+
+そこで、分野別の時間刻みを採用します。
+
+| システム | 基本更新間隔案 |
+|---|---|
+| 人口動態 | 四半期・年 |
+| 農業生産 | 季節・年 |
+| 工業生産 | 月・四半期 |
+| 商品市場 | 月・四半期 |
+| 金融市場 | 月・四半期 |
+| 外交 | 四半期・事件発生時 |
+| 軍事 | 月・四半期 |
+| 感染症 | 四半期・流行時は短縮 |
+| 政治思想 | 年・事件発生時 |
+| 宗教伝播 | 年・事件発生時 |
+| 学術研究 | 年 |
+| 文化形成 | 年・世代 |
+| 気候変動 | 年・長期周期 |
+| 歴史評価 | 年・事件発生時 |
+
+これらは初期案であり、PHASE 3で数理的な安定性と計算負荷を検証します。
+
+## 7. 適応型時間処理
+
+平穏な時代には通常の時間刻みで処理し、急激な変化が生じた分野では内部時間刻みを短縮します。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 160" width="100%">
+    <rect x="120" y="12" width="110" height="115" rx="4" fill="#b87972" fillOpacity=".09"/>
+    <path d="M20 105 L60 100 100 102 120 95 135 70 150 25 165 42 180 85 195 40 210 78 230 98 270 102 320 98" fill="none" stroke="#729bc9" strokeWidth="2.5"/>
+    <line x1="20" y1="127" x2="320" y2="127" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [20,60,100,120,130,140,150,160,170,180,190,200,210,220,230,270,320] as x}
+      <line x1={x} y1="122" x2={x} y2="133" stroke={x>=120&&x<=230?"#b87972":"currentColor"} strokeOpacity=".8"/>
+    {/each}
+    <g fontSize="11" fill="currentColor" textAnchor="middle">
+      <text x="65" y="147">平穏期</text>
+      <text x="175" y="147">危機・流行期</text>
+      <text x="275" y="147">安定回復期</text>
+    </g>
+  </svg>
+  <caption>危機発生時のみ計算を細分化する概念図。実際の時間刻みは各モデルの精度要件によって決定します。</caption>
+</box>
+
+対象は感染症、金融危機、災害、急激な人口移動などです。
+
+## 8. 大量時間進行
+
+従来の操作方式を継承します。
+
+<card gap={3}>
+  <row align="center">
+    <box flex={1}><caption>現在の世界時間</caption><title size="2xl">1280年</title></box>
+    <icon name="pause" size="xl"/>
+  </row>
+  <grid columns={5} gap={1}>
+    {#each ["+1","+10","+100","+1000","+10000"] as n}
+      <grid-item><box border radius="md" padding={2} align="center"><text weight="medium" size="sm">{n}</text></box></grid-item>
+    {/each}
+  </grid>
+  <caption>時間進行操作の設計イメージ</caption>
+</card>
+
++10000年を選択しても、途中の戦争、宗教改革、国家分裂、疫病、LEGACYなどを省略しません。
+
+描画頻度を減らすことで高速化し、原則としてシミュレーション規則そのものは変更しません。
+
+## 9. 一括進行の中断と再開
+
+長期間の計算中も、プレイヤーが停止できるようにします。
+
+停止要求を受けた場合、現在の整合性が保証された処理区間まで進めてから停止します。
+
+途中まで処理された人口移動や金融取引を残したまま停止しない設計とします。
+
+---
+
+# DS-14-C システム更新順序と相互作用
+
+## 10. シミュレーションの基本処理
+
+一つの時間区間における処理を、以下の段階に分離します。
+
+<box border radius="lg" padding={3} gap={1}>
+  {#each [{n:"現在の世界状態を参照",s:"読み取り基準の確定"},{n:"各システムによる評価",s:"需要・供給・政治・環境など"},{n:"変更要求の生成",s:"移民・生産・取引・政策など"},{n:"競合と制約の調整",s:"資源・人口・資金・権限"},{n:"整合性の検証",s:"保存則・権利・参照関係"},{n:"世界状態への反映",s:"確定処理"},{n:"歴史的事件の記録",s:"EVENT・NEWS・LEGACY"},{n:"次の時間区間へ",s:"必要に応じて画面更新"}] as p,i}
+    <row align="center" gap={3}>
+      <box background="surface" radius="full" size="30px" align="center" justify="center"><text weight="medium">{i+1}</text></box>
+      <box flex={1} gap={1}>**{p.n}**<caption>{p.s}</caption></box>
+    </row>
+    {#if i<7}<box padding={{left:3}}><icon name="arrow-down" color="secondary" size="sm"/></box>{/if}
+  {/each}
+</box>
+
+この構造により、処理順序によって一部の国家だけが有利になる問題を抑制します。
+
+## 11. システム間の変更要求
+
+各システムが他のシステムの正式データを無制限に変更することは禁止します。
+
+例えば、戦争によって人口が減少する場合、軍事システムは人口システムに人的損失の変更要求を送ります。
+
+### ChangeRequest
+
+| 属性名 | 内容 |
+|---|---|
+| `requestId` | 変更要求ID |
+| `originSystem` | 要求元 |
+| `targetSystem` | 更新責任を持つシステム |
+| `targetEntityId` | 更新対象 |
+| `operationType` | 変更内容 |
+| `requestedAmount` | 要求数量 |
+| `preconditions` | 実行条件 |
+| `priorityRuleId` | 競合調整規則 |
+| `causeRefs` | 発生原因 |
+| `status` | 処理状態 |
+
+## 12. 資源競合
+
+同じ資源に対して複数の需要が生じる場合は、統一された配分処理を行います。
+
+{@body const [food,setFood]=DIL.useState(100)}
+{@body const [civil,setCivil]=DIL.useState(60)}
+{@body const [mil,setMil]=DIL.useState(30)}
+{@body const [reserve,setReserve]=DIL.useState(20)}
+{@body const total=civil+mil+reserve}
+{@body const ratio=total?Math.min(1,food/total):1}
+<card gap={3}>
+  <title>資源競合シミュレーター</title>
+  <row><label>利用可能な食糧</label><spacer/>{food}単位</row>
+  <slider min={0} max={200} step={5} value={food} onChange={setFood}/>
+  {#each [{n:"住民消費",v:civil,f:setCivil},{n:"軍事需要",v:mil,f:setMil},{n:"備蓄需要",v:reserve,f:setReserve}] as p}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/>{p.v}単位</row>
+      <slider min={0} max={100} step={5} value={p.v} onChange={p.f}/>
+    </box>
+  {/each}
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>総需要</caption><title size="xl">{total}</title></grid-item>
+    <grid-item><caption>供給不足</caption><title size="xl" color={total>food?"danger":"success"}>{Math.max(0,total-food)}</title></grid-item>
+  </grid>
+  {#each [{n:"住民",v:civil,c:"#729bc9"},{n:"軍事",v:mil,c:"#b87972"},{n:"備蓄",v:reserve,c:"#b99a54"}] as p}
+    <box gap={1}>
+      <row><text size="sm">{p.n}</text><spacer/><text size="sm" tabularNums={true}>{(p.v*ratio).toFixed(1)} / {p.v}</text></row>
+      <box background="surface-tertiary" height="9px" radius="full"><box width={`${p.v?ratio*100:0}%`} background={p.c} height="100%" radius="full"/></box>
+    </box>
+  {/each}
+  <caption>比例配分による簡易例。正式モデルでは市場価格・政治制度・配給政策・契約・緊急需要などを反映します。</caption>
+</card>
+
+同様の競合処理を、労働力、土地、資金、輸送容量、エネルギー、医療資源にも適用します。
+
+## 13. 同時処理と因果順序
+
+同じ時間区間に複数国家が行動する場合、可能な限り共通の世界状態を基準として判断します。
+
+国家Aを先に処理したという理由だけで、国家Bの資源を先取りできるような構造にはしません。
+
+ただし、実際に時間的な前後関係がある事件については、その因果順序を保持します。
+
+## 14. 循環的な相互作用
+
+CIVITASでは、多くのシステムが相互に影響します。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 260" width="100%">
+    {#each [{x:170,y:30,n:"科学技術"},{x:275,y:85,n:"産業生産"},{x:275,y:180,n:"国家財政"},{x:170,y:230,n:"教育投資"},{x:65,y:180,n:"社会階級"},{x:65,y:85,n:"政治制度"}] as p}
+      <rect x={p.x-46} y={p.y-18} width="92" height="36" rx="7" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} textAnchor="middle" fontSize="12" fill="currentColor">{p.n}</text>
+    {/each}
+    <g stroke="currentColor" strokeOpacity=".5" strokeWidth="1.3" fill="none">
+      <path d="M214 40 L247 64 m-8 -1 l8 1 -3 -8"/>
+      <path d="M275 104 V160 m-4 -7 l4 7 4 -7"/>
+      <path d="M247 200 L215 218 m4 -8 l-4 8 8 0"/>
+      <path d="M125 218 L94 200 m8 0 l-8 0 4 8"/>
+      <path d="M65 160 V104 m-4 7 l4 -7 4 7"/>
+      <path d="M94 64 L126 42 m-4 8 l4 -8 -8 1"/>
+      <path d="M170 211 V49 m-4 7 l4 -7 4 7" strokeDasharray="5 4"/>
+    </g>
+    <text x="170" y="120" fontSize="12" fill="currentColor" textAnchor="middle">相互作用</text>
+    <text x="170" y="140" fontSize="10" fill="currentColor" textAnchor="middle">時間差を伴う変化</text>
+  </svg>
+</box>
+
+循環的な影響を同じ時間区間内で無限に反復させず、時間差、収束条件、処理区間の分割などによって安定化します。
+
+## 15. 変更処理の原子性
+
+複数のデータを同時に変更する処理は、全体が成功するか、全体が取り消されるかのいずれかとします。
+
+例えば国家分裂では、領土だけが新国家に移り、人口、資産、債務、軍事組織が旧国家に残るような不整合を防止します。
+
+ただし、意図的に承継問題が未解決である場合は、未解決の権利関係として記録します。
+
+---
+
+# DS-14-D 決定論的乱数と再現性
+
+## 16. 決定論的シミュレーション
+
+同じ条件から開始し、同じ操作を行った場合、同じ歴史が生成されることを目標とします。
+
+再現性に必要な条件は以下です。
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each ["初期世界データ","乱数シード","エンジンバージョン","数理モデル・係数","更新順序","プレイヤー介入履歴"] as n}
+    <row><icon name="check-circle" color="success" size="sm"/><text size="sm">{n}</text></row>
+  {/each}
+  <box align="center"><icon name="arrow-down" color="secondary"/></box>
+  <box background="surface" radius="md" padding={3} align="center">
+    **再現可能な文明史**
+  </box>
+</box>
+
+## 17. 乱数シードの管理
+
+従来の単純な `Math.random()` に依存する方式から、シードを保存できる疑似乱数生成方式に変更します。
+
+### RandomState
+
+| 属性名 | 内容 |
+|---|---|
+| `rootSeed` | 世界の基本シード |
+| `algorithmId` | 乱数生成方式 |
+| `algorithmVersion` | 方式のバージョン |
+| `streamId` | 乱数系列 |
+| `internalState` | 内部状態 |
+| `counter` | 使用位置・回数 |
+
+乱数生成アルゴリズムの具体的な選択は実装設計で確定します。
+
+## 18. システム別乱数系列
+
+乱数をすべてのシステムで共有すると、宗教システムに機能を追加しただけで、無関係な自然災害の発生順序まで変化する可能性があります。
+
+そこで、用途別の乱数系列を管理します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">**世界シード**</box>
+  <box align="center"><icon name="git-fork" color="secondary" size="xl"/></box>
+  <grid columns={3} gap={2}>
+    {#each ["地理生成","人物生成","政治変動","宗教形成","経済変動","外交判断","感染症","自然災害","文化創作"] as n}
+      <grid-item><box background="surface" radius="md" padding={2} align="center"><text size="sm">{n}</text><caption>独立系列</caption></box></grid-item>
+    {/each}
+  </grid>
+</box>
+
+さらに、主体ID、時点、処理目的に基づく乱数生成方式も検討します。
+
+## 19. 実行順序の決定性
+
+国家や人口集団の処理順序、同時事件の優先順位、乱数使用順序を明示的に定義します。
+
+ブラウザの描画速度や並列処理の完了順序が、歴史の結果に影響しないことを原則とします。
+
+## 20. 数値計算の再現性
+
+人口、貨幣、商品数量など、厳密な収支が必要な値については、整数または固定精度の数値表現を採用します。
+
+科学技術、気候、確率などは浮動小数点数を使用できますが、丸め処理や比較規則を統一します。
+
+異なるブラウザや機器間での完全一致については、実際の検証を必要とします。
+
+## 21. 再現性の検証
+
+同じ初期条件から複数回シミュレーションを実行し、定期的に世界状態のハッシュ値を比較します。
+
+<card gap={2}>
+  <title>再現性テストの想定結果</title>
+  <table>
+    <table-row><table-cell>年代</table-cell><table-cell>実行A</table-cell><table-cell>実行B</table-cell></table-row>
+    {#each [["0年","a91f20","a91f20"],["100年","c82e14","c82e14"],["500年","d172b3","d172b3"],["1000年","f08c91","f08c91"]] as p}
+      <table-row><table-cell>{p[0]}</table-cell><table-cell><text size="sm">{p[1]}</text></table-cell><table-cell><row gap={1}><text size="sm">{p[2]}</text><icon name="check" color="success" size="sm"/></row></table-cell></table-row>
+    {/each}
+  </table>
+  <caption>説明用の架空のハッシュ値です。実際の再現性試験は未実施です。</caption>
+</card>
+
+---
+
+# DS-14-E 世界線と歴史分岐
+
+## 22. 世界線の独立性
+
+同じ世界の過去から異なる歴史を生成できるようにします。
+
+世界IDとは別に、世界線IDを付与します。
+
+## 23. 歴史分岐
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 230" width="100%">
+    <g strokeWidth="3" fill="none" strokeLinecap="round">
+      <path d="M30 110 H125 H310" stroke="#729bc9"/>
+      <path d="M125 110 C165 110 170 40 220 40 H310" stroke="#6fa68e"/>
+      <path d="M125 110 C165 110 170 185 220 185 H310" stroke="#b99a54"/>
+    </g>
+    {#each [[30,110],[125,110],[310,110],[310,40],[310,185]] as p}<circle cx={p[0]} cy={p[1]} r="5" fill="#729bc9" stroke="currentColor" strokeWidth=".5"/>{/each}
+    <g fontSize="11" fill="currentColor">
+      <text x="30" y="135" textAnchor="middle">0年</text>
+      <text x="125" y="95" textAnchor="middle">800年</text>
+      <text x="125" y="151" textAnchor="middle">分岐点</text>
+      <text x="310" y="25" textAnchor="end">世界線B：連邦成立</text>
+      <text x="310" y="95" textAnchor="end">世界線A：帝国成立</text>
+      <text x="310" y="170" textAnchor="end">世界線C：国家分裂</text>
+      <text x="310" y="215" textAnchor="end">2000年</text>
+    </g>
+  </svg>
+  <caption>800年まで同じ歴史を共有し、その後は独立した世界線として発展する例。</caption>
+</box>
+
+分岐前の歴史は共有できますが、分岐後の歴史を混合しません。
+
+## 24. 世界線のデータ構造
+
+### WorldBranch
+
+| 属性名 | 内容 |
+|---|---|
+| `branchId` | 世界線ID |
+| `worldId` | 所属世界 |
+| `parentBranchId` | 分岐元 |
+| `forkTime` | 分岐年代 |
+| `forkCheckpointId` | 分岐時の完全状態 |
+| `currentTime` | 現在年代 |
+| `randomStateRefs` | 乱数状態 |
+| `parameterSetId` | 適用係数 |
+| `interventionLogId` | 介入履歴 |
+| `historyRefs` | 独自の歴史 |
+| `status` | 保存・実行状態 |
+
+## 25. 分岐後の人物・国家ID
+
+分岐前に存在した人物や国家は、共通の起源IDを保持します。
+
+ただし、分岐後の生存状態、所属、領土、能力、資産などは世界線ごとに独立管理します。
+
+例えば、世界線Aでは皇帝になった人物が、世界線Bでは学者になり、世界線Cでは亡命者になることも可能です。
+
+分岐後に新しく誕生した主体には、世界線を含む一意なIDを付与します。
+
+## 26. 世界線比較
+
+<card gap={3}>
+  <title>世界線比較 — 2000年</title>
+  <caption>同じ800年の世界から分岐した架空例</caption>
+  <table>
+    <table-row>
+      <table-cell>指標</table-cell><table-cell>A</table-cell><table-cell>B</table-cell><table-cell>C</table-cell>
+    </table-row>
+    {#each [["人口","8.2億","9.6億","6.4億"],["国家数","8","24","87"],["平均寿命","62年","74年","48年"],["技術指数","780","960","420"],["主要宗教数","4","7","12"],["最大戦争","3回","1回","6回"]] as p}
+      <table-row>{#each p as v}<table-cell><text size="sm">{v}</text></table-cell>{/each}</table-row>
+    {/each}
+  </table>
+  <caption>比較機能の設計例であり、特定の政治体制が優れているという計算結果ではありません。</caption>
+</card>
+
+世界線比較は、プレイヤーの介入効果だけでなく、数理モデルの感度分析にも利用できます。
+
+## 27. 世界線の保存効率
+
+分岐前の変更されない歴史や地理データは共有し、分岐後の差分を独立保存します。
+
+同じ2000年分の歴史を、世界線ごとに完全複製する必要がない構造を目指します。
+
+---
+
+# DS-14-F 神視点とプレイヤー介入
+
+## 28. 三種類の観察視点
+
+| 視点 | 閲覧できる情報 |
+|---|---|
+| 神視点 | 実際の世界状態 |
+| 同時代視点 | 指定主体が当時知っていた情報 |
+| 歴史家視点 | 後世に残された史料・研究成果 |
+
+観察視点を切り替えても、世界状態そのものは変化しません。
+
+## 29. プレイヤー介入の分類
+
+基本的にCIVITASは観察型シミュレーションですが、任意の介入を許容します。
+
+| 介入区分 | 例 |
+|---|---|
+| 環境介入 | 気候・資源条件の変更 |
+| 人口介入 | 移住・人口条件の変更 |
+| 学術介入 | 知識・技術の導入 |
+| 経済介入 | 資産・生産条件の変更 |
+| 政治介入 | 制度・統治主体の変更 |
+| 宗教・思想介入 | 思想・信仰条件の変更 |
+| 外交介入 | 国家間関係の変更 |
+| 数理介入 | シミュレーション係数の変更 |
+
+## 30. 介入履歴
+
+### Intervention
+
+| 属性名 | 内容 |
+|---|---|
+| `interventionId` | 介入ID |
+| `branchId` | 対象世界線 |
+| `worldTime` | 介入年代 |
+| `interventionType` | 介入分類 |
+| `targetIds` | 対象主体 |
+| `previousValues` | 変更前 |
+| `newValues` | 変更後 |
+| `reason` | プレイヤーの記録 |
+| `resultEventIds` | 結果となった事件 |
+
+自然発生した事件とプレイヤー介入による事件を区別します。
+
+介入を含む世界と、完全に自律発展した世界を比較できるようにします。
+
+## 31. パラメータ変更
+
+これまで検討してきた宗教、政治、統合、辺境化などの係数を独立管理します。
+
+{@body const parameterDefaults=[{n:"宗教形成・伝播",v:150},{n:"国家・国際統合",v:150},{n:"辺境形成",v:130},{n:"科学技術",v:100},{n:"経済発展",v:100},{n:"政治変動",v:100},{n:"自動世俗化",v:0}]}
+{@body const [params,setParams]=DIL.useState(parameterDefaults.map(p=>p.v))}
+<card gap={3}>
+  <title>世界パラメータ設定案</title>
+  {#each parameterDefaults as p,i}
+    <box gap={1}>
+      <row><label>{p.n}</label><spacer/><text tabularNums={true} weight="medium">{params[i]}</text></row>
+      <slider min={0} max={300} step={5} value={params[i]} onChange={v=>setParams(old=>old.map((x,j)=>i===j?v:x))}/>
+    </box>
+  {/each}
+  <button block variant="outline" onClick={()=>setParams(parameterDefaults.map(p=>p.v))}>暫定初期値に戻す</button>
+  <caption>数理係数の設定イメージです。ゲーム本体には反映されません。</caption>
+</card>
+
+自動世俗化係数の初期値0は維持します。
+
+係数を途中変更した場合は変更年代と旧係数を保存し、過去の計算結果を遡って変更しません。
+
+---
+
+# DS-14-G 完全保存・復元
+
+## 32. 保存形式の独立性
+
+以前のCIVITASでは、歴史データの増加によってテキスト出力やJSON保存に問題が生じました。
+
+今回は保存機能を独立したシステムとして設計します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <row align="center">
+    <icon name="file-archive" size="3xl" color="secondary"/>
+    <box flex={1}>
+      <title size="lg">MyWorld.civitas</title>
+      <caption>CIVITAS完全保存形式案</caption>
+    </box>
+  </row>
+  <divider/>
+  {#each [{n:"manifest.json",s:"保存形式・バージョン・検証情報"},{n:"world/",s:"現在の世界状態"},{n:"geography/",s:"地理データまたは参照情報"},{n:"entities/",s:"人物・国家・企業などの主体"},{n:"history/",s:"事件・LEGACY・歴史統計"},{n:"checkpoints/",s:"過去の完全状態"},{n:"branches/",s:"世界線・差分"},{n:"random/",s:"乱数状態"},{n:"parameters/",s:"数理係数・規則"},{n:"interventions/",s:"介入履歴"}] as p}
+    <row align="center" gap={2}>
+      <icon name={p.n.endsWith("/")?"folder":"file-text"} color="secondary"/>
+      <box flex={1} gap={1}><text weight="medium" size="sm">{p.n}</text><caption>{p.s}</caption></box>
+    </row>
+  {/each}
+</box>
+
+`.civitas` は内部に複数のデータ区画を持つ圧縮アーカイブ形式とすることを提案します。
+
+## 33. 保存ファイルの種類
+
+| 保存形式 | 内容 |
+|---|---|
+| WORLD | 完全な世界状態 |
+| HISTORY | 歴史事件・統計・LEGACY |
+| BRANCH | 世界線と関連差分 |
+| CHECKPOINT | 特定年代の完全状態 |
+| SCENARIO | 初期条件・設定 |
+| PARAMETERS | 数理係数 |
+| HISTORIA | 人間が読む歴史書 |
+
+完全保存には、将来の計算に必要な情報をすべて含めます。
+
+歴史書や統計だけの保存ファイルから完全な世界を復元できるとは限りません。
+
+## 34. 保存ファイルの基本情報
+
+### SaveManifest
+
+| 属性名 | 内容 |
+|---|---|
+| `formatVersion` | 保存形式バージョン |
+| `schemaVersion` | データ構造バージョン |
+| `engineVersion` | エンジンバージョン |
+| `worldId` | 世界ID |
+| `branchId` | 世界線ID |
+| `worldTime` | 保存年代 |
+| `createdAt` | 保存日時 |
+| `saveType` | 保存種別 |
+| `segmentIndex` | データ区画一覧 |
+| `compressionMethod` | 圧縮方式 |
+| `checksums` | 破損検出情報 |
+| `dependencies` | 必要な外部データ |
+| `completeness` | 完全性 |
+
+## 35. 完全保存と軽量保存
+
+<grid columns={2} gap={2}>
+  <grid-item>
+    <box border radius="lg" padding={3} gap={2}>
+      <icon name="archive" size="2xl" color="secondary"/>
+      **完全保存**
+      <text size="sm">現在の世界、全歴史、世界線、チェックポイントを保存。</text>
+      <caption>長期保管・完全移行向け</caption>
+    </box>
+  </grid-item>
+  <grid-item>
+    <box border radius="lg" padding={3} gap={2}>
+      <icon name="file-down" size="2xl" color="secondary"/>
+      **軽量保存**
+      <text size="sm">今後の計算に必要な状態と重要歴史を保存。</text>
+      <caption>容量節約・継続プレイ向け</caption>
+    </box>
+  </grid-item>
+</grid>
+
+軽量保存で過去の詳細状態を省略する場合は、復元可能な範囲を明示します。
+
+重要な事件やLEGACYは原則として維持します。
+
+## 36. チェックポイント
+
+一定間隔で完全な世界状態を保存します。
+
+{@body const [interval,setInterval]=DIL.useState("100")}
+{@body const checkpointYears=Array.from({length:Math.floor(1000/Number(interval))+1},(_,i)=>i*Number(interval))}
+<card gap={3}>
+  <title>チェックポイント間隔</title>
+  <segmented-control options={[{"label":"50年","value":"50"},{"label":"100年","value":"100"},{"label":"250年","value":"250"}]} value={interval} onChange={setInterval}/>
+  <svg viewBox="0 0 340 85" width="100%">
+    <line x1="20" y1="35" x2="320" y2="35" stroke="currentColor" strokeOpacity=".4"/>
+    {#each checkpointYears as y}
+      <rect x={20+y*.3-4} y="23" width="8" height="24" rx="2" fill="#729bc9"/>
+    {/each}
+    {#each [0,250,500,750,1000] as y}
+      <text x={20+y*.3} y="66" fontSize="10" textAnchor="middle" fill="currentColor">{y}</text>
+    {/each}
+  </svg>
+  <grid columns={2}>
+    <grid-item><caption>1000年間の完全状態数</caption><title size="xl">{checkpointYears.length}</title></grid-item>
+    <grid-item><caption>直前の保存点からの最大再計算</caption><title size="xl">{Number(interval)}年未満</title></grid-item>
+  </grid>
+  <caption>等間隔の保存を想定した計算例。実際には重要事件時の追加保存も可能とします。</caption>
+</card>
+
+チェックポイント間隔は、容量と復元時間のバランスによって決定します。
+
+## 37. 差分保存
+
+完全状態の間に発生した変更を差分として保存できます。
+
+### StateDelta
+
+| 属性名 | 内容 |
+|---|---|
+| `deltaId` | 差分ID |
+| `baseCheckpointId` | 基準状態 |
+| `fromTime` | 開始時点 |
+| `toTime` | 終了時点 |
+| `createdEntities` | 新規主体 |
+| `updatedEntities` | 更新主体 |
+| `endedEntities` | 終了主体 |
+| `relationChanges` | 関係変化 |
+| `ledgerChanges` | 台帳変化 |
+| `randomStateChanges` | 乱数状態変化 |
+| `eventRefs` | 関連事件 |
+
+差分保存は、再現計算に必要なデータと、単なる歴史閲覧用の差分を区別します。
+
+## 38. 過去状態の復元
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>1375年の世界を復元する場合</title>
+  <svg viewBox="0 0 340 100" width="100%">
+    <line x1="25" y1="45" x2="315" y2="45" stroke="currentColor" strokeOpacity=".4"/>
+    {#each [25,170,315] as x,i}
+      <rect x={x-7} y="32" width="14" height="26" rx="3" fill="#729bc9"/>
+      <text x={x} y="77" textAnchor="middle" fontSize="11" fill="currentColor">{1200+i*100}年</text>
+    {/each}
+    <path d="M170 45 H279" stroke="#6fa68e" strokeWidth="5"/>
+    <circle cx="279" cy="45" r="6" fill="#6fa68e"/>
+    <text x="279" y="22" textAnchor="middle" fontSize="11" fill="currentColor">1375年</text>
+  </svg>
+  <text size="sm">1300年の完全状態を読み込み、保存された差分または同一エンジンによる再計算で1375年の状態を復元します。</text>
+</box>
+
+必要なデータや対応エンジンが存在しない場合には、完全復元が不可能であることを明示します。
+
+---
+
+# DS-14-H 圧縮・転送・長期保存
+
+## 39. データ圧縮
+
+長期シミュレーションに対応するため、複数の圧縮方式を組み合わせます。
+
+| 圧縮方式 | 主な対象 |
+|---|---|
+| ID辞書化 | 主体間の参照 |
+| 差分符号化 | 時系列統計 |
+| 連続値圧縮 | 地図・領土分布 |
+| バイナリ化 | 数値配列 |
+| 共通データ参照 | 世界線間の共有情報 |
+| 可逆圧縮 | 歴史記録・保存データ |
+
+完全保存に必要な情報については、可逆的な保存を原則とします。
+
+## 40. 保存容量の試算
+
+{@body const [years,setYears]=DIL.useState(2000)}
+{@body const [annual,setAnnual]=DIL.useState(100)}
+{@body const [checkpointMB,setCheckpointMB]=DIL.useState(5)}
+{@body const [saveEvery,setSaveEvery]=DIL.useState("100")}
+{@body const histMB=years*annual/1024}
+{@body const cpMB=(Math.floor(years/Number(saveEvery))+1)*checkpointMB}
+<card gap={3}>
+  <title>長期保存容量シミュレーター</title>
+  <row><label>シミュレーション年数</label><spacer/>{years.toLocaleString()}年</row>
+  <slider min={1000} max={20000} step={1000} value={years} onChange={setYears}/>
+  <row><label>年間歴史データ量</label><spacer/>{annual} KiB</row>
+  <slider min={10} max={500} step={10} value={annual} onChange={setAnnual}/>
+  <row><label>完全状態1回の容量</label><spacer/>{checkpointMB} MiB</row>
+  <slider min={1} max={50} step={1} value={checkpointMB} onChange={setCheckpointMB}/>
+  <label>完全状態の保存間隔</label>
+  <segmented-control options={[{"label":"50年","value":"50"},{"label":"100年","value":"100"},{"label":"500年","value":"500"}]} value={saveEvery} onChange={setSaveEvery}/>
+  <divider/>
+  <caption>概算保存容量</caption>
+  <title size="2xl" tabularNums={true}>{(histMB+cpMB).toFixed(1)} MiB</title>
+  <row gap={0} height="20px" radius="sm" clip={true}>
+    <box background="#729bc9" width={`${histMB/(histMB+cpMB)*100}%`}/>
+    <box background="#b99a54" flex={1}/>
+  </row>
+  <row><box size="10px" background="#729bc9" radius="sm"/><text size="sm">歴史データ</text><spacer/>{histMB.toFixed(1)} MiB</row>
+  <row><box size="10px" background="#b99a54" radius="sm"/><text size="sm">完全状態</text><spacer/>{cpMB.toFixed(1)} MiB</row>
+  <caption>仮定したデータ量に基づく試算です。実際の保存容量や圧縮性能を測定した結果ではありません。</caption>
+</card>
+
+このように、数千年間の世界を保存する場合、完全状態の保存頻度が容量に大きく影響します。
+
+## 41. テキストによる代替保存
+
+ファイル保存が利用できない環境に備え、以前検討したテキスト転送方式を継承します。
+
+圧縮されたデータをBase64URLなどで文字列化し、必要に応じて複数の区画に分割します。
+
+各区画には世界ID、区画番号、総区画数、検証情報を付与します。
+
+ただし、大規模世界の完全保存をテキストコピーだけで行うことは非効率なため、ファイル保存を標準とします。
+
+## 42. 保存データの完全性検証
+
+保存ファイルには破損検出用のチェックサムを付与します。
+
+読み込み時には、ファイル形式、必要区画、チェックサム、バージョン、主体参照、人口・金融台帳の整合性などを検証します。
+
+破損したファイルをそのまま現在の世界に反映しません。
+
+## 43. 部分的なデータ救済
+
+保存ファイルの一部が破損した場合、完全復元が不可能でも、正常な区画から歴史や統計を救済できるようにします。
+
+完全復元と部分救済を明確に区別します。
+
+---
+
+# DS-14-I ブラウザ保存と障害対策
+
+## 44. ブラウザ内保存
+
+GitHub Pages版ではIndexedDBを主要なブラウザ内保存先とすることを提案します。
+
+| 保存先 | 用途 |
+|---|---|
+| メモリ | 現在の計算状態 |
+| IndexedDB | 世界・歴史・チェックポイント |
+| LocalStorage | 表示設定などの小規模データ |
+| 外部保存ファイル | 長期保管・機器間移行 |
+| GitHub | ゲーム本体・正式仕様・公開データ |
+
+プレイヤーの世界データを、本人の操作なしにGitHubへ公開することはしません。
+
+## 45. 自動保存
+
+自動保存は、現実時間または世界時間に応じて実行できるようにします。
+
+保存中の障害に備え、直前の正常な保存データを保持します。
+
+## 46. 二世代以上の保存
+
+<box border radius="lg" padding={3} gap={2}>
+  <row align="center"><icon name="database" color="secondary" size="xl"/><box flex={1}>**保存A：正常な旧状態**<caption>1200年</caption></box><icon name="check-circle" color="success"/></row>
+  <divider/>
+  <row align="center"><icon name="database" color="secondary" size="xl"/><box flex={1}>**保存B：新しい状態**<caption>1300年・検証中</caption></box><icon name="loader" color="secondary"/></row>
+  <divider/>
+  <text size="sm">保存Bの検証が完了してから最新保存として登録します。失敗した場合は保存Aを維持します。</text>
+</box>
+
+正常な保存ファイルを、新しい未検証ファイルで直ちに上書きしない方式とします。
+
+## 47. 保存容量不足
+
+ブラウザの保存容量不足が発生した場合は、再生成可能なキャッシュを優先して削除します。
+
+重要事件、人物史、LEGACYなどを無断で削除しません。
+
+必要に応じて外部ファイルへの保存を案内します。
+
+ブラウザ内のデータは、端末設定やブラウザのデータ削除によって失われる可能性があるため、外部保存も重要です。
+
+## 48. 異常終了からの復旧
+
+ブラウザの強制終了、端末の再起動、計算エラーなどが発生した場合、最後の正常な保存状態から再開できるようにします。
+
+複数タブから同じ世界を同時更新することも防止します。
+
+---
+
+# DS-14-J 計算性能と大規模世界
+
+## 49. 計算処理と画面描画の分離
+
+以前のバージョンでは、画面は表示されるものの操作できない問題も発生しました。
+
+今回は計算処理を画面操作から分離する設計とします。
+
+<box border radius="lg" padding={3} gap={2}>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={3} gap={2}>
+        <icon name="monitor" size="xl" color="secondary"/>
+        **メインスレッド**
+        <caption>地図描画</caption>
+        <caption>ボタン操作</caption>
+        <caption>統計・詳細表示</caption>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={3} gap={2}>
+        <icon name="cpu" size="xl" color="secondary"/>
+        **Web Worker**
+        <caption>世界計算</caption>
+        <caption>時間進行</caption>
+        <caption>状態変更処理</caption>
+      </box>
+    </grid-item>
+  </grid>
+  <box align="center"><icon name="arrow-down-up" color="secondary"/></box>
+  <box background="surface" radius="md" padding={3} align="center">
+    **差分・操作メッセージ**
+    <caption>必要なデータのみ送受信</caption>
+  </box>
+</box>
+
+シミュレーション中でも、停止ボタンや進行状況表示が反応する構造を目指します。
+
+## 50. 地図描画の最適化
+
+約3,000陸地タイルの地図表示については、CanvasまたはWebGLを採用候補とします。
+
+全タイルを毎回描画するのではなく、表示範囲、変更領域、ズームレベルなどに応じて描画処理を調整します。
+
+## 51. 空間索引
+
+地理的に離れたすべてのタイルを毎回比較することは避けます。
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 205" width="100%">
+    {#each Array.from({length:12},(_,i)=>i) as x}
+      {#each Array.from({length:7},(_,i)=>i) as y}
+        <rect x={20+x*25} y={12+y*25} width="23" height="23" rx="2" fill={x===5&&y===3?"#b99a54":Math.abs(x-5)<=1&&Math.abs(y-3)<=1?"#729bc9":"currentColor"} fillOpacity={x===5&&y===3?1:Math.abs(x-5)<=1&&Math.abs(y-3)<=1?.65:.06} stroke="currentColor" strokeOpacity=".1"/>
+      {/each}
+    {/each}
+    <text x="170" y="199" textAnchor="middle" fontSize="11" fill="currentColor">近隣地域を優先的に検索</text>
+  </svg>
+  <caption>空間索引の概念図。正式版のタイル形状を示したものではありません。</caption>
+</box>
+
+移住、宗教伝播、軍事活動、都市圏形成などは、近隣地域や交通ネットワークを中心に検索します。
+
+長距離交易や国際外交は別の関係ネットワークを使用します。
+
+## 52. 人口集団の計算効率化
+
+一般人口を一人ずつ計算するのではなく、DS-05の人口集団方式を使用します。
+
+ただし、効率化のために少数民族や少数宗教を恣意的に消滅させることは禁止します。
+
+人口集団を統合する場合は、人口数、属性分布、資産、系譜、法的身分などを保持します。
+
+## 53. データ構造の最適化
+
+頻繁に更新する数値データにはTypedArrayなどの配列構造を使用することを検討します。
+
+人物の経歴、王朝の系譜、歴史的事件などは、参照可能な独立レコードとして管理します。
+
+全データを同じ形式で保持する必要はありません。
+
+## 54. 休眠主体の処理
+
+滅亡国家、活動を停止した政党、休眠宗教、消滅企業などについては、毎年の更新処理を停止できます。
+
+ただし、復興、再建、再発見などの条件が成立した場合には、再び活動対象に戻せるようにします。
+
+休眠と永久削除は区別します。
+
+## 55. 計算精度と描画品質
+
+| 設定 | 変更対象 |
+|---|---|
+| 省電力 | 描画頻度・アニメーション |
+| 標準 | 通常の画面更新 |
+| 高品質 | 地図・統計表示 |
+| 高速進行 | 計算中の描画を抑制 |
+| 検証モード | 詳細な計算・整合性記録 |
+
+同じ数理設定であれば、描画品質を変更しても歴史の結果が変わらないことを原則とします。
+
+計算モデルそのものを簡略化する場合は、別の規則セットとして明示します。
+
+---
+
+# DS-14-K バージョン管理と互換性
+
+## 56. バージョンの独立管理
+
+CIVITASのバージョンを一つの番号だけで管理するのではなく、複数のバージョンに分離します。
+
+| バージョン | 管理対象 |
+|---|---|
+| App Version | ゲーム全体 |
+| Engine Version | 計算エンジン |
+| Schema Version | データ構造 |
+| Ruleset Version | 数理規則 |
+| Parameter Version | 数理係数 |
+| Geography Version | 地理データ |
+| Save Format Version | 保存形式 |
+| Historia Version | 歴史書編纂方式 |
+
+画面のデザイン変更だけで、過去のシミュレーション再現性が失われないようにします。
+
+## 57. 旧保存データの移行
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">旧バージョン保存データ</box>
+  <box align="center"><icon name="arrow-down" color="secondary"/></box>
+  <box background="surface" radius="md" padding={3} align="center">形式判定・バックアップ</box>
+  <box align="center"><icon name="arrow-down" color="secondary"/></box>
+  <box border radius="md" padding={3} align="center">スキーマ移行・検証</box>
+  <box align="center"><icon name="arrow-down" color="secondary"/></box>
+  <grid columns={2}>
+    <grid-item><box border radius="md" padding={2} align="center"><icon name="check-circle" color="success"/>移行成功</box></grid-item>
+    <grid-item><box border radius="md" padding={2} align="center"><icon name="alert-circle" color="danger"/>旧状態を維持</box></grid-item>
+  </grid>
+</box>
+
+旧バージョンの保存データを可能な範囲で移行します。
+
+旧仕様に存在しなかった情報については、不明値、明示された初期値、推定値などを区別します。
+
+過去に存在しなかった歴史を事実として捏造しません。
+
+## 58. 旧世界の再現と新モデルへの移行
+
+旧世界を新しいエンジンに移行した場合、その後の歴史が変化する可能性があります。
+
+以下の二つの方式を区別します。
+
+| 方式 | 内容 |
+|---|---|
+| 旧モデル継続 | 対応する旧エンジンで世界を継続 |
+| 新モデル移行 | 現在の世界状態を新規則に移行 |
+
+旧エンジンが保存されていない場合、完全な旧モデル継続は保証できません。
+
+## 59. 正式仕様と実装の分離
+
+GitHubでは、ゲーム本体と正式仕様を独立して管理します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <row><icon name="github" size="xl"/>**civitas — 推奨構成案**</row>
+  <divider/>
+  {#each [{n:"index.html",s:"ゲーム起動ページ"},{n:"src/engine/",s:"シミュレーションエンジン"},{n:"src/systems/",s:"分野別システム"},{n:"src/ui/",s:"画面表示"},{n:"src/storage/",s:"保存・復元"},{n:"data/",s:"地理・初期データ"},{n:"spec/MASTER_SPECIFICATION.md",s:"正式仕様01～20"},{n:"spec/INTEGRATION_RULES.md",s:"統合原則"},{n:"spec/DATA_SCHEMA.md",s:"DS-01～14"},{n:"spec/SIMULATION_MODEL.md",s:"数理モデル"},{n:"spec/PARAMETERS.json",s:"数理係数"},{n:"spec/VALIDATION.md",s:"検証仕様"},{n:"tests/",s:"自動検証"},{n:"CHANGELOG.md",s:"変更履歴"}] as p}
+    <row gap={2} align="center">
+      <icon name={p.n.endsWith("/")?"folder":"file-text"} color="secondary" size="sm"/>
+      <box flex={1} gap={1}><text size="sm" weight="medium">{p.n}</text><caption>{p.s}</caption></box>
+    </row>
+  {/each}
+</box>
+
+この構成により、将来CIVITASを改良する際にも、どの仕様を継承する必要があるのか確認できます。
+
+---
+
+# DS-14-L 整合性検証と自動テスト
+
+## 60. 世界状態の検証
+
+シミュレーション内部に、整合性を検証する機能を設けます。
+
+| 検証分野 | 検証内容 |
+|---|---|
+| 人口 | 出生・死亡・移動の収支 |
+| 土地 | 土地利用面積の整合性 |
+| 資源 | 採掘・消費・再生・在庫 |
+| 商品 | 生産・輸送・消費・損失 |
+| 金融 | 資産・負債・純資産 |
+| 労働 | 就業・動員・労働時間 |
+| 主権 | 排他的権限の重複 |
+| 系譜 | 矛盾する継承関係 |
+| 時間 | 事件の因果順序 |
+| ID | 重複・参照切れ |
+| 原初文明 | 六系譜の恒久性 |
+| 歴史 | 重要事件・LEGACYの保存 |
+
+## 61. エラーの重大度
+
+| 区分 | 対応 |
+|---|---|
+| INFO | 情報記録 |
+| WARNING | 軽微な異常・継続可能 |
+| ERROR | 対象処理の取り消し・検証 |
+| CRITICAL | 世界進行停止・正常状態への復旧 |
+
+人口が負数になるなどの重大な不整合を、単に0に修正して隠すことは避けます。
+
+原因となった処理とデータを記録します。
+
+## 62. 長期シミュレーション検証
+
+以前検討した複数の係数セットによる長期シミュレーションを、正式な検証工程に組み込みます。
+
+{@body const [worldCount,setWorldCount]=DIL.useState(100)}
+{@body const [testYears,setTestYears]=DIL.useState(2000)}
+<card gap={3}>
+  <title>長期検証計画</title>
+  <row><label>独立試験世界数</label><spacer/>{worldCount}</row>
+  <slider min={10} max={200} step={10} value={worldCount} onChange={setWorldCount}/>
+  <row><label>各世界の試験期間</label><spacer/>{testYears.toLocaleString()}年</row>
+  <slider min={1000} max={10000} step={1000} value={testYears} onChange={setTestYears}/>
+  <divider/>
+  <caption>総シミュレーション年数</caption>
+  <title size="2xl">{(worldCount*testYears).toLocaleString()}年</title>
+  <caption>検証規模の設定例です。実際の計算はまだ実行していません。</caption>
+</card>
+
+検証では、国家数、宗教数、思想の多様性、戦争頻度、統合・分裂、人口動態、経済危機、文明衰退・復興などを評価します。
+
+## 63. 文明の自然発展を評価する
+
+単にエラーがないだけでは、CIVITASとして十分ではありません。
+
+<grid columns={2} gap={2}>
+  {#each [{n:"国家の多様性",i:"flag"},{n:"思想の多様性",i:"brain"},{n:"宗教の興亡",i:"church"},{n:"統合と分裂",i:"git-branch"},{n:"経済の発展と危機",i:"chart-no-axes-combined"},{n:"文明衰退と復興",i:"landmark"},{n:"民族・文化の形成",i:"users"},{n:"科学技術の発展",i:"flask-conical"}] as p}
+    <grid-item><box border radius="md" padding={3} gap={2}><icon name={p.i} size="lg" color="secondary"/><text size="sm" weight="medium">{p.n}</text></box></grid-item>
+  {/each}
+</grid>
+
+特定の思想や宗教が毎回世界を独占する、国家数が増え続ける、文明が一度衰退すると復興できない、といった構造的偏りを検証します。
+
+ただし、現実の歴史に似せるために、結果を強制的に調整することはしません。
+
+## 64. 係数最適化
+
+遺伝的アルゴリズム、感度分析、ランダム探索などによる係数最適化を許容します。
+
+ただし、評価基準を単純な「国家数」や「思想数」に限定しません。
+
+世界の多様性、歴史的変化、安定性、持続可能性、再現性などを複合的に評価します。
+
+最適化に使用した世界と、最終検証に使用する世界を分離し、特定シードへの過剰適合を防止します。
+
+---
+
+# DS-14-M 管理主体と更新責任
+
+## 65. データ構造一覧
+
+世界管理関連の40種類の管理主体・構造を提案します。
+
+| データ構造 | 管理対象 |
+|---|---|
+| `World` | 世界 |
+| `WorldBranch` | 世界線 |
+| `WorldGenesis` | 世界生成条件 |
+| `WorldState` | 現在の世界状態 |
+| `WorldClock` | 世界時間 |
+| `TimeStepPolicy` | 時間刻み |
+| `SimulationScheduler` | 更新順序 |
+| `SystemRegistry` | システム登録 |
+| `EntityRegistry` | 主体登録 |
+| `RelationRegistry` | 関係登録 |
+| `ChangeRequest` | 変更要求 |
+| `ChangeSet` | 確定変更集合 |
+| `Transaction` | 原子的変更処理 |
+| `ResourceAllocation` | 資源競合調整 |
+| `RandomState` | 乱数状態 |
+| `RandomStream` | 乱数系列 |
+| `Ruleset` | 数理規則 |
+| `ParameterSet` | 数理係数 |
+| `ParameterRevision` | 係数変更履歴 |
+| `Intervention` | プレイヤー介入 |
+| `ObserverContext` | 観察視点 |
+| `Checkpoint` | 完全状態保存点 |
+| `StateDelta` | 状態差分 |
+| `ReplayPlan` | 再現計画 |
+| `SaveManifest` | 保存ファイル情報 |
+| `SaveSegment` | 保存区画 |
+| `SaveDependency` | 保存依存関係 |
+| `CompressionProfile` | 圧縮方式 |
+| `IntegrityRecord` | 完全性検証 |
+| `StorageIndex` | 保存索引 |
+| `AutosavePolicy` | 自動保存条件 |
+| `RecoveryRecord` | 復旧記録 |
+| `SchemaMigration` | データ構造移行 |
+| `VersionRegistry` | バージョン管理 |
+| `ValidationRule` | 整合性検証規則 |
+| `ValidationResult` | 検証結果 |
+| `SimulationError` | 計算異常 |
+| `PerformanceMetric` | 処理性能 |
+| `TestScenario` | 試験条件 |
+| `TestRun` | 試験実行記録 |
+
+## 66. 更新責任
+
+| システム | 更新責任 |
+|---|---|
+| DS-01 | 共通属性・ID・時間・関係規則 |
+| DS-02～12 | 各分野の正式状態 |
+| DS-13 | 歴史・事件・LEGACY |
+| DS-14 Controller | 時間・実行・世界線 |
+| DS-14 Engine | 更新順序・変更確定 |
+| DS-14 Storage | 保存・復元・移行 |
+| DS-14 Validator | 整合性検証 |
+| UI | 表示・操作要求 |
+
+UIが世界状態を直接変更することを禁止し、すべての変更を正式な処理経路に通します。
+
+---
+
+# DS-14 正式選択
+
+{@body const groups=[{n:"A 世界の独立性",r:[["世界ID","世界ごとの永久IDと複数世界の独立管理"],["世界基本データ","世界生成条件・地理・原初六文明・規則・バージョンを管理"],["世界生成","実地球地理と原初六文明を基盤とする独自文明史の生成"],["世界状態","正式なデータ管理元を一元化し派生集計を分離"]]},{n:"B 時間管理",r:[["時間の分離","世界時間・内部時間・現実時間・表示時間・情報時間を分離"],["多層時間刻み","分野ごとの更新間隔を採用"],["適応型時間処理","危機や流行時の内部時間刻み短縮を許容"],["大量時間進行","+1・10・100・1000・10000年進行と途中事件保存"],["中断再開","整合性の保証された処理区間で停止・再開"]]},{n:"C システム更新",r:[["更新順序","評価・変更要求・競合調整・検証・確定・歴史記録を分離"],["変更要求","各システムの正式な更新責任と変更要求を管理"],["資源競合","人口・資金・物資・土地・輸送容量などの競合を調整"],["同時処理","共通状態に基づく判断と因果順序を管理"],["循環的相互作用","時間差・収束条件による循環的影響の安定化"],["原子的処理","複数データの変更を整合性のある単位で確定"]]},{n:"D 決定論的再現性",r:[["決定論","同一初期条件・規則・操作による歴史の再現を目標とする"],["乱数管理","シード・乱数生成方式・内部状態を保存"],["乱数系列","システム別・用途別の独立乱数系列を採用"],["実行順序","処理順序・同時事件・乱数使用順序を明示"],["数値精度","整数・固定精度・浮動小数点数の適切な使い分け"],["再現性検証","世界状態ハッシュによる再現性比較を実施"]]},{n:"E 世界線",r:[["世界線ID","世界IDと世界線IDを独立管理"],["歴史分岐","過去の世界状態から独立した歴史分岐を許容"],["世界線基本データ","分岐元・分岐年代・乱数・係数・歴史を管理"],["主体ID","分岐前の共通起源と分岐後の独立状態を管理"],["世界線比較","複数世界線の人口・経済・政治・文明指標を比較"],["分岐保存","共通歴史の共有と分岐後差分による保存効率化"]]},{n:"F 観察と介入",r:[["観察視点","神視点・同時代視点・歴史家視点を分離"],["介入分類","八種類のプレイヤー介入分類を採用"],["介入履歴","自然発生事件とプレイヤー介入を分離して保存"],["係数管理","数理係数の独立管理・変更履歴・自動世俗化初期値0を維持"]]},{n:"G 保存と復元",r:[["完全保存形式",".civitasによる区画化された完全保存形式を採用"],["保存分類","WORLD・HISTORY・BRANCH・CHECKPOINT・SCENARIO・PARAMETERS・HISTORIAを分離"],["保存情報","バージョン・世界ID・年代・区画・検証情報を管理"],["軽量保存","完全保存と軽量保存を分離し復元可能範囲を明示"],["チェックポイント","一定間隔と重要事件時の完全状態保存を許容"],["差分保存","主体・関係・台帳・乱数・状態変化の差分を管理"],["過去復元","完全状態・差分・決定論的再計算による過去状態復元"]]},{n:"H 圧縮と転送",r:[["圧縮","ID辞書化・差分・バイナリ化・可逆圧縮を採用候補とする"],["容量管理","保存容量と復元時間を測定し保存間隔を最適化"],["テキスト転送","圧縮文字列と区画分割による代替保存を許容"],["完全性検証","チェックサム・区画・バージョン・データ整合性を検証"],["部分救済","破損ファイルから正常な歴史・統計を救済可能にする"]]},{n:"I ブラウザ保存",r:[["ブラウザ保存","IndexedDBを主要保存先とし外部ファイル保存を併用"],["自動保存","現実時間・世界時間による自動保存を許容"],["世代保存","直前の正常保存を維持した新規保存検証"],["容量不足","再生成可能キャッシュを優先整理し重要歴史の無断削除を禁止"],["異常復旧","異常終了からの復旧と複数タブ同時更新防止"]]},{n:"J 計算性能",r:[["処理分離","Web Workerによる計算と画面操作の分離を採用候補とする"],["地図描画","Canvas・WebGLによる地図描画最適化を検討"],["空間索引","近隣地域と交通・外交ネットワークによる検索最適化"],["人口効率化","少数集団を消滅させない人口集団処理"],["データ最適化","数値配列と独立レコードの適切な使い分け"],["休眠主体","休眠・滅亡主体の更新停止と再活性化を許容"],["描画品質","描画設定によって歴史結果が変化しない構造を採用"]]},{n:"K バージョン管理",r:[["バージョン分離","八種類のバージョンを独立管理"],["旧データ移行","旧保存の検証・移行・不明値の明示を採用"],["モデル移行","旧モデル継続と新モデル移行を分離"],["GitHub構造","ゲーム本体・正式仕様・数理モデル・検証・変更履歴を分離"]]},{n:"L 検証",r:[["整合性検証","人口・土地・資源・金融・主権・ID・歴史などを検証"],["エラー管理","四段階の異常分類と処理取り消し・復旧を管理"],["長期検証","複数世界・複数係数による長期試験を実施"],["文明評価","自然発展・多様性・統合分裂・衰退復興を評価"],["係数最適化","複合評価による最適化と独立検証世界を採用"]]},{n:"M 管理構造",r:[["管理主体","世界管理関連の40管理主体・構造を採用"],["更新責任","各システムの更新責任とUIからの直接変更禁止を採用"]]}]}
+{@body const allRules=groups.flatMap(g=>g.r)}
+{@body const [checks,setChecks]=DIL.useState(allRules.map(()=>true))}
+{@body const [expanded,setExpanded]=DIL.useState(["A 世界の独立性"])}
+<card gap={3}>
+  <caption>PHASE 2 / FINAL DATA SCHEMA</caption>
+  <title size="lg">世界状態・保存・再現性</title>
+  <row align="center">
+    <caption>採用予定</caption><spacer/><title size="2xl" color="success">{checks.filter(Boolean).length} / {allRules.length}</title>
+  </row>
+  <box height="6px" background="surface-tertiary" radius="full"><box height="100%" width={`${checks.filter(Boolean).length/allRules.length*100}%`} background="#6fa68e" radius="full"/></box>
+  {#each groups as g,gi}
+    <box gap={2}>
+      <pressable onClick={()=>setExpanded(old=>old.includes(g.n)?old.filter(x=>x!==g.n):[...old,g.n])}>
+        <row align="center">
+          <icon name={g.r.every((r,i)=>checks[groups.slice(0,gi).reduce((a,x)=>a+x.r.length,0)+i])?"check-circle":"circle"} color="success"/>
+          <box flex={1}><text weight="medium">{g.n}</text><caption>{g.r.filter((r,i)=>checks[groups.slice(0,gi).reduce((a,x)=>a+x.r.length,0)+i]).length} / {g.r.length} 項目</caption></box>
+          <icon name={expanded.includes(g.n)?"chevron-up":"chevron-down"} color="secondary"/>
+        </row>
+      </pressable>
+      {#if expanded.includes(g.n)}
+        {#each g.r as r,i}
+          <checkbox checked={checks[groups.slice(0,gi).reduce((a,x)=>a+x.r.length,0)+i]} onChange={v=>setChecks(old=>old.map((x,j)=>j===groups.slice(0,gi).reduce((a,k)=>a+k.r.length,0)+i?v:x))}>
+            **DS-14-{String(groups.slice(0,gi).reduce((a,x)=>a+x.r.length,0)+i+1).padStart(2,"0")}　{r[0]}**
+
+            <text size="sm" color="secondary">{r[1]}</text>
+          </checkbox>
+        {/each}
+      {/if}
+    </box>
+    <divider/>
+  {/each}
+  <button block variant="outline" onClick={()=>setExpanded(groups.map(g=>g.n))}>全項目を展開</button>
+  <button block variant="outline" onClick={()=>setChecks(allRules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-14："+allRules.map((r,i)=>r[0]+"="+(checks[i]?r[1]:"再検討")).join("、")+"。"+(checks.every(Boolean)?`全${allRules.length}項目を採用し、PHASE 2 詳細データスキーマ設計を完了します。PHASE 3 数理シミュレーションモデル設計に進みましょう。`:"未採用項目を再検討しましょう。"))}>DS-14を確定する</button>
+</card>
+
+---
+
+# CIVITAS 開発全体の進捗
+
+<box border radius="lg" padding={3} gap={3}>
+  {#each [{n:"PHASE 0",s:"正式仕様01～20",p:"確定",c:"success",i:"check-circle"},{n:"PHASE 1",s:"仕様統合・整合性原則",p:"確定",c:"success",i:"check-circle"},{n:"PHASE 2",s:"詳細データスキーマDS-01～14",p:"最終確認",c:"#729bc9",i:"circle-dot"},{n:"PHASE 3",s:"数理シミュレーションモデル",p:"次工程",c:"secondary",i:"circle"},{n:"PHASE 4",s:"係数設定・検証計画",p:"未着手",c:"secondary",i:"circle"},{n:"PHASE 5",s:"エンジン・UI実装",p:"未着手",c:"secondary",i:"circle"},{n:"PHASE 6",s:"長期試験・係数最適化",p:"未着手",c:"secondary",i:"circle"},{n:"PHASE 7",s:"GitHub正式版公開",p:"未着手",c:"secondary",i:"circle"}] as p}
+    <row align="center" gap={3}>
+      <icon name={p.i} color={p.c} size="lg"/>
+      <box flex={1} gap={1}><caption>{p.n}</caption><text weight="medium" size="sm">{p.s}</text></box>
+      <caption>{p.p}</caption>
+    </row>
+  {/each}
+</box>
+
+今回の設計では、Web Worker、IndexedDB、圧縮アーカイブ、決定論的乱数、世界線差分保存などを技術的な採用候補として提案しました。実際の端末での計算速度、保存容量、ブラウザ間の再現性、旧バージョンとの互換性は未検証です。GitHubへの変更もまだ行っていません。
+
+# 次工程 — PHASE 3 数理シミュレーションモデル設計
+
+ここまでの工程では、**世界に何が存在するか**を定義してきました。
+
+次の工程では、**世界がなぜ、どのように変化するか**を定義します。
+
+| モデル | 設計対象 |
+|---|---|
+| SM-01 | 共通数理原則・確率・時間・安定性 |
+| SM-02 | 地理・土地・資源・交通 |
+| SM-03 | 人口動態・民族・移住 |
+| SM-04 | 農業・産業・企業・物流 |
+| SM-05 | 通貨・金融・財政・景気循環 |
+| SM-06 | 国家形成・行政・辺境化 |
+| SM-07 | 人物・家系・王朝・継承 |
+| SM-08 | 思想・政党・階級・革命 |
+| SM-09 | 宗教・宗派・権威 |
+| SM-10 | 外交・戦争・抵抗勢力 |
+| SM-11 | 国家統合・分裂・再統一 |
+| SM-12 | 科学・技術・医療・感染症 |
+| SM-13 | 気候・環境・自然災害 |
+| SM-14 | 文化・作品・旅行・帰属意識 |
+| SM-15 | 歴史評価・LEGACY・文明興亡 |
+| SM-16 | 全モデル統合・安定性・係数調整 |
+
+特に重要なのは、個々の数式がもっともらしいだけでなく、すべての数式を接続したときに、自然な文明の興亡が生じることです。
+
+国家数や宗教数を恣意的に制限するのではなく、行政能力、経済的維持費、人口、社会的支持、地理的制約などによって、文明の構造が自然に決まる数理モデルを目指します。

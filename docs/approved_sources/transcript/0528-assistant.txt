@@ -1,0 +1,343 @@
+# CIVITAS — Phase 2：詳細データスキーマ設計
+
+<row align="center">
+  <icon name="check-circle" color="success"/>
+  **マスターデータ基本規則 MD-01〜18 確定**
+</row>
+
+ここからは、各管理主体が具体的にどのような情報を持ち、どのシステムによって更新されるのかを定義します。
+
+CIVITASでは、例えば国王が一人死亡するだけでも、王位継承、宗教的権威、外交関係、企業の所有権、国家統合、歴史的評価に影響が及ぶ可能性があります。
+
+この連鎖を自然に発生させるためのデータ構造を設計します。
+
+## 1. 詳細スキーマの設計工程
+
+<box gap={2}>
+  {#each [["DS-01","共通属性・ID・時間・関係"],["DS-02","地理・土地・資源・交通網"],["DS-03","国家・政府・行政・国際組織"],["DS-04","人物・家系・王朝・官位"],["DS-05","人口・民族・階級・言語・帰属意識"],["DS-06","思想・政党・派閥・議会"],["DS-07","宗教・宗派・権威・承認"],["DS-08","産業・企業・商品・物流"],["DS-09","通貨・金融・財政・資産"],["DS-10","外交・条約・軍事・抵抗勢力"],["DS-11","学術・技術・医療・環境"],["DS-12","文化・アーティファクト・旅行"],["DS-13","歴史・事件・LEGACY・史料"],["DS-14","世界状態・保存・再現性"]] as x,i}
+    <row align="center" gap={2}>
+      <icon name={i===0?"circle-dot":"circle"} color={i===0?"#729bc9":"secondary"} size="sm"/>
+      <caption>{x[0]}</caption>
+      <box flex={1}><text size="sm">{x[1]}</text></box>
+      <caption>{i===0?"今回":"未確定"}</caption>
+    </row>
+  {/each}
+</box>
+
+14分野に分けて詳細設計を進めます。この区分は開発上の整理であり、確定済みの20正式仕様を変更するものではありません。
+
+---
+
+# DS-01　共通属性・ID・時間・関係
+
+## 2. 全主体に共通する基本属性
+
+すべての独立管理主体に共通する基本構造を定義します。
+
+| 属性名 | データ型 | 内容 |
+|---|---|---|
+| `id` | ID | 永久識別子 |
+| `type` | Enum | 主体の種類 |
+| `name` | String | 現在の名称 |
+| `createdAt` | SimTime | 成立時点 |
+| `endedAt` | SimTime / null | 消滅時点 |
+| `status` | Enum | 現在の活動状態 |
+| `originEventId` | ID / null | 誕生の原因となった事件 |
+| `revision` | Integer | データ更新番号 |
+| `metadata` | Object | 拡張情報 |
+
+ただし、共通属性にすべての情報を詰め込むことはしません。名称履歴、系譜、所属関係、歴史的評価などは、それぞれ独立した関連データとして管理します。
+
+## 3. ID体系
+
+<card gap={2}>
+  <title>WORLD REGISTRY</title>
+  {#each [["CIV-000001","原初文明系譜","#8e7cae"],["STATE-000184","国家","#729bc9"],["PERSON-008421","人物","#ad7972"],["DYNASTY-000042","王朝","#b99a54"],["RELIGION-000019","宗教","#8e7cae"],["ARTIFACT-002841","文化作品","#6fa68e"],["EVENT-128421","歴史的事件","#92949c"]] as x}
+    <row>
+      <box size="9px" background={x[2]} radius="full"/>
+      <text size="sm" weight="medium">{x[0]}</text>
+      <spacer/>
+      <caption>{x[1]}</caption>
+    </row>
+    <divider/>
+  {/each}
+  <caption>表示用IDの例。内部では高速な数値IDと型情報を組み合わせる方式を推奨します。</caption>
+</card>
+
+国家の名称が変わっても、IDは変化しません。
+
+また、異なる世界や分岐世界のデータを比較できるように、世界IDと分岐IDを別途設けます。
+
+分岐前に存在した主体については、共通の起源を追跡できるようにします。
+
+## 4. 名称の歴史
+
+CIVITASでは、名称そのものにも歴史があります。
+
+<card gap={3}>
+  <caption>STATE-000184 ／ 架空の国家</caption>
+  <title size="lg">アストリア連邦共和国</title>
+  <list connector="solid" marker="number">
+    <list-item>
+      <caption>120〜412年</caption>
+      **アストリア王国**
+    </list-item>
+    <list-item>
+      <caption>412〜680年</caption>
+      **アストリア帝国**
+    </list-item>
+    <list-item>
+      <caption>680〜810年</caption>
+      **アストリア共和国**
+    </list-item>
+    <list-item>
+      <caption>810年〜</caption>
+      **アストリア連邦共和国**
+    </list-item>
+  </list>
+  <caption>この例では国家としての継続性が認められ、同一IDを維持しています。</caption>
+</card>
+
+名称には以下の区別を設けます。
+
+| 名称属性 | 例 |
+|---|---|
+| 正式名称 | アストリア連邦共和国 |
+| 通称 | アストリア |
+| 歴史的名称 | アストリア王国 |
+| 現地語名称 | 現地言語による表記 |
+| 外国語名称 | 他民族による呼称 |
+| 自称 | 当事者が使用する名称 |
+| 他称 | 外部勢力が使用する名称 |
+| 尊称・蔑称 | 社会的・歴史的な呼称 |
+
+これによって、同じ国家や民族が、異なる文明圏では異なる名前で呼ばれる現象も表現できます。
+
+---
+
+## 5. 時間の管理
+
+時間を単純な整数の「年」だけで管理すると、同じ年に発生した事件の前後関係が分からなくなります。
+
+そこで、内部時間と表示時間を分離します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>シミュレーション時間</title>
+  <svg viewBox="0 0 340 115" width="100%">
+    {#each Array.from({length:12},(_,i)=>i) as i}
+      <rect x={8+i*27} y="25" width="24" height="28" rx="3" fill={i<7?"#729bc9":"currentColor"} fillOpacity={i<7?.65:.08} stroke="currentColor" strokeOpacity=".15"/>
+      <text x={20+i*27} y="43" fontSize="10" textAnchor="middle" fill={i<7?"white":"currentColor"}>{i+1}</text>
+    {/each}
+    <path d="M182 58 V78" stroke="#b99a54" strokeWidth="2"/>
+    <circle cx="182" cy="80" r="4" fill="#b99a54"/>
+    <text x="182" y="100" fontSize="11" textAnchor="middle" fill="currentColor">事件発生</text>
+    <text x="170" y="13" fontSize="12" textAnchor="middle" fill="currentColor">世界暦 842年</text>
+  </svg>
+  <caption>月単位の内部時間を使用する場合のイメージ。全システムを毎月計算する必要はありません。</caption>
+</box>
+
+| システム | 基本計算間隔案 |
+|---|---|
+| 疫病・災害 | 短期・必要時 |
+| 金融・市場 | 月単位・必要時 |
+| 生産・物流 | 月〜四半期 |
+| 人口動態 | 四半期〜年 |
+| 政治・外交 | 年単位・事件発生時 |
+| 学術・技術 | 年単位 |
+| 民族形成・文化変容 | 年〜世代単位 |
+| 気候の長期変化 | 年〜十年単位 |
+
+具体的な計算間隔はPhase 3で決定します。
+
+また、文明によって独自の暦や紀元が誕生することも許容します。内部時間は共通ですが、画面上では各文明の暦に変換できます。
+
+## 6. 関係データの共通構造
+
+主体間の関係は、単なるリンクではなく、独立したデータとして管理します。
+
+| 属性 | 内容 |
+|---|---|
+| `relationId` | 関係の永久ID |
+| `sourceId` | 関係の起点 |
+| `targetId` | 関係の対象 |
+| `relationType` | 関係の種類 |
+| `validFrom` | 開始時点 |
+| `validTo` | 終了時点 |
+| `legalBasisId` | 法律・条約などの根拠 |
+| `strength` | 関係の強さ |
+| `effectiveness` | 実効性 |
+| `originEventId` | 関係成立の原因 |
+| `endEventId` | 関係終了の原因 |
+
+例えば、婚姻関係、宗主国と属国、企業の所有権、国王への宗教的承認などを、この共通構造から派生させます。
+
+### 関係の方向性
+
+<box border radius="lg" padding={3} gap={2}>
+  <svg viewBox="0 0 340 175" width="100%">
+    <defs><marker id="dsarr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8Z" fill="#929ca5"/></marker></defs>
+    <rect x="10" y="55" width="100" height="65" rx="8" fill="#729bc9" fillOpacity=".15" stroke="#729bc9"/>
+    <rect x="230" y="55" width="100" height="65" rx="8" fill="#b99a54" fillOpacity=".15" stroke="#b99a54"/>
+    <text x="60" y="92" fontSize="14" textAnchor="middle" fill="currentColor">国家A</text>
+    <text x="280" y="92" fontSize="14" textAnchor="middle" fill="currentColor">国家B</text>
+    <path d="M110 70 Q170 5 230 70" fill="none" stroke="#6fa68e" strokeWidth="2" markerEnd="url(#dsarr)"/>
+    <path d="M230 105 Q170 170 110 105" fill="none" stroke="#ad7972" strokeWidth="2" markerEnd="url(#dsarr)"/>
+    <text x="170" y="28" fontSize="12" textAnchor="middle" fill="#6fa68e">好感度 +75</text>
+    <text x="170" y="159" fontSize="12" textAnchor="middle" fill="#ad7972">好感度 −40</text>
+  </svg>
+  <caption>外交感情や歴史的怨恨は非対称であり得ます。</caption>
+</box>
+
+一方、婚姻や相互防衛条約などは、双方が共有する一つの関係として管理できます。ただし、条約に対する信頼や遵守状況は各主体で異なります。
+
+---
+
+## 7. 法的状態・実態・認識の三層構造
+
+これはCIVITASの全システムに適用したい重要な共通設計です。
+
+<card gap={3}>
+  <title>ある帝国の地方統治</title>
+  <box border radius="md" padding={3}>
+    <caption>LEGAL — 法的状態</caption>
+    **帝国中央政府が統治権を持つ**
+
+    <caption>帝国法によって定められている。</caption>
+  </box>
+  <box border radius="md" padding={3}>
+    <caption>ACTUAL — 実際の状態</caption>
+    **地方総督が事実上独立している**
+
+    <caption>独自の軍隊・財政・外交関係を持つ。</caption>
+  </box>
+  <box border radius="md" padding={3}>
+    <caption>PERCEIVED — 当事者の認識</caption>
+    **外国政府は地方総督を独立国家の元首と認識**
+
+    <caption>中央政府は地方総督の独立を認めていない。</caption>
+  </box>
+</card>
+
+この三層構造は、領土だけでなく以下にも適用できます。
+
+| 対象 | 法的状態 | 実態 |
+|---|---|---|
+| 人権 | 信仰の自由 | 宗教的迫害 |
+| 政治 | 民主的選挙制度 | 軍部による支配 |
+| 王位 | 正統な国王 | 対抗王による統治 |
+| 金融 | 債務返済義務 | 事実上の債務不履行 |
+| 宗教 | 公式な最高指導者 | 対抗指導者の支持拡大 |
+| 企業 | 国有企業 | 地方財閥による実質支配 |
+
+当事者がそれぞれの状態をどう認識しているかについては、さらに独立した認識データを持たせます。
+
+## 8. 認識と情報の伝播
+
+世界のすべての国家が、世界中で起きた事件を瞬時に知ることはありません。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>遠方の帝国が滅亡した場合</title>
+  <list connector="solid" marker="number">
+    <list-item><caption>842年</caption>帝国が実際に滅亡する。</list-item>
+    <list-item><caption>843年</caption>隣国に商人や難民を通じて情報が伝わる。</list-item>
+    <list-item><caption>845年</caption>遠方の都市国家に滅亡の情報が届く。</list-item>
+    <list-item><caption>846年</caption>都市国家が外交使節によって事実を確認する。</list-item>
+    <list-item><caption>847年</caption>旧帝国との条約を見直し、後継国家を承認する。</list-item>
+  </list>
+  <caption>架空の情報伝播例。</caption>
+</box>
+
+交通網、通信技術、外交関係、報道機関、商人、旅行者などが情報の伝達速度と正確性に影響します。
+
+情報には、発生時点、取得時点、情報源、信頼度、確認状況を持たせることを推奨します。
+
+これは正式仕様10・19・20の認識管理を具体化する提案です。
+
+---
+
+## 9. データの更新責任
+
+複数のシステムが同じデータを直接変更することを防止します。
+
+例えば戦争によって都市人口が減少する場合です。
+
+<box border radius="lg" padding={3} gap={2}>
+  <box border radius="md" padding={2} align="center">
+    **軍事システム**
+    <caption>戦争被害・人口移動の発生を計算</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **共通変更要求**
+    <caption>死亡・避難・施設損傷・物資喪失</caption>
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <grid columns={2} gap={2}>
+    <grid-item><box border radius="md" padding={2} align="center">人口システム<caption>人口収支更新</caption></box></grid-item>
+    <grid-item><box border radius="md" padding={2} align="center">経済システム<caption>資産・物資更新</caption></box></grid-item>
+  </grid>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **共通世界状態の確定**
+  </box>
+  <row justify="center"><icon name="arrow-down" color="secondary"/></row>
+  <box border radius="md" padding={2} align="center">
+    **歴史システム**
+    <caption>事件・原因・結果を記録</caption>
+  </box>
+</box>
+
+軍事システムが人口を減らし、さらに人口システムが同じ被害を計算して人口を減らす、といった二重計上を防ぎます。
+
+変更要求の検証に失敗した場合は、不整合な状態を確定させない仕組みを設けます。
+
+## 10. 数値の共通規格
+
+| データ | 推奨規格 |
+|---|---|
+| 人口 | 非負整数 |
+| 土地面積 | km² |
+| 距離 | km |
+| 物資 | 商品別の基準単位 |
+| 貨幣 | 通貨別の精度付き数値 |
+| 支持率・構成比 | 0〜1 |
+| 能力・性格指標 | 原則0〜100 |
+| 外交感情 | −100〜100 |
+| 技術・知識の蓄積 | 固定上限なし |
+| 時間 | 共通シミュレーション時刻 |
+
+構成比は合計100%になるよう管理しますが、帰属意識や複数の宗教的伝統など、重複可能な属性は合計100%に制限しません。
+
+また、貨幣の会計計算には丸め誤差による不整合を防ぐための精度管理を設けます。
+
+---
+
+# DS-01　正式選択
+
+{@body const rules=[["01","共通基本属性","全主体に共通する基本データ構造を採用"],["02","永久ID体系","主体種別・世界・分岐を識別可能なID体系"],["03","名称履歴","改名・旧称・自称・他称・多言語名称を保存"],["04","主体状態","主体の種類に応じた状態遷移を管理"],["05","共通時間","年より細かい内部時間と事件の順序を管理"],["06","計算間隔","システムごとに適切な計算間隔を設定"],["07","暦制度","共通内部時間と文明固有の暦を分離"],["08","関係データ","関係の種類・期間・根拠・実効性を独立管理"],["09","関係の方向性","対称・非対称・多主体間の関係を許容"],["10","三層構造","法的状態・実際の状態・当事者の認識を分離"],["11","情報伝播","情報取得の遅延・情報源・信頼度・確認状況を管理"],["12","更新責任","各属性を更新する責任システムを明確化"],["13","変更要求","システム間の変更要求と検証を共通管理"],["14","数値規格","単位・精度・値域・構成比の共通規格を採用"],["15","データ検証","不正な値・参照切れ・二重計上を検出"],["16","拡張性","既存データを破壊せず新属性・新主体を追加可能にする"]]}
+{@body const [sel,setSel]=DIL.useState(rules.map(()=>true))}
+<card gap={3}>
+  <caption>PHASE 2 / DS-01</caption>
+  <title size="lg">共通データスキーマ</title>
+  {#each rules as r,i}
+    <checkbox checked={sel[i]} onChange={v=>setSel(old=>old.map((x,j)=>i===j?v:x))}>
+      **DS-01-{r[0]}　{r[1]}**
+
+      <text size="sm" color="secondary">{r[2]}</text>
+    </checkbox>
+    {#if i<rules.length-1}<divider/>{/if}
+  {/each}
+  <row align="center"><caption>採用予定</caption><spacer/><title size="xl">{sel.filter(Boolean).length} / 16</title></row>
+  <button block variant="outline" onClick={()=>setSel(rules.map(()=>true))}>すべて推奨仕様を選択</button>
+  <button block onClick={()=>GenUI.issueNewTurn("CIVITAS詳細データスキーマDS-01："+rules.map((r,i)=>r[1]+"="+(sel[i]?r[2]:"再検討")).join("、")+"。"+(sel.every(Boolean)?"全16項目を採用し、DS-02 地理・土地・資源・交通網の詳細データスキーマ設計に進みましょう。":"未採用項目を再検討しましょう。"))}>DS-01を確定する</button>
+</card>
+
+---
+
+今回の属性名、データ型、計算間隔、14分野への分類は私からの設計提案です。実装言語に合わせた最終的な型定義や性能検証はまだ行っていません。また、仕様書ファイルの作成およびGitHubへの保存も未実施です。
+
+今回、特に重要だと考えているのは、**世界で実際に起きていることと、世界の住民が知っていることを分離する設計**です。
+
+交通や通信が未発達な時代には、既に滅亡した帝国の皇帝に忠誠を誓い続ける遠方の属国が存在するかもしれません。逆に通信技術が発展した時代には、遠方の銀行破綻が瞬く間に世界的な金融危機を引き起こすかもしれません。
+
+技術の発展によって、文明が利用できる情報の範囲と速度そのものが変化する。これもCIVITASの歴史に大きな深みを与える要素になると思います。

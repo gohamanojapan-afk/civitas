@@ -1,0 +1,783 @@
+{@body const groups=[{name:"A 都市形成・都市圏",items:[["都市形成","人口・食糧余剰・交易・行政・宗教・産業による都市の自然形成"],["都市階層","集落・村・町・街・小都市・中都市・大都市・都市圏の可逆的発展"],["都市機能","人口規模と行政・商業・工業・学術・宗教などの都市機能を分離"],["都市収容能力","住宅・食糧・水・雇用・公共サービス・交通による動的収容能力"],["都市成長","出生・死亡・移住・雇用・住宅開発による都市成長"],["都市集積","企業・労働者・市場・知識の集積による生産性向上"],["都市過密","地価・住宅費・混雑・環境負荷による集積の不経済"],["都市圏形成","通勤・交易・物流・生活圏による行政境界を越えた都市圏形成"],["都市間競争","雇用・賃金・教育・文化・交通・生活費による都市間競争"],["首都機能","首都・最大都市・経済中心・宗教中心・学術中心の分離"],["都市縮小","人口流出・産業衰退・財政悪化による都市階層の降格"],["都市再生","既存設備・文化遺産・新産業・交通再建による都市復興"]]},{name:"B 産業・生産関数",items:[["産業分類","十二種類の基本産業と新産業の自然成立"],["生産階層","一次資源・基礎素材・加工製品・高度製品の四層生産構造"],["生産関数","労働・資本・土地・技術・中間投入財による生産"],["生産制約","必須投入財・設備・技能・資金による生産制約"],["生産設備","設備容量・稼働率・劣化・技術適合性の分離"],["技術導入","理論知識・実用技術・生産能力・社会普及の四層構造との接続"],["生産方式","複数生産方式・代替原材料・代替技術を許容"],["生産性","労働生産性・資本生産性・資源効率・全要素生産性を分離"],["規模の経済","固定費・専門化・設備共有による規模の経済"],["規模の不経済","管理負担・混雑・供給制約による規模の不経済"],["産業集積","関連産業・技能・物流・知識の地域集積"],["産業革命","持続的な複合技術革新と産業構造変化による産業革命"],["サービス産業","時間・設備・人員・利用者によるサービス供給能力"]]},{name:"C 企業・労働・投資",items:[["企業形成","需要・期待収益・技能・資金による企業の自然成立"],["企業形態","商家・家族企業・共同体・株式会社・国営企業などを許容"],["企業収益","売上・投入費・賃金・物流費・税・減価償却による収益計算"],["企業投資","期待収益・資金調達・需要予測・設備状態による投資"],["企業成長","内部留保・再投資・信用・市場拡大による企業成長"],["企業再編","企業合併・買収・分割・国有化・民営化を許容"],["企業破綻","資金不足・債務超過・生産停止・清算を分離"],["資産承継","企業破綻後の設備・技能・資産・知識の承継"],["労働市場","産業別・地域別の労働需要と供給の調整"],["賃金形成","生産性・労働需給・技能・交渉力・制度による賃金形成"],["技能形成","教育・実務経験・技能継承・技能喪失による労働能力変化"],["産業間移動","賃金・雇用・技能適合性・移動費用による産業間労働移動"],["失業","摩擦的・構造的・循環的失業と労働力不足を許容"],["階級変化","産業構造・所得・資産所有による社会階級構成の変化"]]},{name:"D 市場・交易・供給網",items:[["物質収支","原材料・製品・副産物・廃棄物・輸送中在庫の収支管理"],["供給網","多段階の産業間投入産出ネットワーク"],["在庫管理","原材料・仕掛品・製品・戦略備蓄の独立管理"],["需要分類","家庭・企業・政府・軍事・投資・外国需要を分離"],["市場形成","地域市場・広域市場・国際市場の自然形成"],["価格形成","需給・在庫・生産費・競争・期待による価格形成"],["需要代替","相対価格・所得・品質・技術による製品代替"],["比較優位","機会費用・資源・技能・技術による地域間分業"],["国際分業","地域間の産業特化と相互依存の自然形成"],["産業依存","品目・供給元・企業・輸送経路別の依存度"],["供給途絶","必須中間投入財の不足による産業間連鎖"],["供給網再編","代替供給・在庫放出・生産方式変更・国内生産による適応"],["経済制裁","制裁対象国・制裁実施国・第三国への経済的波及"],["経済統合","関税・市場統合・制度・物流費の変化による経済統合効果"]]},{name:"E 経済構造・文明の興亡",items:[["実質生産","名目生産額・実質生産額・物理的生産量を分離"],["付加価値","中間投入の二重計上を防止した付加価値集計"],["生活水準","所得・物価・住宅・公共サービス・栄養・余暇による生活水準"],["経済成長","労働・資本・技術・産業構造による経済成長"],["景気循環","需要・在庫・投資・雇用・信用の相互作用による内生的景気循環"],["国家分裂","国内供給網の国際化と関税・通貨・制度変更による経済変化"],["経済的自立","政治的独立と経済的自立性を分離"],["産業衰退","需要減少・技術陳腐化・資本流出・供給途絶による産業衰退"],["辺境経済","地方共同体・非国家主体・抵抗勢力の独立経済を許容"],["産業復興","残存設備・技能・資金・需要・供給網による産業復興"],["文明中心移動","都市・産業・金融・学術中心地の移動と後発地域の逆転"]]},{name:"F 計算・接続・検証",items:[["時間刻み","生産・市場・投資・雇用・都市形成の個別更新間隔"],["更新責任","実体経済・人口・土地・金融・物流の更新責任分離"],["係数管理","生産・価格・集積・投資・労働関連の暫定係数管理"],["モデル接続","食糧・人口・金融・政治・外交・技術・環境との接続"],["歴史保存","都市・企業・産業・経済危機・産業革命の永久保存"],["検証条件","物質収支・労働収支・産業発展・供給途絶・経済復興の検証"]]}]}
+{@body const rules=groups.flatMap(g=>g.items)}
+{@body const [selected,setSelected]=DIL.useState(rules.map(r=>r[0]))}
+{@body const [pop,setPop]=DIL.useState(50)}
+{@body const [infra,setInfra]=DIL.useState(60)}
+{@body const [tech,setTech]=DIL.useState(100)}
+{@body const [material,setMaterial]=DIL.useState(100)}
+{@body const [energy,setEnergy]=DIL.useState(100)}
+{@body const [labor,setLabor]=DIL.useState(100)}
+{@body const [trade,setTrade]=DIL.useState(100)}
+{@body const [tariff,setTariff]=DIL.useState(0)}
+{@body const [currency,setCurrency]=DIL.useState(0)}
+{@body const agglomeration=100*(1+.15*Math.log(1+pop/10))}
+{@body const congestion=100/(1+.25*Math.pow(pop/Math.max(1,infra),2))}
+{@body const output=tech*Math.min(material,energy,labor)/100}
+# CIVITAS SM-05 都市・産業・実体経済の数理モデル
+
+SM-04の全55項目を正式採用します。
+
+今回のSM-05は、CIVITASの文明発展を大きく左右するモデルです。単純に人口が増えると都市が大きくなるのではなく、産業、交易、雇用、資本、技術が相互作用することで都市が成長する仕組みを構築します。
+
+特に重要なのは、**政治的に強大な国家と、経済的に強大な文明が必ずしも一致しない**という点です。
+
+小さな都市国家が世界経済の中心になることも、広大な帝国が産業基盤を失って貧困化することも可能にします。
+
+<box border radius="lg" padding={3} gap={2}>
+  <caption>PHASE 3 数理シミュレーションモデル設計</caption>
+  <row><title size="2xl">4 / 18 完了</title><spacer/><text color="secondary">22.2%</text></row>
+  <box height="6px" background="surface-tertiary" radius="full"><box height="100%" width="22.2%" background="#729bc9" radius="full"/></box>
+  {#each ["SM-01 共通数理原則","SM-02 地理・土地・資源・交通","SM-03 人口動態・移住・民族形成","SM-04 食糧・農業・生存基盤"] as n}
+    <row><icon name="check-circle" color="success"/><text size="sm">{n}</text></row>
+  {/each}
+  <row><icon name="circle-dot" color="#729bc9"/>**SM-05 都市・産業・実体経済**</row>
+  <row><icon name="circle" color="secondary"/><text color="secondary">SM-06 貨幣・金融・財政</text></row>
+</box>
+
+## 基本構造：都市と産業の共進化
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 310" width="100%">
+    <defs><marker id="sm5a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#729bc9"/></marker></defs>
+    {#each [{x:170,y:25,n:"農業余剰"},{x:260,y:95,n:"非農業人口"},{x:260,y:210,n:"都市・市場形成"},{x:170,y:285,n:"産業・企業発展"},{x:80,y:210,n:"資本・技能蓄積"},{x:80,y:95,n:"技術革新"}] as p}
+      <rect x={p.x-70} y={p.y-18} width="140" height="36" rx="6" fill="#729bc9" fillOpacity=".13" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} fontSize="12" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <g stroke="#729bc9" strokeWidth="1.6" fill="none" markerEnd="url(#sm5a)">
+      <path d="M215 44 L245 75"/><path d="M260 115 V189"/><path d="M240 230 L200 265"/><path d="M140 265 L100 230"/><path d="M80 190 V115"/><path d="M95 75 L130 44"/>
+    </g>
+    <text x="170" y="143" fontSize="15" fontWeight="bold" textAnchor="middle" fill="currentColor">文明の成長</text>
+    <text x="170" y="164" fontSize="11" textAnchor="middle" fill="currentColor">資源・環境・制度による制約</text>
+  </svg>
+</box>
+
+この正のフィードバックに加えて、過密、資源不足、産業衰退、金融危機、戦争などによる負のフィードバックを導入します。
+
+---
+
+# SM-05-A 都市形成・都市圏
+
+## 1. 都市の自然形成
+
+都市の成立可能性を八種類の要因から評価します。
+
+| 評価軸 | 暫定比重 |
+|---|---:|
+| 食糧供給能力 | 20% |
+| 人口集積 | 15% |
+| 交通・交易 | 15% |
+| 雇用・産業 | 15% |
+| 水資源・居住適性 | 10% |
+| 行政・治安 | 10% |
+| 宗教・文化 | 5% |
+| 学術・技術 | 10% |
+
+都市形成の評価値を \(U\) とすると、成立ハザードは以下のように表現できます。
+
+\[
+\lambda_{\mathrm{city}}=
+\lambda_0\sigma(k(U-\theta))
+\]
+
+ただし、居住人口や生存基盤などの必須条件を満たす必要があります。
+
+原初六文明以外の都市数には固定上限を設けません。
+
+## 2. 都市階層
+
+人口による暫定的な都市分類を設定します。
+
+| 都市階層 | 人口の初期基準 |
+|---|---:|
+| 集落 | 100人未満 |
+| 村 | 100～999人 |
+| 町 | 1,000～4,999人 |
+| 街 | 5,000～19,999人 |
+| 小都市 | 2万～9万9,999人 |
+| 中都市 | 10万～49万9,999人 |
+| 大都市 | 50万人以上 |
+
+都市圏は人口閾値ではなく、複数都市の経済的・交通的結合によって判定します。
+
+昇格と降格には持続期間を設定し、一時的な人口変動で都市階層が頻繁に変化しないようにします。
+
+## 3. 都市機能の独立評価
+
+都市には人口規模とは独立した十種類の機能を設定します。
+
+<box border radius="lg" padding={3}>
+  <title>都市機能プロファイル</title>
+  <caption>仮想的な三都市の比較</caption>
+  <svg viewBox="0 0 340 300" width="100%">
+    {#each [.25,.5,.75,1] as s}
+      <polygon points={Array.from({length:10},(_,i)=>`${170+94*s*Math.sin(i*Math.PI/5)},${150-94*s*Math.cos(i*Math.PI/5)}`).join(" ")} fill="none" stroke="currentColor" strokeOpacity=".15"/>
+    {/each}
+    {#each ["行政","商業","工業","金融","物流","学術","宗教","文化","軍事","観光"] as n,i}
+      <line x1="170" y1="150" x2={170+94*Math.sin(i*Math.PI/5)} y2={150-94*Math.cos(i*Math.PI/5)} stroke="currentColor" strokeOpacity=".12"/>
+      <text x={170+123*Math.sin(i*Math.PI/5)} y={154-123*Math.cos(i*Math.PI/5)} fontSize="11" textAnchor="middle" fill="currentColor">{n}</text>
+    {/each}
+    {#each [{v:[95,65,50,60,60,50,65,75,90,40],c:"#729bc9"},{v:[30,95,70,95,95,55,20,60,25,70],c:"#6fa68e"},{v:[35,40,20,25,40,95,95,90,15,80],c:"#b99a54"}] as p}
+      <polygon points={p.v.map((v,i)=>`${170+94*v/100*Math.sin(i*Math.PI/5)},${150-94*v/100*Math.cos(i*Math.PI/5)}`).join(" ")} fill={p.c} fillOpacity=".09" stroke={p.c} strokeWidth="2"/>
+    {/each}
+  </svg>
+  <row wrap="wrap" gap={3}>
+    {#each [{n:"帝国首都",c:"#729bc9"},{n:"商業港湾都市",c:"#6fa68e"},{n:"学術・宗教都市",c:"#b99a54"}] as p}
+      <row gap={1}><box size="10px" background={p.c}/><caption>{p.n}</caption></row>
+    {/each}
+  </row>
+</box>
+
+人口10万人の学術都市が、人口100万人の帝国首都よりも世界的な学術的影響力を持つことを許容します。
+
+## 4. 都市収容能力
+
+都市の収容能力は単純な土地面積では決定しません。
+
+\[
+K_{\mathrm{physical}}=\min(K_F,K_H,K_W)
+\]
+
+食糧、住宅、水資源による物理的収容能力に加えて、雇用、交通、医療、教育、治安などによる社会経済的収容能力を評価します。
+
+収容能力を超過した場合でも人口を強制削減せず、住宅価格、栄養状態、生活環境、移住圧力を変化させます。
+
+## 5. 都市人口の成長
+
+\[
+\Delta P=B-D+M_{\mathrm{in}}-M_{\mathrm{out}}
+\]
+
+人口そのものの更新はSM-03が担当します。
+
+都市モデルは雇用、住宅、賃金、公共サービスなどの移住誘因を提供します。
+
+## 6～7. 集積の経済と集積の不経済
+
+都市には、人口や企業が集中することで生産性が向上する効果があります。
+
+\[
+A_{\mathrm{agg}}=1+\alpha\ln(1+P/P_0)
+\]
+
+一方、交通や住宅などの整備が追いつかない場合、過密による損失が発生します。
+
+\[
+A_{\mathrm{cong}}=
+\frac{1}{1+\beta(P/K)^2}
+\]
+
+<card gap={3}>
+  <title>都市集積シミュレーター</title>
+  <row><label>都市人口</label><spacer/>{pop}万人</row>
+  <slider min={1} max={200} value={pop} onChange={setPop}/>
+  <row><label>インフラ収容能力</label><spacer/>{infra}万人相当</row>
+  <slider min={10} max={200} value={infra} onChange={setInfra}/>
+  <svg viewBox="0 0 340 215" width="100%">
+    {#each [0,50,100,150] as y}
+      <line x1="35" x2="325" y1={180-y*.95} y2={180-y*.95} stroke="currentColor" strokeOpacity=".12"/>
+      <text x="29" y={184-y*.95} fontSize="10" textAnchor="end" fill="currentColor">{y}</text>
+    {/each}
+    <path d={"M"+Array.from({length:101},(_,i)=>`${35+i*2.9},${180-.95*100*(1+.15*Math.log(1+i*2/10))}`).join(" L")} stroke="#6fa68e" strokeWidth="2" fill="none"/>
+    <path d={"M"+Array.from({length:101},(_,i)=>`${35+i*2.9},${180-.95*100*(1+.15*Math.log(1+i*2/10))/(1+.25*Math.pow(i*2/infra,2))}`).join(" L")} stroke="#729bc9" strokeWidth="2.5" fill="none"/>
+    <line x1={35+pop*1.45} x2={35+pop*1.45} y1="15" y2="180" stroke="currentColor" strokeDasharray="4 4" strokeOpacity=".6"/>
+    <circle cx={35+pop*1.45} cy={180-.95*agglomeration*congestion/100} r="4" fill="#729bc9"/>
+    {#each [0,50,100,150,200] as x}<text x={35+x*1.45} y="200" fontSize="10" textAnchor="middle" fill="currentColor">{x}万</text>{/each}
+  </svg>
+  <row wrap="wrap" gap={3}>
+    <row gap={1}><box size="10px" background="#6fa68e"/><caption>集積効果のみ</caption></row>
+    <row gap={1}><box size="10px" background="#729bc9"/><caption>過密を考慮した生産性</caption></row>
+  </row>
+  <grid columns={2}>
+    <grid-item><caption>集積による生産性指数</caption><title size="xl">{agglomeration.toFixed(1)}</title></grid-item>
+    <grid-item><caption>過密補正後の生産性指数</caption><title size="xl">{(agglomeration*congestion/100).toFixed(1)}</title></grid-item>
+  </grid>
+  <caption>説明用の暫定関数です。インフラ投資によって都市の適正規模が変化します。</caption>
+</card>
+
+これによって、巨大都市への一極集中と地方都市への分散の双方が自然に発生します。
+
+## 8. 都市圏の形成
+
+都市間の結合度を、人口移動、通勤、交易、交通時間、生活圏の共有から評価します。
+
+\[
+M_{ij}=\sum_k w_kX_{ij,k}
+\]
+
+結合度が持続的に高い都市群は、同じ都市圏を形成します。
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 240" width="100%">
+    <ellipse cx="170" cy="120" rx="143" ry="99" fill="#729bc9" fillOpacity=".07" stroke="#729bc9" strokeDasharray="6 4"/>
+    <path d="M190 0 L155 65 L205 120 L165 180 L190 240" stroke="#b99a54" strokeWidth="2" strokeDasharray="5 4" fill="none"/>
+    {#each [{x:70,y:65},{x:80,y:175},{x:260,y:55},{x:265,y:175}] as p}
+      <line x1="170" y1="120" x2={p.x} y2={p.y} stroke="#729bc9" strokeWidth="5" strokeOpacity=".4"/>
+      <circle cx={p.x} cy={p.y} r="23" fill="#6fa68e" fillOpacity=".3" stroke="#6fa68e"/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">都市</text>
+    {/each}
+    <circle cx="170" cy="120" r="36" fill="#729bc9" fillOpacity=".4" stroke="#729bc9"/>
+    <text x="170" y="124" fontSize="13" textAnchor="middle" fill="currentColor">中心都市</text>
+    <text x="45" y="18" fontSize="11" fill="currentColor">国家A</text>
+    <text x="290" y="18" fontSize="11" fill="currentColor">国家B</text>
+  </svg>
+  <caption>青色破線：経済的都市圏。黄土色破線：国境。都市圏は国境を越えて成立できます。</caption>
+</box>
+
+以前の仕様で採用した、都市圏内の地方領主・知事・都市代表による人口加重評議会も維持します。ただし、越境都市圏に共通の行政機関が成立するには別途政治的合意が必要です。
+
+## 9～12. 都市間競争・首都・都市再生
+
+都市の魅力を次のように評価します。
+
+\[
+U_i=w_JJ_i+w_WW_i+w_SS_i+
+w_CC_i-w_HH_i-w_RR_i
+\]
+
+雇用、実質賃金、公共サービス、文化的魅力、住宅費、危険性などによって都市間競争が発生します。
+
+首都は必ずしも最大都市ではありません。また、首都移転によって旧首都が経済中心地として存続する場合もあります。
+
+衰退した都市には建物、道路、技能、文化財、歴史的知名度が残ります。これらを利用した産業復興や観光都市化を許容します。
+
+---
+
+# SM-05-B 産業・生産関数
+
+## 13. 基本産業分類
+
+DS-08の十二産業構造を数理モデルに接続します。具体的な集計分類案は以下のとおりです。
+
+| 産業 | 主な生産物・機能 |
+|---|---|
+| 農林水産 | 食糧・木材 |
+| 鉱業 | 鉱石・鉱物 |
+| エネルギー | 燃料・電力 |
+| 基礎素材 | 金属・化学素材 |
+| 製造業 | 工具・機械・消費財 |
+| 建設業 | 建物・インフラ |
+| 商業 | 商品流通 |
+| 運輸・物流 | 貨物・旅客輸送 |
+| 金融・保険 | 決済・信用・リスク移転 |
+| 情報・学術 | 情報・研究・教育 |
+| 医療・公共サービス | 医療・行政・公共財 |
+| 文化・観光・生活サービス | 娯楽・宿泊・文化活動 |
+
+個別産業や製品には独立したIDを与え、新しい産業の自然成立を許容します。
+
+## 14. 四層生産構造
+
+<box border radius="lg" padding={3} gap={2}>
+  {#each [{n:"第1層 一次資源",s:"鉄鉱石・木材・石炭・原油",c:"#6fa68e"},{n:"第2層 基礎素材",s:"鉄鋼・ガラス・化学素材",c:"#b99a54"},{n:"第3層 加工製品",s:"工具・部品・機械",c:"#729bc9"},{n:"第4層 高度製品",s:"精密機器・医療機器・電子機器",c:"#9a96b3"}] as p,i}
+    <box border={{size:1,color:p.c}} background="surface" radius="md" padding={3}>
+      **{p.n}**
+      <caption>{p.s}</caption>
+    </box>
+    {#if i<3}<row justify="center"><icon name="arrow-down" color="secondary"/></row>{/if}
+  {/each}
+  <caption>実際の供給網は分岐・合流・循環を含みます。四層は基本分類であり、加工工程数の上限ではありません。</caption>
+</box>
+
+高度製品を生産するには、技術を保有するだけでなく、必要な素材、部品、設備、技能が必要です。
+
+## 15～16. 生産関数とボトルネック
+
+潜在生産能力にはコブ＝ダグラス型の生産関数を候補とします。
+
+\[
+Q_{\mathrm{pot}}=A K^\alpha L^\beta
+\]
+
+実際の生産量は必要投入財によって制約されます。
+
+\[
+Q=\min\left(
+Q_{\mathrm{pot}},K_{\mathrm{facility}},
+\frac{X_1}{a_1},\ldots,\frac{X_n}{a_n}
+\right)
+\]
+
+<card gap={3}>
+  <title>産業生産シミュレーター</title>
+  <caption>必須投入財によるボトルネックの簡易モデル</caption>
+  <row><label>潜在生産能力</label><spacer/>{tech}</row>
+  <slider min={50} max={300} step={10} value={tech} onChange={setTech}/>
+  <row><label>原材料充足率</label><spacer/>{material}%</row>
+  <slider min={0} max={100} value={material} onChange={setMaterial}/>
+  <row><label>エネルギー充足率</label><spacer/>{energy}%</row>
+  <slider min={0} max={100} value={energy} onChange={setEnergy}/>
+  <row><label>労働力充足率</label><spacer/>{labor}%</row>
+  <slider min={0} max={100} value={labor} onChange={setLabor}/>
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>実際の生産量</caption><title size="2xl">{output.toFixed(1)}</title></grid-item>
+    <grid-item><caption>潜在能力の稼働率</caption><title size="2xl">{Math.min(material,energy,labor)}%</title></grid-item>
+  </grid>
+  <box height="14px" background="surface-tertiary" radius="sm"><box height="100%" width={`${Math.min(material,energy,labor)}%`} background="#729bc9" radius="sm"/></box>
+  <caption>制約要因：{[{n:"原材料",v:material},{n:"エネルギー",v:energy},{n:"労働力",v:labor}].filter(x=>x.v===Math.min(material,energy,labor)&&x.v<100).map(x=>x.n).join("・")||"なし"}</caption>
+</card>
+
+技術力が高くても、原材料が供給されなければ工場が停止する構造です。
+
+## 17～19. 生産設備・技術導入・代替生産
+
+設備の実効生産能力は、
+
+\[
+K_{\mathrm{eff}}=K_{\mathrm{design}}CUF
+\]
+
+設計容量、設備状態、稼働率、技術適合性によって決定します。
+
+科学技術の四層構造も維持します。
+
+| 技術の状態 | 意味 |
+|---|---|
+| 理論知識 | 原理を理解している |
+| 実用技術 | 製造方法を理解している |
+| 生産能力 | 実際に製造できる |
+| 社会普及 | 社会で広く利用されている |
+
+輸入によって高度な製品が普及していても、国内にその製品の生産能力が存在するとは限りません。
+
+また、同じ製品に複数の生産方式を許容し、原材料不足や価格変化によって代替技術へ移行できるようにします。
+
+## 20～23. 生産性・規模効果・産業集積
+
+労働生産性と資本生産性を独立評価します。
+
+\[
+LP=\frac{Q}{L},\qquad KP=\frac{Q}{K}
+\]
+
+企業の平均生産費は、固定費の分散によって低下しますが、一定規模を超えると管理負担などが増加する場合があります。
+
+<box border radius="lg" padding={3}>
+  <title>企業規模と平均生産費</title>
+  <svg viewBox="0 0 340 195" width="100%">
+    <path d="M35 12 V160 H325" stroke="currentColor" strokeOpacity=".4" fill="none"/>
+    <path d={"M"+Array.from({length:100},(_,i)=>{const x=1+i*.1;return `${35+i*2.9},${160-25*(1+2.8/x+.04*x*x)}`}).join(" L")} stroke="#729bc9" strokeWidth="2.5" fill="none"/>
+    <line x1="120" x2="120" y1="45" y2="160" stroke="#6fa68e" strokeDasharray="4 4"/>
+    <text x="82" y="25" fontSize="11" fill="currentColor" textAnchor="middle">規模の経済</text>
+    <text x="252" y="25" fontSize="11" fill="currentColor" textAnchor="middle">規模の不経済</text>
+    <text x="180" y="184" fontSize="11" textAnchor="middle" fill="currentColor">企業規模</text>
+    <text x="15" y="90" fontSize="10" transform="rotate(-90 15 90)" textAnchor="middle" fill="currentColor">平均生産費</text>
+  </svg>
+  <caption>概念図。最適規模は技術・交通・組織能力によって変化します。</caption>
+</box>
+
+関連企業、部品供給企業、技能労働者、大学などが集積する地域では、産業クラスターが自然形成されます。
+
+## 24. 産業革命
+
+産業革命は、単一の技術発明によって自動発生させません。
+
+労働生産性、製造能力、エネルギー利用、技術普及、産業構造の持続的変化によって判定します。
+
+複数回の産業革命を許容し、現実の歴史と同じ順序で発生する必要はありません。
+
+## 25. サービス産業
+
+サービスは工業製品と異なり、原則として未利用のサービス提供時間を翌年に備蓄できません。
+
+医療、宿泊、教育、輸送などは、人員、設備、時間、需要によって供給量を決定します。
+
+---
+
+# SM-05-C 企業・労働・投資
+
+## 26～27. 企業の自然成立
+
+企業は市場需要、期待収益、起業資金、技能、制度などの条件に応じて成立します。
+
+\[
+\lambda_{\mathrm{firm}}=
+\lambda_0\sigma(kU_{\mathrm{business}})
+\]
+
+商家、家族企業、共同体、宗教組織の事業、株式会社、国営企業などが時代や制度に応じて自然に成立します。
+
+企業数に固定上限は設けません。
+
+## 28～30. 企業収益・投資・成長
+
+企業の営業利益を以下のように計算します。
+
+\[
+\Pi=R-C_{\mathrm{material}}-W-C_{\mathrm{other}}-\delta K
+\]
+
+投資は将来の需要、期待利益、資金調達能力、設備更新需要によって変化します。
+
+\[
+K_{t+1}=K_t+I_t-D_t
+\]
+
+設備投資には建設期間を設け、資金を支出した瞬間に生産設備が完成することはありません。
+
+## 31～33. 企業再編・破綻・資産承継
+
+企業が破綻しても、生産設備や技術が自動的に消滅することはありません。
+
+<box border radius="lg" padding={3}>
+  <svg viewBox="0 0 340 205" width="100%">
+    <rect x="105" y="10" width="130" height="38" rx="6" fill="#b87972" fillOpacity=".15" stroke="#b87972"/>
+    <text x="170" y="34" fontSize="13" textAnchor="middle" fill="currentColor">企業破綻</text>
+    {#each [{x:60,n:"設備・土地"},{x:170,n:"労働者・技能"},{x:280,n:"技術・知識"}] as p}
+      <path d={`M170 48 V65 H${p.x} V80`} fill="none" stroke="currentColor" strokeOpacity=".4"/>
+      <rect x={p.x-51} y="80" width="102" height="38" rx="5" fill="#729bc9" fillOpacity=".12" stroke="#729bc9"/>
+      <text x={p.x} y="103" textAnchor="middle" fontSize="11" fill="currentColor">{p.n}</text>
+      <path d={`M${p.x} 118 V140 H170 V155`} fill="none" stroke="currentColor" strokeOpacity=".4"/>
+    {/each}
+    <rect x="95" y="155" width="150" height="38" rx="6" fill="#6fa68e" fillOpacity=".15" stroke="#6fa68e"/>
+    <text x="170" y="179" fontSize="12" textAnchor="middle" fill="currentColor">新企業・産業再生</text>
+  </svg>
+</box>
+
+設備売却、企業買収、国有化、労働者の転職、技術移転などを許容します。
+
+ただし、長期間放置された設備は劣化し、技能も世代交代によって失われます。
+
+## 34～39. 労働市場・技能・階級
+
+労働力はSM-03の人口集団から供給します。
+
+\[
+\sum_j L_{g,j}\leq L_{g,\mathrm{available}}
+\]
+
+同一人口集団の労働力を複数産業で重複使用することは禁止します。
+
+賃金は労働需給、生産性、技能、交渉力、最低賃金などによって変化します。
+
+技能は教育と実務経験によって蓄積し、不使用によって低下します。
+
+産業構造の変化によって農民、職人、労働者、商人、資本家、知識人などの階級構成も変化します。
+
+<box border radius="lg" padding={3}>
+  <title>仮想的な産業構造の長期変化</title>
+  {#each [{n:"紀元100年",v:[85,5,7,3]},{n:"紀元400年",v:[65,15,15,5]},{n:"紀元800年",v:[30,40,20,10]},{n:"紀元1200年",v:[8,32,40,20]},{n:"紀元1400年・文明衰退",v:[45,20,25,10]}] as p}
+    <text size="sm">{p.n}</text>
+    <row gap={0} height="27px" radius="sm" clip={true}>
+      {#each p.v as v,i}<box width={`${v}%`} background={["#6fa68e","#729bc9","#b99a54","#9a96b3"][i]} align="center" justify="center">{#if v>=8}<text size="xs" color="#ffffff">{v}%</text>{/if}</box>{/each}
+    </row>
+  {/each}
+  <row wrap="wrap" gap={3}>
+    {#each [{n:"農業",c:"#6fa68e"},{n:"工業",c:"#729bc9"},{n:"商業・サービス",c:"#b99a54"},{n:"学術・その他",c:"#9a96b3"}] as p}<row gap={1}><box size="10px" background={p.c}/><caption>{p.n}</caption></row>{/each}
+  </row>
+  <caption>説明用の就業構成。文明発展は不可逆的なものではありません。</caption>
+</box>
+
+農業の機械化によって失業した農民が、必ず工業労働者になるとは限りません。技能不適合や雇用不足による構造的失業も発生します。
+
+---
+
+# SM-05-D 市場・交易・供給網
+
+## 40～42. 物質収支と投入産出構造
+
+産業ごとの生産活動を投入産出行列によって接続します。
+
+\[
+\mathbf{x}=A\mathbf{x}+\mathbf{d}
+\]
+
+ここで \(A\) は産業間の投入係数、\(\mathbf{x}\) は総生産量、\(\mathbf{d}\) は最終需要です。
+
+実際の計算では、設備容量、在庫、輸送能力、資金制約を加えます。
+
+<box border radius="lg" padding={3}>
+  <title>産業間サプライチェーン</title>
+  <svg viewBox="0 0 340 250" width="100%">
+    <defs><marker id="sm5b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L5 3 L0 6" fill="#729bc9"/></marker></defs>
+    <g stroke="#729bc9" strokeWidth="1.5" fill="none" markerEnd="url(#sm5b)">
+      <path d="M60 43 V70 L95 92"/><path d="M170 43 V65 L110 92"/><path d="M170 43 V65 L240 92"/><path d="M280 43 V70 L245 92"/><path d="M100 125 V150 L170 170"/><path d="M240 125 V150 L170 170"/><path d="M170 203 V220"/>
+    </g>
+    {#each [{x:60,y:25,n:"鉄鉱石"},{x:170,y:25,n:"エネルギー"},{x:280,y:25,n:"鉱物資源"},{x:100,y:110,n:"鉄鋼"},{x:240,y:110,n:"電子部品"},{x:170,y:187,n:"機械製品"},{x:170,y:235,n:"最終市場"}] as p}
+      <rect x={p.x-48} y={p.y-15} width="96" height="30" rx="4" fill="#729bc9" fillOpacity=".13" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+  </svg>
+</box>
+
+供給網の途中にある一つの重要産業が停止すると、複数の下流産業が影響を受けます。
+
+## 43～46. 需要・市場・価格
+
+需要を家庭消費、企業の中間投入、政府、軍事、設備投資、外国需要に分離します。
+
+市場価格は、供給量と有効需要の不均衡によって変化します。
+
+\[
+\frac{d\ln p}{dt}
+=\alpha\frac{D-S}{D+S+\epsilon}
++\beta Z_{\mathrm{inventory}}
++\gamma Z_{\mathrm{cost}}
+\]
+
+在庫が存在しても購買力が不足していれば、商品は売れません。
+
+また、価格上昇によって代替品への需要移動が発生します。
+
+## 47～48. 比較優位と国際分業
+
+地域間交易は絶対的な生産能力だけではなく、機会費用の差によって成立します。
+
+例えば、A国が農業と工業の双方でB国より高い生産性を持っていても、A国が工業に特化し、B国が農業に特化することで双方が利益を得る場合があります。
+
+<LearningViz type_id="INTERNATIONAL_TRADE_WORLD_PRICE" initial_values={{"world_price":40}}/>
+
+ただしCIVITASでは、輸送費、関税、政治的リスク、供給安全保障、雇用維持政策も加味します。
+
+経済合理性だけで完全な国際分業が成立するとは限りません。
+
+## 49. 産業依存度
+
+産業依存を六種類の指標から評価します。
+
+| 指標 | 内容 |
+|---|---|
+| 輸入依存度 | 外国産原材料への依存 |
+| 供給元集中度 | 特定国家・企業への依存 |
+| 技術依存度 | 外国技術・技能への依存 |
+| 物流依存度 | 特定交通網への依存 |
+| 需要依存度 | 特定顧客・輸出市場への依存 |
+| 金融依存度 | 外部資金・信用への依存 |
+
+これらを軍事力や領土面積とは独立した経済安全保障指標として使用します。
+
+## 50～51. 供給途絶と供給網再編
+
+供給網が途絶した場合、企業は在庫放出、代替調達、代替製品、生産方式変更、設備投資などによって対応します。
+
+代替調達には時間と費用が必要です。
+
+その間に企業が破綻したり、労働者が他地域へ移住したりする可能性があります。
+
+## 52～53. 経済制裁・経済統合
+
+関税は輸入価格を上昇させ、国内生産と輸入量、消費者の購買力を変化させます。
+
+<LearningViz type_id="TARIFF" initial_values={{"tariff":1}}/>
+
+経済制裁では、対象国だけでなく制裁実施国の企業や消費者、第三国への影響も計算します。
+
+自由貿易、関税同盟、共同市場、通貨同盟、財政同盟は独立した統合段階として扱います。
+
+---
+
+# SM-05-E 経済構造・文明の興亡
+
+## 54～55. GDPと実体経済
+
+総生産額と付加価値を分離します。
+
+例えば、鉄鉱石を採掘して鉄鋼を製造し、最終的に機械を生産した場合、すべての売上を単純加算すると中間投入が二重計上されます。
+
+| 生産段階 | 売上 | 中間投入 | 付加価値 |
+|---|---:|---:|---:|
+| 鉱業 | 100 | 0 | 100 |
+| 鉄鋼業 | 250 | 100 | 150 |
+| 機械産業 | 600 | 250 | 350 |
+| 合計 | 950 | 350 | **600** |
+
+\[
+GDP=\sum_i VA_i
+\]
+
+名目GDP、実質GDP、一人当たりGDP、物理的生産能力を独立管理します。
+
+## 56. 生活水準
+
+生活水準はGDPだけでは評価しません。
+
+実質可処分所得、栄養状態、住宅、医療、教育、公共サービス、余暇、安全性などを評価します。
+
+平均生活水準と階級別・地域別生活水準も分離します。
+
+## 57～58. 経済成長と内生的景気循環
+
+CIVITASでは、好況・不況を単なるランダムイベントとして発生させない設計とします。
+
+<box border radius="lg" padding={3}>
+  <title>内生的な景気循環</title>
+  <Chart content={{"chartType":"line","xKey":"t","series":[{"dataKey":"g","label":"実質生産指数"},{"dataKey":"trend","label":"長期成長傾向"}],"data":[{"t":"0","g":100,"trend":100},{"t":"5","g":120,"trend":108},{"t":"10","g":145,"trend":116},{"t":"15","g":125,"trend":124},{"t":"20","g":105,"trend":132},{"t":"25","g":118,"trend":140},{"t":"30","g":150,"trend":148},{"t":"35","g":182,"trend":156},{"t":"40","g":170,"trend":164},{"t":"45","g":135,"trend":172},{"t":"50","g":165,"trend":180}]}}/>
+  <caption>説明用の仮想推移。周期や振幅を固定するものではありません。</caption>
+</box>
+
+好況によって企業が設備投資を増加させる一方、供給過剰や在庫増加によって収益が低下し、投資削減、失業、消費減少が発生します。
+
+この循環に次のSM-06で設計する信用創造、金利、資産価格、債務を接続します。
+
+## 59～60. 国家分裂と経済的自立性
+
+これはCIVITASで以前から重視してきた仕様です。
+
+国家が分裂して政治的独立を達成しても、経済的独立を達成したとは限りません。
+
+<card gap={3}>
+  <title>国家分裂後の産業シミュレーター</title>
+  <caption>旧国内から調達していた原材料の比率を60%と仮定</caption>
+  <row><label>旧国内交易の維持率</label><spacer/>{trade}%</row>
+  <slider min={0} max={100} value={trade} onChange={setTrade}/>
+  <row><label>新たな輸入関税</label><spacer/>{tariff}%</row>
+  <slider min={0} max={50} value={tariff} onChange={setTariff}/>
+  <row><label>自国通貨の対輸入元下落率</label><spacer/>{currency}%</row>
+  <slider min={0} max={50} value={currency} onChange={setCurrency}/>
+  <divider/>
+  <grid columns={2}>
+    <grid-item><caption>原材料供給充足率</caption><title size="2xl">{(40+.6*trade).toFixed(0)}%</title></grid-item>
+    <grid-item><caption>輸入品の価格上昇率</caption><title size="2xl">{((1+tariff/100)/(1-currency/100)*100-100).toFixed(1)}%</title></grid-item>
+    <grid-item><caption>原材料制約下の生産指数</caption><title size="xl">{(40+.6*trade).toFixed(0)}</title></grid-item>
+    <grid-item><caption>輸入品価格指数</caption><title size="xl">{((1+tariff/100)/(1-currency/100)*100).toFixed(1)}</title></grid-item>
+  </grid>
+  <caption>代替調達・在庫・為替転嫁率・需要変化を省略した短期的な説明用モデルです。</caption>
+  <button variant="outline" size="sm" onClick={()=>{setTrade(100);setTariff(0);setCurrency(0)}}>分裂前の条件に戻す</button>
+</card>
+
+独立後に産業基盤が崩壊すれば、失業、税収減少、通貨下落、人口流出、インフラ劣化が発生します。
+
+一方、新たな交易協定、産業転換、資源開発などによって、独立前より豊かな国家になる可能性も残します。
+
+## 61～63. 産業衰退・辺境経済・復興
+
+国家の統治能力が低下しても、地域の経済活動がすべて停止するわけではありません。
+
+地方共同体、宗教組織、商業共同体、自治政府、抵抗勢力などが独自の生産、交易、徴税を行えます。
+
+放棄された工場や住宅、農地、交通網を利用して、新たな経済圏が成立することも可能です。
+
+## 64. 文明中心地の移動
+
+例えば、次のような歴史が自然発生することを目指します。
+
+<box border radius="lg" padding={3} gap={2}>
+  <title>仮想歴史：世界経済の中心地の移動</title>
+  <caption>三文明の世界実質生産シェアの説明例</caption>
+  <Chart content={{"chartType":"line","xKey":"year","series":[{"dataKey":"a","label":"サクラ文明","valueSuffix":"%"},{"dataKey":"b","label":"ポルト文明","valueSuffix":"%"},{"dataKey":"c","label":"新興文明","valueSuffix":"%"}],"data":[{"year":"100","a":55,"b":20,"c":2},{"year":"300","a":60,"b":22,"c":4},{"year":"500","a":48,"b":32,"c":7},{"year":"700","a":30,"b":45,"c":12},{"year":"900","a":18,"b":48,"c":20},{"year":"1100","a":15,"b":35,"c":35},{"year":"1300","a":12,"b":25,"c":48},{"year":"1500","a":28,"b":20,"c":38}]}}/>
+  <caption>その他文明のシェアは省略。実際のシミュレーション結果ではありません。</caption>
+</box>
+
+サクラ文明が政治的・宗教的権威を維持している一方、ポルト文明が商業と金融の中心となり、後発文明が工業生産力で両者を上回るような歴史です。
+
+原初六文明が永久に経済的優位性を保持することはありません。
+
+---
+
+# SM-05-F 計算・接続・検証
+
+## 65. 時間刻み
+
+| 処理対象 | 基本更新間隔 |
+|---|---|
+| 生産・消費・在庫 | 月間 |
+| 市場価格 | 月間・適応型 |
+| 物流 | 月間・適応型 |
+| 雇用・賃金 | 四半期 |
+| 企業投資 | 四半期 |
+| 企業成立・再編 | 四半期・年間 |
+| 設備劣化 | 四半期・年間 |
+| 都市機能 | 年間 |
+| 都市圏形成 | 年間 |
+| 産業革命判定 | 年間・持続判定 |
+
+## 66. 更新責任
+
+実体経済モデルが生産・消費・在庫を管理し、人口モデルが人口・労働供給、金融モデルが資金・信用・決済、地理モデルが土地・資源、物流モデルが輸送容量を管理します。
+
+各モデルはDS-14の変更要求を通じて接続します。
+
+## 67. 暫定係数
+
+| パラメータ | 初期候補 |
+|---|---:|
+| 集積効果係数 | 0.15 |
+| 過密損失係数 | 0.25 |
+| 生産関数の資本指数 | 0.35 |
+| 生産関数の労働指数 | 0.65 |
+| 設備年間減価率 | 4% |
+| 企業の投資期待期間 | 5年 |
+| 都市階層の持続確認 | 5年 |
+| 都市圏形成の持続確認 | 10年 |
+| 産業革命の評価期間 | 30年 |
+| 生産性改善の持続確認 | 10年 |
+
+すべて暫定値であり、産業や技術によって異なる係数を設定できるようにします。
+
+## 68. 他モデルとの接続
+
+<box border radius="lg" padding={2}>
+  <svg viewBox="0 0 340 305" width="100%">
+    {#each [{x:170,y:23,n:"食糧・農業"},{x:270,y:67,n:"人口・労働"},{x:270,y:155,n:"金融・財政"},{x:270,y:243,n:"科学・技術"},{x:170,y:283,n:"地理・資源"},{x:70,y:243,n:"外交・交易"},{x:70,y:155,n:"政治・階級"},{x:70,y:67,n:"環境・医療"}] as p}
+      <line x1="170" y1="153" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".3"/>
+      <rect x={p.x-52} y={p.y-17} width="104" height="34" rx="5" fill="#729bc9" fillOpacity=".13" stroke="#729bc9"/>
+      <text x={p.x} y={p.y+4} fontSize="11" textAnchor="middle" fill="currentColor">{p.n}</text>
+    {/each}
+    <circle cx="170" cy="153" r="47" fill="#6fa68e" fillOpacity=".2" stroke="#6fa68e"/>
+    <text x="170" y="148" fontSize="15" fontWeight="bold" textAnchor="middle" fill="currentColor">都市・産業</text>
+    <text x="170" y="168" fontSize="12" textAnchor="middle" fill="currentColor">実体経済</text>
+  </svg>
+</box>
+
+## 69. 歴史保存
+
+都市、企業、産業の成立・発展・衰退・消滅・復興を永久保存します。
+
+LEGACYの候補には、世界初の大都市、産業革命、世界最大の経済圏、国際交易中心地の交代、文明規模の産業崩壊などを含めます。
+
+## 70. 検証条件
+
+| 試験 | 期待される挙動 |
+|---|---|
+| 人口集積 | 市場拡大と集積効果 |
+| 都市過密 | 住宅費・混雑費用の上昇 |
+| インフラ投資 | 都市収容能力の拡張 |
+| 原材料途絶 | 関連産業の減産 |
+| 技術革新 | 生産性向上・産業構造変化 |
+| 設備投資過剰 | 在庫増加・収益悪化 |
+| 企業破綻 | 資産承継または設備荒廃 |
+| 農業機械化 | 労働移動または失業 |
+| 国家分裂 | 供給網・経済制度の変化 |
+| 経済統合 | 市場拡大と産業再編 |
+| 経済制裁 | 複数国家への経済的波及 |
+| 都市衰退 | 人口流出・財政悪化 |
+| 都市復興 | 残存資産・新産業の活用 |
+| GDP集計 | 中間投入の二重計上なし |
+| 長期文明発展 | 後発文明による逆転を許容 |
+
+---
+
+# SM-05 正式仕様選択
+
+<card gap={3}>
+  <row><title size="lg">SM-05 採用項目</title><spacer/><text color="secondary">{selected.length} / {rules.length}</text></row>
+  <box height="6px" background="surface-tertiary" radius="full"><box height="100%" width={`${selected.length/rules.length*100}%`} background="#729bc9" radius="full"/></box>
+  <row>
+    <button size="sm" variant="outline" onClick={()=>setSelected(rules.map(r=>r[0]))}>全選択</button>
+    <button size="sm" variant="ghost" onClick={()=>setSelected([])}>全解除</button>
+  </row>
+  {#each groups as g}
+    <divider/>
+    <title size="md">{g.name}</title>
+    {#each g.items as r}
+      <checkbox checked={selected.includes(r[0])} onChange={v=>setSelected(old=>v?[...old,r[0]]:old.filter(x=>x!==r[0]))}>
+        <box gap={1}><text weight="medium">{r[0]}</text><caption>{r[1]}</caption></box>
+      </checkbox>
+    {/each}
+  {/each}
+  <button block disabled={selected.length===0} onClick={()=>GenUI.issueNewTurn("CIVITAS数理シミュレーションモデルSM-05："+rules.filter(r=>selected.includes(r[0])).map(r=>r[0]+"="+r[1]).join("、")+"。"+(selected.length===rules.length?"全":"選択した")+selected.length+"項目を採用し、SM-06 貨幣・金融・財政の数理モデル設計に進みましょう。")}>採用を確定しSM-06へ進む</button>
+</card>
+
+今回、都市機能の十分類、都市人口の分類基準、集積関数、生産関数、各種係数を新たな設計候補として提示しました。数理的な校正や長期検証は未実施であり、GitHub本体も変更していません。
+
+---
+
+## 次回：SM-06 貨幣・金融・財政
+
+次は、今回構築した実体経済の上に貨幣経済と金融経済を成立させます。
+
+物々交換から貨幣が生まれ、商家が銀行へ発展し、信用創造、株式市場、中央銀行、国債、為替市場、資産バブル、金融危機が自然発生する構造です。
+
+特に面白いのは、領土をほとんど持たない都市国家が国際金融を支配し、巨大帝国の債権者になる可能性です。
+
+**軍事的覇権、産業的覇権、金融的覇権、宗教的権威がそれぞれ異なる文明に帰属する世界**を実現するための数理モデルになります。
